@@ -5,7 +5,7 @@
     "connected": true,
     "remainingChars": 88671
   },
-  "activeEpisodeId": "ep_1795599907795",
+  "activeEpisodeId": "ep_1795883416772",
   "openTabIds": [
     "ep_1787406807164",
     "ep_1786261078428",
@@ -34,7 +34,8 @@
     "ep_1795230793669",
     "ep_1795345374697",
     "ep_1795346971939",
-    "ep_1795599907795"
+    "ep_1795599907795",
+    "ep_1795883416772"
   ],
   "episodes": {
     "ep_1786261078428": {
@@ -14941,242 +14942,783 @@
         }
       ],
       "scriptRaw": "",
-      "createdAt": "2026-11-25T09:45:07.795Z"
+      "createdAt": "2026-11-25T09:45:07.795Z",
+      "tabState": {
+        "videoTabState": {
+          "videoClips": {
+            "cut-1": [
+              {
+                "url": "blob:http://localhost:5173/2c3a352e-c5ae-49ea-b8f3-69de99bfbae3",
+                "name": "Two_women_removing_sneakers_2f63542a_1080p.mp4",
+                "duration": 7.93,
+                "trimStart": 0,
+                "trimEnd": 7.93,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1795674167311,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R12\\04_making\\raw\\cut_01_clip_1.mp4"
+              }
+            ],
+            "cut-2": [
+              {
+                "url": "blob:http://localhost:5173/a301565c-3c6d-4794-8977-5ff07d830fbc",
+                "name": "Woman_stops_friend_leaving_sauna_bd1283ea_1080p.mp4",
+                "duration": 7.93,
+                "trimStart": 0,
+                "trimEnd": 7.93,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1795674147407,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R12\\04_making\\raw\\cut_02_clip_1.mp4"
+              }
+            ],
+            "cut-3": [
+              {
+                "url": "blob:http://localhost:5173/cfc1bbbf-1fd6-436b-9b4a-edcbadffa7c7",
+                "name": "Women_relaxing_at_sauna_9142d6c4_1080p.mp4",
+                "duration": 7.93,
+                "trimStart": 0,
+                "trimEnd": 7.93,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1795674132663,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R12\\04_making\\raw\\cut_03_clip_1.mp4"
+              }
+            ],
+            "cut-4": [
+              {
+                "url": "blob:http://localhost:5173/83d8528c-4c8f-4ba2-a5a0-26be451b8dd9",
+                "name": "Two_women_lying_on_floor_2b468049_720p.mp4",
+                "duration": 7.93,
+                "trimStart": 0,
+                "trimEnd": 7.93,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1795674111773,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R12\\04_making\\raw\\cut_04_clip_1.mp4"
+              }
+            ]
+          },
+          "g4Approved": {
+            "cut-1": true,
+            "cut-2": true,
+            "cut-3": true,
+            "cut-4": true
+          },
+          "selectedCutId": "cut-4",
+          "subtitles": {}
+        },
+        "ttsTabState": {
+          "audioUrls": {},
+          "audioTexts": {},
+          "g3Confirmed": {},
+          "focusCutId": null
+        },
+        "voiceInsertState": {
+          "tracks": {},
+          "segFix": {
+            "cut-1": {
+              "start": 0,
+              "end": 2
+            }
+          }
+        },
+        "studioTabState": {
+          "imageRatio": {}
+        }
+      }
+    },
+    "ep_1795883416772": {
+      "id": "ep_1795883416772",
+      "episode": {
+        "number": 1006,
+        "title": "�������� ���� �Ϸ� ����",
+        "location": "카페",
+        "mood": "감성",
+        "cutCount": 7,
+        "contentType": "IG_P",
+        "topicCode": "PSY",
+        "scnCode": "DOC",
+        "instaNum": "06",
+        "character": "서여리 - 20대 초반 한국 여성, 긴 웨이비 다크 브라운 헤어, 자연스러운 피부결, 골드 목걸이, K-모델 포스, 차분하지만 가끔은 엉뚱한 반전매력, AI 크리에이터",
+        "code": "IG_P06",
+        "masterCode": "[IG_P06] :: [PL:IG_CR] :: [SP:MIXED] :: [CH:YR_IM] :: [SH:MIXED] :: [F군:미설정]"
+      },
+      "cuts": [
+        {
+          "id": "cut-1",
+          "no": 1,
+          "cutTitle": "일러스트 지도 + 서여리 스틸 + 제목",
+          "lipsync": false,
+          "scene": "일러스트 지도 배경 위에 서여리 스틸 합성 + 제목 텍스트 오버레이.",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "subtitle": "서여리의 서울 하루 / Seoyeori's Seoul in one day",
+          "narration": "",
+          "subtitleEn": "",
+          "subtitleJa": "",
+          "imagePrompt": "MEDIUM SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally, natural-finish makeup, skin looking soft and real rather than airbrushed, gentle healthy sheen,\ncasual daily outfit (soft knit top), standing outdoors in natural daylight with a bright friendly smile looking just off-camera,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, plenty of clean negative space around her for a background map graphic and title overlay, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n제작 노트: 인물 스틸은 단순 배경으로 생성 후, 별도 확보할 일러스트 지도(특정 업소 표시 없는 형태) 위에 합성.\n타이포는 굵은 손글씨 계열(Gamja Flower 등, 기존 썸네일 타이포 원칙과 동일)+사진의 네거티브 스페이스에 맞춰 배치. 얇은 캡션형 금지.",
+          "videoPrompt": "",
+          "duration": 8,
+          "shotType": "FULLBODY",
+          "cutType": "GRAPHIC",
+          "cutMark": "NORMAL",
+          "beat": "",
+          "masterCode": {
+            "sp": "OUT.PARK.DY.LT_SUN",
+            "pl": "YR_IM",
+            "ch": "서여리",
+            "sh": "",
+            "ca": "",
+            "md": "",
+            "ac": "",
+            "lookId": "",
+            "du": 8,
+            "audio": {
+              "bgm": "",
+              "voice": "",
+              "sfx": "",
+              "ambience": ""
+            },
+            "kr": {
+              "sp": "야외, 낮 자연광 (인물 스틸 단독 촬영 — 배경은 후합성용 네거티브 스페이스)",
+              "ch": "서여리 — 캐주얼 데일리룩, 밝고 친근한 표정",
+              "sh": "",
+              "ca": "",
+              "ac": "",
+              "md": ""
+            }
+          }
+        },
+        {
+          "id": "cut-2",
+          "no": 2,
+          "cutTitle": "편의점 커피와 삼각김밥",
+          "lipsync": false,
+          "scene": "편의점에서 커피와 삼각김밥을 든 서여리.",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "subtitle": "아침은 편의점에서 / Breakfast at the convenience store",
+          "narration": "",
+          "subtitleEn": "",
+          "subtitleJa": "",
+          "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nstanding inside a convenience store in the morning, holding a canned coffee and a triangle rice snack (samgak-gimbap), warm satisfied morning expression,\nbright fluorescent store lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or brand logos on packaging, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
+          "videoPrompt": "",
+          "duration": 8,
+          "shotType": "FULLBODY",
+          "cutType": "GRAPHIC",
+          "cutMark": "NORMAL",
+          "beat": "",
+          "masterCode": {
+            "sp": "IN.CVS.DY.LT_FL",
+            "pl": "YR_IM",
+            "ch": "서여리",
+            "sh": "",
+            "ca": "",
+            "md": "",
+            "ac": "",
+            "lookId": "",
+            "du": 8,
+            "audio": {
+              "bgm": "",
+              "voice": "",
+              "sfx": "",
+              "ambience": ""
+            },
+            "kr": {
+              "sp": "편의점 내부, 아침, 밝은 형광등 조명",
+              "ch": "서여리 — 캐주얼 데일리룩",
+              "sh": "",
+              "ca": "",
+              "ac": "",
+              "md": ""
+            }
+          }
+        },
+        {
+          "id": "cut-3",
+          "no": 3,
+          "cutTitle": "반찬 여러 개, 한식 점심상",
+          "lipsync": false,
+          "scene": "반찬이 여러 개 나오는 한식 점심상 앞의 서여리.",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "subtitle": "밥과 반찬, 점심 한 상 / Rice and side dishes for lunch",
+          "narration": "",
+          "subtitleEn": "",
+          "subtitleJa": "",
+          "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nsitting at a Korean restaurant table set with rice, soup, and several small side dishes (banchan), picking up a side dish with chopsticks, content everyday expression,\nwarm natural daylight through a window, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
+          "videoPrompt": "",
+          "duration": 8,
+          "shotType": "FULLBODY",
+          "cutType": "GRAPHIC",
+          "cutMark": "NORMAL",
+          "beat": "",
+          "masterCode": {
+            "sp": "IN.RST.DY.LT_WD",
+            "pl": "YR_IM",
+            "ch": "서여리",
+            "sh": "",
+            "ca": "",
+            "md": "",
+            "ac": "",
+            "lookId": "",
+            "du": 8,
+            "audio": {
+              "bgm": "",
+              "voice": "",
+              "sfx": "",
+              "ambience": ""
+            },
+            "kr": {
+              "sp": "한식 식당, 낮, 창가 자연광",
+              "ch": "서여리 — 캐주얼 데일리룩",
+              "sh": "",
+              "ca": "",
+              "ac": "",
+              "md": ""
+            }
+          }
+        },
+        {
+          "id": "cut-4",
+          "no": 4,
+          "cutTitle": "한강공원, 편의점 라면",
+          "lipsync": false,
+          "scene": "한강공원 산책, 편의점 라면을 먹는 서여리.",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "subtitle": "한강에서 라면 한 그릇 / A bowl of ramen by the Han River",
+          "narration": "",
+          "subtitleEn": "",
+          "subtitleJa": "",
+          "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nsitting at an outdoor convenience-store table by the Han River park in the afternoon, eating cup ramen with chopsticks, the river visible in the background, relaxed happy expression,\nbright natural daylight, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
+          "videoPrompt": "",
+          "duration": 8,
+          "shotType": "FULLBODY",
+          "cutType": "GRAPHIC",
+          "cutMark": "NORMAL",
+          "beat": "",
+          "masterCode": {
+            "sp": "OUT.HN.DY.LT_SUN",
+            "pl": "YR_IM",
+            "ch": "서여리",
+            "sh": "",
+            "ca": "",
+            "md": "",
+            "ac": "",
+            "lookId": "",
+            "du": 8,
+            "audio": {
+              "bgm": "",
+              "voice": "",
+              "sfx": "",
+              "ambience": ""
+            },
+            "kr": {
+              "sp": "한강공원 야외 테이블, 오후, 밝은 자연광",
+              "ch": "서여리 — 캐주얼 데일리룩",
+              "sh": "",
+              "ca": "",
+              "ac": "",
+              "md": ""
+            }
+          }
+        },
+        {
+          "id": "cut-5",
+          "no": 5,
+          "cutTitle": "포장마차 길거리 간식",
+          "lipsync": false,
+          "scene": "포장마차 길거리 간식을 먹는 서여리.",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "subtitle": "퇴근길 길거리 간식 / Street snacks on the way home",
+          "narration": "",
+          "subtitleEn": "",
+          "subtitleJa": "",
+          "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nstanding at an outdoor street food cart (pojangmacha) in the evening, holding a skewer of Korean street snacks, warm string lights and cart lighting, satisfied relaxed smile,\nwarm evening ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
+          "videoPrompt": "",
+          "duration": 8,
+          "shotType": "FULLBODY",
+          "cutType": "GRAPHIC",
+          "cutMark": "NORMAL",
+          "beat": "",
+          "masterCode": {
+            "sp": "OUT.ST.EV.LT_WM",
+            "pl": "YR_IM",
+            "ch": "서여리",
+            "sh": "",
+            "ca": "",
+            "md": "",
+            "ac": "",
+            "lookId": "",
+            "du": 8,
+            "audio": {
+              "bgm": "",
+              "voice": "",
+              "sfx": "",
+              "ambience": ""
+            },
+            "kr": {
+              "sp": "야외 포장마차, 저녁, 따뜻한 조명",
+              "ch": "서여리 — 캐주얼 데일리룩",
+              "sh": "",
+              "ca": "",
+              "ac": "",
+              "md": ""
+            }
+          }
+        },
+        {
+          "id": "cut-6",
+          "no": 6,
+          "cutTitle": "찜질방 휴식 (IG_R12 재사용 검토)",
+          "lipsync": false,
+          "scene": "찜질방에서 쉬는 서여리.",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "subtitle": "밤엔 찜질방에서 쉬어요 / Resting at a jjimjilbang at night",
+          "narration": "",
+          "subtitleEn": "",
+          "subtitleJa": "",
+          "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, wearing a plain solid-color jjimjilbang uniform, socks on (no shoes), lying relaxed on the warm heated floor of a jjimjilbang lounge at night, content peaceful smile,\nwarm cozy orange ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible signage or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n제작 노트: IG_R12(11/25 찜질방 릴스) CUT3·4 생성 컷 중 서여리 단독이 잘 나온 스틸 프레임을 추출해 재사용 가능 —\n별도 생성 전에 IG_R12 결과 먼저 확인 권장(중복 생성 비용 절감).",
+          "videoPrompt": "",
+          "duration": 8,
+          "shotType": "FULLBODY",
+          "cutType": "GRAPHIC",
+          "cutMark": "NORMAL",
+          "beat": "",
+          "masterCode": {
+            "sp": "IN.JJ.LNG.LT_WM",
+            "pl": "YR_IM",
+            "ch": "서여리",
+            "sh": "",
+            "ca": "",
+            "md": "",
+            "ac": "",
+            "lookId": "",
+            "du": 8,
+            "audio": {
+              "bgm": "",
+              "voice": "",
+              "sfx": "",
+              "ambience": ""
+            },
+            "kr": {
+              "sp": "찜질방 라운지, 밤, 따뜻한 주황빛 조명",
+              "ch": "서여리 — 찜질복, 양말(맨발 아님)",
+              "sh": "",
+              "ca": "",
+              "ac": "",
+              "md": ""
+            }
+          }
+        },
+        {
+          "id": "cut-7",
+          "no": 7,
+          "cutTitle": "저장 + 질문 + 팔로우",
+          "lipsync": false,
+          "scene": "저장 + 질문 + 팔로우 유도 카드 (텍스트 전용).",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "subtitle": "지도에 넣고 싶은 장소는? 댓글로 알려주세요 / What would you add to the map? Comment below",
+          "narration": "",
+          "subtitleEn": "",
+          "subtitleJa": "",
+          "imagePrompt": "텍스트 전용 카드 — 이미지 생성 불필요. HTML/그래픽 카드로 직접 제작.\n\n\n[캡션]\nEN: One day in Seoul with Seoyeori 🗺️ Convenience store breakfast, a ramen by the Han River, street snacks, and a night at a jjimjilbang. What would you add to the map? Save this for your trip 📌\nKR: 서여리의 서울 하루예요. 편의점 아침, 한강 라면, 길거리 간식, 그리고 밤의 찜질방까지. 지도에 넣고 싶은 곳이 있다면 댓글로 알려주세요.\nJP: ソ・ヨリと過ごすソウルの1日🗺️ コンビニの朝ごはん、漢江のラーメン、屋台のおやつ、夜はチムジルバン。地図に加えたい場所はある? 保存して旅の参考にしてね。",
+          "videoPrompt": "",
+          "duration": 8,
+          "shotType": "FULLBODY",
+          "cutType": "GRAPHIC",
+          "cutMark": "NORMAL",
+          "beat": "",
+          "masterCode": {
+            "sp": "GR.ED",
+            "pl": "GR_ED",
+            "ch": "없음",
+            "sh": "",
+            "ca": "",
+            "md": "",
+            "ac": "",
+            "lookId": "",
+            "du": 8,
+            "audio": {
+              "bgm": "",
+              "voice": "",
+              "sfx": "",
+              "ambience": ""
+            },
+            "kr": {
+              "sp": "텍스트 전용 그래픽 카드(배경 없음)",
+              "ch": "없음",
+              "sh": "",
+              "ca": "",
+              "ac": "",
+              "md": ""
+            }
+          }
+        }
+      ],
+      "scriptRaw": "================================================================\n마스터 코드\n[IG_P06] :: [PL:IG_CR] :: [SP:MIXED] :: [CH:YR_IM] :: [SH:MIXED] :: [F군:미설정]\n================================================================\n에피소드명: 서여리의 서울 하루 지도 (음식·장소) — 2주차 ③\n채널: 서여리 인스타그램 캐러셀 (IG_P06) · 게시 11/27(금)\n총 장수: 7장 (표지 1 + 아침·점심·오후·저녁·밤 5 + 마무리 1)\n목적: 프로필 방문자가 서여리의 세계를 한눈에 보는 허브 게시물. 고정 게시물(하이라이트) 후보 — 프로필 방문·팔로우가\n  릴스 평균 이상이면 고정 3개 중 P01 자리를 이 캐러셀로 교체.\n콘셉트: 서여리의 하루를 아침→점심→오후→저녁→밤 순서로 보여주는 \"하루 지도\". 실제 업소가 아니라 장소 유형을\n  보여주는 것이 원칙 — 표지의 지도는 특정 업소 표시 없는 일러스트.\n⚠️ 2026-11-21 포맷 교정: 과거 1주차 캐러셀(IG_P01~P05)은 전부 `[패널 N]` 헤더를 썼는데, 이 헤더는\n  server/lib/scriptParserV3.js의 V3_CUT_HEADER_RE(`[CUT N]`만 인식)와 isV3Format(`KR (한글 컨펌본)`\n  섹션 존재 필수)에 걸리지 않아 **studio_upload_script·/api/script-upload 모두 \"v3 표준 포맷이 아닙니다\"\n  400 에러로 실패**한다(IG_P05로 직접 재현 확인, 2026-11-21). 즉 1주차 캐러셀들은 애초에 이 업로드 경로를\n  탄 적이 없고(사람이 직접 HTML/이미지 제작) 전부 동일하게 이 문제를 안고 있다 — IG_P06만의 문제가 아님.\n  이 파일은 `[CUT N]` 헤더 + 각 패널에 KR(한글 컨펌본) 섹션을 추가해 **실제로 studio_upload_script를\n  통과하도록 교정**했다(아래에서 재검증 완료). 과거 IG_P01~P05를 이 경로로 올리려면 동일하게 고쳐야 한다.\n제작 메모:\n  - 표지(CUT1)의 \"지도\"는 실제 업소가 아니라 장소 유형을 보여주는 일러스트 지도 — 별도 일러스트 소스 1종이\n    필요(브리프 11/22까지 준비 항목, 2026-11-21 기준 아직 미확보). 소스 확보 전까지 CUT1 생성은 보류 권장.\n  - CUT2~6은 실사 사진컷(서여리 등장), 글자는 이미지 생성에 넣지 않고 HTML/그래픽 카드로 별도 얹는다\n    (IG_P05와 동일 방식).\n  - CUT6(밤·찜질방)은 IG_R12(11/25) 생성 컷 중 서여리 단독이 잘 나온 스틸 프레임을 재사용할 수 있다 —\n    중복 생성 비용을 줄이려면 IG_R12 완성 후 이 패널을 나중에 확정하는 순서를 권장.\n================================================================\nEP.HEADER\nCHAR  : YEORI.BASE (CUT1~5 실사 등장, CUT6은 IG_R12 재사용 검토, CUT7 인물 미등장)\nEP    : IG_P06\nTITLE : 서여리의 서울 하루 지도\nLOOK.A: 서여리 — 패널별 캐주얼 데일리룩(아래 각 컷 참조), 자연광/야외 위주, 밝고 친근한 표정\nBGM   : 없음(캐러셀, 무음 — 캡션/카드 텍스트 중심)\n================================================================\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 1] ─ GRAPHIC | 표지 — 일러스트 지도 + 서여리 스틸 + 제목 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 일러스트 지도 배경 위에 서여리 스틸 합성 + 제목 텍스트 오버레이.\nSP: OUT.PARK.DY.LT_SUN\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 서여리의 서울 하루 / Seoyeori's Seoul in one day\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     야외, 낮 자연광 (인물 스틸 단독 촬영 — 배경은 후합성용 네거티브 스페이스)\nCH(캐릭터):   서여리 — 캐주얼 데일리룩, 밝고 친근한 표정\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally, natural-finish makeup, skin looking soft and real rather than airbrushed, gentle healthy sheen,\ncasual daily outfit (soft knit top), standing outdoors in natural daylight with a bright friendly smile looking just off-camera,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, plenty of clean negative space around her for a background map graphic and title overlay, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n제작 노트: 인물 스틸은 단순 배경으로 생성 후, 별도 확보할 일러스트 지도(특정 업소 표시 없는 형태) 위에 합성.\n타이포는 굵은 손글씨 계열(Gamja Flower 등, 기존 썸네일 타이포 원칙과 동일)+사진의 네거티브 스페이스에 맞춰 배치. 얇은 캡션형 금지.\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 2] ─ GRAPHIC | 아침 — 편의점 커피와 삼각김밥 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 편의점에서 커피와 삼각김밥을 든 서여리.\nSP: IN.CVS.DY.LT_FL\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 아침은 편의점에서 / Breakfast at the convenience store\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     편의점 내부, 아침, 밝은 형광등 조명\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nstanding inside a convenience store in the morning, holding a canned coffee and a triangle rice snack (samgak-gimbap), warm satisfied morning expression,\nbright fluorescent store lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or brand logos on packaging, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 3] ─ GRAPHIC | 점심 — 반찬 여러 개, 한식 점심상 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 반찬이 여러 개 나오는 한식 점심상 앞의 서여리.\nSP: IN.RST.DY.LT_WD\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 밥과 반찬, 점심 한 상 / Rice and side dishes for lunch\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     한식 식당, 낮, 창가 자연광\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nsitting at a Korean restaurant table set with rice, soup, and several small side dishes (banchan), picking up a side dish with chopsticks, content everyday expression,\nwarm natural daylight through a window, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 4] ─ GRAPHIC | 오후 — 한강공원, 편의점 라면 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 한강공원 산책, 편의점 라면을 먹는 서여리.\nSP: OUT.HN.DY.LT_SUN\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 한강에서 라면 한 그릇 / A bowl of ramen by the Han River\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     한강공원 야외 테이블, 오후, 밝은 자연광\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nsitting at an outdoor convenience-store table by the Han River park in the afternoon, eating cup ramen with chopsticks, the river visible in the background, relaxed happy expression,\nbright natural daylight, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 5] ─ GRAPHIC | 저녁 — 포장마차 길거리 간식 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 포장마차 길거리 간식을 먹는 서여리.\nSP: OUT.ST.EV.LT_WM\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 퇴근길 길거리 간식 / Street snacks on the way home\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     야외 포장마차, 저녁, 따뜻한 조명\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nstanding at an outdoor street food cart (pojangmacha) in the evening, holding a skewer of Korean street snacks, warm string lights and cart lighting, satisfied relaxed smile,\nwarm evening ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 6] ─ GRAPHIC | 밤 — 찜질방 휴식 (IG_R12 재사용 검토) | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 찜질방에서 쉬는 서여리.\nSP: IN.JJ.LNG.LT_WM\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 밤엔 찜질방에서 쉬어요 / Resting at a jjimjilbang at night\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     찜질방 라운지, 밤, 따뜻한 주황빛 조명\nCH(캐릭터):   서여리 — 찜질복, 양말(맨발 아님)\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, wearing a plain solid-color jjimjilbang uniform, socks on (no shoes), lying relaxed on the warm heated floor of a jjimjilbang lounge at night, content peaceful smile,\nwarm cozy orange ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible signage or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n제작 노트: IG_R12(11/25 찜질방 릴스) CUT3·4 생성 컷 중 서여리 단독이 잘 나온 스틸 프레임을 추출해 재사용 가능 —\n별도 생성 전에 IG_R12 결과 먼저 확인 권장(중복 생성 비용 절감).\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 7] ─ GRAPHIC | 마무리 — 저장 + 질문 + 팔로우 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 저장 + 질문 + 팔로우 유도 카드 (텍스트 전용).\nSP: GR.ED\nPL: GR_ED\nCH: 없음\nDL: 없음\nNR: 없음\nCP: 지도에 넣고 싶은 장소는? 댓글로 알려주세요 / What would you add to the map? Comment below\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     텍스트 전용 그래픽 카드(배경 없음)\nCH(캐릭터):   없음\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\n텍스트 전용 카드 — 이미지 생성 불필요. HTML/그래픽 카드로 직접 제작.\n================================================================\n\n\n[캡션]\nEN: One day in Seoul with Seoyeori 🗺️ Convenience store breakfast, a ramen by the Han River, street snacks, and a night at a jjimjilbang. What would you add to the map? Save this for your trip 📌\nKR: 서여리의 서울 하루예요. 편의점 아침, 한강 라면, 길거리 간식, 그리고 밤의 찜질방까지. 지도에 넣고 싶은 곳이 있다면 댓글로 알려주세요.\nJP: ソ・ヨリと過ごすソウルの1日🗺️ コンビニの朝ごはん、漢江のラーメン、屋台のおやつ、夜はチムジルバン。地図に加えたい場所はある? 保存して旅の参考にしてね。\n\n[해시태그]\n#SeoulTravel #KoreanDailyLife #KoreanFood #AICreator #ソウル旅行 #韓国グルメ\n\n[판정]\n프로필 방문·팔로우가 릴스 평균 이상이면 고정 게시물 3개 중 P01 자리를 이 캐러셀로 교체.\n\n[체크]\n- AI 라벨 부착 확인(게시 시, CUT1~6 실사컷 전부 포함)\n- ⚠️ CUT1 일러스트 지도 소스 아직 미확보 — 브리프 11/22 준비 항목, 확보 전 CUT1 생성 보류 권장\n- 실제 업소명·간판·로고 전부 비노출(CUT1 지도 포함 — 장소 \"유형\"만 표현)\n- CUT6은 IG_R12 완성 후 재사용 여부 먼저 검토(중복 생성 방지)\n- 일본어 문구는 게시 전 원어민에 가까운 분 확인\n- 이 파일은 `[CUT N]` + `KR (한글 컨펌본)` 구조로 교정되어 studio_upload_script 업로드 가능(2026-11-21 재검증).\n  과거 IG_P01~P05는 `[패널 N]` 포맷이라 동일 경로로 업로드 시 400 에러 발생 — 필요 시 동일 방식으로 교정할 것.\n",
+      "createdAt": "2026-11-28T16:30:16.772Z"
     }
   },
   "episode": {
-    "number": 1005,
-    "title": "3분만 더! 찜질방 생존기",
-    "location": "기타",
-    "mood": [
-      "힐링",
-      "K문화"
-    ],
-    "cutCount": 4,
-    "contentType": "IG_R",
-    "topicCode": "LIF",
-    "scnCode": "REL",
-    "instaNum": "IG_R12",
+    "number": 1006,
+    "title": "�������� ���� �Ϸ� ����",
+    "location": "카페",
+    "mood": "감성",
+    "cutCount": 7,
+    "contentType": "IG_P",
+    "topicCode": "PSY",
+    "scnCode": "DOC",
+    "instaNum": "06",
     "character": "서여리 - 20대 초반 한국 여성, 긴 웨이비 다크 브라운 헤어, 자연스러운 피부결, 골드 목걸이, K-모델 포스, 차분하지만 가끔은 엉뚱한 반전매력, AI 크리에이터",
-    "code": "IG_R12",
-    "finishMode": "cutter",
-    "masterCode": "[IG_R12] :: [PL:IG_RL] :: [SP:IN.JJ.ENT_HR_LNG.LT_WM] :: [CH:YR_VD+HJ_VD] :: [SH:SH_WS+SH_MS] :: [F군:미설정]",
-    "epHeaderRaw": "",
-    "scriptTailRaw": "[엔딩 카드] (마지막 2~3초, 오버레이)\n⚠️ IG_R11(11/23) 결과에서 성과가 나은 쪽(엔딩 A/B)으로 확정 예정 — 이 초안은 A안을 임시 기본값으로 적용.\nA안(임시)\nEN: \"Send this to the friend you'd take to a jjimjilbang\"\nJP: 一緒にチムジルバンに行きたい友達にシェアしてね\n\n[캡션]\nEN: Matching outfits, roasted eggs, sikhye, and a nap on a warm floor 🇰🇷 A jjimjilbang is a bathhouse, a lounge, and sometimes an overnight stop. Hours and overnight rules vary by place. Would you try it?\nKR: 찜질방은 같은 옷을 입고, 구운 계란과 식혜를 먹고, 따뜻한 바닥에서 쉬는 한국식 휴식 공간이에요. 운영 시간과 숙박 가능 여부는 매장마다 달라요.\nJP: おそろいの服、焼き卵、シッケ、あたたかい床でゴロゴロ。チムジルバンは韓国式の休憩スポットです。営業時間や宿泊の可否はお店によって違います。\n\n[해시태그]\n#Jjimjilbang #KoreanSpa #KoreanCulture #KoreanDailyLife #AICreator #韓国 #チムジルバン\n\n[고정 댓글]\n이번 금요일: 서여리의 서울 하루 지도 / This Friday: Seoyeori's Seoul in one day / 今週の金曜日:ソヨリのソウル1日マップ\n\n[체크]\n- AI 라벨 부착 확인(게시 시)\n- ⚠️ 복장 시퀀스(11/25 교정): CUT1(신발장)은 전체가 외출복(환복 전) — 신발 벗을 때 찜질복으로 이미 등장하던\n  초안 오류 수정. 탈의실에서 갈아입는 장면은 그대로 비노출(아래 항목), CUT2부터 찜질복으로 등장(컷 사이\n  환복은 화면 밖에서 일어난 것으로 처리 — SF_E03 찜질방 컷의 \"탈의실 출구부터 시작\" 방식과 동일 원칙)\n- 탕·탈의 장면 전부 제외 — 찜질복 착용 구역(입구/한증막/라운지)만 묘사\n- 공공장소 규칙: 맨발 금지, 전 장면 양말 착용(집 장면 맨발 규칙과 반대 — PUBLIC_INDOOR_RE 가드 대상 확인)\n- 특정 업소 상호·간판 비노출\n- 지아 실제 얼굴 등장 — characters.json jia 레퍼런스 이미지(jia-face.jpg/jia-closeup.jpg) 생성 시 반드시 참조\n- 양머리 수건은 \"꼭 해야 하는 규칙\"처럼 단정적으로 쓰지 않고 놀이 요소로만 묘사(브리프 제작메모 반영)\n- 선정적 연출 금지\n- ⚠️ CUT2 인물 바뀜 교정(11/25): 생성 결과에서 \"오른쪽=여리(나가려 함)/왼쪽=지아(말림)\" 역할이 뒤바뀌어\n  나옴 — 위치 라벨(right/left)만으론 식별이 불안정해서 CUT1처럼 헤어·메이크업 묘사를 CUT2 IP/VP에도\n  다시 적어 넣어 보강(수정 완료). 재생성 시 결과 반드시 재확인할 것 — 여전히 바뀌면 right/left 반대로\n  스왑해서 한 번 더 시도\n- ⚠️ CUT1 IP/VP 레퍼런스 이미지 고정(11/25): 텍스트만으론 영상 생성이 반복 실패해, 성준님이 직접 여러\n  번 재생성해 얻은 레퍼런스 이미지(`02. Scene/R12/cut_01_b__1d2e91e2.png_fa54de4a_2K.jpg`)를 그대로\n  관찰해 IP/VP를 다시 씀 — 신발장 앞 나무 벤치에 걸터앉아 운동화를 벗는 포즈(서서 넣는 동작 아님),\n  오른쪽(긴 웨이브 브라운 헤어)=올리브색 코디 세트+흰 운동화, 왼쪽(숏 단발)=검정 코디 세트+그레이\n  스웨이드 운동화, 가방(검정 백팩/갈색 핸드백) 위치까지 반영. 이 컷을 다시 생성할 땐 이 레퍼런스\n  이미지를 함께 입력해 포즈·구도를 고정할 것\n- CUT2 대사는 SEG 4+4(발화 컷 규칙 ⑬-2) — 생성 시 \"발화 (한국어)\" 블록이 VP 하단에 자동 추가될 수 있음(본 VP의\n  Audio 블록과 중복돼도 무방)\n- 엔딩 카드는 IG_R11(11/23) 결과 확정 전까지 임시값 — 정식 생성 전 반드시 재확인\n- ⚠️ 일본어(JP)/영어(EN) 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 자동 생성에는 반영되지\n  않으므로, 04_making 자막 단계에서 한국어 위/일본어 아래 2단 레이아웃을 수동으로 얹을 것. 일본어 문구는\n  게시 전 원어민 확인 필수(IG_R11과 동일 기준)"
+    "code": "IG_P06",
+    "masterCode": "[IG_P06] :: [PL:IG_CR] :: [SP:MIXED] :: [CH:YR_IM] :: [SH:MIXED] :: [F군:미설정]"
   },
   "cuts": [
     {
       "id": "cut-1",
       "no": 1,
-      "cutTitle": "입구, 신발 벗고 입장",
+      "cutTitle": "일러스트 지도 + 서여리 스틸 + 제목",
       "lipsync": false,
-      "scene": "입구 신발장 앞, 나무 벤치에 걸터앉아 각자 외출복 차림(환복 전)으로 운동화를 벗는 서여리와 지아(레퍼런스",
-      "action": "0~4초 신발장 앞 나무 벤치에 걸터앉아 운동화를 벗는 두 사람 → 4~8초 벗은 신발을 타일 바닥에",
+      "scene": "일러스트 지도 배경 위에 서여리 스틸 합성 + 제목 텍스트 오버레이.",
+      "action": "",
       "character": "서여리",
       "dialogue": "",
-      "narration": "한국 찜질방은 모두가 같은 옷을 입고 쉬는 곳이에요.",
-      "subtitle": "한국 찜질방은 모두가 같은 옷을 입고 쉬는 곳이에요.",
-      "subtitleEn": "At a Korean jjimjilbang, everyone relaxes in the same outfit.",
-      "subtitleJa": "韓国のチムジルバンは、みんな同じ服を着てくつろぐ場所です。",
-      "imagePrompt": "WIDE SHOT — two young Korean women in their early 20s sitting on a low wooden bench at the entrance shoe-locker\n  area of a Korean jjimjilbang (bathhouse lounge), warm honey-orange ambient lighting from a single round recessed\n  ceiling downlight, dark wood-paneled walls and a central wooden column dividing two banks of small wooden lockers\n  hung with colorful key fobs and padlocks, a tiled stone floor stepped down in front of the bench where loose\n  shoes and bags sit, both women still in their own everyday outdoor outfits — they have not changed into the\n  jjimjilbang uniform yet (that happens later, off-screen, in the changing room),\nThe woman on the right: long wavy dark brown hair falling loosely, natural-finish makeup, skin looking soft and\n  real rather than airbrushed, wearing an oversized olive-brown zip-up jacket and matching loose relaxed trousers\n  (her own casual outdoor co-ord set, NOT a jjimjilbang uniform), sitting on the bench with one leg bent up,\n  white socks on her feet, pulling off a white sneaker, its matching white sneaker already resting on the tiled\n  floor below her, a black backpack propped against the lockers beside her,\nThe woman on the left: oval face, large dark brown almond eyes with dramatic curled lashes and subtle winged\n  black eyeliner, full lips in deep mauve-brown, short wavy black bob with wispy curtain bangs, wearing an\n  oversized black/charcoal zip-up jacket and matching loose dark trousers (her own casual outdoor co-ord set,\n  different from the woman on the right, NOT a jjimjilbang uniform), crouched forward on the bench reaching down\n  toward her feet, one grayish-taupe suede sneaker already off and resting on the tiled floor with its lace loose,\n  sock visible on her other raised foot, a brown structured handbag sitting on the tiled floor beside her,\n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos, no clothing brand text, no other people in the background, only the two named women in frame, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
-      "videoPrompt": "Visual: [0-4s] Both women, still in their own everyday outdoor outfits (not yet changed into jjimjilbang uniforms), sit on the wooden bench at the shoe-locker entrance, bent forward working their sneakers off — the woman on the right (long wavy dark brown hair) pulling off her remaining white sneaker, the woman on the left (short black bob) tugging her grayish suede sneaker loose, each already down to a sock on one foot. [4-8s] Both finish removing their sneakers, set them down on the tiled floor beside the ones already off, and rise from the bench, feet now in socks only (never barefoot in this public space), turning toward the lockers behind them, about to head toward the changing room. Both stay silent on camera throughout, lips gently closed and relaxed, no mouth movement.\n\nAudio: a separate off-screen narrator, a calm, natural voice that does not belong to either woman on screen, says in Korean: \"한국 찜질방은 모두가 같은 옷을 입고 쉬는 곳이에요.\" Neither woman's lips move.\n\nNo on-screen subtitle text or captions — Korean + Japanese two-line subtitles and the English line are added in post.",
-      "voiceSource": "video",
+      "subtitle": "서여리의 서울 하루 / Seoyeori's Seoul in one day",
+      "narration": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "MEDIUM SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally, natural-finish makeup, skin looking soft and real rather than airbrushed, gentle healthy sheen,\ncasual daily outfit (soft knit top), standing outdoors in natural daylight with a bright friendly smile looking just off-camera,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, plenty of clean negative space around her for a background map graphic and title overlay, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n제작 노트: 인물 스틸은 단순 배경으로 생성 후, 별도 확보할 일러스트 지도(특정 업소 표시 없는 형태) 위에 합성.\n타이포는 굵은 손글씨 계열(Gamja Flower 등, 기존 썸네일 타이포 원칙과 동일)+사진의 네거티브 스페이스에 맞춰 배치. 얇은 캡션형 금지.",
+      "videoPrompt": "",
       "duration": 8,
       "shotType": "FULLBODY",
-      "cutType": "YEORI",
+      "cutType": "GRAPHIC",
       "cutMark": "NORMAL",
-      "beat": "훅",
+      "beat": "",
       "masterCode": {
-        "sp": "IN.JJ.ENT.LT_WM",
-        "pl": "YR_VD",
-        "ch": "서여리 + 지아",
-        "sh": "SH_WS",
-        "ca": "CA_ST",
-        "md": "MD_CLM",
-        "ac": "0~4초 신발장 앞 나무 벤치에 걸터앉아 각자 외출복 차림으로 운동화를 벗는 두 사람 → 4~8초 벗은 운동화를",
+        "sp": "OUT.PARK.DY.LT_SUN",
+        "pl": "YR_IM",
+        "ch": "서여리",
+        "sh": "",
+        "ca": "",
+        "md": "",
+        "ac": "",
         "lookId": "",
         "du": 8,
         "audio": {
-          "bgm": "잔잔한 로파이 (0초부터)",
-          "voice": "여리 — 담담하고 친근한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(⑬-4, TTS 불필요)",
-          "sfx": "신발장 문 여닫는 소리",
-          "ambience": "찜질방 입구의 잔잔한 소음"
+          "bgm": "",
+          "voice": "",
+          "sfx": "",
+          "ambience": ""
         },
         "kr": {
-          "sp": "찜질방 입구, 신발장 앞, 따뜻한 주황빛 조명",
-          "ch": "서여리·지아 — 각자 외출복 차림(환복 전, 찜질복 아님), 신발을 벗으면 양말 상태 (맨발 아님 — 공공장소 규칙)",
-          "sh": "와이드샷",
-          "ca": "고정",
-          "ac": "0~4초 신발장 앞 나무 벤치에 걸터앉아 운동화를 벗는 두 사람 → 4~8초 벗은 신발을 타일 바닥에",
-          "md": "편안함, 설렘"
+          "sp": "야외, 낮 자연광 (인물 스틸 단독 촬영 — 배경은 후합성용 네거티브 스페이스)",
+          "ch": "서여리 — 캐주얼 데일리룩, 밝고 친근한 표정",
+          "sh": "",
+          "ca": "",
+          "ac": "",
+          "md": ""
         }
-      },
-      "narrationStart": 3,
-      "captionSegTiming": [
-        [
-          3,
-          8
-        ]
-      ],
-      "captionBurnedIntoBase": false
+      }
     },
     {
       "id": "cut-2",
       "no": 2,
-      "cutTitle": "뜨거운 방, 3분만 더",
+      "cutTitle": "편의점 커피와 삼각김밥",
       "lipsync": false,
-      "scene": "뜨거운 방에서 땀을 흘리는 서여리가 슬쩍 나가려 함.",
-      "action": "0~4초 땀을 흘리며 슬쩍 일어나려는 여리 → 4~8초 지아가 팔을 잡으며 말려 앉힘, 둘의 대사",
+      "scene": "편의점에서 커피와 삼각김밥을 든 서여리.",
+      "action": "",
       "character": "서여리",
-      "dialogue": "여리 \"나 좀 나갈게…\" / 지아 \"아직 3분 남았어.\"",
+      "dialogue": "",
+      "subtitle": "아침은 편의점에서 / Breakfast at the convenience store",
       "narration": "",
-      "subtitle": "나 좀 나갈게… / 아직 3분 남았어.",
-      "subtitleEn": "I'm stepping out… / Three more minutes.",
-      "subtitleJa": "ちょっと出るね… / まだ3分あるよ。",
-      "imagePrompt": "MEDIUM SHOT — the same two young Korean women, same faces, same matching jjimjilbang uniforms, socks on, sitting inside a warm ochre-walled hot sauna room (한증막), warm orange ambient lighting, subtle sweat sheen on their skin,\nThe woman on the right (long wavy dark brown hair falling loosely, natural-finish makeup — the same woman as in the previous cut): fanning herself slightly, tired flushed expression, starting to rise.\nThe woman on the left (oval face, large dark brown almond eyes with dramatic curled lashes and subtle winged black eyeliner, short wavy black bob with wispy curtain bangs — the same woman as in the previous cut): reaching out to hold her arm, playful determined expression, pulling her back down, DO NOT change clothing,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible signage or logos, no other people in the background, only the two named women in frame, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
-      "videoPrompt": "Visual: [0-4s] The woman on the right (long wavy dark brown hair, the same woman as in the previous cut), flushed and sweating in the hot sauna room, starts to rise as if to leave, tired expression, mouth closed. [4-8s] The woman on the left (short wavy black bob with wispy curtain bangs, the same woman as in the previous cut) reaches out and holds her arm, pulling her back down with a playful, determined look.\n\nAudio:\n- 0.0s-4.0s: both women stay silent, mouths closed, only faint ambient room sound.\n- 4.0s-5.8s: the woman on the right (long wavy dark brown hair), tired and reluctant, says in Korean (반말): \"나 좀 나갈게…\" while the woman on the left (short black bob) listens, mouth closed.\n- 5.8s-8.0s: the woman on the left (short black bob), firm and playful, says in Korean (반말): \"아직 3분 남았어.\" while the woman on the right (long wavy dark brown hair) stays silent, mouth closed, settling back down.\n\nNo on-screen subtitle text or captions — Korean + Japanese two-line subtitles and the English line are added in post.",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nstanding inside a convenience store in the morning, holding a canned coffee and a triangle rice snack (samgak-gimbap), warm satisfied morning expression,\nbright fluorescent store lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or brand logos on packaging, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
+      "videoPrompt": "",
       "duration": 8,
       "shotType": "FULLBODY",
-      "cutType": "YEORI",
+      "cutType": "GRAPHIC",
       "cutMark": "NORMAL",
-      "beat": "긴장",
+      "beat": "",
       "masterCode": {
-        "sp": "IN.JJ.HR.LT_WM",
-        "pl": "YR_VD",
-        "ch": "서여리 + 지아",
-        "sh": "SH_MS",
-        "ca": "CA_ST",
-        "md": "MD_TRD (더위에 지침)",
-        "ac": "0~4초 뜨거운 황토방에서 땀을 흘리며 슬쩍 일어나려는 여리 → 4~8초 지아가 팔을 잡으며 말려 앉힘, 둘의 대사",
+        "sp": "IN.CVS.DY.LT_FL",
+        "pl": "YR_IM",
+        "ch": "서여리",
+        "sh": "",
+        "ca": "",
+        "md": "",
+        "ac": "",
         "lookId": "",
         "du": 8,
         "audio": {
-          "bgm": "로파이 (이어서)",
-          "voice": "여리 — 지친 투(반말) / 지아 — 단호하고 장난스러운 톤(반말)",
-          "sfx": "없음(한증막 특유의 조용함)",
-          "ambience": "뜨거운 황토방의 고요함, 희미한 숨소리"
+          "bgm": "",
+          "voice": "",
+          "sfx": "",
+          "ambience": ""
         },
         "kr": {
-          "sp": "찜질방 뜨거운 황토방(한증막), 주황빛 조명",
-          "ch": "서여리·지아 — 동일 찜질복, 양말 (CUT1과 동일)",
-          "sh": "미디엄샷",
-          "ca": "고정",
-          "ac": "0~4초 땀을 흘리며 슬쩍 일어나려는 여리 → 4~8초 지아가 팔을 잡으며 말려 앉힘, 둘의 대사",
-          "md": "더위에 지침 → 장난스러운 실랑이"
+          "sp": "편의점 내부, 아침, 밝은 형광등 조명",
+          "ch": "서여리 — 캐주얼 데일리룩",
+          "sh": "",
+          "ca": "",
+          "ac": "",
+          "md": ""
         }
-      },
-      "captionBurnedIntoBase": false
+      }
     },
     {
       "id": "cut-3",
       "no": 3,
-      "cutTitle": "식혜·구운계란, 누워서 쉼",
+      "cutTitle": "반찬 여러 개, 한식 점심상",
       "lipsync": false,
-      "scene": "양머리 수건, 식혜와 구운 계란을 먹고 바닥에 누워 쉬는 두 사람.",
-      "action": "0~4초 양머리 수건을 두른 두 사람이 식혜와 구운 계란을 먹음 → 4~8초 따뜻한 바닥에 나란히 누워 쉬며 나레이션",
+      "scene": "반찬이 여러 개 나오는 한식 점심상 앞의 서여리.",
+      "action": "",
       "character": "서여리",
       "dialogue": "",
-      "narration": "식혜, 구운 계란, 누워서 쉬는 시간까지. 이게 찜질방 코스예요.",
-      "subtitle": "식혜, 구운 계란, 누워서 쉬는 시간까지. 이게 찜질방 코스예요.",
-      "subtitleEn": "Sikhye, roasted eggs, lying down to rest. That's the whole experience.",
-      "subtitleJa": "シッケ、焼き卵、横になって休む時間まで。これがチムジルバンのコースです。",
-      "imagePrompt": "MEDIUM SHOT — the same two young Korean women, same faces, same matching jjimjilbang uniforms, both with a twisted sheep-ear towel wrap on their heads (playful jjimjilbang towel style),\nsitting on the heated floor of a lounge area, eating roasted eggs and sipping sikhye (sweet rice drink) from small cups, warm cozy orange ambient lighting, content relaxed expressions, DO NOT change clothing,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible signage, brand names or logos on cups/packaging, no other people in the background, only the two named women in frame, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
-      "videoPrompt": "Visual: [0-4s] Both women, towels twisted into sheep-ear shapes on their heads, sit together eating roasted eggs and sipping sikhye from small cups, relaxed and content. [4-8s] They lie down side by side on the warm heated floor, stretching out comfortably, smiling at the ceiling. Both stay silent on camera throughout, lips gently closed and relaxed, no mouth movement.\n\nAudio: a separate off-screen narrator, a calm, content voice that does not belong to either woman on screen, says in Korean: \"식혜, 구운 계란, 누워서 쉬는 시간까지. 이게 찜질방 코스예요.\" Neither woman's lips move.\n\nNo on-screen subtitle text or captions — Korean + Japanese two-line subtitles and the English line are added in post.",
-      "voiceSource": "video",
+      "subtitle": "밥과 반찬, 점심 한 상 / Rice and side dishes for lunch",
+      "narration": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nsitting at a Korean restaurant table set with rice, soup, and several small side dishes (banchan), picking up a side dish with chopsticks, content everyday expression,\nwarm natural daylight through a window, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
+      "videoPrompt": "",
       "duration": 8,
       "shotType": "FULLBODY",
-      "cutType": "YEORI",
+      "cutType": "GRAPHIC",
       "cutMark": "NORMAL",
-      "beat": "안정",
+      "beat": "",
       "masterCode": {
-        "sp": "IN.JJ.LNG.LT_WM",
-        "pl": "YR_VD",
-        "ch": "서여리 + 지아",
-        "sh": "SH_MS",
-        "ca": "CA_ST",
-        "md": "MD_CNT (만족)",
-        "ac": "0~4초 양머리 수건을 두른 두 사람이 식혜와 구운 계란을 먹음 → 4~8초 따뜻한 바닥에 나란히 누워 쉬며 나레이션",
+        "sp": "IN.RST.DY.LT_WD",
+        "pl": "YR_IM",
+        "ch": "서여리",
+        "sh": "",
+        "ca": "",
+        "md": "",
+        "ac": "",
         "lookId": "",
         "du": 8,
         "audio": {
-          "bgm": "로파이 (이어서, 편안하게)",
-          "voice": "여리 — 만족스럽고 편안한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(⑬-4, TTS 불필요)",
-          "sfx": "계란 까는 소리, 식혜 마시는 소리(가볍게)",
-          "ambience": "라운지의 편안한 소음(멀리 TV 소리 등)"
+          "bgm": "",
+          "voice": "",
+          "sfx": "",
+          "ambience": ""
         },
         "kr": {
-          "sp": "찜질방 라운지(휴게 구역), 따뜻한 조명",
-          "ch": "서여리·지아 — 찜질복, 양머리 수건",
-          "sh": "미디엄샷",
-          "ca": "고정",
-          "ac": "0~4초 양머리 수건을 두른 두 사람이 식혜와 구운 계란을 먹음 → 4~8초 따뜻한 바닥에 나란히 누워 쉬며 나레이션",
-          "md": "만족, 편안함"
+          "sp": "한식 식당, 낮, 창가 자연광",
+          "ch": "서여리 — 캐주얼 데일리룩",
+          "sh": "",
+          "ca": "",
+          "ac": "",
+          "md": ""
         }
-      },
-      "captionSegTiming": [
-        [
-          1.5,
-          8
-        ]
-      ],
-      "captionBurnedIntoBase": false
+      }
     },
     {
       "id": "cut-4",
       "no": 4,
-      "cutTitle": "나란히 누워 여운, 엔딩카드",
+      "cutTitle": "한강공원, 편의점 라면",
       "lipsync": false,
-      "scene": "나란히 누워 천장을 보는 두 사람. 정적 2~3초(BGM 정지) 후 엔딩 카드.",
-      "action": "0~4초 나란히 누워 천장을 보며 편안하게 웃음 → 4~6초 정적 → 6~8초 여리가 카메라를 보며 나레이션",
+      "scene": "한강공원 산책, 편의점 라면을 먹는 서여리.",
+      "action": "",
       "character": "서여리",
       "dialogue": "",
-      "narration": "더위가 지나가면, 이상하게 또 생각나요.",
-      "subtitle": "더위가 지나가면, 이상하게 또 생각나요.",
-      "subtitleEn": "Once the heat passes, you somehow want to come back.",
-      "subtitleJa": "暑さが過ぎると、不思議とまた行きたくなるんです。",
-      "imagePrompt": "MEDIUM SHOT — the same two young Korean women, same faces, same matching jjimjilbang uniforms, lying side by side on the warm heated floor looking up, relaxed contented smiles, DO NOT change clothing,\nwarm cozy orange ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible signage or logos, no other people in the background, only the two named women in frame, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
-      "videoPrompt": "Visual: [0-4s] Both women lie side by side on the warm floor, looking up, relaxed contented smiles. [4-6s] They go still for a quiet beat, no sound but faint ambient room noise. [6-8s] The woman on the right turns her head slightly toward camera, warm soft expression, mouth closed, not speaking on camera. Both stay silent on camera throughout, lips gently closed and relaxed, no mouth movement.\n\nAudio: a separate off-screen narrator, a calm, warm voice that does not belong to either woman on screen, says in Korean: \"더위가 지나가면, 이상하게 또 생각나요.\" Neither woman's lips move.\n\nNo on-screen subtitle text or captions — Korean + Japanese two-line subtitles and the English line are added in post.",
-      "voiceSource": "video",
+      "subtitle": "한강에서 라면 한 그릇 / A bowl of ramen by the Han River",
+      "narration": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nsitting at an outdoor convenience-store table by the Han River park in the afternoon, eating cup ramen with chopsticks, the river visible in the background, relaxed happy expression,\nbright natural daylight, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
+      "videoPrompt": "",
       "duration": 8,
       "shotType": "FULLBODY",
-      "cutType": "YEORI",
+      "cutType": "GRAPHIC",
       "cutMark": "NORMAL",
-      "beat": "결말",
+      "beat": "",
       "masterCode": {
-        "sp": "IN.JJ.LNG.LT_WM",
-        "pl": "YR_VD",
-        "ch": "서여리 + 지아",
-        "sh": "SH_MS",
-        "ca": "CA_ST",
-        "md": "MD_WRM",
-        "ac": "0~4초 나란히 누워 천장을 보며 편안하게 웃는 두 사람 → 4~6초 정적 2초(BGM 정지) → 6~8초 여리가 카메라 쪽을 보며 나레이션",
+        "sp": "OUT.HN.DY.LT_SUN",
+        "pl": "YR_IM",
+        "ch": "서여리",
+        "sh": "",
+        "ca": "",
+        "md": "",
+        "ac": "",
         "lookId": "",
         "du": 8,
         "audio": {
-          "bgm": "로파이 → 4~6초 지점 2초간 완전 정지(여운) → 6초부터 낮게 흐르다 엔딩카드에서 페이드아웃",
-          "voice": "여리 — 잔잔하고 다정한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(⑬-4, TTS 불필요)",
-          "sfx": "없음",
-          "ambience": "조용한 라운지(정적 구간엔 거의 무음)"
+          "bgm": "",
+          "voice": "",
+          "sfx": "",
+          "ambience": ""
         },
         "kr": {
-          "sp": "찜질방 라운지 (CUT3과 동일 공간)",
-          "ch": "서여리·지아 — 찜질복 (CUT3과 동일)",
-          "sh": "미디엄샷",
-          "ca": "고정",
-          "ac": "0~4초 나란히 누워 천장을 보며 편안하게 웃음 → 4~6초 정적 → 6~8초 여리가 카메라를 보며 나레이션",
-          "md": "따뜻함, 여운"
+          "sp": "한강공원 야외 테이블, 오후, 밝은 자연광",
+          "ch": "서여리 — 캐주얼 데일리룩",
+          "sh": "",
+          "ca": "",
+          "ac": "",
+          "md": ""
         }
-      },
-      "captionSegTiming": [
-        [
-          0,
-          5
-        ]
-      ],
-      "captionBurnedIntoBase": false
+      }
+    },
+    {
+      "id": "cut-5",
+      "no": 5,
+      "cutTitle": "포장마차 길거리 간식",
+      "lipsync": false,
+      "scene": "포장마차 길거리 간식을 먹는 서여리.",
+      "action": "",
+      "character": "서여리",
+      "dialogue": "",
+      "subtitle": "퇴근길 길거리 간식 / Street snacks on the way home",
+      "narration": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nstanding at an outdoor street food cart (pojangmacha) in the evening, holding a skewer of Korean street snacks, warm string lights and cart lighting, satisfied relaxed smile,\nwarm evening ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
+      "videoPrompt": "",
+      "duration": 8,
+      "shotType": "FULLBODY",
+      "cutType": "GRAPHIC",
+      "cutMark": "NORMAL",
+      "beat": "",
+      "masterCode": {
+        "sp": "OUT.ST.EV.LT_WM",
+        "pl": "YR_IM",
+        "ch": "서여리",
+        "sh": "",
+        "ca": "",
+        "md": "",
+        "ac": "",
+        "lookId": "",
+        "du": 8,
+        "audio": {
+          "bgm": "",
+          "voice": "",
+          "sfx": "",
+          "ambience": ""
+        },
+        "kr": {
+          "sp": "야외 포장마차, 저녁, 따뜻한 조명",
+          "ch": "서여리 — 캐주얼 데일리룩",
+          "sh": "",
+          "ca": "",
+          "ac": "",
+          "md": ""
+        }
+      }
+    },
+    {
+      "id": "cut-6",
+      "no": 6,
+      "cutTitle": "찜질방 휴식 (IG_R12 재사용 검토)",
+      "lipsync": false,
+      "scene": "찜질방에서 쉬는 서여리.",
+      "action": "",
+      "character": "서여리",
+      "dialogue": "",
+      "subtitle": "밤엔 찜질방에서 쉬어요 / Resting at a jjimjilbang at night",
+      "narration": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, wearing a plain solid-color jjimjilbang uniform, socks on (no shoes), lying relaxed on the warm heated floor of a jjimjilbang lounge at night, content peaceful smile,\nwarm cozy orange ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible signage or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n제작 노트: IG_R12(11/25 찜질방 릴스) CUT3·4 생성 컷 중 서여리 단독이 잘 나온 스틸 프레임을 추출해 재사용 가능 —\n별도 생성 전에 IG_R12 결과 먼저 확인 권장(중복 생성 비용 절감).",
+      "videoPrompt": "",
+      "duration": 8,
+      "shotType": "FULLBODY",
+      "cutType": "GRAPHIC",
+      "cutMark": "NORMAL",
+      "beat": "",
+      "masterCode": {
+        "sp": "IN.JJ.LNG.LT_WM",
+        "pl": "YR_IM",
+        "ch": "서여리",
+        "sh": "",
+        "ca": "",
+        "md": "",
+        "ac": "",
+        "lookId": "",
+        "du": 8,
+        "audio": {
+          "bgm": "",
+          "voice": "",
+          "sfx": "",
+          "ambience": ""
+        },
+        "kr": {
+          "sp": "찜질방 라운지, 밤, 따뜻한 주황빛 조명",
+          "ch": "서여리 — 찜질복, 양말(맨발 아님)",
+          "sh": "",
+          "ca": "",
+          "ac": "",
+          "md": ""
+        }
+      }
+    },
+    {
+      "id": "cut-7",
+      "no": 7,
+      "cutTitle": "저장 + 질문 + 팔로우",
+      "lipsync": false,
+      "scene": "저장 + 질문 + 팔로우 유도 카드 (텍스트 전용).",
+      "action": "",
+      "character": "서여리",
+      "dialogue": "",
+      "subtitle": "지도에 넣고 싶은 장소는? 댓글로 알려주세요 / What would you add to the map? Comment below",
+      "narration": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "텍스트 전용 카드 — 이미지 생성 불필요. HTML/그래픽 카드로 직접 제작.\n\n\n[캡션]\nEN: One day in Seoul with Seoyeori 🗺️ Convenience store breakfast, a ramen by the Han River, street snacks, and a night at a jjimjilbang. What would you add to the map? Save this for your trip 📌\nKR: 서여리의 서울 하루예요. 편의점 아침, 한강 라면, 길거리 간식, 그리고 밤의 찜질방까지. 지도에 넣고 싶은 곳이 있다면 댓글로 알려주세요.\nJP: ソ・ヨリと過ごすソウルの1日🗺️ コンビニの朝ごはん、漢江のラーメン、屋台のおやつ、夜はチムジルバン。地図に加えたい場所はある? 保存して旅の参考にしてね。",
+      "videoPrompt": "",
+      "duration": 8,
+      "shotType": "FULLBODY",
+      "cutType": "GRAPHIC",
+      "cutMark": "NORMAL",
+      "beat": "",
+      "masterCode": {
+        "sp": "GR.ED",
+        "pl": "GR_ED",
+        "ch": "없음",
+        "sh": "",
+        "ca": "",
+        "md": "",
+        "ac": "",
+        "lookId": "",
+        "du": 8,
+        "audio": {
+          "bgm": "",
+          "voice": "",
+          "sfx": "",
+          "ambience": ""
+        },
+        "kr": {
+          "sp": "텍스트 전용 그래픽 카드(배경 없음)",
+          "ch": "없음",
+          "sh": "",
+          "ca": "",
+          "ac": "",
+          "md": ""
+        }
+      }
     }
   ],
-  "scriptRaw": "",
+  "scriptRaw": "================================================================\n마스터 코드\n[IG_P06] :: [PL:IG_CR] :: [SP:MIXED] :: [CH:YR_IM] :: [SH:MIXED] :: [F군:미설정]\n================================================================\n에피소드명: 서여리의 서울 하루 지도 (음식·장소) — 2주차 ③\n채널: 서여리 인스타그램 캐러셀 (IG_P06) · 게시 11/27(금)\n총 장수: 7장 (표지 1 + 아침·점심·오후·저녁·밤 5 + 마무리 1)\n목적: 프로필 방문자가 서여리의 세계를 한눈에 보는 허브 게시물. 고정 게시물(하이라이트) 후보 — 프로필 방문·팔로우가\n  릴스 평균 이상이면 고정 3개 중 P01 자리를 이 캐러셀로 교체.\n콘셉트: 서여리의 하루를 아침→점심→오후→저녁→밤 순서로 보여주는 \"하루 지도\". 실제 업소가 아니라 장소 유형을\n  보여주는 것이 원칙 — 표지의 지도는 특정 업소 표시 없는 일러스트.\n⚠️ 2026-11-21 포맷 교정: 과거 1주차 캐러셀(IG_P01~P05)은 전부 `[패널 N]` 헤더를 썼는데, 이 헤더는\n  server/lib/scriptParserV3.js의 V3_CUT_HEADER_RE(`[CUT N]`만 인식)와 isV3Format(`KR (한글 컨펌본)`\n  섹션 존재 필수)에 걸리지 않아 **studio_upload_script·/api/script-upload 모두 \"v3 표준 포맷이 아닙니다\"\n  400 에러로 실패**한다(IG_P05로 직접 재현 확인, 2026-11-21). 즉 1주차 캐러셀들은 애초에 이 업로드 경로를\n  탄 적이 없고(사람이 직접 HTML/이미지 제작) 전부 동일하게 이 문제를 안고 있다 — IG_P06만의 문제가 아님.\n  이 파일은 `[CUT N]` 헤더 + 각 패널에 KR(한글 컨펌본) 섹션을 추가해 **실제로 studio_upload_script를\n  통과하도록 교정**했다(아래에서 재검증 완료). 과거 IG_P01~P05를 이 경로로 올리려면 동일하게 고쳐야 한다.\n제작 메모:\n  - 표지(CUT1)의 \"지도\"는 실제 업소가 아니라 장소 유형을 보여주는 일러스트 지도 — 별도 일러스트 소스 1종이\n    필요(브리프 11/22까지 준비 항목, 2026-11-21 기준 아직 미확보). 소스 확보 전까지 CUT1 생성은 보류 권장.\n  - CUT2~6은 실사 사진컷(서여리 등장), 글자는 이미지 생성에 넣지 않고 HTML/그래픽 카드로 별도 얹는다\n    (IG_P05와 동일 방식).\n  - CUT6(밤·찜질방)은 IG_R12(11/25) 생성 컷 중 서여리 단독이 잘 나온 스틸 프레임을 재사용할 수 있다 —\n    중복 생성 비용을 줄이려면 IG_R12 완성 후 이 패널을 나중에 확정하는 순서를 권장.\n================================================================\nEP.HEADER\nCHAR  : YEORI.BASE (CUT1~5 실사 등장, CUT6은 IG_R12 재사용 검토, CUT7 인물 미등장)\nEP    : IG_P06\nTITLE : 서여리의 서울 하루 지도\nLOOK.A: 서여리 — 패널별 캐주얼 데일리룩(아래 각 컷 참조), 자연광/야외 위주, 밝고 친근한 표정\nBGM   : 없음(캐러셀, 무음 — 캡션/카드 텍스트 중심)\n================================================================\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 1] ─ GRAPHIC | 표지 — 일러스트 지도 + 서여리 스틸 + 제목 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 일러스트 지도 배경 위에 서여리 스틸 합성 + 제목 텍스트 오버레이.\nSP: OUT.PARK.DY.LT_SUN\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 서여리의 서울 하루 / Seoyeori's Seoul in one day\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     야외, 낮 자연광 (인물 스틸 단독 촬영 — 배경은 후합성용 네거티브 스페이스)\nCH(캐릭터):   서여리 — 캐주얼 데일리룩, 밝고 친근한 표정\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally, natural-finish makeup, skin looking soft and real rather than airbrushed, gentle healthy sheen,\ncasual daily outfit (soft knit top), standing outdoors in natural daylight with a bright friendly smile looking just off-camera,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, plenty of clean negative space around her for a background map graphic and title overlay, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n제작 노트: 인물 스틸은 단순 배경으로 생성 후, 별도 확보할 일러스트 지도(특정 업소 표시 없는 형태) 위에 합성.\n타이포는 굵은 손글씨 계열(Gamja Flower 등, 기존 썸네일 타이포 원칙과 동일)+사진의 네거티브 스페이스에 맞춰 배치. 얇은 캡션형 금지.\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 2] ─ GRAPHIC | 아침 — 편의점 커피와 삼각김밥 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 편의점에서 커피와 삼각김밥을 든 서여리.\nSP: IN.CVS.DY.LT_FL\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 아침은 편의점에서 / Breakfast at the convenience store\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     편의점 내부, 아침, 밝은 형광등 조명\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nstanding inside a convenience store in the morning, holding a canned coffee and a triangle rice snack (samgak-gimbap), warm satisfied morning expression,\nbright fluorescent store lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or brand logos on packaging, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 3] ─ GRAPHIC | 점심 — 반찬 여러 개, 한식 점심상 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 반찬이 여러 개 나오는 한식 점심상 앞의 서여리.\nSP: IN.RST.DY.LT_WD\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 밥과 반찬, 점심 한 상 / Rice and side dishes for lunch\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     한식 식당, 낮, 창가 자연광\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nsitting at a Korean restaurant table set with rice, soup, and several small side dishes (banchan), picking up a side dish with chopsticks, content everyday expression,\nwarm natural daylight through a window, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 4] ─ GRAPHIC | 오후 — 한강공원, 편의점 라면 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 한강공원 산책, 편의점 라면을 먹는 서여리.\nSP: OUT.HN.DY.LT_SUN\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 한강에서 라면 한 그릇 / A bowl of ramen by the Han River\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     한강공원 야외 테이블, 오후, 밝은 자연광\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nsitting at an outdoor convenience-store table by the Han River park in the afternoon, eating cup ramen with chopsticks, the river visible in the background, relaxed happy expression,\nbright natural daylight, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 5] ─ GRAPHIC | 저녁 — 포장마차 길거리 간식 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 포장마차 길거리 간식을 먹는 서여리.\nSP: OUT.ST.EV.LT_WM\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 퇴근길 길거리 간식 / Street snacks on the way home\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     야외 포장마차, 저녁, 따뜻한 조명\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nstanding at an outdoor street food cart (pojangmacha) in the evening, holding a skewer of Korean street snacks, warm string lights and cart lighting, satisfied relaxed smile,\nwarm evening ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 6] ─ GRAPHIC | 밤 — 찜질방 휴식 (IG_R12 재사용 검토) | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 찜질방에서 쉬는 서여리.\nSP: IN.JJ.LNG.LT_WM\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: 밤엔 찜질방에서 쉬어요 / Resting at a jjimjilbang at night\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     찜질방 라운지, 밤, 따뜻한 주황빛 조명\nCH(캐릭터):   서여리 — 찜질복, 양말(맨발 아님)\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, wearing a plain solid-color jjimjilbang uniform, socks on (no shoes), lying relaxed on the warm heated floor of a jjimjilbang lounge at night, content peaceful smile,\nwarm cozy orange ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible signage or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n제작 노트: IG_R12(11/25 찜질방 릴스) CUT3·4 생성 컷 중 서여리 단독이 잘 나온 스틸 프레임을 추출해 재사용 가능 —\n별도 생성 전에 IG_R12 결과 먼저 확인 권장(중복 생성 비용 절감).\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 7] ─ GRAPHIC | 마무리 — 저장 + 질문 + 팔로우 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 저장 + 질문 + 팔로우 유도 카드 (텍스트 전용).\nSP: GR.ED\nPL: GR_ED\nCH: 없음\nDL: 없음\nNR: 없음\nCP: 지도에 넣고 싶은 장소는? 댓글로 알려주세요 / What would you add to the map? Comment below\nCT: GRAPHIC\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     텍스트 전용 그래픽 카드(배경 없음)\nCH(캐릭터):   없음\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\n텍스트 전용 카드 — 이미지 생성 불필요. HTML/그래픽 카드로 직접 제작.\n================================================================\n\n\n[캡션]\nEN: One day in Seoul with Seoyeori 🗺️ Convenience store breakfast, a ramen by the Han River, street snacks, and a night at a jjimjilbang. What would you add to the map? Save this for your trip 📌\nKR: 서여리의 서울 하루예요. 편의점 아침, 한강 라면, 길거리 간식, 그리고 밤의 찜질방까지. 지도에 넣고 싶은 곳이 있다면 댓글로 알려주세요.\nJP: ソ・ヨリと過ごすソウルの1日🗺️ コンビニの朝ごはん、漢江のラーメン、屋台のおやつ、夜はチムジルバン。地図に加えたい場所はある? 保存して旅の参考にしてね。\n\n[해시태그]\n#SeoulTravel #KoreanDailyLife #KoreanFood #AICreator #ソウル旅行 #韓国グルメ\n\n[판정]\n프로필 방문·팔로우가 릴스 평균 이상이면 고정 게시물 3개 중 P01 자리를 이 캐러셀로 교체.\n\n[체크]\n- AI 라벨 부착 확인(게시 시, CUT1~6 실사컷 전부 포함)\n- ⚠️ CUT1 일러스트 지도 소스 아직 미확보 — 브리프 11/22 준비 항목, 확보 전 CUT1 생성 보류 권장\n- 실제 업소명·간판·로고 전부 비노출(CUT1 지도 포함 — 장소 \"유형\"만 표현)\n- CUT6은 IG_R12 완성 후 재사용 여부 먼저 검토(중복 생성 방지)\n- 일본어 문구는 게시 전 원어민에 가까운 분 확인\n- 이 파일은 `[CUT N]` + `KR (한글 컨펌본)` 구조로 교정되어 studio_upload_script 업로드 가능(2026-11-21 재검증).\n  과거 IG_P01~P05는 `[패널 N]` 포맷이라 동일 경로로 업로드 시 400 에러 발생 — 필요 시 동일 방식으로 교정할 것.\n",
   "ttsSettings": {
     "voiceId": "RmYuvmCbqOMBJxDLW4k8",
     "emotion": 35,
@@ -15315,77 +15857,11 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-11-27T05:00:33.426Z",
+  "savedAt": "2026-11-28T16:31:01.377Z",
   "videoTabState": {
-    "videoClips": {
-      "cut-1": [
-        {
-          "url": "blob:http://localhost:5173/2c3a352e-c5ae-49ea-b8f3-69de99bfbae3",
-          "name": "Two_women_removing_sneakers_2f63542a_1080p.mp4",
-          "duration": 7.93,
-          "trimStart": 0,
-          "trimEnd": 7.93,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1795674167311,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R12\\04_making\\raw\\cut_01_clip_1.mp4"
-        }
-      ],
-      "cut-2": [
-        {
-          "url": "blob:http://localhost:5173/a301565c-3c6d-4794-8977-5ff07d830fbc",
-          "name": "Woman_stops_friend_leaving_sauna_bd1283ea_1080p.mp4",
-          "duration": 7.93,
-          "trimStart": 0,
-          "trimEnd": 7.93,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1795674147407,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R12\\04_making\\raw\\cut_02_clip_1.mp4"
-        }
-      ],
-      "cut-3": [
-        {
-          "url": "blob:http://localhost:5173/cfc1bbbf-1fd6-436b-9b4a-edcbadffa7c7",
-          "name": "Women_relaxing_at_sauna_9142d6c4_1080p.mp4",
-          "duration": 7.93,
-          "trimStart": 0,
-          "trimEnd": 7.93,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1795674132663,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R12\\04_making\\raw\\cut_03_clip_1.mp4"
-        }
-      ],
-      "cut-4": [
-        {
-          "url": "blob:http://localhost:5173/83d8528c-4c8f-4ba2-a5a0-26be451b8dd9",
-          "name": "Two_women_lying_on_floor_2b468049_720p.mp4",
-          "duration": 7.93,
-          "trimStart": 0,
-          "trimEnd": 7.93,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1795674111773,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R12\\04_making\\raw\\cut_04_clip_1.mp4"
-        }
-      ]
-    },
-    "g4Approved": {
-      "cut-1": true,
-      "cut-2": true,
-      "cut-3": true,
-      "cut-4": true
-    },
-    "selectedCutId": "cut-4",
+    "videoClips": {},
+    "g4Approved": {},
+    "selectedCutId": null,
     "subtitles": {}
   },
   "ttsTabState": {
@@ -15395,13 +15871,7 @@
     "focusCutId": null
   },
   "voiceInsertState": {
-    "tracks": {},
-    "segFix": {
-      "cut-1": {
-        "start": 0,
-        "end": 2
-      }
-    }
+    "tracks": {}
   },
   "studioTabState": {
     "imageRatio": {}

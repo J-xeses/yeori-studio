@@ -34,16 +34,17 @@ BGM   : 없음(캐러셀, 무음 — 캡션/카드 텍스트 중심)
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
-[CUT 1] ─ GRAPHIC | 표지 — 일러스트 지도 + 서여리 스틸 + 제목 | 8
+[CUT 1] ─ GRAPHIC | 표지 — 서여리의 서울 하루 | 8
 ━━━━━━━━━━━━━━━━━━━━━━━━
-SC: 일러스트 지도 배경 위에 서여리 스틸 합성 + 제목 텍스트 오버레이.
+SC: 서여리의 서울 하루 지도 · 캐러셀
 SP: OUT.PARK.DY.LT_SUN
 PL: YR_IM
 CH: 서여리
 DL: 없음
 NR: 없음
-CP: 서여리의 서울 하루 / Seoyeori's Seoul in one day
+CP: Seoyeori's Seoul in one day
 CT: GRAPHIC
+GTPL: text-card/yeori
 DU: 8
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
@@ -66,16 +67,17 @@ photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, plenty of cle
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
-[CUT 2] ─ GRAPHIC | 아침 — 편의점 커피와 삼각김밥 | 8
+[CUT 2] ─ GRAPHIC | 아침은 편의점에서 | 8
 ━━━━━━━━━━━━━━━━━━━━━━━━
-SC: 편의점에서 커피와 삼각김밥을 든 서여리.
+SC: 서여리의 서울 하루 지도 · 캐러셀
 SP: IN.CVS.DY.LT_FL
 PL: YR_IM
 CH: 서여리
 DL: 없음
 NR: 없음
-CP: 아침은 편의점에서 / Breakfast at the convenience store
+CP: Breakfast at the convenience store
 CT: GRAPHIC
+GTPL: text-card/yeori
 DU: 8
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
