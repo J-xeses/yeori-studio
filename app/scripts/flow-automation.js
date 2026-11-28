@@ -61,6 +61,20 @@ const ROOT = CODE_ROOT  // 하위 호환 유지
 const PROFILE_PORTS = { main: 9222, sub: 9223 }
 const activeProfile = process.argv.includes('--profile=sub') ? 'sub' : 'main'
 
+// ── Flow 도메인 (2026-11-29 실측: labs.google/flow → flow.google.com 이전) ──
+// 프로젝트가 이제 https://flow.google.com/project/<id> 로 열리고, 옛 labs.google/...
+// 주소는 전부 flow.google.com 으로 리다이렉트된다. 탭 인식/대시보드 판정이 옛 호스트만
+// 보고 있어서 기존 Flow 탭을 못 알아보고 새 탭을 만들었었음. 옛 호스트도 계속 인정(하위호환).
+const FLOW_DASHBOARD_URL  = 'https://flow.google.com/'
+const FLOW_CHARACTERS_URL = 'https://flow.google.com/characters'
+function isFlowUrl(url) {
+  return url.includes('flow.google.com') || url.includes('labs.google/fx') || url.includes('labs.google/flow')
+}
+function isFlowDashboardRoot(url) {
+  return /^https:\/\/flow\.google\.com\/?(\?|#|$)/.test(url) ||
+         /^https:\/\/labs\.google\/fx\/[a-z-]+\/tools\/flow\/?(\?|#|$)/.test(url)
+}
+
 // ── 설정 ─────────────────────────────────────────────────────────────
 const CONFIG = {
   // remote debugging 방식: Chrome을 --remote-debugging-port=9222 로 미리 실행
@@ -69,7 +83,7 @@ const CONFIG = {
   userDataDir:     mp.flowProfileDir(activeProfile),
   chromeExe:       'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   downloadDir:     mp.flowDownloadDir(),
-  flowUrl:         'https://labs.google/flow',
+  flowUrl:         FLOW_DASHBOARD_URL,
   delayMs:         4000,   // 생성 요청 사이 대기 (레이트 리밋 방지)
   timeoutMs:       120000, // 이미지 생성 최대 대기 시간(1장 기준)
   twoImageTimeoutMs: 300000, // 2장(x2 생성 모드) 대기 최대 시간 — timeoutMs와 공유하면
@@ -710,15 +724,17 @@ async function connectBrowser() {
 async function setupPage(browser) {
   // 기존 Flow 탭 재사용 → 사용자가 보는 화면에서 직접 실행
   const pages = await browser.pages()
-  const existing = pages.find(p => {
-    const url = p.url()
-    return url.includes('labs.google/fx') || url.includes('labs.google/flow')
-  })
+  const existing = pages.find(p => isFlowUrl(p.url()))
 
   let page
   if (existing) {
     log('info', `기존 Flow 탭 재사용: ${existing.url().slice(0, 70)}`)
     page = existing
+    // 2026-11-29 실측: 재사용 탭이 백그라운드(document.visibilityState='hidden')면 설정
+    // 팝업이 안 열리고 page.screenshot()이 무한 대기에 빠짐(selftest ①에서 멈춤).
+    // 새 탭은 자동으로 활성화돼서 문제가 없었는데, 도메인 수정으로 재사용이 다시 살아나며
+    // 드러남 — 재사용 시 반드시 앞으로 가져온다.
+    await page.bringToFront().catch(() => {})
   } else {
     log('info', '기존 Flow 탭 없음 → 새 탭 생성')
     page = await browser.newPage()
@@ -764,7 +780,7 @@ async function openFreshPage(browser, closeStale) {
 async function navigateToFlow(page) {
   const currentUrl = page.url()
   // 이미 Flow에 있으면 불필요한 리다이렉트 건너뜀
-  if (currentUrl.includes('labs.google/fx') &&
+  if (isFlowUrl(currentUrl) &&
       !currentUrl.includes('pricing') && !currentUrl.includes('signin') &&
       !currentUrl.includes('accounts.google.com')) {
     log('ok', 'Flow 대시보드 준비 완료 (기존 탭)')
@@ -797,8 +813,8 @@ async function navigateToFlow(page) {
   })
   if (hadCookie) await sleep(500)
 
-  const dashboardUrl = 'https://labs.google/fx/ko/tools/flow'
-  if (!page.url().startsWith(dashboardUrl) || page.url().includes('/about')) {
+  const dashboardUrl = FLOW_DASHBOARD_URL
+  if (!isFlowUrl(page.url()) || page.url().includes('/about')) {
     await page.goto(dashboardUrl, { waitUntil: 'networkidle2', timeout: 30000 })
     await sleep(2000)
   }
@@ -816,10 +832,10 @@ async function navigateToFlow(page) {
 //   4) 저장이 비동기라 클릭 직후엔 대시보드 카드 목록에 반영 안 될 수 있음(실측 확인) —
 //      개별 프로젝트 페이지 자체의 제목은 즉시 반영되고 새로고침해도 유지됨, 그걸로 충분함.
 async function createNewFlowProject(page, nameSuffix) {
-  const dashboardUrl = 'https://labs.google/fx/ko/tools/flow'
+  const dashboardUrl = FLOW_DASHBOARD_URL
   // 대시보드 "루트"가 아니면(/characters, /project/… 포함) 반드시 대시보드로 이동.
   // 예전엔 startsWith(dashboardUrl)만 봐서 /characters도 통과시켜 "새 프로젝트" 버튼을 못 찾았음.
-  const onDashboardRoot = /^https:\/\/labs\.google\/fx\/[a-z-]+\/tools\/flow\/?(\?|#|$)/.test(page.url())
+  const onDashboardRoot = isFlowDashboardRoot(page.url())
   if (!onDashboardRoot) {
     await page.goto(dashboardUrl, { waitUntil: 'networkidle2', timeout: 30000 })
     await sleep(1500)
@@ -1068,8 +1084,8 @@ async function registerCharacter(page) {
   log('info', `서여리 캐릭터 등록 시작: ${CONFIG.characterImage}`)
 
   // 대시보드로 이동 (캐릭터 탭은 프로젝트 외부에 있음)
-  const dashUrl = 'https://labs.google/fx/ko/tools/flow'
-  if (!page.url().startsWith(dashUrl) || page.url().includes('/project/')) {
+  const dashUrl = FLOW_DASHBOARD_URL
+  if (!isFlowUrl(page.url()) || page.url().includes('/project/')) {
     await page.goto(dashUrl, { waitUntil: 'networkidle2', timeout: 30000 })
     await sleep(1500)
   }
@@ -1093,7 +1109,7 @@ async function registerCharacter(page) {
 
   if (!charTabClicked) {
     // 사이드바 캐릭터 탭 URL로 직접 이동 시도
-    await page.goto('https://labs.google/fx/ko/tools/flow/characters', { waitUntil: 'networkidle2', timeout: 20000 }).catch(() => {})
+    await page.goto(FLOW_CHARACTERS_URL, { waitUntil: 'networkidle2', timeout: 20000 }).catch(() => {})
   }
   await sleep(1500)
   await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_character_tab.png'), fullPage: true })
@@ -1179,7 +1195,7 @@ async function registerCharacterWithImage(page, imagePath, opts = {}) {
   log('info', `[REG-1] "${charName}" 캐릭터 이미지 확인: ${path.relative(ROOT, imagePath)}`)
 
   // ── 캐릭터 페이지 이동 ───────────────────────────────────────────────
-  const charUrl = 'https://labs.google/fx/ko/tools/flow/characters'
+  const charUrl = FLOW_CHARACTERS_URL
   log('info', `[REG-2] 캐릭터 페이지 이동: ${charUrl}`)
   try {
     await page.goto(charUrl, { waitUntil: 'networkidle2', timeout: 30000 })
@@ -2698,9 +2714,19 @@ async function getCDPSession(page) {
   return client
 }
 
-// 실제 생성 결과만 거름 — flow-content.google/image/ 가 생성물 CDN, flow.google.com/asb/
-// 는 업로드한 레퍼런스 에셋, lh3.google.com 은 프로필 아이콘(둘 다 "새 이미지"가 아님).
+// 실제 생성 결과만 거름 — (구) flow-content.google/image/ 가 생성물 CDN, lh3.google.com 은
+// 프로필 아이콘.
+// 2026-11-29 실측(flow.google.com 도메인 이전 후, "11월 29 - test" 프로젝트): 생성 결과
+// 타일이 이제 <flow-image-tile> 안의 <img class="image" src="https://flow.google.com/asb/…"
+// data-media-id="<uuid>"> 로 렌더링되고 flow-content.google URL은 하나도 없음 — 그래서
+// 생성은 성공하는데 "새 이미지 탐지"가 항상 polling timeout 났었음. 예전엔 asb/=업로드
+// 레퍼런스 전용이었으나 이제 생성물도 asb/라서, data-media-id(갤러리 미디어 타일에만 있음)가
+// 붙은 asb/ 이미지를 인정한다. 업로드 레퍼런스도 같은 형태일 수 있지만 before 스냅샷이
+// 항상 clickGenerate 직전에 찍혀 레퍼런스는 before에 포함되므로 "새 이미지"로 오인 안 됨.
+// asb/ URL엔 UUID가 없어서 UUID 중복방지 키는 data-media-id를 쓴다(_mediaIdBySrc).
 const GENERATED_IMAGE_URL_RE = /flow-content\.google\/image\//
+const ASB_IMAGE_URL_RE = /^https:\/\/flow\.google\.com\/asb\//
+const _mediaIdBySrc = new Map()
 
 // 안전장치: "저장한 것"만이 아니라 "한 번이라도 탐지된 것"까지 전역으로 기억해둔다.
 // 2026-10-12 실측(IG_R08) — 저장분만 추적했더니, 재시도가 걸린 컷(예: CUT4가 1차
@@ -2714,6 +2740,7 @@ const GENERATED_IMAGE_URL_RE = /flow-content\.google\/image\//
 const _savedImageUuids = new Set()
 const _seenImageUuids = new Set()
 function imageUuidOf(src) {
+  if (_mediaIdBySrc.has(src)) return _mediaIdBySrc.get(src)
   const m = src.match(/\/image\/([a-f0-9-]{36})/)
   return m ? m[1] : src
 }
@@ -2791,7 +2818,13 @@ async function collectImageSrcs(page) {
     const idx = n.attributes.indexOf('src')
     if (idx === -1) continue
     const src = n.attributes[idx + 1]
-    if (src && GENERATED_IMAGE_URL_RE.test(src)) {
+    let accepted = !!src && GENERATED_IMAGE_URL_RE.test(src)
+    if (!accepted && src && ASB_IMAGE_URL_RE.test(src)) {
+      const midIdx = n.attributes.indexOf('data-media-id')
+      const mediaId = midIdx !== -1 ? n.attributes[midIdx + 1] : ''
+      if (mediaId) { _mediaIdBySrc.set(src, mediaId); accepted = true }
+    }
+    if (accepted) {
       // URL의 Expires= 쿼리파라미터(서명 URL 발급 시각 기준 유닉스초) — 가상화
       // 렌더링이라 노드 순서로도 믿을 수 없어서(위 설명) 최종 선택은 이 값 기준
       // 내림차순으로 한다(saveTwoNewImages/saveNewImage).
