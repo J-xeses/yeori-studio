@@ -127,21 +127,64 @@ function addToPromptBtnProbe() {
 export const findPromptBoxPos = (page) => page.evaluate(promptBoxProbe, 'rect')
 export const IMAGE_RATIO_ICONS = { '16:9': 'crop_16_9', '9:16': 'crop_9_16', '4:3': 'crop_landscape', '1:1': 'crop_square', '3:4': 'crop_portrait' }
 
-export async function attachFlow({ port = 9222, projectId = null, lang = null } = {}) {
-  const browser = await puppeteer.connect({ browserURL: `http://localhost:${port}`, defaultViewport: null })
-  let page = (await browser.pages()).find(p => p.url().includes('flow.google.com/project') && (!projectId || p.url().includes(projectId)))
+// ── Flow 주소 판별 (2026-11-29 도메인 이전: labs.google/flow → flow.google.com, 옛 주소는 리다이렉트) ──
+export const FLOW_DASHBOARD_URL = 'https://flow.google.com/'
+export function isFlowUrl(url) {
+  return url.includes('flow.google.com') || url.includes('labs.google/fx') || url.includes('labs.google/flow')
+}
+export function isFlowDashboardRoot(url) {
+  return /^https:\/\/flow\.google\.com\/?(\?|#|$)/.test(url) ||
+         /^https:\/\/labs\.google\/fx\/[a-z-]+\/tools\/flow\/?(\?|#|$)/.test(url)
+}
+
+// 전용 Chrome(원격 디버깅 포트)에 붙는다. protocolTimeout: 긴 CDP 호출(스크린샷 등) 대기 한도 — flow-automation.js는 5분을 쓴다.
+export async function connectChrome({ port = 9222, protocolTimeout } = {}) {
+  return puppeteer.connect({ browserURL: `http://localhost:${port}`, defaultViewport: null, ...(protocolTimeout ? { protocolTimeout } : {}) })
+}
+
+// 새 탭 열기 — navigator.webdriver 숨김(flow-automation.js에서 가져옴) + 다운로드 폴더 지정(downloadPath 있을 때).
+export async function newFlowTab(browser, { downloadPath = null } = {}) {
+  const page = await browser.newPage()
+  await page.evaluateOnNewDocument(() => { Object.defineProperty(navigator, 'webdriver', { get: () => undefined }) })
+  if (downloadPath) await setDownloadPath(page, downloadPath)
+  return page
+}
+async function setDownloadPath(page, downloadPath) {
+  const client = await page.createCDPSession()
+  await client.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath })
+  page._cdpClient = client
+}
+
+// Flow 탭 확보. 반환: { browser, page, release, emulated, originalViewport }
+//  · projectId: 그 프로젝트 탭을 찾고, 없으면(다른 Flow 탭이 열려 있을 때) 새 탭으로 연다(2026-09-27).
+//  · allowAnyFlowTab: 프로젝트를 안 정했을 때 대시보드 등 아무 Flow 탭이나 재사용(flow-automation.js setupPage 방식).
+//  · openIfMissing: Flow 탭이 하나도 없으면 빈 새 탭을 만든다(호출자가 이동시킴).
+//  · browser: 이미 붙어 있는 연결을 재사용(없으면 port로 새로 붙음). downloadPath: CDP 다운로드 폴더.
+//  · 같은 조건의 탭이 여러 개면 지금 화면에 보이는 탭을 우선한다.
+export async function attachFlow({ port = 9222, projectId = null, lang = null, browser = null, protocolTimeout, allowAnyFlowTab = false, openIfMissing = false, downloadPath = null, emulate = true } = {}) {
+  browser = browser || await connectChrome({ port, protocolTimeout })
+  const pages = await browser.pages()
+  const pickVisible = async (list) => {
+    for (const p of list) { if ((await p.evaluate(() => document.visibilityState).catch(() => 'hidden')) === 'visible') return p }
+    return list[0] || null
+  }
+  let page = await pickVisible(pages.filter(p => p.url().includes('flow.google.com/project') && (!projectId || p.url().includes(projectId))))
   // 지정 프로젝트 탭이 없으면 전용 Chrome 에 새 탭으로 연다(이미지·영상 프로젝트가 달라 "탭을 찾지 못함"이 반복됐음, 2026-09-27)
-  if (!page && projectId && (await browser.pages()).some(p => /flow\.google\.com|labs\.google/.test(p.url()))) {
-    page = await browser.newPage()
+  if (!page && projectId && pages.some(p => isFlowUrl(p.url()))) {
+    page = await newFlowTab(browser)
     await page.goto(`https://flow.google.com/project/${projectId}${lang ? `?hl=${lang}` : ''}`, { waitUntil: 'networkidle2', timeout: 60000 }).catch(() => {})
     await sleep(3000)
   }
+  if (!page && !projectId && allowAnyFlowTab) page = await pickVisible(pages.filter(p => isFlowUrl(p.url())))
+  if (!page && openIfMissing) page = await newFlowTab(browser)
   if (!page) { browser.disconnect(); throw new Error('Flow 프로젝트 탭을 찾지 못했습니다(전용 Chrome에서 Flow 프로젝트를 열어두세요)') }
-  // 백그라운드 탭(visibilityState hidden)이면 설정 팝업이 안 열려 "설정 팝업이 열리지 않습니다"로 실패 — 앞으로 가져온다(2026-09-25 실측)
+  if (downloadPath) await setDownloadPath(page, downloadPath)
+  // 백그라운드 탭(visibilityState hidden)이면 설정 팝업이 안 열려 "설정 팝업이 열리지 않습니다"로 실패 — 앞으로 가져온다(2026-09-25 실측).
+  // flow-automation.js도 2026-11-29 같은 증상(팝업 안 열림 + page.screenshot() 무한 대기)을 겪어 같은 처리를 하고 있었음.
   if (await page.evaluate(() => document.visibilityState).catch(() => 'visible') !== 'visible') { await page.bringToFront().catch(() => {}); await sleep(1200) }
   // 화면 언어 고정(2026-09-21): 같은 프로젝트라도 탭에 따라 한글/영어로 열린다. 영상 조작은 한글 버튼명, 이미지 조작은 영어 버튼명에
   // 맞춰져 있어서 주소의 ?hl= 로 맞춘다(다르면 그 언어로 다시 불러온다).
-  if (lang) {
+  if (lang && isFlowUrl(page.url())) {
     const u = new URL(page.url())
     if (u.searchParams.get('hl') !== lang) {
       u.searchParams.set('hl', lang)
@@ -154,7 +197,7 @@ export async function attachFlow({ port = 9222, projectId = null, lang = null } 
   // 창 자체의 크기는 건드리지 않는 CDP 에뮬레이션이라 사용자의 창 배치에는 영향이 없다.
   const size = await page.evaluate(() => ({ w: innerWidth, h: innerHeight }))
   let cdp = null
-  if (size.h < 800 || size.w < 1200) {
+  if (emulate && (size.h < 800 || size.w < 1200)) {
     cdp = await page.createCDPSession()
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 950, deviceScaleFactor: 1, mobile: false })
     await sleep(800)
@@ -170,76 +213,99 @@ export async function attachFlow({ port = 9222, projectId = null, lang = null } 
 // 2026-10-08: G2(이미지)·G4(영상)가 2026-09-21부터 모든 에피소드를 단일 공용 Flow 프로젝트
 // (downloads/state/flow-image-project.json · flow-video-project.json)에 몰아넣고 있었다 —
 // 미디어가 쌓일수록 레퍼런스 썸네일 탐색·모델/비율 검증이 더 자주 엉뚱한 걸 집어내는 사고로
-// 이어졌다(findReferenceThumbs가 "모든 미디어" 대신 "업로드" 탭을 먼저 보게 고친 것도 같은
-// 증상). 성준님 지시로 에피소드마다 독립된 프로젝트를 쓰도록 전환 — projectUrlFile이 이미
+// 이어졌다. 성준님 지시로 에피소드마다 독립된 프로젝트를 쓰도록 전환 — projectUrlFile이 이미
 // 있으면 그대로 읽고, 없으면 Flow 대시보드에서 "새 프로젝트"를 직접 만들어 저장한다.
-// (이 모듈은 Enter를 절대 누르지 않는다는 안전 규칙을 그대로 지킨다 — 이름 입력 확인도 버튼
-// 클릭만 쓰고, 못 찾으면 이름 없이도 프로젝트 자체는 만들어지게 둔다.)
-export async function ensureProject({ port = 9222, projectUrlFile, title, lang = null }) {
+// 2026-11-29 통합(2단계): 만드는 절차는 flow-automation.js createNewFlowProject(2026-08-23 라이브 확정)를 가져왔다 —
+//   ① 대시보드 "루트"로 이동(/characters 등에선 버튼이 없음) ② "새 프로젝트"를 사람 손 클릭, 15초 안에 이동이 없으면
+//   좌표를 다시 찾아 한 번 더(클릭이 씹히는 경우 실측) ③ 자동으로 붙는 제목 "{날짜} {오전/오후 시각}"에서 날짜만 남기고
+//   "{날짜} {title}"로 바꾼 뒤 "완료" 클릭.
+//   예전 이 함수의 방식은 버렸다: 버튼 문구 패턴이 넓어("시작하기"/"blank") 엉뚱한 버튼을 누를 수 있었고, 제목을
+//   input.value 직접 대입으로 넣어 Angular가 못 알아들었으며, 확인 버튼 패턴의 "만들기"가 사이드바 "도구 만들기"와 겹쳤다.
+//   이 모듈의 안전 규칙(Enter 금지, 키 입력 전 포커스 확인)은 그대로 지킨다 — 제목 칸 포커스를 못 얻거나 "완료"가 없으면
+//   이름 바꾸기만 건너뛰고 프로젝트 자체는 그대로 쓴다.
+//   page를 넘기면 그 탭에서 진행(연결도 끊지 않음), 아니면 port로 붙어서 진행 후 연결을 끊는다.
+export async function ensureProject({ port = 9222, projectUrlFile, title, lang = null, page: givenPage = null, onLog = null }) {
   if (fs.existsSync(projectUrlFile)) {
     const url = fs.readFileSync(projectUrlFile, 'utf-8').trim()
     const m = url.match(/\/project\/([a-zA-Z0-9-]+)/)
     if (url && m) return { url, projectId: m[1], created: false }
     // 파일은 있는데 형식이 깨졌으면(빈 파일 등) 새로 만든다 — 아래로 진행.
   }
-  const browser = await puppeteer.connect({ browserURL: `http://localhost:${port}`, defaultViewport: null })
+  const say = (m) => { try { onLog && onLog(m) } catch { /* noop */ } }
+  let browser = null
+  let page = givenPage
   try {
-    let page = (await browser.pages()).find(p => /flow\.google\.com|labs\.google/.test(p.url()))
     if (!page) {
-      page = await browser.newPage()
-      await page.goto(`https://labs.google/fx/ko/tools/flow${lang ? `?hl=${lang}` : ''}`, { waitUntil: 'networkidle2', timeout: 60000 })
-    } else {
-      if (page.url().includes('/project/')) {
-        await page.goto('https://labs.google/fx/ko/tools/flow', { waitUntil: 'networkidle2', timeout: 30000 })
-      }
-      await page.bringToFront().catch(() => {})
+      browser = await connectChrome({ port })
+      page = (await browser.pages()).find(p => isFlowUrl(p.url())) || await newFlowTab(browser)
     }
-    await sleep(1500)
-
-    const createClicked = await page.evaluate(() => {
-      const patterns = /(새 프로젝트|새프로젝트|create.{0,10}project|new project|시작하기|빈 프로젝트|blank)/i
-      for (const el of document.querySelectorAll('button, a, [role="button"]')) {
+    await page.bringToFront().catch(() => {})
+    if (!isFlowDashboardRoot(page.url())) {
+      await page.goto(`${FLOW_DASHBOARD_URL}${lang ? `?hl=${lang}` : ''}`, { waitUntil: 'networkidle2', timeout: 60000 })
+      await sleep(1500)
+    }
+    const kit = flowKit(page)
+    const findNewBtn = () => page.evaluate(() => {
+      for (const el of document.querySelectorAll('button, [role="button"], a')) {
         const txt = (el.textContent || '').trim()
-        if (patterns.test(txt) && el.getBoundingClientRect().width > 0) { el.click(); return txt }
+        const r = el.getBoundingClientRect()
+        if (r.width > 0 && r.height > 0 && /새\s*프로젝트|new project|create.{0,10}project/i.test(txt)) return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
       }
       return null
     })
-    if (!createClicked) throw new Error('"새 프로젝트" 버튼을 찾지 못했습니다')
-    await sleep(2500)
+    const btn = await findNewBtn()
+    if (!btn) throw new Error('"새 프로젝트" 버튼을 찾지 못했습니다')
+    await kit.clickAt(btn)
+    try {
+      await page.waitForFunction(() => location.href.includes('/project/'), { timeout: 15000 })
+    } catch {
+      say('"새 프로젝트" 클릭 후 이동 없음 → 좌표 재탐색 후 재시도')
+      const again = await findNewBtn()
+      if (again) await kit.clickAt(again)
+      await page.waitForFunction(() => location.href.includes('/project/'), { timeout: 15000 })
+    }
+    await sleep(1500)
 
     if (title) {
-      const named = await page.evaluate((name) => {
-        for (const el of document.querySelectorAll('input[type="text"], input:not([type]), [contenteditable="true"]')) {
-          if (el.getBoundingClientRect().width > 0) {
-            el.focus(); el.value = name
-            el.dispatchEvent(new Event('input', { bubbles: true }))
-            el.dispatchEvent(new Event('change', { bubbles: true }))
-            return true
-          }
-        }
-        return false
-      }, title)
-      if (named) {
-        await sleep(400)
-        await page.evaluate(() => {
+      try {
+        const cur = await page.$eval('input', el => el.value).catch(() => '')
+        // 자동 제목에서 시각 떼기: 예전 "8월 23일 오후 01:41", 2026-11-29 실측 "11월 29 - 02:44"(24시간제·대시 구분)
+        const dateOnly = cur.replace(/\s*(오전|오후|AM|PM).*$/i, '').replace(/\s*[-–]?\s*\d{1,2}:\d{2}(:\d{2})?\s*$/, '').trim()
+        const newTitle = dateOnly ? `${dateOnly} ${title}` : String(title)
+        const titlePos = await page.evaluate(() => { const el = document.querySelector('input'); if (!el) return null; const r = el.getBoundingClientRect(); return r.width > 0 ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null })
+        if (!titlePos) throw new Error('프로젝트 제목 입력칸 없음')
+        await page.mouse.click(titlePos.x, titlePos.y); await sleep(300)
+        if (!(await kit.editableFocused())) throw new Error('제목 칸에 포커스가 없음')
+        await page.keyboard.down('Control'); await page.keyboard.press('KeyA'); await page.keyboard.up('Control')
+        if (!(await kit.editableFocused())) throw new Error('제목 칸 포커스 잃음')
+        await page.keyboard.type(newTitle, { delay: 20 }); await sleep(300)
+        const done = await page.evaluate(() => {
           for (const el of document.querySelectorAll('button')) {
-            const txt = (el.textContent || '').trim()
-            if (/(확인|생성|만들기|create|done|continue|다음|시작)/i.test(txt) && !el.disabled && el.getBoundingClientRect().width > 0) { el.click(); return txt }
+            const t = (el.textContent || '').trim()
+            const r = el.getBoundingClientRect()
+            if (r.width > 0 && /^(check\s*)?(완료|done)$/i.test(t.replace(/\s+/g, ' '))) return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+          }
+          for (const el of document.querySelectorAll('button')) {
+            const r = el.getBoundingClientRect()
+            if (r.width > 0 && (el.textContent || '').includes('완료')) return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
           }
           return null
         })
+        if (!done) throw new Error('"완료" 버튼 없음')
+        await page.mouse.click(done.x, done.y); await sleep(1500)
+        say(`새 프로젝트 이름: "${newTitle}"`)
+      } catch (err) {
+        say(`프로젝트 이름 바꾸기 건너뜀(${err.message}) — 프로젝트는 그대로 사용`)
       }
     }
 
-    await page.waitForFunction(() => location.href.includes('/project/'), { timeout: 30000 })
-    await sleep(2000)
-    const url = page.url().split('?')[0]
+    const url = page.url().split('?')[0].split('#')[0]
     const m = url.match(/\/project\/([a-zA-Z0-9-]+)/)
     fs.mkdirSync(path.dirname(projectUrlFile), { recursive: true })
     fs.writeFileSync(projectUrlFile, url, 'utf-8')
     return { url, projectId: m ? m[1] : null, created: true }
   } finally {
-    try { browser.disconnect() } catch { /* noop */ }
+    if (browser) { try { browser.disconnect() } catch { /* noop */ } }
   }
 }
 
@@ -635,7 +701,9 @@ export function flowKit(page) {
       if (!plus) throw new Error('프롬프트 창의 + 버튼을 찾지 못했습니다')
       await page.mouse.click(plus.x, plus.y); await sleep(1500)
 
-      const findAddBtn = () => page.evaluate(() => {
+      // "프롬프트에 추가" 버튼: 먼저 정확한 문구(한/영, 비활성 제외, Shadow DOM 포함 — flow-automation.js 규칙)로 찾고,
+      // 없을 때만 이 함수의 예전 느슨한 규칙("추가" 포함)으로 찾는다(2026-11-29 통합: 넓은 규칙이 다른 "추가" 버튼을 먼저 집는 일 방지).
+      const findAddBtn = async () => (await page.evaluate(addToPromptBtnProbe)) || page.evaluate(() => {
         for (const e of document.querySelectorAll('button')) {
           const t = (e.innerText || '').trim()
           const r = e.getBoundingClientRect()
