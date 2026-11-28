@@ -33,7 +33,7 @@ import * as mp from '../server/lib/mediaPaths.js'
 import { instaDir, instaRatio, INSTA_SUBDIR } from '../server/lib/mediaPaths.js'
 // 2026-11-29 통합 1단계: 설정 팝업 조작·프롬프트 입력칸 탐색·클릭 방식·생성 클릭은 flow-image.js/flow-submit.js와
 // 같은 flowDriver.js의 flowKit을 쓴다(예전엔 이 파일에 독립 구현이 따로 있어서 한쪽 버그 수정이 다른 쪽에 안 퍼졌음).
-import { flowKit } from './lib/flowDriver.js'
+import { flowKit, attachFlow, ensureProject, connectChrome, newFlowTab, FLOW_DASHBOARD_URL, isFlowUrl } from './lib/flowDriver.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -68,15 +68,8 @@ const activeProfile = process.argv.includes('--profile=sub') ? 'sub' : 'main'
 // 프로젝트가 이제 https://flow.google.com/project/<id> 로 열리고, 옛 labs.google/...
 // 주소는 전부 flow.google.com 으로 리다이렉트된다. 탭 인식/대시보드 판정이 옛 호스트만
 // 보고 있어서 기존 Flow 탭을 못 알아보고 새 탭을 만들었었음. 옛 호스트도 계속 인정(하위호환).
-const FLOW_DASHBOARD_URL  = 'https://flow.google.com/'
+// (FLOW_DASHBOARD_URL·isFlowUrl은 2026-11-29 통합 2단계부터 flowDriver.js에서 가져온다)
 const FLOW_CHARACTERS_URL = 'https://flow.google.com/characters'
-function isFlowUrl(url) {
-  return url.includes('flow.google.com') || url.includes('labs.google/fx') || url.includes('labs.google/flow')
-}
-function isFlowDashboardRoot(url) {
-  return /^https:\/\/flow\.google\.com\/?(\?|#|$)/.test(url) ||
-         /^https:\/\/labs\.google\/fx\/[a-z-]+\/tools\/flow\/?(\?|#|$)/.test(url)
-}
 
 // ── 설정 ─────────────────────────────────────────────────────────────
 const CONFIG = {
@@ -486,7 +479,7 @@ async function main() {
       // (2026-08-23 실측 — 하루 사이 이 스크립트를 여러 번 돌렸더니 완료된
       // 프로세스가 전부 안 죽고 쌓여서, 같은 Flow 계정에 여러 프로세스가
       // 동시에 요청을 보내는 상태가 됐고 그게 레이트리밋의 실제 원인이었음).
-      await browser.disconnect()
+      await releaseFlow(browser)
     }
     process.exit(0)
   }
@@ -518,7 +511,7 @@ async function main() {
       log('error', err.message)
       exitCode = 1
     } finally {
-      await browser.disconnect()
+      await releaseFlow(browser)
     }
     process.exit(exitCode)
   }
@@ -531,7 +524,7 @@ async function main() {
     await checkFlowCredits(page)
     // puppeteer.connect()로 붙인 CDP 세션은 disconnect() 없이는 프로세스가 안 끝남
     // (WebSocket 핸들이 이벤트루프를 계속 붙잡음) — Chrome 창 자체는 그대로 두고 연결만 해제.
-    await browser.disconnect()
+    await releaseFlow(browser)
     process.exit(0)
   }
 
@@ -625,11 +618,9 @@ async function main() {
     //    "{날짜} {에피소드코드}"로 이름 붙임(2026-08-23, 기존 "낡은 프로젝트 계속
     //    재사용" 방식이 세션 열화·미디어 그리드 오염의 원인 중 하나였음 — 에피소드당
     //    새 프로젝트를 쓰면 이 문제를 구조적으로 줄일 수 있음).
-    if (!fs.existsSync(projectMarker)) {
-      const projectUrl = await createNewFlowProject(page, projectNameSuffix)
-      ensureDir(path.dirname(projectMarker))
-      fs.writeFileSync(projectMarker, projectUrl, 'utf-8')
-      log('ok', `project_url.txt 저장: ${projectUrl}`)
+    {
+      const pr = await ensureProject({ page, projectUrlFile: projectMarker, title: projectNameSuffix, onLog: (m) => log('info', m) })
+      if (pr.created) log('ok', `새 프로젝트 생성 → project_url.txt 저장: ${pr.url}`)
     }
     const savedUrl = fs.readFileSync(projectMarker, 'utf-8').trim().split('#')[0].trim()
     _projectUrl = savedUrl
@@ -725,7 +716,7 @@ async function main() {
   } finally {
     // Chrome 창은 유지, puppeteer 연결만 끊어서 이 프로세스가 좀비로 안 남게 함
     // (위 register-character 분기의 동일한 수정 참고 — 2026-08-23).
-    await browser.disconnect()
+    await releaseFlow(browser)
   }
 
   printSummary(ok, fail, results)
@@ -736,6 +727,7 @@ async function main() {
 // ── 브라우저 설정 ─────────────────────────────────────────────────────
 
 async function connectBrowser() {
+  // 연결 전 /json/version으로 먼저 확인해서, 안 되면 Chrome 실행 안내를 띄운다(CLI 전용 안내 — 연결 자체는 flowDriver.js).
   const wsUrl = `http://127.0.0.1:${CONFIG.debuggingPort}/json/version`
   let version
   try {
@@ -756,66 +748,36 @@ async function connectBrowser() {
     throw new Error(`Chrome remote debugging 포트(${CONFIG.debuggingPort})에 연결 실패`)
   }
   log('info', `Chrome 연결 완료 (${version.Browser})`)
-  return puppeteer.connect({
-    browserWSEndpoint: version.webSocketDebuggerUrl,
-    defaultViewport:   null,
-    protocolTimeout:   CONFIG.protocolTimeout,
-  })
+  return connectChrome({ port: CONFIG.debuggingPort, protocolTimeout: CONFIG.protocolTimeout })
 }
 
+// 탭 확보는 flowDriver.js attachFlow(2026-11-29 통합 2단계): 기존 Flow 탭 재사용(보이는 탭 우선, 숨은 탭은 앞으로),
+// 없으면 새 탭(navigator.webdriver 숨김), CDP 다운로드 폴더 지정, 창이 작으면 뷰포트 임시 확대(releaseFlow에서 원복).
+const _flowReleases = new WeakMap()
 async function setupPage(browser) {
-  // 기존 Flow 탭 재사용 → 사용자가 보는 화면에서 직접 실행
-  const pages = await browser.pages()
-  const existing = pages.find(p => isFlowUrl(p.url()))
+  const r = await attachFlow({ browser, allowAnyFlowTab: true, openIfMissing: true, downloadPath: CONFIG.downloadDir })
+  _flowReleases.set(browser, r.release)
+  const url = r.page.url()
+  log('info', isFlowUrl(url) ? `기존 Flow 탭 재사용: ${url.slice(0, 70)}` : '기존 Flow 탭 없음 → 새 탭 생성')
+  if (r.emulated) log('info', `창이 작아(${r.originalViewport.w}×${r.originalViewport.h}) 뷰포트를 1600×950으로 임시 확대`)
+  return r.page
+}
 
-  let page
-  if (existing) {
-    log('info', `기존 Flow 탭 재사용: ${existing.url().slice(0, 70)}`)
-    page = existing
-    // 2026-11-29 실측: 재사용 탭이 백그라운드(document.visibilityState='hidden')면 설정
-    // 팝업이 안 열리고 page.screenshot()이 무한 대기에 빠짐(selftest ①에서 멈춤).
-    // 새 탭은 자동으로 활성화돼서 문제가 없었는데, 도메인 수정으로 재사용이 다시 살아나며
-    // 드러남 — 재사용 시 반드시 앞으로 가져온다.
-    await page.bringToFront().catch(() => {})
-  } else {
-    log('info', '기존 Flow 탭 없음 → 새 탭 생성')
-    page = await browser.newPage()
-    await page.evaluateOnNewDocument(() => {
-      Object.defineProperty(navigator, 'webdriver', { get: () => undefined })
-    })
-  }
-
-  // CDP 다운로드 경로 설정
-  const client = await page.createCDPSession()
-  await client.send('Page.setDownloadBehavior', {
-    behavior:     'allow',
-    downloadPath: CONFIG.downloadDir,
-  })
-  page._cdpClient = client
-
-  return page
+// 연결 해제(뷰포트 확대를 했으면 원복 포함). Chrome 창은 그대로 두고 이 프로세스의 연결만 끊는다.
+async function releaseFlow(browser) {
+  const rel = _flowReleases.get(browser)
+  if (rel) { _flowReleases.delete(browser); await rel() } else { try { await browser.disconnect() } catch { /* noop */ } }
 }
 
 // 기존 탭이 CDP 레벨에서 응답 불능(예: page.screenshot()이 protocolTimeout을 다
 // 채우고 죽는 경우, 2026-08-23 실측 — 새 탭에서는 같은 페이지를 즉시 스크린샷할
 // 수 있었음, 즉 탭/세션 단위 열화이지 Chrome 전체가 멈춘 게 아니었음)일 때, 그
-// 탭은 버리고 완전히 새 탭을 만들어 이어가기 위한 용도. setupPage()와 달리
-// "기존 탭 재사용" 없이 항상 새로 만든다.
+// 탭은 버리고 완전히 새 탭을 만들어 이어가기 위한 용도. 항상 새로 만든다.
 async function openFreshPage(browser, closeStale) {
   if (closeStale) {
     try { await closeStale.close() } catch { /* 이미 응답불능일 수 있음 — 무시 */ }
   }
-  const page = await browser.newPage()
-  await page.evaluateOnNewDocument(() => {
-    Object.defineProperty(navigator, 'webdriver', { get: () => undefined })
-  })
-  const client = await page.createCDPSession()
-  await client.send('Page.setDownloadBehavior', {
-    behavior:     'allow',
-    downloadPath: CONFIG.downloadDir,
-  })
-  page._cdpClient = client
-  return page
+  return newFlowTab(browser, { downloadPath: CONFIG.downloadDir })
 }
 
 // 로그인 + 쿠키 처리 + 대시보드 이동 (프로젝트 이동은 별도)
@@ -864,146 +826,8 @@ async function navigateToFlow(page) {
   log('ok', `Flow 대시보드 준비 완료`)
 }
 
-// 새 Flow 프로젝트를 만들고 "{날짜} {nameSuffix}"로 이름을 바꾼다(예: "8월 23일 IG_R02").
-// Flow가 새 프로젝트 생성 시 자동으로 붙이는 이름이 "{날짜} {시간}" 형식이라(예: "8월 23일
-// 오후 01:41"), 날짜 부분만 남기고 시간 대신 에피소드 코드로 바꿔치기하는 방식.
-// 2026-08-23 라이브로 직접 클릭해보며 확정한 절차:
-//   1) 대시보드의 "새 프로젝트" 클릭 → 즉시 새 프로젝트로 이동, 제목이 입력창(input)에 자동 채워짐
-//   2) 제목 입력창 클릭 → 전체선택 → 새 이름 타이핑
-//   3) 옆에 나타나는 "완료" 버튼 클릭(텍스트 길이에 따라 버튼 x좌표가 바뀌므로 매번 다시 탐색)
-//   4) 저장이 비동기라 클릭 직후엔 대시보드 카드 목록에 반영 안 될 수 있음(실측 확인) —
-//      개별 프로젝트 페이지 자체의 제목은 즉시 반영되고 새로고침해도 유지됨, 그걸로 충분함.
-async function createNewFlowProject(page, nameSuffix) {
-  const dashboardUrl = FLOW_DASHBOARD_URL
-  // 대시보드 "루트"가 아니면(/characters, /project/… 포함) 반드시 대시보드로 이동.
-  // 예전엔 startsWith(dashboardUrl)만 봐서 /characters도 통과시켜 "새 프로젝트" 버튼을 못 찾았음.
-  const onDashboardRoot = isFlowDashboardRoot(page.url())
-  if (!onDashboardRoot) {
-    await page.goto(dashboardUrl, { waitUntil: 'networkidle2', timeout: 30000 })
-    await sleep(1500)
-  }
-
-  const newBtn = await page.evaluate(() => {
-    for (const el of document.querySelectorAll('button, [role="button"]')) {
-      const txt = (el.textContent || '').trim()
-      if (/새 프로젝트/.test(txt)) {
-        const r = el.getBoundingClientRect()
-        if (r.width > 0 && r.height > 0) return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
-      }
-    }
-    return null
-  })
-  if (!newBtn) throw new Error('"새 프로젝트" 버튼을 찾지 못했습니다.')
-  await page.mouse.click(newBtn.x, newBtn.y)
-  try {
-    await page.waitForFunction(() => location.href.includes('/project/'), { timeout: 15000 })
-  } catch {
-    // 2026-08-23 실측: 클릭이 씹히는 것처럼 15초 안에 이동이 없는 경우가 가끔
-    // 있었음(같은 좌표로 다시 시도하면 바로 됐음) — 좌표 다시 찾아서 한 번 더 클릭.
-    log('warn', '"새 프로젝트" 클릭 후 이동 없음 → 좌표 재탐색 후 재시도')
-    const retryBtn = await page.evaluate(() => {
-      for (const el of document.querySelectorAll('button, [role="button"]')) {
-        const txt = (el.textContent || '').trim()
-        if (/새 프로젝트/.test(txt)) {
-          const r = el.getBoundingClientRect()
-          if (r.width > 0 && r.height > 0) return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
-        }
-      }
-      return null
-    })
-    if (retryBtn) await page.mouse.click(retryBtn.x, retryBtn.y)
-    await page.waitForFunction(() => location.href.includes('/project/'), { timeout: 15000 })
-  }
-  await sleep(1500)
-
-  const currentTitle = await page.$eval('input', el => el.value).catch(() => '')
-  const dateOnly = currentTitle.replace(/\s*(오전|오후).*$/, '').trim()
-  const newTitle = dateOnly ? `${dateOnly} ${nameSuffix}` : nameSuffix
-
-  const titlePos = await page.evaluate(() => {
-    const el = document.querySelector('input')
-    if (!el) return null
-    const r = el.getBoundingClientRect()
-    return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
-  })
-  if (!titlePos) throw new Error('프로젝트 제목 입력창을 찾지 못했습니다.')
-
-  await page.mouse.click(titlePos.x, titlePos.y)
-  await sleep(300)
-  await page.keyboard.down('Control')
-  await page.keyboard.press('KeyA')
-  await page.keyboard.up('Control')
-  await page.keyboard.type(newTitle, { delay: 20 })
-  await sleep(300)
-
-  const doneBtn = await page.evaluate(() => {
-    for (const el of document.querySelectorAll('button')) {
-      if ((el.textContent || '').includes('완료')) {
-        const r = el.getBoundingClientRect()
-        return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
-      }
-    }
-    return null
-  })
-  if (doneBtn) {
-    await page.mouse.click(doneBtn.x, doneBtn.y)
-  } else {
-    // 완료 버튼을 못 찾으면 Enter로 대체 시도(완전 실패보다 낫다).
-    await page.keyboard.press('Enter')
-  }
-  await sleep(1500)
-
-  log('ok', `새 프로젝트 생성 + 이름 변경: "${newTitle}"`)
-
-  // 새 프로젝트는 레퍼런스 이미지가 하나도 없는 빈 프로젝트라, findReferenceThumbs가
-  // 항상 실패해 캐릭터 일관성 없이 생성이 진행되는 문제가 있었음(2026-08-23 실측 —
-  // 레퍼런스 없이 진행하다 새 이미지 감지도 실패해서 엉뚱하게 구글 계정 프로필
-  // 사진을 저장한 사고 발생). 새 프로젝트를 만들 때마다 로컬 레퍼런스 2장을
-  // 자동으로 업로드해서, findReferenceThumbs가 기존 방식(호버 툴팁의 파일명)
-  // 그대로 찾을 수 있게 한다.
-  await uploadReferenceImages(page)
-
-  return page.url()
-}
-
-// CONFIG.characterImage(yeori-face.jpg)/CONFIG.closeupImage(yeori-closeup.jpg)를
-// 현재 프로젝트에 업로드. registerCharacter 쪽의 uploadCharacterImage()와 달리
-// "캐릭터" 계정 라이브러리가 아니라 이 프로젝트의 미디어 풀(좌측 "업로드" 탭)에
-// 넣는 것이 목적 — 파일 input을 직접 찾아 두 번 순서대로 업로드한다.
-async function uploadReferenceImages(page) {
-  // 이 에피소드 컷들에 등장하는 모든 인물의 얼굴 레퍼런스(EPISODE_REF_FILES)를 우선 사용.
-  // 없으면 기존 단일(서여리) 레퍼런스로 폴백.
-  const files = (EPISODE_REF_FILES && EPISODE_REF_FILES.length ? EPISODE_REF_FILES : [CONFIG.characterImage, CONFIG.closeupImage])
-    .filter(f => fs.existsSync(f))
-  if (!files.length) {
-    log('warn', `레퍼런스 이미지 없음 — 업로드 건너뜀`)
-    return
-  }
-  for (const filePath of files) {
-    const inputHandle = await page.evaluateHandle(() => {
-      function search(root) {
-        for (const el of root.querySelectorAll('input[type="file"]')) return el
-        for (const el of root.querySelectorAll('*')) {
-          if (el.shadowRoot) { const f = search(el.shadowRoot); if (f) return f }
-        }
-        return null
-      }
-      return search(document)
-    })
-    const inputEl = inputHandle.asElement()
-    if (!inputEl) {
-      log('warn', `파일 input을 찾지 못해 업로드 건너뜀: ${path.basename(filePath)}`)
-      continue
-    }
-    await inputEl.uploadFile(filePath)
-    log('ok', `레퍼런스 업로드: ${path.basename(filePath)}`)
-    await sleep(2500) // 업로드/처리 완료 대기 — 다음 파일 input 재탐색 전 여유
-  }
-  // 두 번째 업로드까지 서버 처리(썸네일 생성)가 끝날 시간을 넉넉히 준다 —
-  // findReferenceThumbs가 곧바로 호출되면 아직 처리 중이라 못 찾을 수 있음.
-  await sleep(4000)
-}
-
+// (새 프로젝트 생성은 2026-11-29 통합 2단계부터 flowDriver.js ensureProject — 이 파일의 2026-08-23 절차를 그쪽으로 옮김.
+//  레퍼런스는 프로젝트 생성 때 미리 올려두는 대신, 컷마다 attachEpisodeRefs로 프롬프트에 직접 붙인다.)
 
 // ── 크레딧 표시 탐색 (디스커버리 전용) ────────────────────────────────
 // 이 함수는 "자동으로 크레딧을 읽어온다"가 아니라, 화면에서 크레딧/숫자로
@@ -1391,7 +1215,7 @@ async function registerCharacterWithImage(page, imagePath, opts = {}) {
 // flowRegistered가 아닌 것을 registerCharacterWithImage로 등록하고, 성공하면
 // characters.json에 flowRegistered:true를 기록한다. 이미지 생성 흐름의 프로젝트
 // 생성 직전에 1회 호출(대시보드에 있는 타이밍). 실패해도 생성은 계속 —
-// 미디어 풀 레퍼런스(uploadReferenceImages)가 폴백.
+// 컷마다 붙이는 얼굴 레퍼런스(attachEpisodeRefs)가 폴백.
 async function ensureFlowCharactersRegistered(page, charIds) {
   if (args['no-char-register']) { log('info', '캐릭터 자동 등록 건너뜀 (--no-char-register)'); return }
   const reg = loadCharacterRegistry()
@@ -1421,7 +1245,7 @@ async function ensureFlowCharactersRegistered(page, charIds) {
       log('warn', `[캐릭터 등록] "${name}" 예외(${e.message}) — 폴백`)
     }
   }
-  // 캐릭터 페이지에 남아있으면 이후 createNewFlowProject가 "새 프로젝트" 버튼을 못 찾는다
+  // 캐릭터 페이지에 남아있으면 이후 프로젝트 생성(ensureProject)이 "새 프로젝트" 버튼을 못 찾는다
   // (dashboardUrl.startsWith 체크가 /characters도 통과시켜 버려서). 반드시 대시보드로 복귀.
   try {
     log('info', '[캐릭터 등록] 대시보드로 복귀')
@@ -1800,200 +1624,6 @@ async function prepareInput(page) {
   return inputPos
 }
 
-// ── 로컬 파일을 input[type="file"]에 직접 주입해서 프롬프트 레퍼런스로 첨부 ──
-
-async function attachFileToPrompt(page, filePath) {
-  if (!fs.existsSync(filePath)) {
-    log('warn', `[attachFileToPrompt] 파일 없음: ${filePath}`)
-    return false
-  }
-
-  const fileName = path.basename(filePath)
-
-  // contenteditable 근처 또는 전체 페이지(Shadow DOM 포함)에서 input[type="file"] 탐색
-  const fileInputHandle = await page.evaluateHandle(() => {
-    function deepFind(root) {
-      // contenteditable 부모 체인에서 먼저 탐색
-      for (const ce of root.querySelectorAll('div[contenteditable="true"]')) {
-        const r = ce.getBoundingClientRect()
-        if (r.width > 100 && r.top > window.innerHeight * 0.4) {
-          let node = ce.parentElement
-          for (let i = 0; i < 15 && node; i++, node = node.parentElement) {
-            const inp = node.querySelector('input[type="file"]')
-            if (inp) return inp
-          }
-        }
-      }
-      // 전체 Shadow DOM 포함 탐색
-      function search(r2) {
-        for (const el of r2.querySelectorAll('input[type="file"]')) return el
-        for (const el of r2.querySelectorAll('*'))
-          if (el.shadowRoot) { const f = search(el.shadowRoot); if (f) return f }
-        return null
-      }
-      return search(root)
-    }
-    return deepFind(document)
-  })
-
-  const fileInput = fileInputHandle.asElement()
-  if (!fileInput) {
-    log('warn', `[attachFileToPrompt] input[type=file] 없음 → ${fileName} 건너뜀`)
-    await fileInputHandle.dispose()
-    return false
-  }
-
-  // 숨겨진 input도 파일 주입 가능하게 스타일 잠깐 해제
-  await page.evaluate(el => {
-    el.style.display = 'block'
-    el.style.visibility = 'visible'
-    el.style.opacity = '1'
-    el.style.position = 'fixed'
-    el.style.top = '0'
-    el.style.left = '0'
-    el.style.zIndex = '99999'
-  }, fileInput)
-
-  await fileInput.uploadFile(filePath)
-  log('info', `[attachFileToPrompt] ${fileName} → input[type=file] 주입 성공`)
-  await sleep(1200)
-
-  // "프롬프트에 추가" 버튼 클릭
-  const addClicked = await clickAddToPrompt(page)
-  log(addClicked ? 'info' : 'warn',
-    `[attachFileToPrompt] ${fileName} 프롬프트에 추가 ${addClicked ? '완료' : '실패'}`)
-  await sleep(500)
-  return addClicked
-}
-
-// (구) attachLocalFile — 하위 호환용 래퍼
-async function attachLocalFile(page, filePath) {
-  if (!fs.existsSync(filePath)) {
-    log('warn', `[attachLocalFile] 파일 없음: ${filePath}`)
-    return false
-  }
-
-  const fileName = path.basename(filePath)
-  const fileBaseName = path.basename(filePath, path.extname(filePath))
-
-  if (!await clickPlusButton(page)) { log('warn', '[attachLocalFile] + 버튼 못 찾음'); return false }
-  await sleep(1200)
-
-  // 업로드 전 패널 이미지 src 스냅샷 (새 썸네일 감지용)
-  const beforeSrcs = await page.evaluate(() =>
-    [...document.querySelectorAll('img')].map(img => img.src)
-  )
-
-  // file input 탐색 (전략 1: 직접, 전략 2: 업로드 버튼 클릭 후)
-  let strategy = null
-  let fileEl = (await page.evaluateHandle(() => {
-    function s(root) {
-      for (const el of root.querySelectorAll('input[type="file"]')) return el
-      for (const el of root.querySelectorAll('*'))
-        if (el.shadowRoot) { const f = s(el.shadowRoot); if (f) return f }
-      return null
-    }
-    return s(document)
-  })).asElement()
-
-  if (fileEl) {
-    strategy = 1
-    log('ok', '[attachLocalFile][전략1] file input 발견')
-  } else {
-    log('info', '[attachLocalFile][전략1] file input 없음 → [전략2] 업로드 버튼 클릭')
-    const clicked = await page.evaluate(() => {
-      for (const el of document.querySelectorAll('button, a, [role="button"]')) {
-        const t = el.textContent.trim()
-        const label = el.getAttribute('aria-label') || ''
-        if (/(새 미디어|업로드|upload|add media|new media)/i.test(t + label)
-            && el.getBoundingClientRect().width > 0) {
-          el.click(); return t
-        }
-      }
-      return null
-    })
-    if (clicked) {
-      log('info', `[attachLocalFile][전략2] "${clicked}" 클릭 → file input 대기`)
-      await sleep(1000)
-      fileEl = (await page.evaluateHandle(() => {
-        function s(root) {
-          for (const el of root.querySelectorAll('input[type="file"]')) return el
-          for (const el of root.querySelectorAll('*'))
-            if (el.shadowRoot) { const f = s(el.shadowRoot); if (f) return f }
-          return null
-        }
-        return s(document)
-      })).asElement()
-      if (fileEl) { strategy = 2; log('ok', '[attachLocalFile][전략2] file input 발견') }
-      else log('warn', '[attachLocalFile][전략2] file input 여전히 없음')
-    } else {
-      log('warn', '[attachLocalFile][전략2] 업로드 버튼 못 찾음')
-    }
-  }
-
-  if (!fileEl) {
-    log('warn', `[attachLocalFile] file input 없음 → ${fileName} 건너뜀`)
-    await page.keyboard.press('Escape').catch(() => {})
-    return false
-  }
-
-  await fileEl.uploadFile(filePath)
-  log('info', `[attachLocalFile] 업로드 완료: ${fileName} (전략${strategy})`)
-  await sleep(2000)
-
-  // 업로드 후 새로 나타난 썸네일 img 탐색 → 부모 카드 클릭
-  const thumbInfo = await page.evaluate((prevSrcs) => {
-    function clickCard(img) {
-      let el = img
-      for (let i = 0; i < 8; i++) {
-        if (!el) break
-        const role = (el.getAttribute('role') || '').toLowerCase()
-        const tag = el.tagName.toLowerCase()
-        const r = el.getBoundingClientRect()
-        if (r.width > 0 && (
-          role === 'option' || role === 'button' || role === 'listitem' || role === 'gridcell' ||
-          tag === 'li' || tag === 'article'
-        )) { el.click(); return `<${el.tagName} role="${role}">` }
-        if (r.width > 0 && tag === 'div' && el.querySelector('img') && r.width > 30 && r.height > 30 && r.height < 300) {
-          el.click(); return `<DIV ${Math.round(r.width)}x${Math.round(r.height)}>`
-        }
-        el = el.parentElement
-      }
-      img.click(); return '<IMG fallback>'
-    }
-    const newImgs = [...document.querySelectorAll('img')].filter(img => {
-      const r = img.getBoundingClientRect()
-      return !prevSrcs.includes(img.src) && r.width > 20 && r.width < 400 && r.height > 20
-    })
-    if (!newImgs.length) return null
-    return clickCard(newImgs[0])
-  }, beforeSrcs)
-
-  if (thumbInfo) log('ok', `[attachLocalFile] 새 썸네일 카드 클릭: ${thumbInfo}`)
-  else log('warn', '[attachLocalFile] 새 썸네일 없음 — 선택 없이 진행')
-  await sleep(800)
-
-  // 진단: 버튼 목록 + 스크린샷
-  const visibleBtns = await page.evaluate(() =>
-    [...document.querySelectorAll('button, [role="button"]')]
-      .filter(el => el.getBoundingClientRect().width > 0)
-      .map(el => el.textContent.trim().slice(0, 30))
-      .filter(Boolean)
-  )
-  log('info', `[attachLocalFile] 버튼 목록: ${JSON.stringify(visibleBtns)}`)
-  await page.screenshot({ path: path.join(CONFIG.downloadDir, `debug_attach_${fileBaseName}.png`) })
-
-  const added = await clickAddToPrompt(page)
-  if (added) {
-    log('ok', `[attachLocalFile] "${fileName}" 프롬프트 추가 완료 (전략${strategy})`)
-    await sleep(800)
-    return true
-  }
-
-  log('warn', `[attachLocalFile] "프롬프트에 추가" 못 찾음 → debug_attach_${fileBaseName}.png 확인`)
-  return false
-}
-
 // ── 클로즈업 생성: yeori-face.jpg 레퍼런스 → 클로즈업 프롬프트 ────────
 
 async function generateEpisodeCloseup(page, savePath) {
@@ -2028,136 +1658,38 @@ async function generateEpisodeCloseup(page, savePath) {
   if (!saved) throw new Error('클로즈업 이미지 저장 실패')
 }
 
-// ── hover로 레퍼런스 썸네일 좌표 탐색 ──────────────────────────────────
-
-async function scanReferenceThumbsOnce(page, result) {
-  // "모든 미디어"는 컷이 쌓일수록 레퍼런스 썸네일을 찾기 어려워지므로,
-  // 업로드한 원본 2장만 들어있는 좌측 "업로드" 탭에서 바로 찾는다.
-  const clickedUpload = await page.evaluate(() => {
-    for (const el of document.querySelectorAll('*')) {
-      const txt = (el.textContent || '').trim()
-      if (txt === '업로드' && el.children.length === 0) {
-        const r = el.getBoundingClientRect()
-        if (r.width > 0 && r.height > 0) {
-          return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
-        }
-      }
-    }
-    return null
-  })
-  if (clickedUpload) {
-    await page.mouse.click(clickedUpload.x, clickedUpload.y)
-    await sleep(500)
-  } else {
-    log('warn', '[findReferenceThumbs] "업로드" 탭 못 찾음 — 현재 화면에서 탐색')
-  }
-
-  // 화면에 보이는 img 요소 좌표 수집 (shadow DOM 포함, 40px 이상)
-  const imgPositions = await page.evaluate(() => {
-    function collectVisible(root, list = []) {
-      for (const img of root.querySelectorAll('img')) {
-        const r = img.getBoundingClientRect()
-        const pos = {
-          x: Math.round(r.left + r.width / 2),
-          y: Math.round(r.top + r.height / 2),
-          w: Math.round(r.width),
-          h: Math.round(r.height)
-        }
-        if (pos.w >= 40 && pos.h >= 40
-          && pos.y > 0 && pos.y < window.innerHeight * 0.9
-          && pos.x > 0 && pos.x < window.innerWidth) {
-          list.push(pos)
-        }
-      }
-      for (const el of root.querySelectorAll('*')) {
-        if (el.shadowRoot) collectVisible(el.shadowRoot, list)
-      }
-      return list
-    }
-    return collectVisible(document)
-  })
-
-  log('info', `[findReferenceThumbs] 탐색 이미지 수: ${imgPositions.length}`)
-
-  // 너비 필터 없이 모든 이미지를 hover → tooltip 텍스트로만 판별
-  // (width 기준은 배치 썸네일이 넓게 표시될 때 오탐지 발생)
-  const candidates = imgPositions
-  log('info', `[findReferenceThumbs] 레퍼런스 후보: ${candidates.length}개 (전체 탐색)`)
-
-  const wanted = result.wanted  // ['yeori-face','yeori-closeup','jia-face',...]
-  for (const pos of candidates) {
-    if (wanted.every(bn => result.found[bn])) break
-
-    // 호버 전 기준 텍스트 스냅샷
-    const baseText = await page.evaluate(() => document.body.innerText.toLowerCase())
-
-    await page.mouse.move(pos.x, pos.y)
-    await sleep(600)
-
-    const hitBn = await page.evaluate((base, wants) => {
-      const text = document.body.innerText.toLowerCase()
-      const newText = text.replace(base, '')
-      const checkText = newText || text
-      for (const bn of wants) {
-        if (checkText.includes(bn) || checkText.includes(bn.replace(/-/g, '_'))) return bn
-      }
-      return null
-    }, baseText, wanted)
-
-    if (hitBn && !result.found[hitBn]) {
-      result.found[hitBn] = pos
-      log('info', `[findReferenceThumbs] ${hitBn} 발견: (${pos.x}, ${pos.y}) ${pos.w}×${pos.h}`)
-    }
-  }
+// ── 레퍼런스(등장 인물 얼굴) 첨부 ─────────────────────────────────────
+// 2026-11-29 통합 2단계: 예전엔 ① 새 프로젝트 생성 때 숨은 input[type=file]에 얼굴 사진을 올려두고 ② 컷마다 좌측
+// "업로드" 탭의 썸네일에 마우스를 올려 툴팁 파일명으로 찾은 뒤 ③ 입력칸으로 드래그했다(2026-08-23 방식). 2026-11-29
+// 실측으로 지금 Flow 화면에는 "업로드" 탭도, 평소 떠 있는 input[type=file]도 없다 — 즉 이 경로는 조용히 "레퍼런스 없음 →
+// 텍스트만"으로 떨어지고 있었다. flowDriver.js flowKit.attachReference(+ → 자산 패널 → 내용 지문 이름으로 검색해 재사용,
+// 없으면 업로드 → "프롬프트에 추가" → 붙은 썸네일 수 증가 확인)를 쓴다 — flow-image.js가 쓰는 것과 같은 경로이고,
+// 같은 테스트 프로젝트에서 업로드·재사용 둘 다 실측 확인함. 실패하면 조용히 넘어가지 않고 예외(그 컷은 재시도로 감).
+function episodeRefFiles() {
+  return (EPISODE_REF_FILES && EPISODE_REF_FILES.length ? EPISODE_REF_FILES : [CONFIG.characterImage, CONFIG.closeupImage])
+    .filter(f => fs.existsSync(f))
 }
-
-// EPISODE_CHAR_IDS의 각 캐릭터 refBasename → ['<bn>-face','<bn>-closeup'] 목록.
-// 폴백: 서여리(yeori).
-function wantedRefBasenames() {
-  const reg = loadCharacterRegistry()
-  const ids = EPISODE_CHAR_IDS.length ? EPISODE_CHAR_IDS : ['yeori']
-  const out = []
-  for (const id of ids) {
-    const bn = reg[id]?.refBasename || id
-    out.push(`${bn}-face`, `${bn}-closeup`)
+async function attachEpisodeRefs(page, files = episodeRefFiles()) {
+  const kit = kitFor(page)
+  await kit.resetPromptBar()   // 이전 컷이 남긴 레퍼런스·입력 비우기(남아 있으면 다른 컷 레퍼런스가 섞임)
+  for (const f of files) {
+    const a = await kit.attachReference(f)
+    log('info', `[레퍼런스] ${path.basename(f)} 첨부 (${a.uniqueName}, 현재 ${a.refCount}장)`)
   }
-  return out
-}
-
-async function findReferenceThumbs(page) {
-  const wanted = wantedRefBasenames()
-  const result = { found: {}, wanted }
-  const maxAttempts = 3
-
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    if (attempt > 1) {
-      log('warn', `[findReferenceThumbs] 재시도 ${attempt}/${maxAttempts} — 스캔 다시`)
-      await sleep(700)
-    }
-    await scanReferenceThumbsOnce(page, result)
-    if (wanted.every(bn => result.found[bn])) break
-  }
-
-  for (const bn of wanted) if (!result.found[bn]) log('warn', `[findReferenceThumbs] ${bn} 썸네일 못 찾음`)
-
-  // 하위 호환: 첫 캐릭터(보통 서여리)의 face/closeup을 .face/.closeup으로도 노출
-  const primaryBn = (wanted[0] || 'yeori-face').replace(/-face$/, '')
-  result.face = result.found[`${primaryBn}-face`] || null
-  result.closeup = result.found[`${primaryBn}-closeup`] || null
-  return result
+  const n = await kit.refCount()
+  if (n !== files.length) throw new Error(`레퍼런스 수 불일치: 기대 ${files.length} / 현재 ${n}`)
+  return n
 }
 
 // ── 시작 전 체크리스트 ────────────────────────────────────────────────────
 
 async function preFlightCheck(page) {
-  log('step', '[체크리스트] 레퍼런스 썸네일 확인 중…')
-  const thumbs = await findReferenceThumbs(page)
-  const foundBns = Object.keys(thumbs.found)
-  if (!foundBns.length) {
-    log('warn', '[체크리스트] 레퍼런스 이미지 없음 — 레퍼런스 없이 진행 (텍스트 프롬프트만 사용)')
+  const files = episodeRefFiles()
+  if (!files.length) {
+    log('warn', '[체크리스트] 로컬 레퍼런스 이미지 없음 — 레퍼런스 없이 진행 (텍스트 프롬프트만 사용)')
     return
   }
-  log('ok', `[체크리스트] 레퍼런스 썸네일 ${foundBns.length}/${thumbs.wanted.length}: ${foundBns.join(', ')}`)
+  log('ok', `[체크리스트] 컷마다 붙일 레퍼런스 ${files.length}장: ${files.map(f => path.basename(f)).join(', ')}`)
 }
 
 // 2026-10-12 (성준님 지시: 1단계 안정화) — 실제 7컷 배치를 돌리기 전에, 오늘
@@ -2171,6 +1703,14 @@ async function runSelftest(page) {
   log('step', '[selftest] ① 이미지 모드 전환…')
   try { await switchToImageMode(page, '9:16'); steps.push({ step: 'switchToImageMode', ok: true }) }
   catch (err) { fail('이미지 모드 전환', err) }
+
+  // --with-refs: 실제 컷(processCut)과 같은 순서로 얼굴 레퍼런스를 붙인 뒤 진행(2026-11-29 통합 2단계 — 레퍼런스 경로 검증용)
+  let refN = null
+  if (args['with-refs']) {
+    log('step', '[selftest] ①-b 레퍼런스 첨부…')
+    try { refN = await attachEpisodeRefs(page); steps.push({ step: `레퍼런스 ${refN}장 첨부`, ok: true }) }
+    catch (err) { fail('레퍼런스 첨부', err) }
+  }
 
   log('step', '[selftest] ② 프롬프트 입력창 탐지…')
   let pos
@@ -2187,6 +1727,11 @@ async function runSelftest(page) {
     await page.keyboard.type(dummyPrompt, { delay: 15 })
     await sleep(500)
     steps.push({ step: '프롬프트 타이핑', ok: true })
+    if (refN != null) {
+      const n = await kitFor(page).refCount()
+      if (n !== refN) throw new Error(`입력칸 비우기/타이핑 뒤 레퍼런스가 ${refN}장 → ${n}장으로 바뀜`)
+      steps.push({ step: `타이핑 후 레퍼런스 ${n}장 유지`, ok: true })
+    }
   } catch (err) { fail('더미 프롬프트 입력', err) }
 
   log('step', '[selftest] ④ 생성 요청 + 새 이미지 탐지…')
@@ -2237,19 +1782,12 @@ async function processCut(page, cut, defaultEpisode, type = 'shorts') {
 
   log('step', `컷 생성 중… (${type === 'longform' ? '16:9' : '9:16'})`)
 
+  // 등장 인물 얼굴 레퍼런스를 프롬프트에 붙이고(flowKit.attachReference) 입력칸을 비운다
+  const refFiles = episodeRefFiles()
+  if (refFiles.length) await attachEpisodeRefs(page, refFiles)
+  else log('warn', '[processCut] 로컬 레퍼런스 없음 → 텍스트 프롬프트만')
   const pos = await prepareInput(page)
   log('info', `입력창: (${Math.round(pos.x)}, ${Math.round(pos.y)})`)
-
-  // hover로 레퍼런스 썸네일 탐색 후 프롬프트 입력창으로 드래그 (등장 인물 전원)
-  const thumbs = await findReferenceThumbs(page)
-  const entries = Object.entries(thumbs.found)
-  if (!entries.length) {
-    log('warn', '[processCut] 레퍼런스 썸네일 없음 → 텍스트 프롬프트만')
-  }
-  for (const [bn, tpos] of entries) {
-    await kitFor(page).drag(tpos, pos)   // 썸네일 → 입력칸 (flowDriver.js flowKit.drag)
-    log('info', `[processCut] ${bn} 드래그 완료`)
-  }
 
   await page.mouse.click(pos.x, pos.y)
   await sleep(300)
@@ -2340,11 +1878,6 @@ async function findPromptInputPos(page) {
   const fallback = { x: vp.w * 0.48, y: vp.h * 0.895 }
   log('warn', `입력창 좌표 추론(탐색 실패): (${Math.round(fallback.x)}, ${Math.round(fallback.y)})`)
   return fallback
-}
-
-// "프롬프트에 추가" — flowDriver.js flowKit.clickAddToPrompt(한/영 문구·Shadow DOM 탐색 + 사람 손 클릭)
-async function clickAddToPrompt(page) {
-  return kitFor(page).clickAddToPrompt()
 }
 
 // 생성(전송) 클릭 — flowDriver.js flowKit.generate(전송 버튼 탐색 + 사람 손 클릭, 못 찾으면 Enter)
