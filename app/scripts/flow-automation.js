@@ -31,6 +31,9 @@ import { fileURLToPath } from 'url'
 import { execSync } from 'child_process'
 import * as mp from '../server/lib/mediaPaths.js'
 import { instaDir, instaRatio, INSTA_SUBDIR } from '../server/lib/mediaPaths.js'
+// 2026-11-29 통합 1단계: 설정 팝업 조작·프롬프트 입력칸 탐색·클릭 방식·생성 클릭은 flow-image.js/flow-submit.js와
+// 같은 flowDriver.js의 flowKit을 쓴다(예전엔 이 파일에 독립 구현이 따로 있어서 한쪽 버그 수정이 다른 쪽에 안 퍼졌음).
+import { flowKit } from './lib/flowDriver.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -184,6 +187,13 @@ function resolveContentDir(episode) {
 function log(level, msg) {
   const prefix = { info: 'ℹ️ ', ok: '✅', warn: '⚠️ ', error: '❌', step: '⏳' }
   console.log(`${prefix[level] ?? '  '} ${msg}`)
+}
+
+// 페이지별 flowKit 캐시(openFreshPage로 탭이 바뀌면 새 kit이 자동으로 만들어진다)
+const _kitCache = new WeakMap()
+function kitFor(page) {
+  if (!_kitCache.has(page)) _kitCache.set(page, flowKit(page))
+  return _kitCache.get(page)
 }
 
 function sleep(ms) {
@@ -1530,14 +1540,7 @@ async function typeCharacterName(page, name) {
 // ── 클로즈업 얼굴 생성 ────────────────────────────────────────────────
 
 async function generateFaceImage(page) {
-  const inputPos = await findPromptInputPos(page)
-  await page.mouse.click(inputPos.x, inputPos.y)
-  await sleep(400)
-  await page.mouse.click(inputPos.x, inputPos.y, { clickCount: 3 })
-  await sleep(200)
-  await page.keyboard.down('Control'); await page.keyboard.press('a'); await page.keyboard.up('Control')
-  await page.keyboard.press('Backspace')
-  await sleep(100)
+  await prepareInput(page)
   await page.keyboard.type(CONFIG.facePrompt, { delay: 15 })
   await sleep(500)
   await page.keyboard.press('Enter')
@@ -1783,15 +1786,17 @@ async function attachMostRecentProjectImage(page) {
 
 // ── 입력창 초기화 + 캐릭터/이미지 첨부 공통 헬퍼 ──────────────────────
 
+// 입력칸을 눌러 포커스를 주고 기존 내용을 비운다.
+// 2026-11-29 통합: 예전엔 포커스 확인 없이 Ctrl+A → Backspace를 눌렀는데, flowDriver.js 2026-09-20 사고 기록대로
+// 포커스가 입력칸이 아니면 Flow가 "전체 미디어 선택 → 삭제"로 받아 프로젝트 항목이 통째로 휴지통에 간다.
+// 이제 flowKit의 selectAllAndDelete(포커스가 입력칸이 아니면 키를 하나도 누르지 않고 예외)로만 지운다.
 async function prepareInput(page) {
+  const kit = kitFor(page)
   const inputPos = await findPromptInputPos(page)
-  await page.mouse.click(inputPos.x, inputPos.y)
-  await sleep(400)
-  await page.mouse.click(inputPos.x, inputPos.y, { clickCount: 3 })
-  await sleep(200)
-  await page.keyboard.down('Control'); await page.keyboard.press('a'); await page.keyboard.up('Control')
-  await page.keyboard.press('Backspace')
-  await sleep(100)
+  await kit.clickAt(inputPos)
+  if (!(await kit.editableFocused())) { await page.mouse.click(inputPos.x, inputPos.y); await sleep(400) }
+  await kit.selectAllAndDelete('프롬프트 입력창 비우기')
+  await sleep(150)
   return inputPos
 }
 
@@ -2196,26 +2201,6 @@ async function runSelftest(page) {
   return { pass: true, steps }
 }
 
-// ── 썸네일 좌표 → 프롬프트 입력창으로 드래그 ────────────────────────────
-
-async function dragToPrompt(page, fromPos, toPos) {
-  await page.mouse.move(fromPos.x, fromPos.y)
-  await sleep(200)
-  await page.mouse.down()
-  await sleep(150)
-  const steps = 12
-  for (let i = 1; i <= steps; i++) {
-    await page.mouse.move(
-      Math.round(fromPos.x + (toPos.x - fromPos.x) * (i / steps)),
-      Math.round(fromPos.y + (toPos.y - fromPos.y) * (i / steps))
-    )
-    await sleep(25)
-  }
-  await sleep(200)
-  await page.mouse.up()
-  await sleep(600)
-}
-
 // ── 컷 생성: hover로 레퍼런스 탐색 → 드래그앤드롭 → 프롬프트 텍스트 → 생성 ──
 
 async function processCut(page, cut, defaultEpisode, type = 'shorts') {
@@ -2262,7 +2247,7 @@ async function processCut(page, cut, defaultEpisode, type = 'shorts') {
     log('warn', '[processCut] 레퍼런스 썸네일 없음 → 텍스트 프롬프트만')
   }
   for (const [bn, tpos] of entries) {
-    await dragToPrompt(page, tpos, pos)
+    await kitFor(page).drag(tpos, pos)   // 썸네일 → 입력칸 (flowDriver.js flowKit.drag)
     log('info', `[processCut] ${bn} 드래그 완료`)
   }
 
@@ -2317,416 +2302,55 @@ async function processCut(page, cut, defaultEpisode, type = 'shorts') {
   return saveTwoNewImages(page, before, cut.no, ep, 'cut')
 }
 
-// ── 이미지 탭 클릭 헬퍼 (플로팅 패널) ───────────────────────────────
-
-async function clickImageTab(page) {
-  return page.evaluate(() => {
-    const items = [...document.querySelectorAll('*')].filter(el => {
-      const txt = el.textContent.trim()
-      const r = el.getBoundingClientRect()
-      return txt === '이미지'
-        && r.left > 130 && r.left < 400
-        && r.top > 200
-        && el.offsetWidth > 0 && el.offsetWidth < 200
-    })
-    if (items[0]) { items[0].click(); return true }
-    return false
-  })
+// ── 이미지 모드 전환: 설정 팝업 → 이미지 모드 → 모델 → 비율 → x2 ─────────
+// 2026-11-29 통합 1단계: 예전 독립 구현(텍스트 정규식 + el 순서 첫 매칭)을 flowDriver.js flowKit으로 교체.
+// 예전 구현이 실제로 틀리던 지점(2026-11-29 selftest ①에서 매번 경고):
+//   · '이미지|^image$' 첫 매칭이 좌측 내비게이션의 "image 이미지"(갤러리 필터)를 눌렀음 — flowKit은 2026-10-15에
+//     이미 role="radio" 토글로만 좁혀 해결해 둔 상태였다.
+//   · 비율 버튼 글자가 아이콘 리거처와 붙은 "crop_9_169:16"이라 ^9.{0,2}16$ 정규식이 못 찾았음 — flowKit은
+//     아이콘 이름(crop_9_16 등) startsWith로 찾아 9:16 ↔ 16:9 오매칭 없이 정확히 잡는다.
+//   · 개수(x2)도 팝업이 열렸는지 확인 없이 찾다가 실패 — flowKit은 x1 버튼이 보일 때까지 팝업을 다시 연다.
+// 클릭도 flowKit의 사람 손 클릭(clickAt, 2026-10-08 "비정상적인 활동" 차단 대응)을 쓴다.
+// 모델이 Nano Banana 2가 아니면 바꾸되(Pro는 일일 한도), 실패하면 예전처럼 경고만 하고 진행한다.
+// 모드·비율·개수는 끝나고 요약 버튼 글자로 직접 확인해서 틀리면 예외(틀린 설정으로 생성하면 그 컷이 통째로 낭비됨).
+async function switchToImageMode(page, ratio = '9:16', count = 2) {
+  const kit = kitFor(page)
+  await kit.backToList()
+  await kit.openImagePopup()
+  await kit.setImageMode()
+  try { await kit.setImageModel('Nano Banana 2') }
+  catch (err) { log('warn', `[imageMode] Nano Banana 2 전환 실패 — 현재 모델 유지: ${err.message}`) }
+  await kit.setImageRatio(ratio)
+  await kit.setImageCount(count)
+  await kit.closeImagePopup()
+  const gate = await kit.verifyImageGate({ model: 'Nano Banana 2', ratio, count })
+  const fatal = gate.problems.filter(p => !p.startsWith('모델 불일치'))
+  if (gate.problems.length) log('warn', `[imageMode] 확인 결과: ${gate.problems.join(' / ')}`)
+  if (fatal.length) throw new Error(`이미지 모드 설정 실패: ${fatal.join(' / ')}`)
+  log('info', `[imageMode] 설정 완료 — "${gate.pill}"`)
 }
 
-// ── 이미지 모드 전환: 설정 팝업 → 이미지 탭 → 9:16 → x2 ─────────────────
-
-async function switchToImageMode(page, ratio = '9:16') {
-  // 팝업이 이미 열려있는지 확인 (이미지/동영상 탭 텍스트 존재 여부로 판단)
-  const alreadyOpen = await page.evaluate(() => {
-    const tabs = [...document.querySelectorAll('[role="tab"], [role="option"]')]
-    return tabs.some(el => /이미지|동영상|image|video/i.test((el.textContent || '').trim()))
-  })
-
-  if (!alreadyOpen) {
-    // 하단 바 오른쪽 모드 설정 버튼 탐색
-    // Flow UI 예: "동영상 · 9:16 □ 1x" 또는 "이미지 · 9:16 □ 2x"
-    // ⚠️ 이전 코드 버그: /x[1-4]/ 는 "x1"/"x2" 형식만 매칭, 실제 UI의 "1x"/"2x"는 매칭 안 됨
-    const popupInfo = await page.evaluate(() => {
-      const h = window.innerHeight
-      const w = window.innerWidth
-
-      // 전략 1: 하단 60% 이하에서 모드/개수 텍스트 포함 버튼
-      const modeRe = /[1-9]x|x[1-9]|동영상|이미지|video|image/i
-      for (const el of document.querySelectorAll('button, [role="button"]')) {
-        const txt = (el.textContent || '').trim()
-        const r = el.getBoundingClientRect()
-        if (r.top < h * 0.6 || r.width < 1 || r.height < 1) continue
-        if (modeRe.test(txt)) {
-          return { strategy: 1, txt: txt.slice(0, 80), x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
-        }
-      }
-
-      // 전략 2: 하단 우측 영역(x > 40%, y > 70%)의 첫 번째 클릭 가능 요소
-      const candidates = [...document.querySelectorAll('button, [role="button"], [tabindex]')]
-        .map(el => ({ el, r: el.getBoundingClientRect() }))
-        .filter(({ r }) => r.width > 10 && r.height > 10 && r.top > h * 0.7 && r.left > w * 0.4 && r.left < w * 0.95)
-        .sort((a, b) => a.r.left - b.r.left)
-      if (candidates.length > 0) {
-        const { el, r } = candidates[0]
-        return { strategy: 2, txt: (el.textContent || '').trim().slice(0, 80), x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }
-      }
-
-      // 전략 3: 화면 하단 우측 고정 좌표 (최후 수단)
-      return { strategy: 3, txt: '(고정좌표)', x: Math.round(w * 0.75), y: Math.round(h * 0.93) }
-    })
-
-    log('info', `[imageMode] 팝업 트리거 전략${popupInfo.strategy} — "${popupInfo.txt}" at (${popupInfo.x}, ${popupInfo.y})`)
-    await page.mouse.click(popupInfo.x, popupInfo.y)
-    await sleep(1500)
-    await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_imagemode_popup.png') })
-  } else {
-    log('info', '[imageMode] 설정 팝업 이미 열려있음')
-  }
-  await sleep(400)
-
-  // 팝업 내 클릭 가능한 짧은 요소 덤프 (디버깅)
-  const allTabTexts = await page.evaluate(() =>
-    [...document.querySelectorAll('[role="tab"], [role="option"], button, [role="button"]')]
-      .filter(el => {
-        const r = el.getBoundingClientRect()
-        const txt = (el.textContent || '').trim()
-        return r.width > 0 && r.height > 0 && txt.length > 0 && txt.length < 25
-      })
-      .map(el => {
-        const r = el.getBoundingClientRect()
-        return `"${(el.textContent || '').trim().slice(0, 15)}"@(${Math.round(r.left)},${Math.round(r.top)})`
-      })
-      .slice(0, 25)
-  )
-  log('info', `[imageMode] 팝업 요소 목록: ${JSON.stringify(allTabTexts)}`)
-
-  // 범용 탭/버튼 클릭 — eval() 미사용, 클래스명 의존 없음
-  // directTextOnly: true면 <i>아이콘 리거처</i> 자식 텍스트("crop_9_16" 등)를 제외하고
-  // 해당 요소의 직계 텍스트 노드만 이어붙여 매칭한다.
-  // (실사례: 16:9 버튼 textContent가 "crop_16_9"+"16:9"="crop_16_916:9"가 되어
-  //  9:16을 찾는 느슨한 정규식이 "..._9"+"16"에 우연히 매칭돼 16:9를 잘못 클릭하는 버그가 있었음 — 2026-08-23 라이브 확인)
-  async function clickTab(textPattern, label, excludePattern, opts) {
-    const directTextOnly = !!(opts && opts.directTextOnly)
-    const coords = await page.evaluate((pattern, exclusion, directTextOnly) => {
-      const re = new RegExp(pattern, 'i')
-      const excl = exclusion ? new RegExp(exclusion, 'i') : null
-      // role="tab" 우선, 없으면 role="option"/button으로 폴백
-      const selectors = ['[role="tab"]', '[role="option"]', '[role="menuitem"]', 'button', '[role="button"]']
-      for (const sel of selectors) {
-        for (const el of document.querySelectorAll(sel)) {
-          const txt = directTextOnly
-            ? [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim()
-            : (el.textContent || '').trim()
-          const r = el.getBoundingClientRect()
-          if (r.width < 1 || r.height < 1) continue
-          if (!txt || !re.test(txt)) continue
-          if (excl && excl.test(txt)) continue
-          return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), txt: txt.slice(0, 30) }
-        }
-      }
-      return null
-    }, textPattern, excludePattern || null, directTextOnly)
-
-    if (coords) {
-      await page.mouse.click(coords.x, coords.y)
-      log('info', `[imageMode] ${label} 클릭 — "${coords.txt}" at (${coords.x}, ${coords.y})`)
-      return true
-    }
-    log('warn', `[imageMode] ${label} 못 찾음 (pattern: ${textPattern})`)
-    return false
-  }
-
-  // 0. 모델 확인 → Nano Banana 2가 아니면 전환 (Pro는 일일 한도 있음)
-  const modelBtn = await page.evaluate(() => {
-    for (const el of document.querySelectorAll('button, [role="button"]')) {
-      const txt = (el.textContent || '').trim()
-      const r = el.getBoundingClientRect()
-      // "Banana" 포함, 개수 버튼(1x/2x/x1/x2 형식) 제외
-      if (txt.includes('Banana') && !/[0-9]x|x[0-9]/i.test(txt) && r.width > 0 && r.height > 0)
-        return { txt: txt.slice(0, 60), x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), isV2: /Banana\s*2/.test(txt) && !/lite/i.test(txt) }
-    }
-    return null
-  })
-  if (modelBtn && !modelBtn.isV2) {
-    log('info', `[imageMode] 모델 전환: "${modelBtn.txt}" → Nano Banana 2`)
-    await page.mouse.click(modelBtn.x, modelBtn.y)
-    await sleep(900)
-    await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_model_dropdown.png') })
-
-    const nb2 = await page.evaluate(() => {
-      function searchAll(root, results = []) {
-        for (const el of root.querySelectorAll('button, [role="option"], [role="menuitem"], [role="listbox"] *, li, span, div')) {
-          const txt = (el.textContent || '').trim()
-          if (/Banana/.test(txt)) {
-            const r = el.getBoundingClientRect()
-            if (r.width > 0 && r.height > 0)
-              results.push({ txt: txt.slice(0, 50), x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) })
-          }
-        }
-        for (const el of root.querySelectorAll('*')) {
-          if (el.shadowRoot) searchAll(el.shadowRoot, results)
-        }
-        return results
-      }
-      const all = searchAll(document)
-      const v2 = all.find(r => /Banana\s*2/.test(r.txt) && !r.txt.includes('Pro') && !/lite/i.test(r.txt))
-      return { v2: v2 || null, all: all.map(r => r.txt) }
-    })
-
-    log('info', `[imageMode] 모델 옵션 목록: ${JSON.stringify(nb2.all)}`)
-    if (nb2.v2) {
-      await page.mouse.click(nb2.v2.x, nb2.v2.y)
-      log('info', '[imageMode] Nano Banana 2 선택 완료')
-      await sleep(600)
-    } else {
-      log('info', `[imageMode] modelBtn 좌표: (${modelBtn.x}, ${modelBtn.y}) — 오프셋 탐색 중`)
-      let found = false
-      for (const offset of [36, 45, 55, 65]) {
-        const txt = await page.evaluate((x, y) => {
-          const el = document.elementFromPoint(x, y)
-          return el ? (el.textContent || '').trim().slice(0, 50) : null
-        }, modelBtn.x, modelBtn.y + offset)
-        log('info', `[imageMode] +${offset}px 위치 텍스트: "${txt}"`)
-        if (txt && /Banana\s*2/i.test(txt) && !/lite/i.test(txt)) {
-          await page.mouse.click(modelBtn.x, modelBtn.y + offset)
-          log('info', `[imageMode] Nano Banana 2 선택 완료 (+${offset}px)`)
-          found = true
-          await sleep(600)
-          break
-        }
-      }
-      if (!found) {
-        log('warn', '[imageMode] Nano Banana 2 위치 탐색 실패 — Pro 유지')
-        await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_model_fail.png') })
-      }
-    }
-  } else if (modelBtn?.isV2) {
-    log('info', '[imageMode] 모델 이미 Nano Banana 2')
-  }
-
-  // 1. '이미지' 탭 (동영상 모드에서 이미지로 전환)
-  const imgOk = await clickTab('이미지|^image$', '이미지 탭')
-  await sleep(500)
-  if (!imgOk) await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_imagemode_tab_fail.png') })
-
-  // 2. 비율 탭 (예: "9:16" → "9:16", "9/16", "916" 등 구분자 다양성까지 매칭)
-  //    예전엔 여기가 9:16으로 하드코딩돼 있어서 longform(16:9)도 항상 9:16으로 나가던 버그가 있었음.
-  //    directTextOnly + 앵커(^...$): 아이콘 리거처 텍스트를 제외한 순수 라벨만 비교해서
-  //    9:16 ↔ 16:9 상호 오매칭을 방지한다 (2026-08-23 실사용 중 발견/수정).
-  const [_ratioA, _ratioB] = ratio.split(':')
-  await clickTab(`^${_ratioA}.{0,2}${_ratioB}$`, `${ratio} 비율`, null, { directTextOnly: true })
-  await sleep(400)
-
-  // 3. 'x2' 생성 개수 (x2, 2x, ×2, 2 등) — 모드/비율 텍스트는 제외
-  await clickTab('[x×]2|2[x×]|^2$', 'x2 개수', '동영상|이미지|image|video|9|16|Banana')
-  await sleep(400)
-
-  await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_imagemode_done.png') })
-
-  // 팝업 닫기 (Escape 키 — 바깥 클릭보다 안전)
-  await page.keyboard.press('Escape')
-  log('info', '[imageMode] 팝업 닫기 (Escape)')
-  await sleep(500)
-}
-
-async function clickAddToPrompt(page) {
-  // 1순위: XPath로 텍스트 직접 매칭
-  try {
-    const btns = await page.$x('//button[contains(normalize-space(.), "프롬프트에 추가") and not(@disabled)]')
-    for (const btn of btns) {
-      const clicked = await btn.evaluate(el => {
-        if (el.getBoundingClientRect().width === 0) return false
-        el.click(); return true
-      })
-      if (clicked) return true
-    }
-  } catch {}
-
-  // 2순위: Shadow DOM 포함 전체 탐색 (button + [role="button"])
-  return page.evaluate(() => {
-    const re = /프롬프트에 추가|add to prompt/i
-    function search(root) {
-      for (const el of root.querySelectorAll('button, [role="button"]')) {
-        if (re.test(el.textContent) && !el.disabled && el.getBoundingClientRect().width > 0) {
-          el.click(); return true
-        }
-      }
-      for (const el of root.querySelectorAll('*')) {
-        if (el.shadowRoot) { const r = search(el.shadowRoot); if (r) return r }
-      }
-      return false
-    }
-    return search(document)
-  })
-}
-
-// 접근성 트리 기반 입력창 위치 반환
+// 입력칸 중심 좌표. 탐색은 flowDriver.js(flow-rich-text-editor → 일반 입력칸 → Shadow DOM 재귀)에 맡기고,
+// 그래도 없을 때만 예전 이 파일의 화면 비율 추정 좌표로 떨어진다(그 좌표에선 prepareInput이 포커스를
+// 확인한 뒤에만 키를 누르므로, 빗나가도 지우기 키가 엉뚱한 곳에 가지 않는다).
 async function findPromptInputPos(page) {
-  // 2026-10-12 실측: Flow가 프롬프트 입력창을 <flow-rich-text-editor class="prompt-input">
-  // 커스텀 엘리먼트(closed shadow DOM 추정 — querySelector로 내부까지는 안 보이지만
-  // 엘리먼트 자체는 light DOM이라 태그/클래스로 바로 찾힘)로 바꿔서, 기존 textarea/
-  // input[type=text]/[role=textbox] 탐색이 전부 실패하고 0.48/0.895 비율 폴백으로
-  // 떨어졌는데 그 좌표가 실제 입력창보다 위로 빗나가 있었음(IG_R08 CUT1~2 연속 실패,
-  // 입력창은 항상 빈 채로 타임아웃). 태그/클래스로 직접 먼저 찾는다.
-  const directHit = await page.evaluate(() => {
-    const el = document.querySelector('flow-rich-text-editor.prompt-input, flow-rich-text-editor, .prompt-input')
-    if (!el) return null
-    const r = el.getBoundingClientRect()
-    if (r.width < 50 || r.height < 10) return null
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
-  })
-  if (directHit) return directHit
-
-  // 접근성 트리로 "무엇을 만들고" 또는 "What" 텍스트박스 탐색
-  const found = await page.evaluate(() => {
-    function searchA11y(root) {
-      for (const el of root.querySelectorAll('[role="textbox"], [role="combobox"], textarea, input[type="text"]')) {
-        if (el.classList.contains('g-recaptcha-response')) continue
-        const r = el.getBoundingClientRect()
-        if (r.width > 100 && r.top > window.innerHeight * 0.5) {
-          return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
-        }
-      }
-      for (const el of root.querySelectorAll('*')) {
-        if (el.shadowRoot) {
-          const res = searchA11y(el.shadowRoot)
-          if (res) return res
-        }
-      }
-      return null
-    }
-    return searchA11y(document)
-  })
-  if (found) return found
-
-  // 폴백: 뷰포트 기반 추정 (debug_timeout.png 기준 ~90% 높이)
+  const pos = await kitFor(page).promptBoxPos()
+  if (pos) return pos
   const vp = await page.evaluate(() => ({ w: window.innerWidth, h: window.innerHeight }))
-  return { x: vp.w * 0.48, y: vp.h * 0.895 }
+  const fallback = { x: vp.w * 0.48, y: vp.h * 0.895 }
+  log('warn', `입력창 좌표 추론(탐색 실패): (${Math.round(fallback.x)}, ${Math.round(fallback.y)})`)
+  return fallback
 }
 
-// Shadow DOM을 재귀 탐색해 요소의 뷰포트 좌표를 반환
-async function findElementRect(page, matcher) {
-  return page.evaluate((matcherSrc) => {
-    const match = new Function('el', `return ${matcherSrc}`)
-    function search(root) {
-      for (const el of root.querySelectorAll('*')) {
-        if (match(el)) {
-          const r = el.getBoundingClientRect()
-          if (r.width > 0 && r.height > 0) return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }
-        }
-        if (el.shadowRoot) {
-          const found = search(el.shadowRoot)
-          if (found) return found
-        }
-      }
-      return null
-    }
-    return search(document)
-  }, matcher.toString())
+// "프롬프트에 추가" — flowDriver.js flowKit.clickAddToPrompt(한/영 문구·Shadow DOM 탐색 + 사람 손 클릭)
+async function clickAddToPrompt(page) {
+  return kitFor(page).clickAddToPrompt()
 }
 
-async function findPromptInput(page) {
-  // Shadow DOM 포함 전체 탐색 — "무엇을 만들고 싶으신가요?" placeholder 우선
-  const rect = await findElementRect(page,
-    `el => {
-       const tag = el.tagName
-       if (tag !== 'TEXTAREA' && tag !== 'INPUT' && el.contentEditable !== 'true') return false
-       if (el.classList.contains('g-recaptcha-response')) return false
-       if (el.offsetWidth < 50) return false
-       const ph = (el.placeholder || el.getAttribute('data-placeholder') || el.textContent || '').trim()
-       return ph.includes('무엇을') || ph.includes('만들고') ||
-              ph.includes('프롬프트') || ph.toLowerCase().includes('prompt') ||
-              ph.includes('what') || ph.includes('describe')
-     }`
-  )
-  if (rect) return { _isRect: true, rect }
-
-  // 화면 하단 60% 아래에 있는 가장 넓은 입력 요소
-  const bottomRect = await page.evaluate(() => {
-    function search(root, results = []) {
-      for (const el of root.querySelectorAll('textarea, input[type="text"], [contenteditable="true"]')) {
-        if (el.classList.contains('g-recaptcha-response')) continue
-        const r = el.getBoundingClientRect()
-        if (r.width > 100 && r.top > window.innerHeight * 0.6) {
-          results.push({ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height })
-        }
-      }
-      for (const el of root.querySelectorAll('*')) {
-        if (el.shadowRoot) search(el.shadowRoot, results)
-      }
-      return results
-    }
-    const all = search(document)
-    // 가장 넓은 것 선택
-    return all.sort((a, b) => b.w - a.w)[0] ?? null
-  })
-  if (bottomRect) return { _isRect: true, rect: bottomRect }
-
-  // 최후 수단: 뷰포트 하단 87% 중앙
-  const vp = await page.evaluate(() => ({ w: window.innerWidth, h: window.innerHeight }))
-  const fallback = { x: vp.w * 0.47, y: vp.h * 0.875, w: 600, h: 48 }
-  log('warn', `입력창 좌표 추론: (${Math.round(fallback.x)}, ${Math.round(fallback.y)})`)
-  return { _isRect: true, rect: fallback }
-}
-
-async function setAspectRatio(page, type = 'shorts') {
-  const is169 = type === 'longform'
-  const ratio = is169 ? '16:9' : '9:16'
-  const clicked = await page.evaluate((r, is169) => {
-    const portrait = ['[aria-label*="9:16"]', '[aria-label*="Portrait"]', '[data-ratio="9:16"]', '[data-aspect="portrait"]']
-    const landscape = ['[aria-label*="16:9"]', '[aria-label*="Landscape"]', '[data-ratio="16:9"]', '[data-aspect="landscape"]']
-    const selectors = is169 ? landscape : portrait
-    for (const sel of selectors) {
-      const el = document.querySelector(sel)
-      if (el) { el.click(); return r }
-    }
-    // 텍스트 매칭 폴백
-    const btn = [...document.querySelectorAll('button')].find(b => b.textContent.includes(r))
-    if (btn) { btn.click(); return r }
-    return null
-  }, ratio, is169)
-  if (clicked) { log('info', `화면 비율 설정: ${clicked}`); await sleep(400) }
-  else log('warn', `화면 비율 버튼 못 찾음 (${ratio}), 기본값 사용`)
-}
-
+// 생성(전송) 클릭 — flowDriver.js flowKit.generate(전송 버튼 탐색 + 사람 손 클릭, 못 찾으면 Enter)
 async function clickGenerate(page) {
-  // Shadow DOM 포함: 하단 전송 버튼 탐색
-  const rect = await page.evaluate(() => {
-    function search(root) {
-      for (const el of root.querySelectorAll('button')) {
-        if (el.disabled) continue
-        const r = el.getBoundingClientRect()
-        if (r.top < window.innerHeight * 0.6 || r.width < 1) continue
-        const txt = el.textContent.trim()
-        const label = (el.getAttribute('aria-label') || '').toLowerCase()
-        if (txt === '→' || txt === '▶' ||
-            /arrow_forward/.test(txt) ||
-            label.includes('send') || label.includes('전송') || label.includes('보내기') ||
-            label.includes('submit') || label.includes('generate') || label.includes('만들기')) {
-          return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
-        }
-      }
-      for (const el of root.querySelectorAll('*')) {
-        if (el.shadowRoot) {
-          const res = search(el.shadowRoot)
-          if (res) return res
-        }
-      }
-      return null
-    }
-    return search(document)
-  })
-
-  if (rect) {
-    await page.mouse.click(rect.x, rect.y)
-    log('info', `전송 버튼 클릭 (${Math.round(rect.x)}, ${Math.round(rect.y)})`)
-    return
-  }
-
-  // Enter 키 폴백
-  log('info', 'Enter 키로 전송')
-  await page.keyboard.press('Enter')
+  const via = await kitFor(page).generate({ enterFallback: true })
+  log('info', via === 'button' ? '전송 버튼 클릭' : 'Enter 키로 전송(전송 버튼 못 찾음)')
 }
 
 // 2026-10-12 실측(IG_R08): Flow가 생성 결과 썸네일을 page-context에서 전혀 안 보이는

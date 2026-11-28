@@ -34,6 +34,99 @@ export function firstFrameSsim(video, image) {
 export const MODELS = ['Omni 1.1 Flash', 'Veo 3.1 - Lite', 'Veo 3.1 - Fast', 'Veo 3.1 - Quality']
 const TARGET_SEL = 'button, [role="tab"], [role="menuitem"], [role="radio"]'
 
+// ── 브라우저 안에서 실행되는 탐색 함수들(page.evaluate로 넘기므로 바깥 변수를 참조하면 안 됨) ──
+// 2026-11-29 통합(1단계): flow-automation.js와 이 모듈이 같은 화면 요소를 각자 다르게 찾던 것을 여기로 합침.
+
+// 프롬프트 입력칸 찾기. 반환 형태는 mode로 고름: 'rect' → {x,y} | 'text' → 입력된 글 | 'refCount' → 붙은 레퍼런스 썸네일 수.
+// 탐색 순서(두 파일의 방식을 합침):
+//  ① <flow-rich-text-editor class="prompt-input"> — flow-automation.js 2026-10-12 실측: Flow가 입력칸을 이 커스텀
+//     엘리먼트로 바꿨고, 그 안의 ProseMirror(contenteditable, role=textbox)가 실제 입력칸(2026-11-29 재확인: light DOM).
+//     안쪽 편집 요소를 우선 쓰고(읽기 시 placeholder 글자가 섞이지 않게), 못 찾으면 호스트 자체의 위치를 쓴다.
+//  ② 이 모듈의 기존 방식 — 화면 아래쪽 60% 안의 [role=textbox]/contenteditable/textarea 중 가장 아래 것.
+//  ③ flow-automation.js의 Shadow DOM 재귀 탐색(열린 shadowRoot 안까지) — 에디터가 shadow 안으로 숨어도 찾도록.
+function promptBoxProbe(mode) {
+  const SEL = '[role="textbox"], [contenteditable="true"], textarea'
+  const ok = (e) => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 0 && r.top > innerHeight * 0.4 && !e.classList.contains('g-recaptcha-response') }
+  const find = () => {
+    for (const h of document.querySelectorAll('flow-rich-text-editor.prompt-input, flow-rich-text-editor')) {
+      const inner = h.querySelector('[contenteditable="true"], [role="textbox"]') || (h.shadowRoot && h.shadowRoot.querySelector('[contenteditable="true"], [role="textbox"]'))
+      if (inner && ok(inner)) return inner
+      const r = h.getBoundingClientRect()
+      if (r.width >= 50 && r.height >= 10) return h
+    }
+    const light = [...document.querySelectorAll(SEL)].filter(ok).sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0]
+    if (light) return light
+    let best = null
+    const walk = (root) => {
+      for (const el of root.querySelectorAll('*')) {
+        if (!el.shadowRoot) continue
+        for (const c of el.shadowRoot.querySelectorAll(SEL)) if (ok(c) && (!best || c.getBoundingClientRect().top > best.getBoundingClientRect().top)) best = c
+        walk(el.shadowRoot)
+      }
+    }
+    walk(document)
+    return best
+  }
+  const box = find()
+  if (mode === 'text') return box ? (box.innerText || box.value || '') : null
+  if (mode === 'refCount') {
+    // 프롬프트 창(입력칸 + 전송 버튼을 함께 담은 가장 가까운 상위 요소) 안의 작은 썸네일만 센다. 화면 전체에서 세면 마우스를 올린
+    // 타일의 툴팁 썸네일(소재 이미지)까지 세어 오검출한다(2026-09-21 실측).
+    if (!box) return 0
+    let el = box
+    while (el && el.parentElement && !([...el.querySelectorAll('button')].some(b => (b.textContent || '').trim() === 'arrow_forward'))) el = el.parentElement
+    if (!el) return 0
+    return [...el.querySelectorAll('img')].filter(i => { const r = i.getBoundingClientRect(); return r.width >= 20 && r.width <= 90 }).length
+  }
+  if (!box) return null
+  const r = box.getBoundingClientRect()
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+}
+
+// 생성(전송) 버튼 — flow-automation.js의 clickGenerate 탐색 규칙: 화면 아래 40% 안, 비활성 아님, 글자/aria-label로 판별,
+// Shadow DOM 재귀. (이 모듈의 기존 submit()은 'arrow_forward' 글자 버튼만 봤음 — 그걸 먼저 시도하고 이건 보조로 쓴다.)
+function generateBtnProbe() {
+  function search(root) {
+    for (const el of root.querySelectorAll('button')) {
+      if (el.disabled) continue
+      const r = el.getBoundingClientRect()
+      if (r.top < innerHeight * 0.6 || r.width < 1) continue
+      const txt = (el.textContent || '').trim()
+      const label = (el.getAttribute('aria-label') || '').toLowerCase()
+      if (txt === '→' || txt === '▶' || /arrow_forward/.test(txt) ||
+          label.includes('send') || label.includes('전송') || label.includes('보내기') ||
+          label.includes('submit') || label.includes('generate') || label.includes('만들기')) {
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+      }
+    }
+    for (const el of root.querySelectorAll('*')) {
+      if (el.shadowRoot) { const res = search(el.shadowRoot); if (res) return res }
+    }
+    return null
+  }
+  return search(document)
+}
+
+// "프롬프트에 추가" 버튼(자산 패널) — flow-automation.js clickAddToPrompt의 규칙(한/영 문구, 비활성 제외, Shadow DOM 재귀).
+function addToPromptBtnProbe() {
+  const re = /프롬프트에 추가|add to prompt/i
+  function search(root) {
+    for (const el of root.querySelectorAll('button, [role="button"]')) {
+      const r = el.getBoundingClientRect()
+      if (re.test(el.textContent || '') && !el.disabled && r.width > 0 && r.height > 0) return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+    }
+    for (const el of root.querySelectorAll('*')) {
+      if (el.shadowRoot) { const res = search(el.shadowRoot); if (res) return res }
+    }
+    return null
+  }
+  return search(document)
+}
+
+// 프롬프트 입력칸 중심 좌표(없으면 null) — flowKit 없이도 쓸 수 있게 따로 내보낸다.
+export const findPromptBoxPos = (page) => page.evaluate(promptBoxProbe, 'rect')
+export const IMAGE_RATIO_ICONS = { '16:9': 'crop_16_9', '9:16': 'crop_9_16', '4:3': 'crop_landscape', '1:1': 'crop_square', '3:4': 'crop_portrait' }
+
 export async function attachFlow({ port = 9222, projectId = null, lang = null } = {}) {
   const browser = await puppeteer.connect({ browserURL: `http://localhost:${port}`, defaultViewport: null })
   let page = (await browser.pages()).find(p => p.url().includes('flow.google.com/project') && (!projectId || p.url().includes(projectId)))
@@ -190,7 +283,9 @@ export function flowKit(page) {
   // 받아들여 프로젝트의 모든 항목이 휴지통으로 간다(실제로 66개가 이동됨, 실행취소로 복구). 그래서 Ctrl+A/Backspace/타이핑은
   // 반드시 아래 함수로만 하고, 포커스가 입력칸(input/textarea/contenteditable)이 아니면 예외를 던져 아무 키도 누르지 않는다.
   const editableFocused = () => page.evaluate(() => {
-    const a = document.activeElement
+    let a = document.activeElement
+    // 입력칸이 열린 shadowRoot 안에 있으면 document.activeElement는 호스트를 가리킨다 — 안쪽까지 따라 들어간다.
+    while (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement
     return !!a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable === true || a.getAttribute('role') === 'textbox')
   })
   const requireEditableFocus = async (what) => { if (!(await editableFocused())) throw new Error(`${what}: 입력칸에 포커스가 없어 키 입력을 중단했습니다(오삭제 방지)`) }
@@ -203,7 +298,43 @@ export function flowKit(page) {
   const typeInto = async (text, what) => { await requireEditableFocus(what); await page.keyboard.type(text, { delay: 8 }) }
 
   const kit = {
-    rectOf, click,
+    rectOf, click, clickAt, selectAllAndDelete, editableFocused,
+
+    // ── 공용 조작(2026-11-29 flow-automation.js에서 합쳐 옴) ─────────
+    // 프롬프트 입력칸 중심 좌표(없으면 null)
+    async promptBoxPos() { return page.evaluate(promptBoxProbe, 'rect') },
+    // 드래그(레퍼런스 썸네일 → 입력칸). 끝점은 정확히 유지(빗나가면 드롭이 안 먹음)하고, clickAt과 같은 이유로
+    // 스텝 수·간격·멈춤 시간에만 사람 손 같은 편차를 준다(기존 flow-automation.js dragToPrompt는 고정 12스텝·25ms).
+    async drag(from, to) {
+      await page.mouse.move(from.x + jitter(200) + 80, from.y + jitter(120) + 40)
+      await page.mouse.move(from.x, from.y, { steps: 8 + Math.floor(Math.random() * 6) })
+      await sleep(180 + Math.random() * 150)
+      await page.mouse.down()
+      await sleep(130 + Math.random() * 120)
+      const steps = 12 + Math.floor(Math.random() * 9)
+      for (let i = 1; i <= steps; i++) {
+        await page.mouse.move(Math.round(from.x + (to.x - from.x) * (i / steps)), Math.round(from.y + (to.y - from.y) * (i / steps)))
+        await sleep(18 + Math.random() * 25)
+      }
+      await sleep(180 + Math.random() * 150)
+      await page.mouse.up()
+      await sleep(600 + Math.random() * 300)
+    },
+    // 생성(전송) 버튼 위치: 기존 'arrow_forward' 글자 버튼 → 못 찾으면 flow-automation.js의 넓은 규칙
+    async generateBtnPos() { return (await rectOf('arrow_forward', 'exact', 'button')) || page.evaluate(generateBtnProbe) },
+    // 생성 클릭(사람 손 클릭). 버튼을 못 찾으면 enterFallback일 때 Enter로 전송. 반환: 'button' | 'enter'
+    async generate({ enterFallback = true } = {}) {
+      const pos = await this.generateBtnPos()
+      if (pos) { await clickAt(pos); return 'button' }
+      if (!enterFallback) throw new Error('Flow 화면에서 생성(전송) 버튼을 찾지 못했습니다')
+      await page.keyboard.press('Enter'); return 'enter'
+    },
+    // 자산 패널의 "프롬프트에 추가" 클릭. 반환: 눌렀으면 true
+    async clickAddToPrompt() {
+      const pos = await page.evaluate(addToPromptBtnProbe)
+      if (!pos) return false
+      await clickAt(pos); return true
+    },
 
     // ── 읽기 ────────────────────────────────────────────────────────
     async pill() { const p = await rectOf('', 'pill', 'button'); return p ? norm(p.t) : null },
@@ -214,9 +345,7 @@ export function flowKit(page) {
       const p = await rectOf('arrow_drop_down', 'includes', 'button')
       return p ? norm(p.t).replace('arrow_drop_down', '').trim() : null
     },
-    async promptText() {
-      return page.evaluate(() => { const el = [...document.querySelectorAll('[role="textbox"], [contenteditable="true"], textarea')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 0 && r.top > innerHeight * 0.4 }).sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0]; return el ? (el.innerText || el.value || '') : null })
-    },
+    async promptText() { return page.evaluate(promptBoxProbe, 'text') },
 
     // ── 팝업 조작 ───────────────────────────────────────────────────
     async openPopup() {
@@ -259,7 +388,7 @@ export function flowKit(page) {
     async fillPrompt(text) {
       const one = norm(String(text).replace(/\s*\n+\s*/g, ' '))
       await this.closePopup()
-      const box = await page.evaluate(() => { const el = [...document.querySelectorAll('[role="textbox"], [contenteditable="true"], textarea')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 0 && r.top > innerHeight * 0.4 }).sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0]; if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })
+      const box = await this.promptBoxPos()
       if (!box) throw new Error('프롬프트 입력창을 찾지 못했습니다')
       await page.mouse.click(box.x, box.y); await sleep(300)
       await selectAllAndDelete('프롬프트 입력'); await sleep(200)
@@ -269,7 +398,7 @@ export function flowKit(page) {
       return one
     },
     async clearPrompt() {
-      const box = await page.evaluate(() => { const el = [...document.querySelectorAll('[role="textbox"], [contenteditable="true"], textarea')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 0 && r.top > innerHeight * 0.4 }).sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0]; if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })
+      const box = await this.promptBoxPos()
       if (!box) return
       await page.mouse.click(box.x, box.y); await sleep(200)
       await selectAllAndDelete('프롬프트 지우기'); await sleep(300)
@@ -439,7 +568,7 @@ export function flowKit(page) {
       await page.keyboard.press('Escape'); await sleep(600)
     },
     async setImageRatio(r) {
-      const icon = { '16:9': 'crop_16_9', '9:16': 'crop_9_16', '4:3': 'crop_landscape', '1:1': 'crop_square', '3:4': 'crop_portrait' }[r]
+      const icon = IMAGE_RATIO_ICONS[r]
       if (!icon) throw new Error(`이미지 비율 미지원: ${r}`)
       await this.openImagePopup(); await click(icon, 'startsWith', 'button')
     },
@@ -486,18 +615,7 @@ export function flowKit(page) {
       if (!this.matchesModelLabel(await label(), name)) throw new Error(`이미지 모델 선택 실패(현재: ${await label()})`)
     },
     // 프롬프트 창에 붙은 레퍼런스 썸네일 수(창 아래쪽의 작은 이미지)
-    async refCount() {
-      // 프롬프트 창(입력칸 + 전송 버튼을 함께 담은 가장 가까운 상위 요소) 안의 작은 썸네일만 센다. 화면 전체에서 세면 마우스를 올린
-      // 타일의 툴팁 썸네일(소재 이미지)까지 세어 오검출한다(2026-09-21 실측).
-      return page.evaluate(() => {
-        const box = [...document.querySelectorAll('[role="textbox"], [contenteditable="true"], textarea')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 100 && r.height > 0 && r.top > innerHeight * 0.4 }).sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0]
-        if (!box) return 0
-        let el = box
-        while (el && el.parentElement && !([...el.querySelectorAll('button')].some(b => (b.textContent || '').trim() === 'arrow_forward'))) el = el.parentElement
-        if (!el) return 0
-        return [...el.querySelectorAll('img')].filter(i => { const r = i.getBoundingClientRect(); return r.width >= 20 && r.width <= 90 }).length
-      })
-    },
+    async refCount() { return page.evaluate(promptBoxProbe, 'refCount') },
     // 레퍼런스 이미지 1장 첨부: '+' → 자산 패널 → (이미 올려둔 같은 내용이면 검색해서 재사용, 아니면 업로드) → "프롬프트에 추가".
     // 업로드 이름에 내용 지문(sha1 8자)을 붙여 같은 파일명의 옛 이미지가 잘못 선택되는 것을 막는다.
     async attachReference(filePath) {
@@ -711,7 +829,7 @@ export function flowKit(page) {
     },
 
     // 전송 버튼 클릭(Enter 사용 안 함). verifyGate 통과 후에만 호출할 것.
-    async submit() { await click('arrow_forward', 'exact', 'button') },
+    async submit() { await this.generate({ enterFallback: false }) },
 
     // ── 생성 결과 감지·저장 ─────────────────────────────────────────
     // 실측(2026-09-20): 목록의 생성 결과는 <video>가 아니라 alt="생성된 동영상 썸네일" 이미지 타일이고, 실패하면 타일에
