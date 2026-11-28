@@ -212,6 +212,38 @@ function ensureDir(dir) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
 }
 
+// 생성 이미지 파일 쓰기 — .jpg/.jpeg 경로인데 실제 바이트가 JPEG가 아니면 ffmpeg로 JPEG
+// 변환해서 쓴다. 2026-11-29 실측: flow.google.com 이전 후 생성물 타일 src(flow.google.com/asb/…)
+// 를 fetch하면 WebP(RIFF…WEBP)가 옴 — 그대로 cut_NN.jpg에 쓰면 확장자만 jpg인 WebP가 되는데,
+// 스튜디오/서버/편집 스크립트 대부분이 cut_NN*.jpg를 JPEG 전제로 찾으므로(확장자를 바꾸는 것보다
+// 여기서 변환하는 게 영향 범위가 가장 작음). 이미 JPEG인 바이트(구 CDN 경로)는 그대로 쓴다.
+//
+// 또 갤러리 타일 src는 끝에 "=s512-rw" 같은 크기 지정이 붙은 미리보기(286×512 WebP)라서
+// 그대로 받으면 해상도가 1/3로 떨어진다(실측). "=s0"으로 바꾸면 원본(768×1376 PNG — Flow
+// 다운로드 버튼 1K와 동일 해상도)이 온다 → 저장용 fetch에만 이 주소를 쓴다(탐지/비교용 src는 그대로).
+function fullResSrc(src) {
+  if (!/^https:\/\/flow\.google\.com\/asb\//.test(src)) return src
+  return src.replace(/=[a-z0-9-]+$/i, '') + '=s0'
+}
+function isJpegBytes(buf) { return buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff }
+function writeImageFile(outPath, buf) {
+  if (!/\.jpe?g$/i.test(outPath) || isJpegBytes(buf)) { fs.writeFileSync(outPath, buf); return }
+  const tmpSrc = `${outPath}.src.tmp`
+  fs.writeFileSync(tmpSrc, buf)
+  try {
+    execSync(`ffmpeg -y -hide_banner -loglevel error -i "${tmpSrc}" -q:v 2 -f image2 -c:v mjpeg "${outPath}"`, { stdio: ['ignore', 'ignore', 'pipe'] })
+    if (!isJpegBytes(fs.readFileSync(outPath))) throw new Error('변환 결과가 JPEG가 아님')
+    const fmt = buf.slice(8, 12).toString('latin1') === 'WEBP' ? 'WebP' : buf.slice(1, 4).toString('latin1') === 'PNG' ? 'PNG' : '알 수 없음'
+    log('info', `비-JPEG 원본(${fmt}) → JPEG 변환 저장: ${path.basename(outPath)}`)
+  } catch (err) {
+    // 변환 실패 시에도 결과물은 남긴다(원본 바이트) — 이미지를 잃는 것보다는 낫다.
+    log('warn', `JPEG 변환 실패(원본 바이트로 저장): ${err.message?.split('\n')[0]}`)
+    fs.writeFileSync(outPath, buf)
+  } finally {
+    try { fs.unlinkSync(tmpSrc) } catch { /* noop */ }
+  }
+}
+
 // ── 캐릭터 레지스트리 (downloads/flow/characters.json) ──────────────
 // run-flow가 prompts.json의 cut.characters에 이미 인물 레코드를 실어주지만,
 // 폴백(primary 인물)과 레퍼런스 파일 경로 해석용으로 원본도 읽는다.
@@ -1556,9 +1588,9 @@ async function generateFaceImage(page) {
     const res = await fetch(src)
     const buf = await res.arrayBuffer()
     return Array.from(new Uint8Array(buf))
-  }, imgSrc)
+  }, fullResSrc(imgSrc))
 
-  fs.writeFileSync(CONFIG.characterImage, Buffer.from(data))
+  writeImageFile(CONFIG.characterImage, Buffer.from(data))
   log('ok', `얼굴 이미지 저장: ${path.relative(ROOT, CONFIG.characterImage)}`)
 }
 
@@ -1979,14 +2011,14 @@ async function generateEpisodeCloseup(page, savePath) {
   const imgSrc = newItems[newItems.length - 1].src
   let saved = false
   if (imgSrc.startsWith('data:')) {
-    fs.writeFileSync(savePath, Buffer.from(imgSrc.split(',')[1], 'base64'))
+    writeImageFile(savePath, Buffer.from(imgSrc.split(',')[1], 'base64'))
     saved = true
   } else {
     const data = await page.evaluate(async (src) => {
       try { const res = await fetch(src); const buf = await res.arrayBuffer(); return Array.from(new Uint8Array(buf)) }
       catch { return null }
-    }, imgSrc)
-    if (data) { fs.writeFileSync(savePath, Buffer.from(data)); saved = true }
+    }, fullResSrc(imgSrc))
+    if (data) { writeImageFile(savePath, Buffer.from(data)); saved = true }
   }
   if (!saved) throw new Error('클로즈업 이미지 저장 실패')
 }
@@ -2998,7 +3030,7 @@ async function saveNewImage(page, beforeItems, cutNo, episode, prefix = 'cut') {
   const outPath = path.join(epDir, `${prefix}_${String(cutNo).padStart(2, '0')}.jpg`)
 
   if (imgSrc.startsWith('data:')) {
-    fs.writeFileSync(outPath, Buffer.from(imgSrc.split(',')[1], 'base64'))
+    writeImageFile(outPath, Buffer.from(imgSrc.split(',')[1], 'base64'))
   } else {
     const data = await page.evaluate(async (src) => {
       try {
@@ -3006,9 +3038,9 @@ async function saveNewImage(page, beforeItems, cutNo, episode, prefix = 'cut') {
         const buf = await res.arrayBuffer()
         return Array.from(new Uint8Array(buf))
       } catch { return null }
-    }, imgSrc)
+    }, fullResSrc(imgSrc))
     if (data) {
-      fs.writeFileSync(outPath, Buffer.from(data))
+      writeImageFile(outPath, Buffer.from(data))
     } else {
       const downloaded = await tryDownloadButton(page, outPath)
       if (!downloaded) throw new Error('새 이미지 저장 실패')
@@ -3051,7 +3083,7 @@ async function saveNewImage(page, beforeItems, cutNo, episode, prefix = 'cut') {
 async function _saveImageTarget(page, target, outPath) {
   const imgSrc = target.src
   if (imgSrc.startsWith('data:')) {
-    fs.writeFileSync(outPath, Buffer.from(imgSrc.split(',')[1], 'base64'))
+    writeImageFile(outPath, Buffer.from(imgSrc.split(',')[1], 'base64'))
   } else {
     const data = await page.evaluate(async (src) => {
       try {
@@ -3059,9 +3091,9 @@ async function _saveImageTarget(page, target, outPath) {
         const buf = await res.arrayBuffer()
         return Array.from(new Uint8Array(buf))
       } catch { return null }
-    }, imgSrc)
+    }, fullResSrc(imgSrc))
     if (data) {
-      fs.writeFileSync(outPath, Buffer.from(data))
+      writeImageFile(outPath, Buffer.from(data))
     } else {
       const downloaded = await tryDownloadButton(page, outPath)
       if (!downloaded) throw new Error('이미지 저장 실패: ' + path.basename(outPath))
@@ -3198,14 +3230,14 @@ async function saveImage(page, cutNo, episode) {
 
   if (imgSrc.startsWith('data:')) {
     const base64 = imgSrc.split(',')[1]
-    fs.writeFileSync(outPath, Buffer.from(base64, 'base64'))
+    writeImageFile(outPath, Buffer.from(base64, 'base64'))
   } else if (imgSrc.startsWith('blob:')) {
     const data = await page.evaluate(async (src) => {
       const res = await fetch(src)
       const buf = await res.arrayBuffer()
       return Array.from(new Uint8Array(buf))
-    }, imgSrc)
-    fs.writeFileSync(outPath, Buffer.from(data))
+    }, fullResSrc(imgSrc))
+    writeImageFile(outPath, Buffer.from(data))
   } else {
     // 외부 URL (Google CDN 등): page 컨텍스트에서 fetch
     const data = await page.evaluate(async (src) => {
@@ -3214,9 +3246,9 @@ async function saveImage(page, cutNo, episode) {
         const buf = await res.arrayBuffer()
         return Array.from(new Uint8Array(buf))
       } catch { return null }
-    }, imgSrc)
+    }, fullResSrc(imgSrc))
     if (data) {
-      fs.writeFileSync(outPath, Buffer.from(data))
+      writeImageFile(outPath, Buffer.from(data))
     } else {
       // 최후 수단: 다운로드 버튼 시도
       const downloaded = await tryDownloadButton(page, outPath)
