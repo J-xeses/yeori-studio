@@ -131,6 +131,7 @@ ${[10,22,34,46,58,70,82,94].map((l,i)=>`
       accentHeight: 6,            // 포인트 라인 두께(px)
       accentMarginBottom: 48,     // 포인트 라인-제목 사이 간격(px)
       overlayOpacity: 0.45,       // 배경(이미지/영상) 위 어둡게 깔아 글자 잘 보이게 하는 정도(0~1, 배경 없으면 무관)
+      contentOffsetYPercent: 0,   // 전체 텍스트 블록을 세로로 얼마나 내릴지(화면 높이의 %, 인물 배경 얼굴이 가려지지 않게)
     },
     generate: (fields, colors, duration, dims = { w: 1920, h: 1080 }, layout = {}) => {
       const L = {
@@ -138,6 +139,7 @@ ${[10,22,34,46,58,70,82,94].map((l,i)=>`
         subtitleFontSize: 44, subtitleLetterSpacing: 3, subtitleMaxWidthPercent: 86,
         infoFontSize: 28, infoBottomPercent: 10, infoLetterSpacing: 2,
         accentWidth: 80, accentHeight: 6, accentMarginBottom: 48, overlayOpacity: 0.45,
+        contentOffsetYPercent: 0,
         transparentBackground: false,   // true면 html/body를 투명 처리 — 영상 배경을 ffmpeg로
                                          // 바깥에서 합성할 때(proxy.js renderGraphicOverVideo) 캡처용으로만 씀
         ...layout,
@@ -179,6 +181,7 @@ html, body {
   position:relative; width:100%; height:100%;
   display:flex; flex-direction:column;
   align-items:center; justify-content:center;
+  transform: translateY(${(dims.h * L.contentOffsetYPercent / 100).toFixed(1)}px);
 }
 .accent-line {
   width:${L.accentWidth}px; height:${L.accentHeight}px;

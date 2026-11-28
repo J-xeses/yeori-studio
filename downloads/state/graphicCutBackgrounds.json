@@ -50,5 +50,50 @@
       "attribution": "Trung Huynh",
       "savedAt": "2026-11-21T10:34:08.109Z"
     }
+  },
+  "IG_P06": {
+    "cut_2": {
+      "type": "image",
+      "imageUrl": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/02_images/cut_02_a.jpg",
+      "source": "g2-generated",
+      "attribution": "",
+      "savedAt": "2026-11-28T16:51:35.658Z"
+    },
+    "cut_3": {
+      "type": "image",
+      "imageUrl": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/02_images/cut_03_a.jpg",
+      "source": "g2-generated",
+      "attribution": "",
+      "savedAt": "2026-11-28T16:51:35.726Z"
+    },
+    "cut_4": {
+      "type": "image",
+      "imageUrl": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/02_images/cut_04_a.jpg",
+      "source": "g2-generated",
+      "attribution": "",
+      "savedAt": "2026-11-28T16:51:35.795Z"
+    },
+    "cut_5": {
+      "type": "image",
+      "imageUrl": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/02_images/cut_05_a.jpg",
+      "source": "g2-generated",
+      "attribution": "",
+      "savedAt": "2026-11-28T16:51:35.860Z"
+    },
+    "cut_6": {
+      "type": "image",
+      "imageUrl": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/02_images/cut_06_a.jpg",
+      "source": "g2-generated",
+      "attribution": "",
+      "savedAt": "2026-11-28T16:51:35.920Z"
+    },
+    "cut_7": {
+      "type": "image",
+      "imageUrl": "https://images.pexels.com/photos/18839145/pexels-photo-18839145.jpeg",
+      "overlayOpacity": 0.75,
+      "source": "pexels",
+      "attribution": "",
+      "savedAt": "2026-11-28T17:22:27.069Z"
+    }
   }
 }

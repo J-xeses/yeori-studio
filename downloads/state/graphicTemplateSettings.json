@@ -15,7 +15,8 @@
         "accentWidth": 150,
         "accentHeight": 6,
         "accentMarginBottom": 55,
-        "overlayOpacity": 0.45
+        "overlayOpacity": 0.45,
+        "contentOffsetYPercent": 10
       },
       "colors": {
         "bg": "#0C0A10",

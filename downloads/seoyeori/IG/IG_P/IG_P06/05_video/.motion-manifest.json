@@ -1,0 +1,58 @@
+{
+  "1": {
+    "method": "graphic",
+    "selfText": true,
+    "motion": "self",
+    "baked": true,
+    "duration": 8,
+    "producedAt": "2026-11-28T17:02:07.998Z"
+  },
+  "2": {
+    "method": "graphic",
+    "selfText": true,
+    "motion": "self",
+    "baked": true,
+    "duration": 8,
+    "producedAt": "2026-11-28T17:23:56.693Z"
+  },
+  "3": {
+    "method": "graphic",
+    "selfText": true,
+    "motion": "self",
+    "baked": true,
+    "duration": 8,
+    "producedAt": "2026-11-28T17:24:01.613Z"
+  },
+  "4": {
+    "method": "graphic",
+    "selfText": true,
+    "motion": "self",
+    "baked": true,
+    "duration": 8,
+    "producedAt": "2026-11-28T17:24:06.139Z"
+  },
+  "5": {
+    "method": "graphic",
+    "selfText": true,
+    "motion": "self",
+    "baked": true,
+    "duration": 8,
+    "producedAt": "2026-11-28T17:24:10.838Z"
+  },
+  "6": {
+    "method": "graphic",
+    "selfText": true,
+    "motion": "self",
+    "baked": true,
+    "duration": 8,
+    "producedAt": "2026-11-28T17:24:15.449Z"
+  },
+  "7": {
+    "method": "graphic",
+    "selfText": true,
+    "motion": "self",
+    "baked": true,
+    "duration": 8,
+    "producedAt": "2026-11-28T17:24:21.190Z"
+  }
+}
