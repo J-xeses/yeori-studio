@@ -33,7 +33,7 @@ import * as mp from '../server/lib/mediaPaths.js'
 import { instaDir, instaRatio, INSTA_SUBDIR } from '../server/lib/mediaPaths.js'
 // 2026-11-29 통합 1단계: 설정 팝업 조작·프롬프트 입력칸 탐색·클릭 방식·생성 클릭은 flow-image.js/flow-submit.js와
 // 같은 flowDriver.js의 flowKit을 쓴다(예전엔 이 파일에 독립 구현이 따로 있어서 한쪽 버그 수정이 다른 쪽에 안 퍼졌음).
-import { flowKit, attachFlow, ensureProject, connectChrome, newFlowTab, FLOW_DASHBOARD_URL, isFlowUrl } from './lib/flowDriver.js'
+import { flowKit, attachFlow, ensureProject, connectChrome, newFlowTab, FLOW_DASHBOARD_URL, isFlowUrl, fullResSrc, imageIdOf, byRecency, writeImageFile as writeImageFileShared } from './lib/flowDriver.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -215,36 +215,11 @@ function ensureDir(dir) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
 }
 
-// 생성 이미지 파일 쓰기 — .jpg/.jpeg 경로인데 실제 바이트가 JPEG가 아니면 ffmpeg로 JPEG
-// 변환해서 쓴다. 2026-11-29 실측: flow.google.com 이전 후 생성물 타일 src(flow.google.com/asb/…)
-// 를 fetch하면 WebP(RIFF…WEBP)가 옴 — 그대로 cut_NN.jpg에 쓰면 확장자만 jpg인 WebP가 되는데,
-// 스튜디오/서버/편집 스크립트 대부분이 cut_NN*.jpg를 JPEG 전제로 찾으므로(확장자를 바꾸는 것보다
-// 여기서 변환하는 게 영향 범위가 가장 작음). 이미 JPEG인 바이트(구 CDN 경로)는 그대로 쓴다.
-//
-// 또 갤러리 타일 src는 끝에 "=s512-rw" 같은 크기 지정이 붙은 미리보기(286×512 WebP)라서
-// 그대로 받으면 해상도가 1/3로 떨어진다(실측). "=s0"으로 바꾸면 원본(768×1376 PNG — Flow
-// 다운로드 버튼 1K와 동일 해상도)이 온다 → 저장용 fetch에만 이 주소를 쓴다(탐지/비교용 src는 그대로).
-function fullResSrc(src) {
-  if (!/^https:\/\/flow\.google\.com\/asb\//.test(src)) return src
-  return src.replace(/=[a-z0-9-]+$/i, '') + '=s0'
-}
-function isJpegBytes(buf) { return buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff }
+// 생성 이미지 파일 쓰기 — .jpg인데 JPEG가 아니면(WebP/PNG) JPEG로 변환. 구현은 flowDriver.js writeImageFile
+// (2026-11-29 hotfix에서 이 파일에 처음 만들었던 것을 통합 3단계에서 공용으로 옮김 — flow-image.js도 같은 걸 쓴다).
+// fullResSrc(=s0 원본 주소)도 flowDriver.js에서 가져온다.
 function writeImageFile(outPath, buf) {
-  if (!/\.jpe?g$/i.test(outPath) || isJpegBytes(buf)) { fs.writeFileSync(outPath, buf); return }
-  const tmpSrc = `${outPath}.src.tmp`
-  fs.writeFileSync(tmpSrc, buf)
-  try {
-    execSync(`ffmpeg -y -hide_banner -loglevel error -i "${tmpSrc}" -q:v 2 -f image2 -c:v mjpeg "${outPath}"`, { stdio: ['ignore', 'ignore', 'pipe'] })
-    if (!isJpegBytes(fs.readFileSync(outPath))) throw new Error('변환 결과가 JPEG가 아님')
-    const fmt = buf.slice(8, 12).toString('latin1') === 'WEBP' ? 'WebP' : buf.slice(1, 4).toString('latin1') === 'PNG' ? 'PNG' : '알 수 없음'
-    log('info', `비-JPEG 원본(${fmt}) → JPEG 변환 저장: ${path.basename(outPath)}`)
-  } catch (err) {
-    // 변환 실패 시에도 결과물은 남긴다(원본 바이트) — 이미지를 잃는 것보다는 낫다.
-    log('warn', `JPEG 변환 실패(원본 바이트로 저장): ${err.message?.split('\n')[0]}`)
-    fs.writeFileSync(outPath, buf)
-  } finally {
-    try { fs.unlinkSync(tmpSrc) } catch { /* noop */ }
-  }
+  return writeImageFileShared(outPath, buf, { onLog: (m, lvl) => log(lvl || 'info', m) })
 }
 
 // ── 캐릭터 레지스트리 (downloads/flow/characters.json) ──────────────
@@ -1740,6 +1715,20 @@ async function runSelftest(page) {
     await clickGenerate(page)
     await waitForNewImage(page, before)
     steps.push({ step: '새 이미지 탐지', ok: true })
+    // --with-save: 실제 배치와 같은 저장 함수로 새 이미지 1장을 downloads/flow/_selftest/ 에 저장하고 진짜 JPEG인지 확인
+    // (2026-11-29 통합 3단계 — 저장 경로 검증용. 기본 selftest는 예전처럼 저장하지 않음)
+    if (args['with-save']) {
+      const beforeIds = new Set(before.map(i => i.id))
+      const fresh = byRecency((await collectImageSrcs(page)).filter(i => !beforeIds.has(i.id)))
+      if (!fresh.length) throw new Error('저장할 새 이미지를 다시 찾지 못함')
+      const out = path.join(CONFIG.downloadDir, '_selftest', 'selftest_new.jpg')
+      ensureDir(path.dirname(out))
+      await _saveImageTarget(page, fresh[0], out)
+      const head = fs.readFileSync(out).subarray(0, 3)
+      if (!(head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff)) throw new Error(`저장 파일이 JPEG가 아님: ${out}`)
+      steps.push({ step: `새 이미지 저장(${Math.round(fs.statSync(out).size / 1024)}KB JPEG): ${out}`, ok: true })
+      log('info', `[selftest] 저장 확인: ${out}`)
+    }
   } catch (err) { fail('생성 완료/새 이미지 탐지', err) }
 
   log('ok', `[selftest] 전부 통과 (${steps.length}/${steps.length}) — 실제 배치 진행해도 안전해 보임`)
@@ -1886,36 +1875,11 @@ async function clickGenerate(page) {
   log('info', via === 'button' ? '전송 버튼 클릭' : 'Enter 키로 전송(전송 버튼 못 찾음)')
 }
 
-// 2026-10-12 실측(IG_R08): Flow가 생성 결과 썸네일을 page-context에서 전혀 안 보이는
-// 방식으로 렌더링함 — document.querySelectorAll('img')(Shadow DOM 재귀 포함)도,
-// Puppeteer page.$$('pierce/img')도 0~2개(프로필 아이콘 뿐)만 찾음. 반면 CDP
-// DOM.getFlattenedDocument({pierce:true})는 DevTools와 동일한 권한이라 그 안까지 보여서
-// 32개 IMG 노드가 실제로 잡힘(src가 flow-content.google/image/… 패턴). 그래서 새 이미지
-// "생성 완료 감지"·"저장"이 전부 항상 타임아웃→실패로 오판했었음(실제로는 생성 성공,
-// Flow 프로젝트 갤러리에 멀쩡히 쌓여 있었음 — CUT1 재현으로 확인). page.evaluate 기반
-// 탐색을 CDP pierce 기반으로 교체한다.
-let _cdpSessionCache = new WeakMap()
-async function getCDPSession(page) {
-  if (_cdpSessionCache.has(page)) return _cdpSessionCache.get(page)
-  const client = await page.target().createCDPSession()
-  await client.send('DOM.enable')
-  _cdpSessionCache.set(page, client)
-  return client
-}
-
-// 실제 생성 결과만 거름 — (구) flow-content.google/image/ 가 생성물 CDN, lh3.google.com 은
-// 프로필 아이콘.
-// 2026-11-29 실측(flow.google.com 도메인 이전 후, "11월 29 - test" 프로젝트): 생성 결과
-// 타일이 이제 <flow-image-tile> 안의 <img class="image" src="https://flow.google.com/asb/…"
-// data-media-id="<uuid>"> 로 렌더링되고 flow-content.google URL은 하나도 없음 — 그래서
-// 생성은 성공하는데 "새 이미지 탐지"가 항상 polling timeout 났었음. 예전엔 asb/=업로드
-// 레퍼런스 전용이었으나 이제 생성물도 asb/라서, data-media-id(갤러리 미디어 타일에만 있음)가
-// 붙은 asb/ 이미지를 인정한다. 업로드 레퍼런스도 같은 형태일 수 있지만 before 스냅샷이
-// 항상 clickGenerate 직전에 찍혀 레퍼런스는 before에 포함되므로 "새 이미지"로 오인 안 됨.
-// asb/ URL엔 UUID가 없어서 UUID 중복방지 키는 data-media-id를 쓴다(_mediaIdBySrc).
-const GENERATED_IMAGE_URL_RE = /flow-content\.google\/image\//
-const ASB_IMAGE_URL_RE = /^https:\/\/flow\.google\.com\/asb\//
-const _mediaIdBySrc = new Map()
+// ── 생성 결과 감지 (2026-11-29 통합 3단계: flowDriver.js flowKit과 공용) ─────────────────
+// 갤러리 맨 위 고정 스크롤(2026-10-12 가상화 그리드 사고), CDP pierce 수집(2026-10-12 page 안 탐색 실패 사고),
+// asb/ 주소 + data-media-id 판별(2026-11-29 도메인 이전), 업로드 레퍼런스 타일 제외, 거부 토스트 감지는 전부
+// flowKit.generatedImages / imageSnapshot / waitForImages / rejectionText 로 옮겼다(이 파일의 구현이 원본).
+// 이 파일엔 배치 전용 상태(이미 본/저장한 이미지 기억과 그 파일 영속화)만 남는다.
 
 // 안전장치: "저장한 것"만이 아니라 "한 번이라도 탐지된 것"까지 전역으로 기억해둔다.
 // 2026-10-12 실측(IG_R08) — 저장분만 추적했더니, 재시도가 걸린 컷(예: CUT4가 1차
@@ -1928,11 +1892,8 @@ const _mediaIdBySrc = new Map()
 // 나중 컷이 이전 컷(저장됐든 버려졌든)의 아무 결과물이나 재활용 못 하게 막는다.
 const _savedImageUuids = new Set()
 const _seenImageUuids = new Set()
-function imageUuidOf(src) {
-  if (_mediaIdBySrc.has(src)) return _mediaIdBySrc.get(src)
-  const m = src.match(/\/image\/([a-f0-9-]{36})/)
-  return m ? m[1] : src
-}
+// 이미지 고유 id — 옛 CDN은 주소 속 UUID, 새 asb/ 주소는 타일의 data-media-id(flowDriver.js imageIdOf)
+const imageUuidOf = imageIdOf
 
 // 2026-10-12 (성준님 지시: 1단계 안정화) — _seenImageUuids/_savedImageUuids는
 // 프로세스 메모리에만 있어서 재시작(오늘 실제로 4번 재실행)마다 초기화됨.
@@ -1968,82 +1929,15 @@ function saveSeenUuids(ep) {
   }
 }
 
-// 2026-10-12 실측(IG_R08, DIAG_NEWIMG 증거 확보): 갤러리 그리드가 가상화(virtualized)
-// 렌더링이라 "화면/스크롤 위치에 지금 실제로 걸쳐 있는" 항목만 DOM에 존재하고,
-// CDP pierce로도 그 바깥은 안 보인다. 새 결과는 그리드 맨 앞(스크롤 top=0 쪽)에
-// 나타나는데, 레퍼런스 썸네일을 드래그하거나 이전 컷 작업을 거치면서 스크롤 위치가
-// 흐트러진 채로 before/after를 캡처하면, 둘 다 "지금 우연히 뷰포트에 걸린" 전혀
-// 엉뚱한(훨씬 오래된) 이미지 2장을 가리키게 된다 — CUT2의 before가 CUT1의 신선한
-// 결과물이 아니라 몇 세션 전의 낡은 이미지 2장이었고, 그 결과 "new"가 실제로는
-// CUT1의 완성본(그 사이 뷰포트에 들어온 것)이었던 사고를 cut2_srcs.txt로 직접 확인.
-// 매 조회 전 그리드를 강제로 맨 위/맨 왼쪽으로 스크롤해 최신 항목을 뷰포트에 고정한다.
-async function scrollGalleryToTop(page) {
-  await page.evaluate(() => {
-    function walk(root) {
-      for (const el of root.querySelectorAll('*')) {
-        if (el.scrollHeight > el.clientHeight + 50 || el.scrollWidth > el.clientWidth + 50) {
-          el.scrollTop = 0
-          el.scrollLeft = 0
-        }
-        if (el.shadowRoot) walk(el.shadowRoot)
-      }
-    }
-    window.scrollTo(0, 0)
-    walk(document)
-  })
-  // 가상화 리스트는 scrollTop=0을 찍은 직후 바로 쿼리하면 아직 재렌더 전이라
-  // 옛 뷰포트 기준 노드가 그대로 잡힌다(CUT1은 맞는데 CUT2부터 계속 같은 옛날
-  // 이미지 2장만 "before"로 잡히던 현상 — 렌더 프레임 한두 틱을 기다려야 함).
-  await sleep(400)
-}
-
+// 지금 갤러리의 생성 결과(최신이 앞) — [{ src, id, rank, expires, w, h }]
 async function collectImageSrcs(page) {
-  await scrollGalleryToTop(page)
-  const client = await getCDPSession(page)
-  const doc = await client.send('DOM.getFlattenedDocument', { depth: -1, pierce: true })
-  const out = []
-  for (const n of doc.nodes) {
-    if (n.nodeName !== 'IMG' || !n.attributes) continue
-    const idx = n.attributes.indexOf('src')
-    if (idx === -1) continue
-    const src = n.attributes[idx + 1]
-    let accepted = !!src && GENERATED_IMAGE_URL_RE.test(src)
-    if (!accepted && src && ASB_IMAGE_URL_RE.test(src)) {
-      const midIdx = n.attributes.indexOf('data-media-id')
-      const mediaId = midIdx !== -1 ? n.attributes[midIdx + 1] : ''
-      if (mediaId) { _mediaIdBySrc.set(src, mediaId); accepted = true }
-    }
-    if (accepted) {
-      // URL의 Expires= 쿼리파라미터(서명 URL 발급 시각 기준 유닉스초) — 가상화
-      // 렌더링이라 노드 순서로도 믿을 수 없어서(위 설명) 최종 선택은 이 값 기준
-      // 내림차순으로 한다(saveTwoNewImages/saveNewImage).
-      const expMatch = src.match(/[?&]Expires=(\d+)/)
-      const expires = expMatch ? Number(expMatch[1]) : 0
-      // 9:16 세로 생성물 전제 — w/h는 3분할 크롭 판정(w > h*1.3)에만 쓰이므로
-      // 실제 픽셀 치수 없이 절대 안 걸리는 값으로 고정(과거 3패널 가로 레이아웃은
-      // 이 UI에서 더 이상 안 씀).
-      out.push({ src, w: 900, h: 1600, top: 0, left: 0, expires })
-    }
-  }
-  return out
+  return kitFor(page).generatedImages()
 }
 
-// Flow가 생성 요청 자체를 거부했을 때 뜨는 토스트 감지("너무 빨리 요청했습니다",
-// "대기열에 추가할" 25개 초과 등). 2026-08-22 실측(IG_R02/CUT4) — 이 토스트가 뜨면
-// 새 이미지는 영원히 안 생기는데 기존 코드는 이걸 구분 못 하고 waitForFunction
-// 타임아웃(수 분)을 그냥 다 날린 뒤 "현재 상태로 진행"해버렸음. live DOM에서 실제
-// 문구를 확인해 키워드로 잡음(스타일드컴포넌트 해시 클래스는 버전마다 바뀌므로
-// 텍스트 매칭이 더 안정적).
-const FLOW_REJECTION_KEYWORDS = ['너무 빨리 요청', '대기열에 추가할']
-
+// Flow가 생성 요청 자체를 거부했을 때 뜨는 토스트("너무 빨리 요청했습니다", "대기열에 추가할" 25개 초과 등,
+// 2026-08-22 실측) — 이 토스트가 뜨면 새 이미지는 영영 안 생긴다. 문구 목록·탐지는 flowDriver.js.
 async function detectFlowRejection(page) {
-  return page.evaluate((keywords) => {
-    for (const el of document.querySelectorAll('li, div')) {
-      const txt = (el.textContent || '').trim()
-      if (txt.length > 0 && txt.length < 150 && keywords.some(k => txt.includes(k))) return txt
-    }
-    return null
-  }, FLOW_REJECTION_KEYWORDS)
+  return kitFor(page).rejectionText()
 }
 
 class FlowRejectionError extends Error {
@@ -2053,208 +1947,47 @@ class FlowRejectionError extends Error {
   }
 }
 
-// page.waitForFunction 하나로는 "조건 충족"과 "Flow가 요청을 거부함"을 동시에
-// 감지할 수 없어서(둘 중 뭐가 됐는지 구분이 필요) 짧은 간격으로 직접 폴링한다.
-// checkFn은 이제 page.evaluate가 아니라 Node 컨텍스트 async 함수(page)=>boolean —
-// collectImageSrcs가 CDP 세션을 써야 해서 더 이상 브라우저-컨텍스트 직렬화 함수로
-// 넘길 수 없다(위 2026-10-12 메모 참고).
-async function pollUntil(page, checkFn, { timeout, pollMs = 1000 } = {}) {
-  const deadline = Date.now() + timeout
-  while (Date.now() < deadline) {
-    const [ready, rejection] = await Promise.all([
-      checkFn(page),
-      detectFlowRejection(page),
-    ])
-    if (ready) return
-    if (rejection) throw new FlowRejectionError(`Flow 요청 거부: ${rejection}`)
-    await sleep(pollMs)
+// 새 이미지 count장 대기 — flowKit.waitForImages(이번 실행에서 이미 본 이미지는 제외, 거부 토스트면 즉시 실패,
+// 진행률 표시가 사라진 걸 2회 연속 확인한 뒤 완료). 반환: 'done' | 'timeout', 거부·비정상활동이면 예외.
+async function waitForGenerated(page, beforeItems, count, timeoutMs) {
+  const res = await kitFor(page).waitForImages(beforeItems, count, { timeoutMs, intervalMs: 1000, excludeIds: _seenImageUuids })
+  if (res.status === 'done') { await sleep(800); return 'done' }
+  await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_timeout.png'), fullPage: true }).catch(() => {})
+  if (res.status === 'failed') {
+    log('info', `Flow 거부 감지, 타임아웃 스크린샷: downloads/flow/debug_timeout.png (${res.reason})`)
+    throw new FlowRejectionError(res.reason)
   }
-  const err = new Error('polling timeout')
-  err.isPollTimeout = true
-  throw err
+  log('info', '타임아웃 스크린샷: downloads/flow/debug_timeout.png')
+  return 'timeout'
 }
 
-async function collectNewImageSrcs(page, before) {
-  const all = await collectImageSrcs(page)
-  // saveTwoNewImages와 같은 기준(_seenImageUuids)으로 걸러야, 결국 저장 단계에서
-  // 차단될 "이미 본 자산"을 여기서 미리 "준비 완료"로 오판해 헛되이 저장을 시도하고
-  // 재시도 사이클을 한 바퀴 더 도는 낭비를 줄인다.
-  return all
-    .map(i => i.src)
-    .filter(src => !before.includes(src) && !_seenImageUuids.has(imageUuidOf(src)))
-}
-
-// 새 이미지가 나타날 때까지 대기
+// 새 이미지 1장 대기 — 타임아웃이면 예외
 async function waitForNewImage(page, beforeItems) {
-  const beforeSrcs = beforeItems.map(i => i.src)
-  try {
-    await pollUntil(
-      page,
-      async (p) => (await collectNewImageSrcs(p, beforeSrcs)).length >= 1,
-      { timeout: CONFIG.timeoutMs }
-    )
-  } catch (err) {
-    await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_timeout.png'), fullPage: true })
-    log('info', err.isFlowRejection
-      ? `Flow 거부 감지, 타임아웃 스크린샷: downloads/flow/debug_timeout.png (${err.message})`
-      : '타임아웃 스크린샷: downloads/flow/debug_timeout.png')
-    throw err
+  if (await waitForGenerated(page, beforeItems, 1, CONFIG.timeoutMs) === 'timeout') {
+    const err = new Error('polling timeout'); err.isPollTimeout = true; throw err
   }
-  await sleep(800)
 }
 
-// 2장의 새 이미지가 나타날 때까지 대기 (x2 생성 모드)
+// 2장의 새 이미지 대기 (x2 생성 모드) — 거부면 예외(바깥 재시도 로직이 돌게), 타임아웃이면 현재 상태로 진행
 async function waitForTwoNewImages(page, beforeItems) {
-  const beforeSrcs = beforeItems.map(i => i.src)
   try {
-    await pollUntil(
-      page,
-      async (p) => (await collectNewImageSrcs(p, beforeSrcs)).length >= 2,
-      { timeout: CONFIG.twoImageTimeoutMs }
-    )
+    if (await waitForGenerated(page, beforeItems, 2, CONFIG.twoImageTimeoutMs) === 'timeout') log('warn', '2장 대기 타임아웃 → 현재 상태로 진행')
   } catch (err) {
-    await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_timeout.png'), fullPage: true })
-    if (err.isFlowRejection) {
-      log('warn', `2장 대기 중 Flow 거부 감지 → 재시도로 넘김: ${err.message}`)
-      throw err   // 예전엔 여기서 삼키고 "현재 상태로 진행"했음 — 그러면 바깥 재시도
-                  // 로직이 아예 발동을 안 해서, 거부됐는데도 다음 컷으로 그냥 넘어가버림
-    }
-    log('warn', '2장 대기 타임아웃 → 현재 상태로 진행')
+    if (err.isFlowRejection) log('warn', `2장 대기 중 Flow 거부 감지 → 재시도로 넘김: ${err.message}`)
+    throw err   // 예전엔 거부도 삼키고 "현재 상태로 진행"했음 — 그러면 바깥 재시도 로직이 발동을 안 했음
   }
-  await sleep(800)
-}
-
-async function waitForResult(page) {
-  const beforeCount = await page.evaluate(() => {
-    function countBigImgs(root) {
-      let n = 0
-      for (const img of root.querySelectorAll('img')) {
-        if (img.naturalWidth > 80 && img.complete) n++
-      }
-      for (const el of root.querySelectorAll('*')) {
-        if (el.shadowRoot) n += countBigImgs(el.shadowRoot)
-      }
-      return n
-    }
-    return countBigImgs(document)
-  })
-
-  try {
-    await page.waitForFunction(
-      (before) => {
-        function countBigImgs(root) {
-          let n = 0
-          for (const img of root.querySelectorAll('img')) {
-            if (img.naturalWidth > 80 && img.complete) n++
-          }
-          for (const el of root.querySelectorAll('*')) {
-            if (el.shadowRoot) n += countBigImgs(el.shadowRoot)
-          }
-          return n
-        }
-        return countBigImgs(document) > before
-      },
-      { timeout: CONFIG.timeoutMs },
-      beforeCount
-    )
-  } catch (err) {
-    await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_timeout.png'), fullPage: true })
-    log('info', '타임아웃 스크린샷: downloads/flow/debug_timeout.png')
-    throw err
-  }
-
-  await sleep(800)
-}
-
-// beforeItems에 없는 새 이미지 저장 (3분할 감지 시 중앙 패널 크롭)
-async function saveNewImage(page, beforeItems, cutNo, episode, prefix = 'cut') {
-  const beforeSet = new Set(beforeItems.map(i => i.src))
-  const allItems = await collectImageSrcs(page)
-  const newItems = allItems.filter(i => !beforeSet.has(i.src))
-
-  if (!newItems.length) {
-    log('warn', '새 이미지 src를 찾지 못해 마지막 이미지로 폴백')
-    return saveImage(page, cutNo, episode)
-  }
-
-  // saveTwoNewImages와 동일 이유로 배열 위치가 아니라 expires 내림차순 1위를 쓴다.
-  const target = [...newItems].sort((a, b) => b.expires - a.expires)[0]
-  const imgSrc = target.src
-  log('info', `새 이미지 src (${target.w}×${target.h}): ${imgSrc.slice(0, 80)}…`)
-
-  const epDir = resolveContentDir(episode)
-  ensureDir(epDir)
-  const outPath = path.join(epDir, `${prefix}_${String(cutNo).padStart(2, '0')}.jpg`)
-
-  if (imgSrc.startsWith('data:')) {
-    writeImageFile(outPath, Buffer.from(imgSrc.split(',')[1], 'base64'))
-  } else {
-    const data = await page.evaluate(async (src) => {
-      try {
-        const res = await fetch(src)
-        const buf = await res.arrayBuffer()
-        return Array.from(new Uint8Array(buf))
-      } catch { return null }
-    }, fullResSrc(imgSrc))
-    if (data) {
-      writeImageFile(outPath, Buffer.from(data))
-    } else {
-      const downloaded = await tryDownloadButton(page, outPath)
-      if (!downloaded) throw new Error('새 이미지 저장 실패')
-    }
-  }
-
-  // 3분할 감지 (가로/세로 비율 > 1.3): 중앙 패널만 크롭
-  if (target.w > target.h * 1.3) {
-    log('info', `3분할 이미지 감지 → 중앙 패널 크롭 (${target.w}×${target.h})`)
-    // file:// URL 대신 base64 data URL 사용 (file:// 로드 시 페이지 프레임 분리 버그 방지)
-    const fileBase64 = fs.readFileSync(outPath).toString('base64')
-    const croppedBase64 = await page.evaluate(async (b64, panels) => {
-      return new Promise(resolve => {
-        const img = new Image()
-        img.onload = () => {
-          const panelW = Math.floor(img.width / panels)
-          const startX = Math.floor((img.width - panelW) / 2) // 중앙 패널
-          const canvas = document.createElement('canvas')
-          canvas.width = panelW
-          canvas.height = img.height
-          const ctx = canvas.getContext('2d')
-          ctx.drawImage(img, startX, 0, panelW, img.height, 0, 0, panelW, img.height)
-          resolve(canvas.toDataURL('image/jpeg', 0.95).split(',')[1])
-        }
-        img.onerror = () => resolve(null)
-        img.src = 'data:image/jpeg;base64,' + b64
-      })
-    }, fileBase64, 3)
-
-    if (croppedBase64) {
-      fs.writeFileSync(outPath, Buffer.from(croppedBase64, 'base64'))
-      log('info', '중앙 패널 크롭 저장 완료')
-    }
-  }
-
-  return outPath
 }
 
 // 단일 이미지 타깃을 파일로 저장 (fetch → 3분할 크롭 포함)
+// 저장은 flowKit.saveImage: 원본(=s0) 직접 받기 → 실패 시 결과 뷰어 다운로드 메뉴 "1K", 둘 다 .jpg면 실제 JPEG로 변환.
+// (예전 이 파일의 마지막 수단 tryDownloadButton은 결과 뷰어를 열지 않고 aria-label 셀렉터만 찾던 옛 방식 —
+//  2026-11-18 flow-image.js에서 실측 확인된 메뉴 경로(타일 열기 → download → "1K")로 대체)
 async function _saveImageTarget(page, target, outPath) {
   const imgSrc = target.src
   if (imgSrc.startsWith('data:')) {
     writeImageFile(outPath, Buffer.from(imgSrc.split(',')[1], 'base64'))
   } else {
-    const data = await page.evaluate(async (src) => {
-      try {
-        const res = await fetch(src)
-        const buf = await res.arrayBuffer()
-        return Array.from(new Uint8Array(buf))
-      } catch { return null }
-    }, fullResSrc(imgSrc))
-    if (data) {
-      writeImageFile(outPath, Buffer.from(data))
-    } else {
-      const downloaded = await tryDownloadButton(page, outPath)
-      if (!downloaded) throw new Error('이미지 저장 실패: ' + path.basename(outPath))
-    }
+    await kitFor(page).saveImage(imgSrc, outPath, { onLog: (m, lvl) => log(lvl || 'info', m) })
   }
   if (target.w > target.h * 1.3) {
     log('info', `3분할 이미지 감지 → 중앙 패널 크롭 (${target.w}×${target.h})`)
@@ -2343,8 +2076,9 @@ async function saveTwoNewImages(page, beforeItems, cutNo, episode, prefix = 'cut
   // 직접 고른다. Flow가 새 결과를 갤러리 앞쪽에 prepend하는데(CDP 노드 순서 = 최신→과거)
   // "마지막 2개"로 뽑으면 매번 가장 오래된 2개(=최초 성공분, 예: CUT1)가 선택되는 사고가
   // 났었음(IG_R08 7컷 전부 cut_01과 md5 동일 — 실측 확인, 2026-10-12).
-  const byRecency = [...newItems].sort((a, b) => b.expires - a.expires)
-  const targets = byRecency.length >= 2 ? [byRecency[1], byRecency[0]] : [byRecency[0]]
+  // asb/ 주소엔 Expires가 없어서 그땐 갤러리 DOM 순서(맨 앞 = 최신)로 고른다(flowDriver.js byRecency).
+  const recent = byRecency(newItems)
+  const targets = recent.length >= 2 ? [recent[1], recent[0]] : [recent[0]]
   const suffixes = targets.length === 2 ? ['a', 'b'] : ['a']
   const saved = []
 
@@ -2357,113 +2091,6 @@ async function saveTwoNewImages(page, beforeItems, cutNo, episode, prefix = 'cut
   }
 
   return saved
-}
-
-async function saveImage(page, cutNo, episode) {
-  const epDir = resolveContentDir(episode)
-  ensureDir(epDir)
-  const filename = `cut_${String(cutNo).padStart(2, '0')}.jpg`
-  const outPath = path.join(epDir, filename)
-
-  // Shadow DOM 포함 전체 이미지 src 수집 (큰 이미지만)
-  const srcs = await page.evaluate(() => {
-    function collectImgs(root, list = []) {
-      for (const img of root.querySelectorAll('img')) {
-        if (img.naturalWidth > 80 && img.complete && img.src) list.push(img.src)
-      }
-      for (const el of root.querySelectorAll('*')) {
-        if (el.shadowRoot) collectImgs(el.shadowRoot, list)
-      }
-      return list
-    }
-    return collectImgs(document)
-  })
-
-  if (!srcs.length) throw new Error('결과 이미지 src를 찾지 못했습니다')
-
-  // 마지막으로 생성된 이미지 (목록 끝)
-  const imgSrc = srcs[srcs.length - 1]
-  log('info', `이미지 src: ${imgSrc.slice(0, 80)}…`)
-
-  if (imgSrc.startsWith('data:')) {
-    const base64 = imgSrc.split(',')[1]
-    writeImageFile(outPath, Buffer.from(base64, 'base64'))
-  } else if (imgSrc.startsWith('blob:')) {
-    const data = await page.evaluate(async (src) => {
-      const res = await fetch(src)
-      const buf = await res.arrayBuffer()
-      return Array.from(new Uint8Array(buf))
-    }, fullResSrc(imgSrc))
-    writeImageFile(outPath, Buffer.from(data))
-  } else {
-    // 외부 URL (Google CDN 등): page 컨텍스트에서 fetch
-    const data = await page.evaluate(async (src) => {
-      try {
-        const res = await fetch(src)
-        const buf = await res.arrayBuffer()
-        return Array.from(new Uint8Array(buf))
-      } catch { return null }
-    }, fullResSrc(imgSrc))
-    if (data) {
-      writeImageFile(outPath, Buffer.from(data))
-    } else {
-      // 최후 수단: 다운로드 버튼 시도
-      const downloaded = await tryDownloadButton(page, outPath)
-      if (!downloaded) throw new Error('이미지 저장 방법을 찾지 못했습니다')
-      return outPath
-    }
-  }
-
-  return outPath
-}
-
-async function tryDownloadButton(page, targetPath) {
-  const dlSelectors = [
-    'button[aria-label*="Download" i]',
-    'button[aria-label*="다운로드" i]',
-    'a[download]',
-    '[data-testid="download"]',
-  ]
-  for (const sel of dlSelectors) {
-    const el = await page.$(sel)
-    if (el) {
-      // 다운로드된 파일을 targetPath로 이동
-      const before = fs.readdirSync(CONFIG.downloadDir)
-      await el.click()
-      await sleep(3000)
-      const after = fs.readdirSync(CONFIG.downloadDir)
-      const newFiles = after.filter(f => !before.includes(f) && /\.(jpg|jpeg|png|webp)$/i.test(f))
-      if (newFiles.length) {
-        fs.renameSync(path.join(CONFIG.downloadDir, newFiles[0]), targetPath)
-        return true
-      }
-    }
-  }
-  return false
-}
-
-async function clickIfExists(page, selectors) {
-  for (const sel of selectors) {
-    // :has-text() 는 브라우저 querySelector 미지원 → 직접 필터
-    if (sel.includes(':has-text(')) {
-      const text = sel.match(/:has-text\("(.+?)"\)/)?.[1]
-      const tag  = sel.split(':')[0] || 'button'
-      if (text) {
-        const found = await page.evaluateHandle((tag, text) => {
-          const els = [...document.querySelectorAll(tag)]
-          return els.find(el => el.textContent.trim().includes(text)) ?? null
-        }, tag, text)
-        const el = found.asElement()
-        if (el) { try { await el.click(); await sleep(300) } catch {}; return }
-      }
-      continue
-    }
-    const el = await page.$(sel)
-    if (el) {
-      try { await el.click(); await sleep(300) } catch {}
-      return
-    }
-  }
 }
 
 // ── 로그 및 리포트 ────────────────────────────────────────────────────

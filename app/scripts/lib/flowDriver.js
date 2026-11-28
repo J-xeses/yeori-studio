@@ -127,6 +127,59 @@ function addToPromptBtnProbe() {
 export const findPromptBoxPos = (page) => page.evaluate(promptBoxProbe, 'rect')
 export const IMAGE_RATIO_ICONS = { '16:9': 'crop_16_9', '9:16': 'crop_9_16', '4:3': 'crop_landscape', '1:1': 'crop_square', '3:4': 'crop_portrait' }
 
+// ── 생성 결과 이미지 판별·저장 (2026-11-29 통합 3단계: flow-automation.js와 공용) ─────────────────
+// (구) 생성물 CDN: flow-content.google/image/<uuid>.
+// 2026-11-29 실측(flow.google.com 도메인 이전 후): 생성 결과 타일이 <flow-image-tile> 안의
+// <img class="image" src="https://flow.google.com/asb/…=s512-rw" data-media-id="<uuid>"> 로 바뀌고 옛 CDN 주소는 사라짐.
+// 이 모듈의 imageSnapshot()은 옛 CDN만 봐서 flow-image.js(스튜디오 컷별 이미지 생성)가 새 이미지를 영영 못 찾고 4분 타임아웃
+// 났었다(같은 날 flow-automation.js에서 먼저 발견·수정된 버그 — 여기로 옮겨 공용화).
+//  · asb/ 주소엔 UUID가 없어서 중복 판별 키는 data-media-id를 쓴다(imageIdOf).
+//  · 업로드한 레퍼런스(얼굴 사진)도 같은 asb/ 타일로 갤러리에 섞인다 — 타일 묶음(flow-grid-tile-container)의
+//    aria-label이 파일명(…jpg/png/webp)이면 업로드본이라 생성 결과에서 뺀다(2026-08-22/23 "레퍼런스를 생성 결과로 저장" 사고 재발 방지).
+//  · 타일 src는 "=s512-rw" 미리보기(286×512 WebP)라, 저장은 "=s0" 원본(768×1376 PNG — 다운로드 메뉴 "1K"와 같은 해상도·형식, 실측)으로 받는다.
+//  · .jpg로 저장할 땐 실제 JPEG로 변환한다(다운로드 메뉴 1K도 PNG가 내려옴 — 예전엔 PNG/WebP 바이트가 .jpg 이름으로 저장됐음).
+export const GENERATED_IMAGE_URL_RE = /flow-content\.google\/image\//
+export const ASB_IMAGE_URL_RE = /^https:\/\/flow\.google\.com\/asb\//
+// Flow가 생성 요청 자체를 거부했을 때의 토스트 문구(flow-automation.js 2026-08-22 실측: 이 토스트가 뜨면 새 이미지는 영영 안 생김)
+export const FLOW_REJECTION_KEYWORDS = ['너무 빨리 요청', '대기열에 추가할']
+const _mediaIdBySrc = new Map()
+export function imageIdOf(src) {
+  if (_mediaIdBySrc.has(src)) return _mediaIdBySrc.get(src)
+  const m = String(src).match(/\/image\/([a-f0-9-]{36})/)
+  return m ? m[1] : src
+}
+export function fullResSrc(src) {
+  if (!ASB_IMAGE_URL_RE.test(src)) return src
+  return src.replace(/=[a-z0-9-]+$/i, '') + '=s0'
+}
+export function isJpegBytes(buf) { return buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff }
+// 이미지 바이트 쓰기 — .jpg/.jpeg 경로인데 JPEG가 아니면(WebP/PNG) ffmpeg로 JPEG 변환. 스튜디오·서버·편집 스크립트 20여 곳이
+// cut_NN*.jpg를 JPEG 전제로 찾으므로 확장자를 바꾸는 대신 여기서 변환한다. 이미 JPEG면 그대로. 변환 실패 시 원본 바이트라도 남긴다.
+export function writeImageFile(outPath, buf, { onLog } = {}) {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true })
+  if (!/\.jpe?g$/i.test(outPath) || isJpegBytes(buf)) { fs.writeFileSync(outPath, buf); return { converted: false } }
+  const fmt = buf.slice(8, 12).toString('latin1') === 'WEBP' ? 'WebP' : buf.slice(1, 4).toString('latin1') === 'PNG' ? 'PNG' : '알 수 없음'
+  const tmpSrc = `${outPath}.src.tmp`
+  fs.writeFileSync(tmpSrc, buf)
+  try {
+    const r = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', tmpSrc, '-q:v', '2', '-f', 'image2', '-c:v', 'mjpeg', outPath], { encoding: 'utf-8' })
+    if (r.status !== 0) throw new Error(String(r.stderr || r.error || 'ffmpeg 실패').split('\n')[0])
+    if (!isJpegBytes(fs.readFileSync(outPath))) throw new Error('변환 결과가 JPEG가 아님')
+    onLog && onLog(`비-JPEG 원본(${fmt}) → JPEG 변환 저장: ${path.basename(outPath)}`, 'info')
+    return { converted: true, from: fmt }
+  } catch (err) {
+    onLog && onLog(`JPEG 변환 실패(원본 바이트로 저장): ${err.message}`, 'warn')
+    fs.writeFileSync(outPath, buf)
+    return { converted: false, error: err.message }
+  } finally {
+    try { fs.unlinkSync(tmpSrc) } catch { /* noop */ }
+  }
+}
+// 최신순 정렬: 서명 URL의 Expires(옛 CDN)가 있으면 그걸로, 없으면(asb/) 갤러리 DOM 순서(맨 앞 = 최신, rank 0)로.
+export function byRecency(items) {
+  return [...items].sort((a, b) => (b.expires || 0) - (a.expires || 0) || (a.rank ?? 0) - (b.rank ?? 0))
+}
+
 // ── Flow 주소 판별 (2026-11-29 도메인 이전: labs.google/flow → flow.google.com, 옛 주소는 리다이렉트) ──
 export const FLOW_DASHBOARD_URL = 'https://flow.google.com/'
 export function isFlowUrl(url) {
@@ -328,6 +381,7 @@ export function flowKit(page) {
   // (성준님 2026-10-08 실측), 클릭 메커니즘을 사람 손 움직임에 더 가깝게 바꿔본다 — 원인이
   // 이것 하나라고 확정할 순 없지만(간격·빈도도 같이 의심됨) 비용 없는 개선이라 적용.
   const jitter = (n) => Math.round((Math.random() - 0.5) * n)
+  let _cdp = null   // generatedImages()용 CDP 세션(페이지당 1개)
   const clickAt = async (pos) => {
     const x = pos.x + jitter(12), y = pos.y + jitter(8)
     // 어딘가 근처(실제 이전 좌표는 모르니 대략적인 출발점)에서 목표까지 여러 스텝으로 이동 —
@@ -784,33 +838,124 @@ export function flowKit(page) {
     },
 
     // ── 이미지 결과 감지·저장 ───────────────────────────────────────
+    // 갤러리 그리드를 맨 위/왼쪽으로 스크롤(flow-automation.js 2026-10-12 IG_R08 실측): 그리드가 가상화 렌더링이라 지금
+    // 뷰포트에 걸친 타일만 DOM에 있다 — 스크롤이 흐트러진 채 before/after를 찍으면 엉뚱한 옛 타일을 "새 이미지"로 집는다.
+    // 새 결과는 맨 앞(위)에 생기므로 매 조회 전 맨 위로 고정한다. 재렌더 한두 틱을 기다려야 옛 노드가 안 잡힌다.
+    async scrollGalleryToTop() {
+      await page.evaluate(() => {
+        function walk(root) {
+          for (const el of root.querySelectorAll('*')) {
+            if (el.scrollHeight > el.clientHeight + 50 || el.scrollWidth > el.clientWidth + 50) { el.scrollTop = 0; el.scrollLeft = 0 }
+            if (el.shadowRoot) walk(el.shadowRoot)
+          }
+        }
+        window.scrollTo(0, 0)
+        walk(document)
+      })
+      await sleep(400)
+    },
+    // 지금 갤러리에 보이는 생성 결과 이미지 목록(최신이 앞). 반환: [{ src, id, rank, expires, w, h }]
+    // CDP DOM.getFlattenedDocument(pierce)로 찾는다(flow-automation.js 2026-10-12 실측: page 안의 querySelectorAll은
+    // 결과 썸네일을 0~2개만 찾던 때가 있었고, DevTools 권한인 CDP pierce는 전부 보였음 — 더 넓게 보는 쪽을 공용으로 채택).
+    async generatedImages({ scrollTop = true } = {}) {
+      if (scrollTop) await this.scrollGalleryToTop()
+      if (!_cdp) { _cdp = await page.target().createCDPSession(); await _cdp.send('DOM.enable') }
+      const doc = await _cdp.send('DOM.getFlattenedDocument', { depth: -1, pierce: true })
+      const byId = new Map(doc.nodes.map(n => [n.nodeId, n]))
+      const attr = (n, k) => { const a = n.attributes || []; const i = a.indexOf(k); return i === -1 ? null : a[i + 1] }
+      const out = []
+      const seenKeys = new Set()
+      for (const n of doc.nodes) {
+        if (n.nodeName !== 'IMG') continue
+        const src = attr(n, 'src')
+        if (!src) continue
+        let id = null
+        if (GENERATED_IMAGE_URL_RE.test(src)) id = imageIdOf(src)
+        else if (ASB_IMAGE_URL_RE.test(src)) {
+          id = attr(n, 'data-media-id')
+          if (!id) continue
+          // 업로드한 레퍼런스 타일은 묶음 aria-label이 파일명 → 생성 결과 아님
+          let p = byId.get(n.parentId), label = null
+          for (let k = 0; k < 8 && p; k++, p = byId.get(p.parentId)) { if (p.nodeName === 'FLOW-GRID-TILE-CONTAINER') { label = attr(p, 'aria-label'); break } }
+          if (label && /\.(jpe?g|png|webp|gif|heic)$/i.test(label.trim())) continue
+          _mediaIdBySrc.set(src, id)
+        } else continue
+        if (seenKeys.has(id)) continue
+        seenKeys.add(id)
+        const exp = src.match(/[?&]Expires=(\d+)/)
+        // 9:16 세로 생성물 전제 — w/h는 flow-automation.js의 3분할 크롭 판정(w > h*1.3)에만 쓰이므로 안 걸리는 값으로 고정
+        out.push({ src, id, rank: out.length, expires: exp ? Number(exp[1]) : 0, w: 900, h: 1600, top: 0, left: 0 })
+      }
+      return out
+    },
+    // Flow가 생성 요청 자체를 거부한 토스트 문구(없으면 null)
+    async rejectionText() {
+      return page.evaluate((keywords) => {
+        for (const el of document.querySelectorAll('li, div')) {
+          const txt = (el.textContent || '').trim()
+          if (txt.length > 0 && txt.length < 150 && keywords.some(k => txt.includes(k))) return txt
+        }
+        return null
+      }, FLOW_REJECTION_KEYWORDS)
+    },
     async imageSnapshot() {
-      return page.evaluate(() => ({
-        srcs: [...document.querySelectorAll('img')].filter(i => i.getBoundingClientRect().width > 80 && /flow-content\.google\/image\//.test(i.currentSrc || i.src)).map(i => i.currentSrc || i.src),
+      const items = await this.generatedImages()
+      const page_ = await page.evaluate(() => ({
         progress: (document.body.innerText.match(/[0-9]+\s*%/g) || []).length,
         // "활동이 감지되었습니다"(배너)·"활동 감지됨"(타일 배지) 둘 다 잡도록 완화(2026-10-08,
         // 영상 쪽에서 좁은 정규식이 타일 배지를 못 잡아 실패를 성공으로 오보고한 사고 이후 통일 수정).
         abuse: /비정상적인\s*활동.{0,6}감지/.test(document.body.innerText),
       }))
+      return { srcs: items.map(i => i.src), items, ...page_, rejection: await this.rejectionText() }
     },
-    // before: 전송 전 imageSnapshot().  결과: { status:'done', srcs:[새 타일…] } | { status:'failed', abuse, reason } | { status:'timeout' }
-    async waitForImages(before, count, { timeoutMs = 4 * 60 * 1000, intervalMs = 3000, onTick } = {}) {
-      const seen = new Set(before.srcs)
+    // before: 전송 전 imageSnapshot()(또는 generatedImages() 배열). 결과:
+    //   { status:'done', srcs:[새 타일…], items } | { status:'failed', abuse?, rejection?, reason } | { status:'timeout', items }
+    // excludeIds: 이번 실행에서 이미 본 결과(재시도로 버려진 이전 컷 결과 등)를 새 결과로 오인하지 않게 뺄 id 집합.
+    // 끝 판정: 새 타일이 count개 이상 + 진행률(%) 표시가 없는 상태가 연속 2회(이 모듈 기존 규칙 — 그리는 중인 타일을 집지 않게).
+    async waitForImages(before, count, { timeoutMs = 4 * 60 * 1000, intervalMs = 3000, onTick, excludeIds = null } = {}) {
+      const beforeItems = Array.isArray(before) ? before : (before.items || (before.srcs || []).map(src => ({ src, id: imageIdOf(src) })))
+      const seen = new Set(beforeItems.map(i => i.id || i.src))
+      const beforeAbuse = !Array.isArray(before) && !!before.abuse
       const t0 = Date.now()
-      let calm = 0
+      let calm = 0, last = []
       while (Date.now() - t0 < timeoutMs) {
         const s = await this.imageSnapshot()
-        const fresh = s.srcs.filter(x => !seen.has(x))
+        const fresh = s.items.filter(i => !seen.has(i.id) && !(excludeIds && excludeIds.has(i.id)))
+        last = fresh
         if (onTick) onTick({ sec: Math.round((Date.now() - t0) / 1000), fresh: fresh.length, progress: s.progress })
-        if (s.abuse && !before.abuse) return { status: 'failed', abuse: true, reason: 'Flow가 "비정상적인 활동이 감지되었습니다"라고 표시했습니다 — 자동 제출을 중단합니다(요금 미청구)' }
+        if (s.abuse && !beforeAbuse) return { status: 'failed', abuse: true, reason: 'Flow가 "비정상적인 활동이 감지되었습니다"라고 표시했습니다 — 자동 제출을 중단합니다(요금 미청구)' }
+        if (s.rejection && fresh.length < count) return { status: 'failed', rejection: s.rejection, reason: `Flow 요청 거부: ${s.rejection}` }
         calm = (fresh.length >= count && s.progress === 0) ? calm + 1 : 0
-        if (calm >= 2) return { status: 'done', srcs: fresh.slice(0, count) }
+        if (calm >= 2) { const pick = byRecency(fresh).slice(0, count); return { status: 'done', srcs: pick.map(i => i.src), items: pick } }
         await sleep(intervalMs)
       }
-      return { status: 'timeout' }
+      return { status: 'timeout', items: last }
+    },
+    // 결과 이미지 1장을 outPath로 저장. 반환: 바이트 수.
+    // ① 브라우저 안에서 원본 주소(=s0)를 직접 받아 저장 — 다운로드 메뉴 "1K"와 같은 768×1376 원본(2026-11-29 실측 동일)이고,
+    //    결과 뷰어를 열고 메뉴를 누르는 화면 조작이 없어 더 견고하다(flow-automation.js가 쓰던 방식).
+    // ② 실패하면 예전 방식(타일 열기 → 다운로드 → "1K 원본")으로. 둘 다 .jpg면 실제 JPEG로 변환해서 쓴다.
+    async saveImage(src, outPath, opts = {}) {
+      try {
+        const b64 = await page.evaluate(async (u) => {
+          const r = await fetch(u, { credentials: 'include' })
+          if (!r.ok) throw new Error('HTTP ' + r.status)
+          const buf = new Uint8Array(await r.arrayBuffer())
+          let s = ''
+          for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000))
+          return btoa(s)
+        }, fullResSrc(src))
+        const data = Buffer.from(b64, 'base64')
+        if (data.length < 1024) throw new Error(`받은 파일이 너무 작음(${data.length}B)`)
+        writeImageFile(outPath, data, { onLog: opts.onLog })
+        return fs.statSync(outPath).size
+      } catch (err) {
+        opts.onLog && opts.onLog(`원본 직접 받기 실패(${err.message}) → 다운로드 메뉴로 재시도`, 'warn')
+      }
+      return this.saveImageViaMenu(src, outPath, opts)
     },
     // 결과 타일 1개를 열어 다운로드 메뉴의 "1K 원본"을 받아 outPath 로 저장(2K·4K 업스케일은 받지 않음). 반환: 바이트 수
-    async saveImage(src, outPath, { timeoutMs = 60000 } = {}) {
+    async saveImageViaMenu(src, outPath, { timeoutMs = 60000, onLog } = {}) {
       const browser = page.browser()
       const cdp = await browser.target().createCDPSession()
       const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'flowimg-'))
@@ -852,8 +997,8 @@ export function flowKit(page) {
           got = files.find(f => /\.(jpe?g|png|webp)$/i.test(f)) || null
         }
         if (!got) throw new Error('다운로드 파일이 생기지 않았습니다')
-        fs.mkdirSync(path.dirname(outPath), { recursive: true })
-        fs.copyFileSync(path.join(tmpDir, got), outPath)
+        // 2026-11-29 실측: "1K" 다운로드도 PNG로 내려옴 — .jpg 경로면 실제 JPEG로 변환해서 쓴다
+        writeImageFile(outPath, fs.readFileSync(path.join(tmpDir, got)), { onLog })
         return fs.statSync(outPath).size
       } finally {
         if (behaviorSet) { try { await cdp.send('Browser.setDownloadBehavior', { behavior: 'default' }) } catch { /* noop */ } }
