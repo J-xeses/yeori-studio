@@ -61,6 +61,20 @@ const ROOT = CODE_ROOT  // 하위 호환 유지
 const PROFILE_PORTS = { main: 9222, sub: 9223 }
 const activeProfile = process.argv.includes('--profile=sub') ? 'sub' : 'main'
 
+// ── Flow 도메인 (2026-11-29 실측: labs.google/flow → flow.google.com 이전) ──
+// 프로젝트가 이제 https://flow.google.com/project/<id> 로 열리고, 옛 labs.google/...
+// 주소는 전부 flow.google.com 으로 리다이렉트된다. 탭 인식/대시보드 판정이 옛 호스트만
+// 보고 있어서 기존 Flow 탭을 못 알아보고 새 탭을 만들었었음. 옛 호스트도 계속 인정(하위호환).
+const FLOW_DASHBOARD_URL  = 'https://flow.google.com/'
+const FLOW_CHARACTERS_URL = 'https://flow.google.com/characters'
+function isFlowUrl(url) {
+  return url.includes('flow.google.com') || url.includes('labs.google/fx') || url.includes('labs.google/flow')
+}
+function isFlowDashboardRoot(url) {
+  return /^https:\/\/flow\.google\.com\/?(\?|#|$)/.test(url) ||
+         /^https:\/\/labs\.google\/fx\/[a-z-]+\/tools\/flow\/?(\?|#|$)/.test(url)
+}
+
 // ── 설정 ─────────────────────────────────────────────────────────────
 const CONFIG = {
   // remote debugging 방식: Chrome을 --remote-debugging-port=9222 로 미리 실행
@@ -69,7 +83,7 @@ const CONFIG = {
   userDataDir:     mp.flowProfileDir(activeProfile),
   chromeExe:       'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   downloadDir:     mp.flowDownloadDir(),
-  flowUrl:         'https://labs.google/flow',
+  flowUrl:         FLOW_DASHBOARD_URL,
   delayMs:         4000,   // 생성 요청 사이 대기 (레이트 리밋 방지)
   timeoutMs:       120000, // 이미지 생성 최대 대기 시간(1장 기준)
   twoImageTimeoutMs: 300000, // 2장(x2 생성 모드) 대기 최대 시간 — timeoutMs와 공유하면
@@ -196,6 +210,38 @@ async function waitForImagesStable(page) {
 
 function ensureDir(dir) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
+}
+
+// 생성 이미지 파일 쓰기 — .jpg/.jpeg 경로인데 실제 바이트가 JPEG가 아니면 ffmpeg로 JPEG
+// 변환해서 쓴다. 2026-11-29 실측: flow.google.com 이전 후 생성물 타일 src(flow.google.com/asb/…)
+// 를 fetch하면 WebP(RIFF…WEBP)가 옴 — 그대로 cut_NN.jpg에 쓰면 확장자만 jpg인 WebP가 되는데,
+// 스튜디오/서버/편집 스크립트 대부분이 cut_NN*.jpg를 JPEG 전제로 찾으므로(확장자를 바꾸는 것보다
+// 여기서 변환하는 게 영향 범위가 가장 작음). 이미 JPEG인 바이트(구 CDN 경로)는 그대로 쓴다.
+//
+// 또 갤러리 타일 src는 끝에 "=s512-rw" 같은 크기 지정이 붙은 미리보기(286×512 WebP)라서
+// 그대로 받으면 해상도가 1/3로 떨어진다(실측). "=s0"으로 바꾸면 원본(768×1376 PNG — Flow
+// 다운로드 버튼 1K와 동일 해상도)이 온다 → 저장용 fetch에만 이 주소를 쓴다(탐지/비교용 src는 그대로).
+function fullResSrc(src) {
+  if (!/^https:\/\/flow\.google\.com\/asb\//.test(src)) return src
+  return src.replace(/=[a-z0-9-]+$/i, '') + '=s0'
+}
+function isJpegBytes(buf) { return buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff }
+function writeImageFile(outPath, buf) {
+  if (!/\.jpe?g$/i.test(outPath) || isJpegBytes(buf)) { fs.writeFileSync(outPath, buf); return }
+  const tmpSrc = `${outPath}.src.tmp`
+  fs.writeFileSync(tmpSrc, buf)
+  try {
+    execSync(`ffmpeg -y -hide_banner -loglevel error -i "${tmpSrc}" -q:v 2 -f image2 -c:v mjpeg "${outPath}"`, { stdio: ['ignore', 'ignore', 'pipe'] })
+    if (!isJpegBytes(fs.readFileSync(outPath))) throw new Error('변환 결과가 JPEG가 아님')
+    const fmt = buf.slice(8, 12).toString('latin1') === 'WEBP' ? 'WebP' : buf.slice(1, 4).toString('latin1') === 'PNG' ? 'PNG' : '알 수 없음'
+    log('info', `비-JPEG 원본(${fmt}) → JPEG 변환 저장: ${path.basename(outPath)}`)
+  } catch (err) {
+    // 변환 실패 시에도 결과물은 남긴다(원본 바이트) — 이미지를 잃는 것보다는 낫다.
+    log('warn', `JPEG 변환 실패(원본 바이트로 저장): ${err.message?.split('\n')[0]}`)
+    fs.writeFileSync(outPath, buf)
+  } finally {
+    try { fs.unlinkSync(tmpSrc) } catch { /* noop */ }
+  }
 }
 
 // ── 캐릭터 레지스트리 (downloads/flow/characters.json) ──────────────
@@ -710,15 +756,17 @@ async function connectBrowser() {
 async function setupPage(browser) {
   // 기존 Flow 탭 재사용 → 사용자가 보는 화면에서 직접 실행
   const pages = await browser.pages()
-  const existing = pages.find(p => {
-    const url = p.url()
-    return url.includes('labs.google/fx') || url.includes('labs.google/flow')
-  })
+  const existing = pages.find(p => isFlowUrl(p.url()))
 
   let page
   if (existing) {
     log('info', `기존 Flow 탭 재사용: ${existing.url().slice(0, 70)}`)
     page = existing
+    // 2026-11-29 실측: 재사용 탭이 백그라운드(document.visibilityState='hidden')면 설정
+    // 팝업이 안 열리고 page.screenshot()이 무한 대기에 빠짐(selftest ①에서 멈춤).
+    // 새 탭은 자동으로 활성화돼서 문제가 없었는데, 도메인 수정으로 재사용이 다시 살아나며
+    // 드러남 — 재사용 시 반드시 앞으로 가져온다.
+    await page.bringToFront().catch(() => {})
   } else {
     log('info', '기존 Flow 탭 없음 → 새 탭 생성')
     page = await browser.newPage()
@@ -764,7 +812,7 @@ async function openFreshPage(browser, closeStale) {
 async function navigateToFlow(page) {
   const currentUrl = page.url()
   // 이미 Flow에 있으면 불필요한 리다이렉트 건너뜀
-  if (currentUrl.includes('labs.google/fx') &&
+  if (isFlowUrl(currentUrl) &&
       !currentUrl.includes('pricing') && !currentUrl.includes('signin') &&
       !currentUrl.includes('accounts.google.com')) {
     log('ok', 'Flow 대시보드 준비 완료 (기존 탭)')
@@ -797,8 +845,8 @@ async function navigateToFlow(page) {
   })
   if (hadCookie) await sleep(500)
 
-  const dashboardUrl = 'https://labs.google/fx/ko/tools/flow'
-  if (!page.url().startsWith(dashboardUrl) || page.url().includes('/about')) {
+  const dashboardUrl = FLOW_DASHBOARD_URL
+  if (!isFlowUrl(page.url()) || page.url().includes('/about')) {
     await page.goto(dashboardUrl, { waitUntil: 'networkidle2', timeout: 30000 })
     await sleep(2000)
   }
@@ -816,10 +864,10 @@ async function navigateToFlow(page) {
 //   4) 저장이 비동기라 클릭 직후엔 대시보드 카드 목록에 반영 안 될 수 있음(실측 확인) —
 //      개별 프로젝트 페이지 자체의 제목은 즉시 반영되고 새로고침해도 유지됨, 그걸로 충분함.
 async function createNewFlowProject(page, nameSuffix) {
-  const dashboardUrl = 'https://labs.google/fx/ko/tools/flow'
+  const dashboardUrl = FLOW_DASHBOARD_URL
   // 대시보드 "루트"가 아니면(/characters, /project/… 포함) 반드시 대시보드로 이동.
   // 예전엔 startsWith(dashboardUrl)만 봐서 /characters도 통과시켜 "새 프로젝트" 버튼을 못 찾았음.
-  const onDashboardRoot = /^https:\/\/labs\.google\/fx\/[a-z-]+\/tools\/flow\/?(\?|#|$)/.test(page.url())
+  const onDashboardRoot = isFlowDashboardRoot(page.url())
   if (!onDashboardRoot) {
     await page.goto(dashboardUrl, { waitUntil: 'networkidle2', timeout: 30000 })
     await sleep(1500)
@@ -1068,8 +1116,8 @@ async function registerCharacter(page) {
   log('info', `서여리 캐릭터 등록 시작: ${CONFIG.characterImage}`)
 
   // 대시보드로 이동 (캐릭터 탭은 프로젝트 외부에 있음)
-  const dashUrl = 'https://labs.google/fx/ko/tools/flow'
-  if (!page.url().startsWith(dashUrl) || page.url().includes('/project/')) {
+  const dashUrl = FLOW_DASHBOARD_URL
+  if (!isFlowUrl(page.url()) || page.url().includes('/project/')) {
     await page.goto(dashUrl, { waitUntil: 'networkidle2', timeout: 30000 })
     await sleep(1500)
   }
@@ -1093,7 +1141,7 @@ async function registerCharacter(page) {
 
   if (!charTabClicked) {
     // 사이드바 캐릭터 탭 URL로 직접 이동 시도
-    await page.goto('https://labs.google/fx/ko/tools/flow/characters', { waitUntil: 'networkidle2', timeout: 20000 }).catch(() => {})
+    await page.goto(FLOW_CHARACTERS_URL, { waitUntil: 'networkidle2', timeout: 20000 }).catch(() => {})
   }
   await sleep(1500)
   await page.screenshot({ path: path.join(CONFIG.downloadDir, 'debug_character_tab.png'), fullPage: true })
@@ -1179,7 +1227,7 @@ async function registerCharacterWithImage(page, imagePath, opts = {}) {
   log('info', `[REG-1] "${charName}" 캐릭터 이미지 확인: ${path.relative(ROOT, imagePath)}`)
 
   // ── 캐릭터 페이지 이동 ───────────────────────────────────────────────
-  const charUrl = 'https://labs.google/fx/ko/tools/flow/characters'
+  const charUrl = FLOW_CHARACTERS_URL
   log('info', `[REG-2] 캐릭터 페이지 이동: ${charUrl}`)
   try {
     await page.goto(charUrl, { waitUntil: 'networkidle2', timeout: 30000 })
@@ -1540,9 +1588,9 @@ async function generateFaceImage(page) {
     const res = await fetch(src)
     const buf = await res.arrayBuffer()
     return Array.from(new Uint8Array(buf))
-  }, imgSrc)
+  }, fullResSrc(imgSrc))
 
-  fs.writeFileSync(CONFIG.characterImage, Buffer.from(data))
+  writeImageFile(CONFIG.characterImage, Buffer.from(data))
   log('ok', `얼굴 이미지 저장: ${path.relative(ROOT, CONFIG.characterImage)}`)
 }
 
@@ -1963,14 +2011,14 @@ async function generateEpisodeCloseup(page, savePath) {
   const imgSrc = newItems[newItems.length - 1].src
   let saved = false
   if (imgSrc.startsWith('data:')) {
-    fs.writeFileSync(savePath, Buffer.from(imgSrc.split(',')[1], 'base64'))
+    writeImageFile(savePath, Buffer.from(imgSrc.split(',')[1], 'base64'))
     saved = true
   } else {
     const data = await page.evaluate(async (src) => {
       try { const res = await fetch(src); const buf = await res.arrayBuffer(); return Array.from(new Uint8Array(buf)) }
       catch { return null }
-    }, imgSrc)
-    if (data) { fs.writeFileSync(savePath, Buffer.from(data)); saved = true }
+    }, fullResSrc(imgSrc))
+    if (data) { writeImageFile(savePath, Buffer.from(data)); saved = true }
   }
   if (!saved) throw new Error('클로즈업 이미지 저장 실패')
 }
@@ -2698,9 +2746,19 @@ async function getCDPSession(page) {
   return client
 }
 
-// 실제 생성 결과만 거름 — flow-content.google/image/ 가 생성물 CDN, flow.google.com/asb/
-// 는 업로드한 레퍼런스 에셋, lh3.google.com 은 프로필 아이콘(둘 다 "새 이미지"가 아님).
+// 실제 생성 결과만 거름 — (구) flow-content.google/image/ 가 생성물 CDN, lh3.google.com 은
+// 프로필 아이콘.
+// 2026-11-29 실측(flow.google.com 도메인 이전 후, "11월 29 - test" 프로젝트): 생성 결과
+// 타일이 이제 <flow-image-tile> 안의 <img class="image" src="https://flow.google.com/asb/…"
+// data-media-id="<uuid>"> 로 렌더링되고 flow-content.google URL은 하나도 없음 — 그래서
+// 생성은 성공하는데 "새 이미지 탐지"가 항상 polling timeout 났었음. 예전엔 asb/=업로드
+// 레퍼런스 전용이었으나 이제 생성물도 asb/라서, data-media-id(갤러리 미디어 타일에만 있음)가
+// 붙은 asb/ 이미지를 인정한다. 업로드 레퍼런스도 같은 형태일 수 있지만 before 스냅샷이
+// 항상 clickGenerate 직전에 찍혀 레퍼런스는 before에 포함되므로 "새 이미지"로 오인 안 됨.
+// asb/ URL엔 UUID가 없어서 UUID 중복방지 키는 data-media-id를 쓴다(_mediaIdBySrc).
 const GENERATED_IMAGE_URL_RE = /flow-content\.google\/image\//
+const ASB_IMAGE_URL_RE = /^https:\/\/flow\.google\.com\/asb\//
+const _mediaIdBySrc = new Map()
 
 // 안전장치: "저장한 것"만이 아니라 "한 번이라도 탐지된 것"까지 전역으로 기억해둔다.
 // 2026-10-12 실측(IG_R08) — 저장분만 추적했더니, 재시도가 걸린 컷(예: CUT4가 1차
@@ -2714,6 +2772,7 @@ const GENERATED_IMAGE_URL_RE = /flow-content\.google\/image\//
 const _savedImageUuids = new Set()
 const _seenImageUuids = new Set()
 function imageUuidOf(src) {
+  if (_mediaIdBySrc.has(src)) return _mediaIdBySrc.get(src)
   const m = src.match(/\/image\/([a-f0-9-]{36})/)
   return m ? m[1] : src
 }
@@ -2791,7 +2850,13 @@ async function collectImageSrcs(page) {
     const idx = n.attributes.indexOf('src')
     if (idx === -1) continue
     const src = n.attributes[idx + 1]
-    if (src && GENERATED_IMAGE_URL_RE.test(src)) {
+    let accepted = !!src && GENERATED_IMAGE_URL_RE.test(src)
+    if (!accepted && src && ASB_IMAGE_URL_RE.test(src)) {
+      const midIdx = n.attributes.indexOf('data-media-id')
+      const mediaId = midIdx !== -1 ? n.attributes[midIdx + 1] : ''
+      if (mediaId) { _mediaIdBySrc.set(src, mediaId); accepted = true }
+    }
+    if (accepted) {
       // URL의 Expires= 쿼리파라미터(서명 URL 발급 시각 기준 유닉스초) — 가상화
       // 렌더링이라 노드 순서로도 믿을 수 없어서(위 설명) 최종 선택은 이 값 기준
       // 내림차순으로 한다(saveTwoNewImages/saveNewImage).
@@ -2965,7 +3030,7 @@ async function saveNewImage(page, beforeItems, cutNo, episode, prefix = 'cut') {
   const outPath = path.join(epDir, `${prefix}_${String(cutNo).padStart(2, '0')}.jpg`)
 
   if (imgSrc.startsWith('data:')) {
-    fs.writeFileSync(outPath, Buffer.from(imgSrc.split(',')[1], 'base64'))
+    writeImageFile(outPath, Buffer.from(imgSrc.split(',')[1], 'base64'))
   } else {
     const data = await page.evaluate(async (src) => {
       try {
@@ -2973,9 +3038,9 @@ async function saveNewImage(page, beforeItems, cutNo, episode, prefix = 'cut') {
         const buf = await res.arrayBuffer()
         return Array.from(new Uint8Array(buf))
       } catch { return null }
-    }, imgSrc)
+    }, fullResSrc(imgSrc))
     if (data) {
-      fs.writeFileSync(outPath, Buffer.from(data))
+      writeImageFile(outPath, Buffer.from(data))
     } else {
       const downloaded = await tryDownloadButton(page, outPath)
       if (!downloaded) throw new Error('새 이미지 저장 실패')
@@ -3018,7 +3083,7 @@ async function saveNewImage(page, beforeItems, cutNo, episode, prefix = 'cut') {
 async function _saveImageTarget(page, target, outPath) {
   const imgSrc = target.src
   if (imgSrc.startsWith('data:')) {
-    fs.writeFileSync(outPath, Buffer.from(imgSrc.split(',')[1], 'base64'))
+    writeImageFile(outPath, Buffer.from(imgSrc.split(',')[1], 'base64'))
   } else {
     const data = await page.evaluate(async (src) => {
       try {
@@ -3026,9 +3091,9 @@ async function _saveImageTarget(page, target, outPath) {
         const buf = await res.arrayBuffer()
         return Array.from(new Uint8Array(buf))
       } catch { return null }
-    }, imgSrc)
+    }, fullResSrc(imgSrc))
     if (data) {
-      fs.writeFileSync(outPath, Buffer.from(data))
+      writeImageFile(outPath, Buffer.from(data))
     } else {
       const downloaded = await tryDownloadButton(page, outPath)
       if (!downloaded) throw new Error('이미지 저장 실패: ' + path.basename(outPath))
@@ -3165,14 +3230,14 @@ async function saveImage(page, cutNo, episode) {
 
   if (imgSrc.startsWith('data:')) {
     const base64 = imgSrc.split(',')[1]
-    fs.writeFileSync(outPath, Buffer.from(base64, 'base64'))
+    writeImageFile(outPath, Buffer.from(base64, 'base64'))
   } else if (imgSrc.startsWith('blob:')) {
     const data = await page.evaluate(async (src) => {
       const res = await fetch(src)
       const buf = await res.arrayBuffer()
       return Array.from(new Uint8Array(buf))
-    }, imgSrc)
-    fs.writeFileSync(outPath, Buffer.from(data))
+    }, fullResSrc(imgSrc))
+    writeImageFile(outPath, Buffer.from(data))
   } else {
     // 외부 URL (Google CDN 등): page 컨텍스트에서 fetch
     const data = await page.evaluate(async (src) => {
@@ -3181,9 +3246,9 @@ async function saveImage(page, cutNo, episode) {
         const buf = await res.arrayBuffer()
         return Array.from(new Uint8Array(buf))
       } catch { return null }
-    }, imgSrc)
+    }, fullResSrc(imgSrc))
     if (data) {
-      fs.writeFileSync(outPath, Buffer.from(data))
+      writeImageFile(outPath, Buffer.from(data))
     } else {
       // 최후 수단: 다운로드 버튼 시도
       const downloaded = await tryDownloadButton(page, outPath)
