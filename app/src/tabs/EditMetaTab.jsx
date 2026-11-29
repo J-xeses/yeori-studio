@@ -33,16 +33,36 @@ function toSRTTime(sec) {
 // 2026-11-13: 이 탭이 G5를 찍어도 메이킹 탭의 "🎬 최종 영상 조립"(/api/reel-finalize)을
 // 따로 눌러야만 실제 파일이 생겼다. 그래서 모니터(07 최종화 노드)가 "G5 승인인데 최종본 없음"
 // 단선을 계속 띄웠다 — 이 함수가 그 간극을 없앤다. /api/reel-finalize 는 SSE라 MakingTab.jsx의
-// runReelFinalize와 같은 방식으로 읽고 마지막 done 이벤트만 돌려준다. BGM은 새로 생성하지 않는
-// 'library'(보유 곡만) 고정 — 조립 흐름에서 예기치 않게 유료 BGM 생성 호출이 섞이면 안 된다.
+// runReelFinalize와 같은 방식으로 읽고 마지막 done 이벤트만 돌려준다.
+// 2026-11-29(성준님 실측 제보 — IG_P06: "메이킹 탭에서 BGM을 선곡했는데 최종본에 반영이 안 된다"):
+// 예전엔 bgmMode:'library' 를 무조건 박아서, 사람이 메이킹 탭 드롭다운에서 직접 고르고 저장해 둔 곡
+// (_bgm.choice, server/lib/reelOverrides.js — MakingTab.jsx가 "탭을 다시 열어도 선택 유지"하려고
+// 저장하는 바로 그 값, 2026-11-23 영속화)을 이 경로가 조용히 무시했다. reelFinalize.js는 bgmFile이
+// 명시로 와야만 그 곡을 쓰고, bgmMode:'library' 자동선곡은 대본에 컷별 "BGM:" 문구가 있을 때만
+// 작동하는데(캐러셀처럼 나레이션 없는 대본은 그 문구 자체가 없음) 그 둘 다 안 맞아 "BGM 없음"으로
+// 조용히 떨어졌다(IG_P06 실측 — 무음 확인됨). 저장된 선곡을 먼저 읽어 MakingTab.jsx의 "최종 영상
+// 조립" 버튼(1579행)과 같은 규칙으로 bgmFile/bgmMode를 결정한다 — 아무 것도 저장돼 있지 않을 때만
+// 기존처럼 'library' 자동선곡으로 폴백(유료 생성 호출이 섞이지 않는 기존 안전장치는 그대로 유지).
+const BGM_MODE_CHOICES = new Set(['auto', 'library', 'none'])
+async function resolveBgmBody(epNum) {
+  let choice = ''
+  try {
+    const r = await fetch(`http://localhost:3001/api/reel-finalize/overrides?epNum=${epNum}`)
+    const d = await r.json()
+    choice = String(d?.overrides?._bgm?.choice || '').trim()
+  } catch { /* 조회 실패해도 기존처럼 library 폴백 */ }
+  if (!choice) return { bgmMode: 'library' }
+  return BGM_MODE_CHOICES.has(choice) ? { bgmMode: choice } : { bgmFile: choice }
+}
 async function finalizeReelSilently(epNum) {
   try {
+    const bgmBody = await resolveBgmBody(epNum)
     // 2026-11-26 — 아래 post()와 같은 이유로 상한 시간(10분, 영상 조립이라 넉넉히)을 둔다.
     const controller = new AbortController()
     const timer = setTimeout(() => controller.abort(), 600000)
     const res = await fetch('http://localhost:3001/api/reel-finalize', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ epNum, bgmMode: 'library' }),
+      body: JSON.stringify({ epNum, ...bgmBody }),
       signal: controller.signal,
     }).finally(() => clearTimeout(timer))
     const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = ''

@@ -1,5 +1,5 @@
 {
-  "activeTab": "monitor",
+  "activeTab": "studio",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -6711,7 +6711,8 @@
           }
         },
         "voiceInsertState": {
-          "tracks": {}
+          "tracks": {},
+          "segFix": {}
         },
         "studioTabState": {
           "imageRatio": {}
@@ -7583,7 +7584,8 @@
           }
         },
         "voiceInsertState": {
-          "tracks": {}
+          "tracks": {},
+          "segFix": {}
         },
         "studioTabState": {
           "imageRatio": {}
@@ -11073,7 +11075,8 @@
           }
         },
         "voiceInsertState": {
-          "tracks": {}
+          "tracks": {},
+          "segFix": {}
         },
         "studioTabState": {
           "imageRatio": {}
@@ -13665,7 +13668,8 @@
           "focusCutId": null
         },
         "voiceInsertState": {
-          "tracks": {}
+          "tracks": {},
+          "segFix": {}
         },
         "studioTabState": {
           "imageRatio": {}
@@ -15387,7 +15391,178 @@
         }
       ],
       "scriptRaw": "================================================================\n마스터 코드\n[IG_P06] :: [PL:IG_CR] :: [SP:MIXED] :: [CH:YR_IM] :: [SH:MIXED] :: [F군:미설정]\n================================================================\n에피소드명: 서여리의 서울 하루 지도 (음식·장소) — 2주차 ③\n채널: 서여리 인스타그램 캐러셀 (IG_P06) · 게시 11/27(금)\n총 장수: 7장 (표지 1 + 아침·점심·오후·저녁·밤 5 + 마무리 1)\n목적: 프로필 방문자가 서여리의 세계를 한눈에 보는 허브 게시물. 고정 게시물(하이라이트) 후보 — 프로필 방문·팔로우가\n  릴스 평균 이상이면 고정 3개 중 P01 자리를 이 캐러셀로 교체.\n콘셉트: 서여리의 하루를 아침→점심→오후→저녁→밤 순서로 보여주는 \"하루 지도\". 실제 업소가 아니라 장소 유형을\n  보여주는 것이 원칙 — 표지의 지도는 특정 업소 표시 없는 일러스트.\n⚠️ 2026-11-21 포맷 교정: 과거 1주차 캐러셀(IG_P01~P05)은 전부 `[패널 N]` 헤더를 썼는데, 이 헤더는\n  server/lib/scriptParserV3.js의 V3_CUT_HEADER_RE(`[CUT N]`만 인식)와 isV3Format(`KR (한글 컨펌본)`\n  섹션 존재 필수)에 걸리지 않아 **studio_upload_script·/api/script-upload 모두 \"v3 표준 포맷이 아닙니다\"\n  400 에러로 실패**한다(IG_P05로 직접 재현 확인, 2026-11-21). 즉 1주차 캐러셀들은 애초에 이 업로드 경로를\n  탄 적이 없고(사람이 직접 HTML/이미지 제작) 전부 동일하게 이 문제를 안고 있다 — IG_P06만의 문제가 아님.\n  이 파일은 `[CUT N]` 헤더 + 각 패널에 KR(한글 컨펌본) 섹션을 추가해 **실제로 studio_upload_script를\n  통과하도록 교정**했다(아래에서 재검증 완료). 과거 IG_P01~P05를 이 경로로 올리려면 동일하게 고쳐야 한다.\n제작 메모:\n  - 표지(CUT1)의 \"지도\"는 실제 업소가 아니라 장소 유형을 보여주는 일러스트 지도 — 별도 일러스트 소스 1종이\n    필요(브리프 11/22까지 준비 항목, 2026-11-21 기준 아직 미확보). 소스 확보 전까지 CUT1 생성은 보류 권장.\n  - CUT2~6은 실사 사진컷(서여리 등장), 글자는 이미지 생성에 넣지 않고 HTML/그래픽 카드로 별도 얹는다\n    (IG_P05와 동일 방식).\n  - CUT6(밤·찜질방)은 IG_R12(11/25) 생성 컷 중 서여리 단독이 잘 나온 스틸 프레임을 재사용할 수 있다 —\n    중복 생성 비용을 줄이려면 IG_R12 완성 후 이 패널을 나중에 확정하는 순서를 권장.\n================================================================\nEP.HEADER\nCHAR  : YEORI.BASE (CUT1~5 실사 등장, CUT6은 IG_R12 재사용 검토, CUT7 인물 미등장)\nEP    : IG_P06\nTITLE : 서여리의 서울 하루 지도\nLOOK.A: 서여리 — 패널별 캐주얼 데일리룩(아래 각 컷 참조), 자연광/야외 위주, 밝고 친근한 표정\nBGM   : 없음(캐러셀, 무음 — 캡션/카드 텍스트 중심)\n================================================================\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 1] ─ GRAPHIC | 표지 — 서여리의 서울 하루 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 서여리의 서울 하루 지도 · 캐러셀\nSP: OUT.PARK.DY.LT_SUN\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: Seoyeori's Seoul in one day\nCT: GRAPHIC\nGTPL: text-card/yeori\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     야외, 낮 자연광 (인물 스틸 단독 촬영 — 배경은 후합성용 네거티브 스페이스)\nCH(캐릭터):   서여리 — 캐주얼 데일리룩, 밝고 친근한 표정\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally, natural-finish makeup, skin looking soft and real rather than airbrushed, gentle healthy sheen,\ncasual daily outfit (soft knit top), standing outdoors in natural daylight with a bright friendly smile looking just off-camera,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, plenty of clean negative space around her for a background map graphic and title overlay, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n제작 노트: 인물 스틸은 단순 배경으로 생성 후, 별도 확보할 일러스트 지도(특정 업소 표시 없는 형태) 위에 합성.\n타이포는 굵은 손글씨 계열(Gamja Flower 등, 기존 썸네일 타이포 원칙과 동일)+사진의 네거티브 스페이스에 맞춰 배치. 얇은 캡션형 금지.\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 2] ─ GRAPHIC | 아침은 편의점에서! | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 서여리의 서울 하루 지도 · 캐러셀\nSP: IN.CVS.DY.LT_FL\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: Breakfast at the convenience store\nCT: GRAPHIC\nGTPL: text-card/yeori\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     편의점 내부, 아침, 밝은 형광등 조명\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nstanding inside a convenience store in the morning, holding a canned coffee and a triangle rice snack (samgak-gimbap), warm satisfied morning expression,\nbright fluorescent store lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or brand logos on packaging, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 3] ─ GRAPHIC | 밥과 반찬, 점심 한 상 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 서여리의 서울 하루 지도 · 캐러셀\nSP: IN.RST.DY.LT_WD\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: Rice and side dishes for lunch\nCT: GRAPHIC\nGTPL: text-card/yeori\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     한식 식당, 낮, 창가 자연광\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nsitting at a Korean restaurant table set with rice, soup, and several small side dishes (banchan), picking up a side dish with chopsticks, content everyday expression,\nwarm natural daylight through a window, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 4] ─ GRAPHIC | 한강에서 라면 한 그릇 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 서여리의 서울 하루 지도 · 캐러셀\nSP: OUT.HN.DY.LT_SUN\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: A bowl of ramen by the Han River\nCT: GRAPHIC\nGTPL: text-card/yeori\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     한강공원 야외 테이블, 오후, 밝은 자연광\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nsitting at an outdoor convenience-store table by the Han River park in the afternoon, eating cup ramen with chopsticks, the river visible in the background, relaxed happy expression,\nbright natural daylight, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 5] ─ GRAPHIC | 퇴근길 길거리 간식 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 서여리의 서울 하루 지도 · 캐러셀\nSP: OUT.ST.EV.LT_WM\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: Street snacks on the way home\nCT: GRAPHIC\nGTPL: text-card/yeori\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     야외 포장마차, 저녁, 따뜻한 조명\nCH(캐릭터):   서여리 — 캐주얼 데일리룩\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, casual daily outfit,\nstanding at an outdoor street food cart (pojangmacha) in the evening, holding a skewer of Korean street snacks, warm string lights and cart lighting, satisfied relaxed smile,\nwarm evening ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 6] ─ GRAPHIC | 밤엔 찜질방에서 쉬어요 | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 서여리의 서울 하루 지도 · 캐러셀\nSP: IN.JJ.LNG.LT_WM\nPL: YR_IM\nCH: 서여리\nDL: 없음\nNR: 없음\nCP: Resting at a jjimjilbang at night\nCT: GRAPHIC\nGTPL: text-card/yeori\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     찜질방 라운지, 밤, 따뜻한 주황빛 조명\nCH(캐릭터):   서여리 — 찜질복, 양말(맨발 아님)\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nMEDIUM SHOT — the same young Korean woman, same face, wearing a plain solid-color jjimjilbang uniform, socks on (no shoes), lying relaxed on the warm heated floor of a jjimjilbang lounge at night, content peaceful smile,\nwarm cozy orange ambient lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible signage or logos, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine\n\n제작 노트: IG_R12(11/25 찜질방 릴스) CUT3·4 생성 컷 중 서여리 단독이 잘 나온 스틸 프레임을 추출해 재사용 가능 —\n별도 생성 전에 IG_R12 결과 먼저 확인 권장(중복 생성 비용 절감).\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 7] ─ GRAPHIC | 지도에 넣고 싶은 장소는? | 8\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 저장하고 팔로우하면 서울 이야기가 계속돼요\nSP: GR.ED\nPL: GR_ED\nCH: 없음\nDL: 없음\nNR: 없음\nCP: What would you add to the map? Comment below\nCT: GRAPHIC\nGTPL: text-card/yeori\nDU: 8\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     텍스트 전용 그래픽 카드(배경 없음)\nCH(캐릭터):   없음\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\n텍스트 전용 카드 — 이미지 생성 불필요. HTML/그래픽 카드로 직접 제작.\n================================================================\n\n\n[캡션]\nEN: One day in Seoul with Seoyeori 🗺️ Convenience store breakfast, a ramen by the Han River, street snacks, and a night at a jjimjilbang. What would you add to the map? Save this for your trip 📌\nKR: 서여리의 서울 하루예요. 편의점 아침, 한강 라면, 길거리 간식, 그리고 밤의 찜질방까지. 지도에 넣고 싶은 곳이 있다면 댓글로 알려주세요.\nJP: ソ・ヨリと過ごすソウルの1日🗺️ コンビニの朝ごはん、漢江のラーメン、屋台のおやつ、夜はチムジルバン。地図に加えたい場所はある? 保存して旅の参考にしてね。\n\n[해시태그]\n#SeoulTravel #KoreanDailyLife #KoreanFood #AICreator #ソウル旅行 #韓国グルメ\n\n[판정]\n프로필 방문·팔로우가 릴스 평균 이상이면 고정 게시물 3개 중 P01 자리를 이 캐러셀로 교체.\n\n[체크]\n- AI 라벨 부착 확인(게시 시, CUT1~6 실사컷 전부 포함)\n- ⚠️ CUT1 일러스트 지도 소스 아직 미확보 — 브리프 11/22 준비 항목, 확보 전 CUT1 생성 보류 권장\n- 실제 업소명·간판·로고 전부 비노출(CUT1 지도 포함 — 장소 \"유형\"만 표현)\n- CUT6은 IG_R12 완성 후 재사용 여부 먼저 검토(중복 생성 방지)\n- 일본어 문구는 게시 전 원어민에 가까운 분 확인\n- 이 파일은 `[CUT N]` + `KR (한글 컨펌본)` 구조로 교정되어 studio_upload_script 업로드 가능(2026-11-21 재검증).\n  과거 IG_P01~P05는 `[패널 N]` 포맷이라 동일 경로로 업로드 시 400 에러 발생 — 필요 시 동일 방식으로 교정할 것.\n",
-      "createdAt": "2026-11-28T16:30:16.772Z"
+      "createdAt": "2026-11-28T16:30:16.772Z",
+      "tabState": {
+        "videoTabState": {
+          "videoClips": {
+            "cut-1": [
+              {
+                "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_01.mp4?t=1795925371281",
+                "name": "cut_01.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_01.mp4",
+                "keepAudio": false,
+                "createdAt": 1795925216000
+              }
+            ],
+            "cut-2": [
+              {
+                "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_02.mp4?t=1795925372164",
+                "name": "cut_02.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_02.mp4",
+                "keepAudio": false,
+                "createdAt": 1795886636000
+              }
+            ],
+            "cut-3": [
+              {
+                "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_03.mp4?t=1795925372419",
+                "name": "cut_03.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_03.mp4",
+                "keepAudio": false,
+                "createdAt": 1795886641000
+              }
+            ],
+            "cut-4": [
+              {
+                "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_04.mp4?t=1795925372681",
+                "name": "cut_04.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_04.mp4",
+                "keepAudio": false,
+                "createdAt": 1795886646000
+              }
+            ],
+            "cut-5": [
+              {
+                "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_05.mp4?t=1795925372933",
+                "name": "cut_05.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_05.mp4",
+                "keepAudio": false,
+                "createdAt": 1795886650000
+              }
+            ],
+            "cut-6": [
+              {
+                "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_06.mp4?t=1795925373196",
+                "name": "cut_06.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_06.mp4",
+                "keepAudio": false,
+                "createdAt": 1795886655000
+              }
+            ],
+            "cut-7": [
+              {
+                "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_07.mp4?t=1795925373453",
+                "name": "cut_07.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_07.mp4",
+                "keepAudio": false,
+                "createdAt": 1795886661000
+              }
+            ]
+          },
+          "g4Approved": {},
+          "selectedCutId": "cut-1",
+          "subtitles": {}
+        },
+        "ttsTabState": {
+          "audioUrls": {},
+          "audioTexts": {},
+          "g3Confirmed": {},
+          "focusCutId": null
+        },
+        "voiceInsertState": {
+          "tracks": {},
+          "segFix": {
+            "cut-1": {
+              "start": 0,
+              "end": 2
+            }
+          }
+        },
+        "studioTabState": {
+          "imageRatio": {}
+        },
+        "thumbnail": {
+          "text": "",
+          "fontSize": 48,
+          "color": "#ffffff",
+          "shadowColor": "#000000",
+          "bold": true,
+          "textY": 70,
+          "ratio": "9:16",
+          "bgImageUrl": "",
+          "posterLayers": []
+        },
+        "publishing": {
+          "youtube": {
+            "title": "일상공감 🔥 찜질방에서 3분만 더 버텨본 사람 손!",
+            "description": "찜질방에서 느끼는 그 감정표현, 다들 공감하시죠? '아직 3분 남았어'라는 말 한마디에 나가지도 못하고 버텨본 그 순간 😂 뜨거운 방을 겨우 나와 식혜 한 모금, 구운 계란 한 개… 이 소소한 일상공감이 왜 이렇게 행복한지. 더위가 지나고 나면, 그 감정표현이 그리워서 또 가고 싶어지는 찜질방의 매력 ✨\n\n#찜질방 #한국문화 #일상공감 #감정표현 #찜질방브이로그",
+            "tags": "찜질방, 일상공감, 감정표현, 한국문화, 찜질방브이로그, 식혜, 구운계란, 힐링, 쇼츠, 한국일상",
+            "titleEn": "Everyday Struggles 🔥 Surviving a Korean Jjimjilbang (Sauna)",
+            "descriptionEn": "Ever been in a sauna so hot you wanted to leave — but your friend said 'just 3 more minutes'? That everyday struggle hits differently in a Korean jjimjilbang 😂 From sweating it out in the hot room to cracking open a sweet sikhye rice drink and a roasted egg, every moment is a quiet but real emotional experience. It's the kind of place where you don't need words — just lying side by side is enough. Those everyday feelings you share with someone in a jjimjilbang? They're the ones that linger long after the heat fades ✨\n\n#Jjimjilbang #KoreanCulture #KoreaVlog",
+            "tagsEn": "jjimjilbang, Korean sauna, Korean culture, Korea vlog, everyday struggles, emotional moments, sikhye, roasted egg, healing, shorts",
+            "titleJa": "あるある共感 🔥 韓国のチムジルバン、3分だけ我慢してみた",
+            "descriptionJa": "「あと3分だけ」って言われたら、なぜか出られなくなるんですよね 😂 韓国のチムジルバンでしか味わえないこの日常のあるある、みなさんも感じたことありませんか？熱い部屋をやっと出て、シッケをひと口飲んだときのあの気持ち——これこそが言葉にならない感情表現だと思うんです。焼き卵をかじりながら、並んでゴロゴロする時間。暑さが過ぎたあと、なぜかまた行きたくなるのはきっとあの空気感のせい ✨ 日常のあるあるって、こういう小さな瞬間に詰まってますよね🧡\n\n#チムジルバン #韓国文化 #韓国旅行",
+            "tagsJa": "チムジルバン, 韓国文化, 韓国旅行, 日常あるある, 感情表現, シッケ, 焼き卵, ヒーリング, Shorts, 韓国日常"
+          },
+          "instagram": {
+            "title": "3분만 더… 결국 못 나옴 🔥찜질방 생존기",
+            "description": "뜨거운 방 안에서 나누는 '아직 3분 남았어' 한마디, 이게 그냥 웃기면서도 왜 이렇게 일상공감이 되냐고요 😭 식혜 한 캔, 구운 계란 하나, 그리고 아무 말 없이 나란히 누워있는 그 시간. 말 안 해도 느껴지는 그 감정표현이 찜질방의 진짜 매력 아닐까요? 더위가 지나고 나면 꼭 또 생각나는 그 공간 🧡",
+            "tags": "#찜질방 #일상공감 #감정표현 #한국문화 #찜질방코스 #식혜 #구운계란 #힐링스타그램 #일상스타그램 #쇼츠",
+            "titleEn": "'Just 3 more minutes' 🔥 The Korean Sauna Experience",
+            "descriptionEn": "You know that moment when you desperately want to leave the hot room but someone says 'just 3 more minutes'? That everyday struggle is so real 😭 A cold sikhye, a warm roasted egg, and lying down in silence next to someone you like — these little emotional moments are what make a jjimjilbang visit unforgettable. No big words needed. Sometimes those quiet, shared feelings say everything 🧡",
+            "tagsEn": "#jjimjilbang #KoreanCulture #EverydayStruggles #EmotionalMoments #KoreaVlog #Sikhye #Healing #KoreanLife #Shorts #Relatable",
+            "titleJa": "あと3分だけ…無理でした🔥チムジルバン体験記",
+            "descriptionJa": "熱い部屋で「まだ3分ある」って言われたとき、みんな経験あるんじゃないですか？この日常あるあるが、なんとも共感できて笑えます😂 やっと出てシッケをゴクゴク飲んだときの感情表現は、もう言葉じゃ追いつかない。焼き卵と一緒にゴロゴロ休む時間、一緒にいる人との何気ない空気感…。チムジルバンの思い出って、じわじわと大事になっていくんです🧡",
+            "tagsJa": "#チムジルバン #韓国文化 #日常あるある #感情表現 #韓国旅行 #シッケ #焼き卵 #ヒーリング #韓国日常 #Shorts"
+          },
+          "tiktok": {
+            "title": "3분만 더 버텨 🔥 찜질방 생존 브이로그",
+            "description": "이 영상 보면서 일상공감 폭발한 사람 댓글로 🙋 뜨거운 방에서 겨우 나와 식혜 마시는 그 순간의 감정표현은 말로 못 해요. 찜질방은 그냥 사우나가 아니라 추억 충전소임 ✨",
+            "tags": "#찜질방 #일상공감 #감정표현 #한국브이로그 #찜질방vlog #식혜 #힐링 #쇼츠 #틱톡코리아 #공감영상",
+            "titleEn": "3 more minutes… I lied 🔥 Korean Sauna Vlog",
+            "descriptionEn": "POV: you're dying in a Korean jjimjilbang but your friend won't let you leave 😂 These everyday struggles hit different when sikhye and roasted eggs are waiting on the other side. Drop a 🙋 if this is SO you.",
+            "tagsEn": "#jjimjilbang #KoreanSauna #EverydayStruggles #EmotionalMoments #KoreaVlog #Relatable #KoreanCulture #Shorts #HealingVibes #TikTokKorea",
+            "titleJa": "3分だけって言ったのに🔥チムジルバン生存記",
+            "descriptionJa": "「あと3分」に騙された人🙋 熱い部屋を出たあとのシッケ、これが最高すぎて日常あるあるどころか感情表現が追いつかない😭 チムジルバン、韓国旅行で絶対行ってみて✨",
+            "tagsJa": "#チムジルバン #韓国旅行 #日常あるある #感情表現 #韓国文化 #シッケ #Shorts #韓国vlog #ヒーリング #共感動画"
+          }
+        }
+      }
     }
   },
   "episode": {
@@ -15877,7 +16052,7 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-11-29T04:07:05.442Z",
+  "savedAt": "2026-11-29T06:30:40.356Z",
   "videoTabState": {
     "videoClips": {
       "cut-1": [

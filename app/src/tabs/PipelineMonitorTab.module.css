@@ -258,7 +258,7 @@
    Handle 커넥트 제스처(마우스다운+드래그로 새 배선 긋기)와 픽셀 단위로 겹쳐 오작동하기 쉽다.
    손잡이는 포트 이름과 같은 쪽(입력=왼쪽 먼저, 출력=행이 뒤집혀 있어 오른쪽 먼저)에 둬 플러그
    점과 서로 안 가리게 한다. */
-.portGrip { flex: none; width: 13px; text-align: center; font-size: 11px; line-height: 1; color: var(--dim); cursor: grab; user-select: none; opacity: .55; }
+.portGrip { flex: none; align-self: center; width: 13px; text-align: center; font-size: 11px; line-height: 1; color: var(--dim); cursor: grab; user-select: none; opacity: .55; }
 .portGrip:hover { color: var(--accent); opacity: 1; }
 .portGrip:active { cursor: grabbing; }
 .portDragOver { background: rgba(255,122,26,.14); outline: 1px dashed var(--accent); outline-offset: -2px; }

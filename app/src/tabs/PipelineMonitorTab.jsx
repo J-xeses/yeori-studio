@@ -121,13 +121,21 @@ function PortRow({ side, p, nodeId, index, onReorder }) {
         onReorder(side, data.index, index)
       }}
     >
+      <Handle type={isIn ? 'target' : 'source'} position={isIn ? Position.Left : Position.Right} id={p.port} className={s.plug} style={{ background: color, borderColor: color }} />
+      <span className={s.portName} style={{ color }}>{p.port}</span>
+      <span className={s.portText}>{p.text}</span>
+      {/* 2026-11-29(실측 버그 수정 — 성준님 리포트: "cpText·enJaText 재배치 후 접선이 안 됨"):
+          출력 포트는 .portOut 이 flex-direction:row-reverse 라, 이 손잡이가 행의 "맨 앞"(DOM 순서)에
+          있으면 역순 적용 후 시각적으로는 "맨 뒤"(카드 오른쪽 가장자리)로 가서 그 자리에 절반 걸쳐
+          있는 Handle(React Flow 플러그)과 거의 포개진다 — 손잡이를 끌려다 Handle을 잡아버려서 React
+          Flow의 "배선 끝 재연결" 제스처(onReconnect)가 대신 발동, 멀쩡한 실선이 보라색 임시 배선으로
+          바뀌며 끊어진 것처럼 보였다. 손잡이를 행의 "맨 뒤"(portText 다음)로 옮기면 row-reverse가
+          적용돼도 입력·출력 양쪽 다 Handle과 반대쪽 끝에 남아 절대 안 겹친다(reverse는 전체 순서를
+          뒤집으므로, 맨 뒤 요소는 뒤집힌 뒤에도 Handle이 있는 쪽의 반대편에 남는다). */}
       <span
         className={`${s.portGrip} nodrag`} draggable title="끌어서 이 방향(입력/출력) 안에서 순서 변경"
         onDragStart={(e) => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('application/x-port-reorder', JSON.stringify({ nodeId, side, index })) }}
       >⠿</span>
-      <Handle type={isIn ? 'target' : 'source'} position={isIn ? Position.Left : Position.Right} id={p.port} className={s.plug} style={{ background: color, borderColor: color }} />
-      <span className={s.portName} style={{ color }}>{p.port}</span>
-      <span className={s.portText}>{p.text}</span>
     </div>
   )
 }
