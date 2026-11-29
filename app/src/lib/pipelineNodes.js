@@ -64,27 +64,27 @@ export const PIPELINE_NODES = [
       { port: 'plan', kind: 'text', from: 'trendRadar.trendEpisodes', text: '기획·후보 풀 / 붙여넣은 대본(v8 포맷)' },
     ],
     outputs: [
+      // 2026-11-29(성준님 요청 — "포트 순서·배선위치를 조정해 선 간섭 최소화", 넓게 재배치된
+      // 저장 좌표 기준 실측): 이 6개 포트는 받는 노드가 전부 다른 행(y)에 흩어져 있다 — 받는
+      // 노드의 세로 위치가 높은(화면 위) 순서대로 위→아래로 꽂아야, 뒤에 이어지는 위→아래
+      // 꺾임이 전부 한 방향으로만 흘러 서로 덜 겹친다(caption이 가장 위 → image → video →
+      // narration(tts) → bgmMood(bgm) 순으로 갈수록 아래). cpText·enJaText(둘 다 caption행,
+      // 맨 위)가 기존엔 목록 맨 끝에 있어서 카드 아래쪽에서 출발해 다른 4개 선을 가로질러
+      // 올라가야 했다 — 그 교차가 이번 재배열의 핵심 원인이었다.
+      { port: 'cpText', kind: 'text', text: '컷별 자막(CP) 원문 — 대사·나레이션과 별개로 화면에 쓸 문구' },
+      { port: 'enJaText', kind: 'text', text: '컷별 EN/JP 번역 병기 문구(EN:/JP: 필드, "수정 요청" 재생성 시에도 유지)' },
       { port: 'IP', kind: 'text', text: '컷별 이미지 프롬프트' },
       { port: 'VP', kind: 'text', text: '컷별 영상 프롬프트·세그 분할' },
       { port: 'narration', kind: 'text', text: '컷별 나레이션 텍스트(대사 컷 제외)' },
+      { port: 'bgmMood', kind: 'text', text: '헤더·컷별 "BGM:" 문구(분위기 초안, tagsFromText 매칭 대상)' },
       // 2026-11-19 감사(누락 배선 점검): scriptTxt 를 받는 노드가 하나도 없다 — 그런데 정상이다.
-      // 실제 코드(proxy.js resolveEpisodeCuts)는 아래 IP·VP·narration 을 "따로 전달받는" 게
+      // 실제 코드(proxy.js resolveEpisodeCuts)는 위 IP·VP·narration 을 "따로 전달받는" 게
       // 아니라, 모든 다음 단계가 이 원본 .txt 파일을 직접 열어 scriptParserV3.js 로 그때그때
       // 다시 파싱한다 — 즉 이 .txt 가 유일한 실제 산출물이고, IP·VP·narration 3개 포트는 그
       // 파싱 결과를 "이미 뽑아 보여주는" 뷰일 뿐이다(파일이 하나, 의미상 갈래가 셋). 그래서
       // scriptTxt 자체를 또 다른 포트로 이어 붙이면 같은 연결의 중복이 된다 — 안 잇는 게 맞다.
+      // (배선이 없어 순서가 교차에 영향을 안 주므로 맨 끝에 둔다.)
       { port: 'scriptTxt', kind: 'text', text: '01_script/*.txt (실제 원본 — IP·VP·narration 은 전부 이 파일을 파싱한 결과)' },
-      // 2026-11-19(성준님 — BGM 워크벤치 배선이 제작완료 이후에야 BGM을 보여주는 구조였다는 지적):
-      // 대본 작성 시점에 헤더·컷별 "BGM:" 서브필드로 분위기 초안을 이미 적는다
-      // (scriptParserV3.js V3_AUDIO_KEY_MAP → masterCode.audio.bgm). bgmSelect.js
-      // episodeBgmBrief()가 이 문구를 태그로 변환해 후보 매칭에 쓴다 — 지금까지 그래프엔
-      // 이 출발점이 전혀 없었다.
-      { port: 'bgmMood', kind: 'text', text: '헤더·컷별 "BGM:" 문구(분위기 초안, tagsFromText 매칭 대상)' },
-      // 2026-11-23(성준님 지적 — "자막 관련 흐름이 모니터에 안 보인다"): CP(자막)·EN·JP 필드는
-      // scriptParserV3.js 가 이미 파싱하고 있었지만(CP는 전부터, EN/JP는 이번에 신설) 그래프엔
-      // 출발점이 없었다 — 아래 신설 caption 노드가 받는 입력으로 여기 두 포트를 새로 연다.
-      { port: 'cpText', kind: 'text', text: '컷별 자막(CP) 원문 — 대사·나레이션과 별개로 화면에 쓸 문구' },
-      { port: 'enJaText', kind: 'text', text: '컷별 EN/JP 번역 병기 문구(EN:/JP: 필드, "수정 요청" 재생성 시에도 유지)' },
     ],
     vars: [
       { key: 'format', label: '대본 포맷', type: 'select', options: ['v8 (CT·파이프 헤더)'], value: 'v8 (CT·파이프 헤더)' },
@@ -185,8 +185,11 @@ export const PIPELINE_NODES = [
       { port: 'charRef', kind: 'image', text: '캐릭터 레퍼런스(characters.json) — 고정 파일, 파이프라인 산출물 아님' },
     ],
     outputs: [
-      { port: 'candidates', kind: 'image', text: '02_images/cut_NN_a·b.jpg (후보)' },
+      // 2026-11-29(선 간섭 최소화): selectedImage는 바로 아래 가까운 video 행으로 가고, candidates는
+      // 저 아래 agentApp 행(훨씬 먼 거리)으로 간다 — 가까운 목적지를 위, 먼 목적지를 아래에 둬야
+      // candidates 선이 selectedImage 선을 타고 넘지 않고 카드 아래쪽에서 바로 길게 내려간다.
       { port: 'selectedImage', kind: 'image', text: 'G2 승인 선택본' },
+      { port: 'candidates', kind: 'image', text: '02_images/cut_NN_a·b.jpg (후보)' },
     ],
     vars: [
       { key: 'model', label: '모델', type: 'select', options: ['Nano Banana 2', 'Nano Banana Pro'], value: 'Nano Banana 2' },
@@ -332,8 +335,11 @@ export const PIPELINE_NODES = [
       'server/lib/leaderLog.js',
     ],
     inputs: [
-      { port: 'candidates', kind: 'image', from: 'image.candidates', text: '02_images 컷별 후보 이미지(G2 검토)' },
+      // 2026-11-29(선 간섭 최소화): compose가 image보다 화면에서 더 위(두 소스 다 agentApp보다
+      // 한참 위)라 cutVideo(compose발)를 위로, candidates(image발)를 아래로 둬야 두 선이 서로
+      // 꼬이지 않고 나란히 내려온다(출발 높이 순서 그대로 도착 순서로).
       { port: 'cutVideo', kind: 'video', from: 'compose.cutVideo', text: '05_video 컷 영상(G4 검토·음성 변환)' },
+      { port: 'candidates', kind: 'image', from: 'image.candidates', text: '02_images 컷별 후보 이미지(G2 검토)' },
     ],
     outputs: [
       { port: 'reviewLog', kind: 'text', text: '01_script/.genline-review.json (판정·IP 초안·대본 수정안)' },
@@ -371,6 +377,23 @@ export const PIPELINE_NODES = [
     ],
   },
 ]
+
+// 2026-11-29(성준님 요청 — "포트 순서를 직접 드래그로 조정하고 싶다"): 카드 안 포트 순서를
+// 사람이 캔버스에서 드래그로 재배치하고(PipelineMonitorTab.jsx), 그 결과를 nodeId별
+// { inputs?: [portName,...], outputs?: [portName,...] }로 저장(/api/pipeline-layout 의
+// portOrder, downloads/state/pipeline-layout.json)한다. 이 함수가 "저장된 순서 + 기본 순서"를
+// 합쳐 실제로 그릴 목록을 만든다 — 저장된 순서에 있는 포트를 먼저 그 순서대로, 이후 pipelineNodes.js
+// 에는 있지만 저장된 순서엔 없는 포트(나중에 추가된 포트·오타로 빠진 이름)를 원래 순서 그대로
+// 이어 붙인다. 그래서 def 자체에 새 포트를 추가해도 사람이 저장해둔 커스텀 순서가 그 포트를
+// "삼켜서 안 보이게" 만들지 않는다.
+export function applyPortOrder(ports, order) {
+  if (!Array.isArray(order) || !order.length) return ports
+  const byName = new Map(ports.map(p => [p.port, p]))
+  const known = order.filter(name => byName.has(name)).map(name => byName.get(name))
+  const seen = new Set(order)
+  const rest = ports.filter(p => !seen.has(p.port))
+  return [...known, ...rest]
+}
 
 // 'script.IP' → { node:'script', port:'IP' }
 const parseFrom = (from) => {

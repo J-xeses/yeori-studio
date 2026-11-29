@@ -4,7 +4,7 @@ import '@xyflow/react/dist/style.css'
 import { useApp } from '../context/AppContext'
 import { getGPointSummary } from '../lib/gpoints'
 import { resolveEpisodeCode } from '../lib/episodeCode'
-import { PIPELINE_NODES, PORT_KINDS, LAYOUT, buildEdges, autoLayout } from '../lib/pipelineNodes'
+import { PIPELINE_NODES, PORT_KINDS, LAYOUT, buildEdges, autoLayout, applyPortOrder } from '../lib/pipelineNodes'
 import { NodeIcon } from '../lib/pipelineIcons'
 import s from './PipelineMonitorTab.module.css'
 
@@ -83,7 +83,7 @@ const NODE_LABEL_OF = Object.fromEntries(PIPELINE_NODES.map(d => [d.id, d.label]
 
 // 폴링으로 얻은 실시간 값(노드별 상태·근거·G카운트)과 변수 칸 로컬 상태 — 커스텀 노드가 id 로 꺼내 쓴다.
 // (React Flow 의 nodes 상태에는 위치만 두고, 2초마다 바뀌는 값은 여기로 분리해 드래그 상태와 섞이지 않게 한다)
-const LiveCtx = createContext({ byId: {}, cutsTotal: 0, vars: {}, setVar: () => {}, openTab: () => {} })
+const LiveCtx = createContext({ byId: {}, cutsTotal: 0, vars: {}, setVar: () => {}, openTab: () => {}, portOrder: {}, setPortOrderFor: () => {}, resetPortOrderFor: () => {} })
 
 function useInterval(fn, ms, deps) {
   useEffect(() => {
@@ -96,11 +96,35 @@ function useInterval(fn, ms, deps) {
 
 // 플러그 한 줄 — ComfyUI 식: 카드 가장자리의 점(React Flow Handle, id = 포트 이름) + 바로 옆 포트 이름 + 실제로 오가는 것.
 // 입력은 왼쪽 가장자리, 출력은 오른쪽 가장자리. 전선은 노드가 아니라 이 점에 꽂힌다(buildEdges 의 sourceHandle/targetHandle).
-function PortRow({ side, p }) {
+// 2026-11-29(성준님 요청 — "포트 순서를 직접 드래그·자석으로 조정하고 싶다"): 손잡이(⠿)를 네이티브
+// HTML5 드래그앤드롭으로 끌어다 같은 입력/출력 목록 안의 다른 줄에 놓으면 순서가 바뀐다. React Flow의
+// Handle 연결 제스처(마우스다운 드래그로 새 배선 긋기)와 이벤트 체계가 달라 서로 안 끼어든다 — 단,
+// 손잡이엔 "nodrag"를 붙여 React Flow가 이걸 "노드 전체 드래그" 시작으로 오인하지 않게 한다. 포트
+// 이름·연결 설명은 그대로, 전선은 Handle id(포트 이름)로 꽂히므로 순서를 바꿔도 배선은 전혀 안 끊긴다
+// (화면 위치만 움직인다 — React Flow가 Handle의 새 DOM 위치를 반응형으로 다시 읽어 전선이 자석처럼
+// 따라온다). 같은 노드·같은 방향(입력↔입력, 출력↔출력) 안에서만 놓을 수 있다 — 다른 노드나 반대
+// 방향에 놓으면(onReorder 호출부의 side/nodeId 대조) 조용히 무시된다.
+function PortRow({ side, p, nodeId, index, onReorder }) {
   const color = PORT_KINDS[p.kind]?.color || PORT_KINDS.text.color
   const isIn = side === 'in'
+  const [dragOver, setDragOver] = useState(false)
   return (
-    <div className={`${s.port} ${isIn ? s.portIn : s.portOut}`} title={`${p.port} · ${PORT_KINDS[p.kind]?.label || ''}${isIn ? (p.from ? ` · ← ${p.from}` : ' · 외부 입력') : ''}`}>
+    <div
+      className={`${s.port} ${isIn ? s.portIn : s.portOut} ${dragOver ? s.portDragOver : ''}`}
+      title={`${p.port} · ${PORT_KINDS[p.kind]?.label || ''}${isIn ? (p.from ? ` · ← ${p.from}` : ' · 외부 입력') : ''}`}
+      onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; setDragOver(true) }}
+      onDragLeave={() => setDragOver(false)}
+      onDrop={(e) => {
+        e.preventDefault(); setDragOver(false)
+        let data; try { data = JSON.parse(e.dataTransfer.getData('application/x-port-reorder') || '') } catch { return }
+        if (!data || data.nodeId !== nodeId || data.side !== side || data.index === index) return
+        onReorder(side, data.index, index)
+      }}
+    >
+      <span
+        className={`${s.portGrip} nodrag`} draggable title="끌어서 이 방향(입력/출력) 안에서 순서 변경"
+        onDragStart={(e) => { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('application/x-port-reorder', JSON.stringify({ nodeId, side, index })) }}
+      >⠿</span>
       <Handle type={isIn ? 'target' : 'source'} position={isIn ? Position.Left : Position.Right} id={p.port} className={s.plug} style={{ background: color, borderColor: color }} />
       <span className={s.portName} style={{ color }}>{p.port}</span>
       <span className={s.portText}>{p.text}</span>
@@ -111,8 +135,20 @@ function PortRow({ side, p }) {
 // ── 커스텀 노드 카드: 상단(아이콘·이름·상태배지) → 코드 → 연결(입력 플러그 / 출력 플러그 / 경고) → 변수 → 하단 버튼 ──
 const PipelineNode = memo(function PipelineNode({ id, data, selected }) {
   const def = data.def
-  const { byId, cutsTotal, vars, setVar, openTab } = useContext(LiveCtx)
+  const { byId, cutsTotal, vars, setVar, openTab, portOrder, setPortOrderFor, resetPortOrderFor } = useContext(LiveCtx)
   const live = byId[id] || { state: 'idle' }
+  // 2026-11-29(포트 순서 드래그 재배치): 저장된 커스텀 순서(portOrder[id])를 기본 def 순서 위에
+  // 적용 — applyPortOrder 가 "저장된 순서 + 나중에 생긴 새 포트" 를 합쳐준다(src/lib/pipelineNodes.js).
+  const customOrder = portOrder[id]
+  const orderedInputs = applyPortOrder(def.inputs, customOrder?.inputs)
+  const orderedOutputs = applyPortOrder(def.outputs, customOrder?.outputs)
+  const hasCustomOrder = !!customOrder
+  const reorderPort = useCallback((side, fromIndex, toIndex) => {
+    const list = (side === 'in' ? orderedInputs : orderedOutputs).map(p => p.port)
+    const [moved] = list.splice(fromIndex, 1)
+    list.splice(toIndex, 0, moved)
+    setPortOrderFor(id, side === 'in' ? 'inputs' : 'outputs', list)
+  }, [orderedInputs, orderedOutputs, id, setPortOrderFor])
   const [askNote, setAskNote] = useState(false)
   useEffect(() => {
     if (!askNote) return
@@ -148,9 +184,14 @@ const PipelineNode = memo(function PipelineNode({ id, data, selected }) {
       </div>
 
       <div className={`${s.section} ${s.portSection}`}>
-        <div className={s.sectionLabel}>연결 <span className={s.sectionHint}>← 입력 플러그 · 출력 플러그 →</span></div>
-        {def.inputs.map(p => <PortRow key={'i_' + p.port} side="in" p={p} />)}
-        {def.outputs.map(p => <PortRow key={'o_' + p.port} side="out" p={p} />)}
+        <div className={s.sectionLabel}>
+          연결 <span className={s.sectionHint}>← 입력 플러그 · 출력 플러그 → · ⠿ 끌어서 순서 변경</span>
+          {hasCustomOrder && (
+            <button type="button" className={`${s.portResetBtn} nodrag nopan`} title="이 카드만 기본 포트 순서로 되돌리기" onClick={() => resetPortOrderFor(id)}>↺ 기본순서</button>
+          )}
+        </div>
+        {orderedInputs.map((p, i) => <PortRow key={'i_' + p.port} side="in" p={p} nodeId={id} index={i} onReorder={reorderPort} />)}
+        {orderedOutputs.map((p, i) => <PortRow key={'o_' + p.port} side="out" p={p} nodeId={id} index={i} onReorder={reorderPort} />)}
         {problem && live.evidence && (
           <div className={`${s.ioWarn} ${live.state === 'fail' ? s.ioWarnFail : ''}`} title={live.issueTip}>⚠ {live.evidence}</div>
         )}
@@ -285,6 +326,14 @@ function Workbench() {
   const [layoutReady, setLayoutReady] = useState(false)
   const [saveState, setSaveState] = useState({ kind: 'idle' }) // idle | saving | saved(at) | error(msg)
   const [resetArmed, setResetArmed] = useState(false)
+  // 2026-11-29(포트 순서 드래그 재배치) — { [nodeId]: { inputs?: [portName,...], outputs?: [portName,...] } }.
+  // ref 로 최신값을 들고 있다가(nodesRef/edgesRef 와 같은 이유 — setState 함수형 업데이터 안에
+  // fetch 같은 부수효과를 넣으면 StrictMode 이중호출로 두 번 저장되는 사고가 난다, 위 undo/redo
+  // 주석 참고) 저장 호출은 항상 ref 스냅샷을 읽어서 만든다.
+  const [portOrder, setPortOrder] = useState({})
+  const portOrderRef = useRef(portOrder)
+  useEffect(() => { portOrderRef.current = portOrder }, [portOrder])
+  const [portResetArmed, setPortResetArmed] = useState(false)
   const [vars, setVars] = useState({})
   const { getNodes, fitView, screenToFlowPosition } = useReactFlow()
   // 좌측 아이콘 바: panel = 열려 있는 사이드바(null | 'mode:<id>' | 'edit'). 캔버스 모드 자체는 "전체" 고정(다른 모드는 아직 없음).
@@ -325,6 +374,7 @@ function Workbench() {
     ]).then(([layoutD, draftD]) => {
       if (!alive) return
       const positions = layoutD?.positions || {}
+      setPortOrder(layoutD?.portOrder || {})
       const drafts = Array.isArray(draftD?.drafts) ? draftD.drafts : []
       setDraftNodes(drafts)
       const real = toFlowNodes(autoLayout(PIPELINE_NODES, positions))
@@ -348,6 +398,40 @@ function Workbench() {
       .then(d => setSaveState(d.ok ? { kind: 'saved', at: d.savedAt } : { kind: 'error', msg: d.error || '저장 실패' }))
       .catch(() => setSaveState({ kind: 'error', msg: '배치 저장 실패 — 서버 연결 확인' }))
   }, [])
+
+  // 포트 순서 저장 — positions 와 별개 필드(portOrder)로, 노드 단위 병합(/api/pipeline-layout PUT 이
+  // 서버에서 병합). 한 번의 드롭이 곧 한 번의 저장이라 드래그 좌표 저장(saveLayout)과 똑같이
+  // 디바운스 없이 즉시 호출한다.
+  const savePortOrderPatch = useCallback((patch) => {
+    setSaveState({ kind: 'saving' })
+    fetch(`${API}/api/pipeline-layout`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ portOrder: patch }) })
+      .then(r => r.json())
+      .then(d => setSaveState(d.ok ? { kind: 'saved', at: d.savedAt } : { kind: 'error', msg: d.error || '포트 순서 저장 실패' }))
+      .catch(() => setSaveState({ kind: 'error', msg: '포트 순서 저장 실패 — 서버 연결 확인' }))
+  }, [])
+  const setPortOrderFor = useCallback((nodeId, side, names) => {
+    const merged = { ...(portOrderRef.current[nodeId] || {}), [side]: names }
+    setPortOrder(prev => ({ ...prev, [nodeId]: merged }))
+    savePortOrderPatch({ [nodeId]: merged })
+  }, [savePortOrderPatch])
+  const resetPortOrderFor = useCallback((nodeId) => {
+    setPortOrder(prev => { if (!prev[nodeId]) return prev; const next = { ...prev }; delete next[nodeId]; return next })
+    savePortOrderPatch({ [nodeId]: {} })
+  }, [savePortOrderPatch])
+  useEffect(() => {
+    if (!portResetArmed) return
+    const t = setTimeout(() => setPortResetArmed(false), 3000)
+    return () => clearTimeout(t)
+  }, [portResetArmed])
+  const customPortOrderCount = Object.keys(portOrder).length
+  const resetAllPortOrder = () => {
+    if (!portResetArmed) { setPortResetArmed(true); return }
+    setPortResetArmed(false)
+    const ids = Object.keys(portOrderRef.current)
+    if (!ids.length) return
+    setPortOrder({})
+    savePortOrderPatch(Object.fromEntries(ids.map(id => [id, {}])))
+  }
 
   // undo/redo — 스택은 ref(historyRef/futureRef)에서 직접 읽고 바꾼다(위 주석 참고). count state 는
   // 화면 표시 전용이라 StrictMode 이중호출이 일어나도 그냥 같은 값을 한 번 더 쓸 뿐 안전하다.
@@ -593,6 +677,7 @@ function Workbench() {
       dimmed: !!highlightIds && !highlightIds.has(def.id),
     }
   }
+  const liveCtxValue = { byId, cutsTotal, vars, setVar, openTab, portOrder, setPortOrderFor, resetPortOrderFor }
 
   useEffect(() => {
     if (!highlightIds || highlightIds.size === 0) return
@@ -736,6 +821,13 @@ function Workbench() {
                   <p className={s.sideNote}>노드를 드래그하면 그 자리에서 배치가 저장됩니다. 자동 정렬은 저장된 배치를 버리고 의존관계 순서로 다시 놓습니다.</p>
                 </div>
                 <div className={s.sideBlock}>
+                  <div className={s.sideLabel}>포트 순서 <span className={s.sideLabelHint}>직접 조정 {customPortOrderCount}개 카드</span></div>
+                  <p className={s.sideText}>각 카드의 포트(입력·출력) 왼쪽 ⠿ 손잡이를 끌어 같은 방향 안에서 위아래로 놓으면 그 순서가 바로 저장됩니다. 포트는 이름(Handle id)으로 배선이 꽂혀 있어서 순서를 바꿔도 전선은 끊기지 않고 새 위치로 그대로 따라옵니다(입력↔출력끼리만, 다른 카드로는 못 옮김). 카드별로 「↺ 기본순서」를 누르면 그 카드만 되돌립니다.</p>
+                  <button className={`${s.toolBtn} ${portResetArmed ? s.toolBtnArmed : ''}`} disabled={!customPortOrderCount} onClick={resetAllPortOrder}>
+                    {portResetArmed ? '한 번 더 누르면 전체 포트 순서 초기화' : '전체 포트 순서 초기화'}
+                  </button>
+                </div>
+                <div className={s.sideBlock}>
                   <div className={s.sideLabel}>포트 색</div>
                   <div className={s.legend}>
                     {Object.entries(PORT_KINDS).map(([k, v]) => (
@@ -813,7 +905,7 @@ function Workbench() {
             )}
           </div>
         {layoutReady && (
-          <LiveCtx.Provider value={{ byId, cutsTotal, vars, setVar, openTab }}>
+          <LiveCtx.Provider value={liveCtxValue}>
             <ReactFlow
               nodes={nodes}
               edges={styledEdges}
