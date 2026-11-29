@@ -1175,7 +1175,12 @@ export async function finalizeReel(p) {
       // playOrder 순서 기준으로 뒤쪽 ~18%(최대 2컷)를 클라이맥스/마무리 구간으로 보고 가능하면
       // 트랙을 둘로 나눠 크로스페이드 결합(2026-10-10, 오디오 연출 자동화) — 분리 신호가 없거나
       // 생성 실패하면 selectMultiSectionBgm 내부에서 단일 트랙(기존 동작)으로 자동 폴백한다.
-      const sel = await selectMultiSectionBgm({ code, cuts: playOrder, durSec: totalDur, allowGenerate: p.allowBgmGenerate !== false, apiKey, onLog: log })
+      // 2026-11-29(성준님 지적 — studio-run-g5 실측: 호출부가 allowBgmGenerate 를 아예 안 보내면
+      // "허용 안 함"이어야 하는데 "!== false"라 undefined 가 true 로 떨어져 유료 생성이 자동으로
+      // 트리거될 수 있었다). selectBgm/selectMultiSectionBgm 자신의 기본값(allowGenerate = false,
+      // bgmSelect.js)과 같은 방향으로 맞춘다 — 명시적으로 true 를 보낸 호출(메이킹 탭 "자동(auto)"
+      // 모드)만 생성을 허용하고, 값을 아예 안 보낸 호출(studio-run-g5 등)은 항상 안전하게 거부한다.
+      const sel = await selectMultiSectionBgm({ code, cuts: playOrder, durSec: totalDur, allowGenerate: p.allowBgmGenerate === true, apiKey, onLog: log })
       log(`BGM 선택: ${sel.source === 'none' ? '없음' : sel.title} — ${sel.reason}${sel.tags?.length ? ` (요청 태그 ${sel.tags.join('·')})` : ''}`)
       if (sel.file) bgmAbs = mp.bgmFile(sel.file)
     } catch (e) { log(`⚠ BGM 자동 선택 실패: ${e.message}`) }

@@ -10509,7 +10509,18 @@ mcpRouter.post('/studio-run-g5', async (req, res) => {
     // 항상 이 엔진 하나만 쓴다 — g4 미승인 컷이 있으면 조립 자체를 막는다(G4를 실제 관문으로).
     const g4 = checkG4Complete(g5Code, cuts)
     if (!g4.ok) return res.status(400).json({ error: `G4 미승인 컷이 있습니다 — 컷 ${g4.missing.join(', ')}을 영상 탭에서 먼저 확인·승인하세요`, missingG4: g4.missing })
-    const r = await finalizeReel({ epNum: Number(epNum), cuts: resolveEpisodeCuts(ep, g5Code) })
+    // 2026-11-29(성준님 지적 — "bgm.decided → finalize 배선이 호출부마다 다르게 구현돼 있다"):
+    // 이 MCP 경로(에이전트 리더 pipeline-leader.js 587행이 호출)는 episodeId만 넘기고 끝이라,
+    // 메이킹 탭에서 사람이 직접 고르고 저장해 둔 곡(_bgm.choice, EditMetaTab.jsx의 같은 수정과
+    // 동일 원리)을 전혀 반영하지 못했다. 저장된 선곡이 있으면 bgmFile/bgmMode 로 명시 전달 —
+    // 없으면 finalizeReel 쪽 기본값(allowBgmGenerate 명시 안 함 = 생성 거부, 바로 아래 참고)대로
+    // 자동 선곡(라이브러리 한정)만 시도한다. allowBgmGenerate 는 일부러 안 보낸다 — 자동화 경로에서
+    // 사람 확인 없이 유료 생성이 트리거되면 안 되고, reelFinalize.js도 이제 이 값을 명시로 true를
+    // 받을 때만 생성을 허용하도록 고쳐져 있다([[feedback_confirm_before_costly_generation]]).
+    const BGM_MODE_CHOICES = new Set(['auto', 'library', 'none'])
+    const bgmChoice = String(loadReelOverrides(g5Code)._bgm?.choice || '').trim()
+    const bgmBody = !bgmChoice ? {} : BGM_MODE_CHOICES.has(bgmChoice) ? { noBgm: bgmChoice === 'none' } : { bgmFile: bgmChoice }
+    const r = await finalizeReel({ epNum: Number(epNum), cuts: resolveEpisodeCuts(ep, g5Code), ...bgmBody })
     const deliverable = copyToDeliverables(g5Code, r.finalPath, `${g5Code}_final.mp4`)
     const approvedCount = approveGForCuts(g5Code, cuts, 'g5')
     // 게시 준비(인스타그램 전용: [게시 캡션]·격자 썸네일·운영실 등록)는 IG_R에서만 — SF_E/LF_T는
