@@ -1,9 +1,9 @@
 {
-  "activeTab": "retention",
+  "activeTab": "monitor",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
-    "remainingChars": 88671
+    "remainingChars": 88634
   },
   "activeEpisodeId": "ep_1795883416772",
   "openTabIds": [
@@ -15040,13 +15040,16 @@
       "id": "ep_1795883416772",
       "episode": {
         "number": 1006,
-        "title": "�������� ���� �Ϸ� ����",
-        "location": "카페",
-        "mood": "감성",
+        "title": "서여리의 서울 하루",
+        "location": "기타",
+        "mood": [
+          "일상",
+          "정보"
+        ],
         "cutCount": 7,
         "contentType": "IG_P",
-        "topicCode": "PSY",
-        "scnCode": "DOC",
+        "topicCode": "REL",
+        "scnCode": "REL",
         "instaNum": "06",
         "character": "서여리 - 20대 초반 한국 여성, 긴 웨이비 다크 브라운 헤어, 자연스러운 피부결, 골드 목걸이, K-모델 포스, 차분하지만 가끔은 엉뚱한 반전매력, AI 크리에이터",
         "code": "IG_P06",
@@ -15389,13 +15392,16 @@
   },
   "episode": {
     "number": 1006,
-    "title": "�������� ���� �Ϸ� ����",
-    "location": "카페",
-    "mood": "감성",
+    "title": "서여리의 서울 하루",
+    "location": "기타",
+    "mood": [
+      "일상",
+      "정보"
+    ],
     "cutCount": 7,
     "contentType": "IG_P",
-    "topicCode": "PSY",
-    "scnCode": "DOC",
+    "topicCode": "REL",
+    "scnCode": "REL",
     "instaNum": "06",
     "character": "서여리 - 20대 초반 한국 여성, 긴 웨이비 다크 브라운 헤어, 자연스러운 피부결, 골드 목걸이, K-모델 포스, 차분하지만 가끔은 엉뚱한 반전매력, AI 크리에이터",
     "code": "IG_P06",
@@ -15871,11 +15877,110 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-11-28T16:53:25.970Z",
+  "savedAt": "2026-11-29T04:07:05.442Z",
   "videoTabState": {
-    "videoClips": {},
+    "videoClips": {
+      "cut-1": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_01.mp4?t=1795925371281",
+          "name": "cut_01.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_01.mp4",
+          "keepAudio": false,
+          "createdAt": 1795925216000
+        }
+      ],
+      "cut-2": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_02.mp4?t=1795925372164",
+          "name": "cut_02.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_02.mp4",
+          "keepAudio": false,
+          "createdAt": 1795886636000
+        }
+      ],
+      "cut-3": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_03.mp4?t=1795925372419",
+          "name": "cut_03.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_03.mp4",
+          "keepAudio": false,
+          "createdAt": 1795886641000
+        }
+      ],
+      "cut-4": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_04.mp4?t=1795925372681",
+          "name": "cut_04.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_04.mp4",
+          "keepAudio": false,
+          "createdAt": 1795886646000
+        }
+      ],
+      "cut-5": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_05.mp4?t=1795925372933",
+          "name": "cut_05.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_05.mp4",
+          "keepAudio": false,
+          "createdAt": 1795886650000
+        }
+      ],
+      "cut-6": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_06.mp4?t=1795925373196",
+          "name": "cut_06.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_06.mp4",
+          "keepAudio": false,
+          "createdAt": 1795886655000
+        }
+      ],
+      "cut-7": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_P/IG_P06/05_video/cut_07.mp4?t=1795925373453",
+          "name": "cut_07.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_P\\IG_P06\\05_video\\cut_07.mp4",
+          "keepAudio": false,
+          "createdAt": 1795886661000
+        }
+      ]
+    },
     "g4Approved": {},
-    "selectedCutId": null,
+    "selectedCutId": "cut-1",
     "subtitles": {}
   },
   "ttsTabState": {
@@ -15885,7 +15990,13 @@
     "focusCutId": null
   },
   "voiceInsertState": {
-    "tracks": {}
+    "tracks": {},
+    "segFix": {
+      "cut-1": {
+        "start": 0,
+        "end": 2
+      }
+    }
   },
   "studioTabState": {
     "imageRatio": {}

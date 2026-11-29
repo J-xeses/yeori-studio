@@ -269,16 +269,27 @@ async function checkFinalize({ code, cuts, gp, dirs, compose, staleFn }) {
   if (manifest?.bgm && /트랙\s*없음/.test(manifest.bgm)) {
     issues.push({ level: 'warn', msg: `BGM 자동 선곡 실패 — ${manifest.bgm}` })
   }
+  // 2026-11-29(IG_P06 캐러셀 실측): 나레이션 없는 컷으로만 구성된 에피소드(그래픽 캐러셀 등)는
+  // 소스 컷(05_video/cut_NN.mp4) 자체가 오디오 트랙이 없고, finalizeReel이 포맷 통일을 위해
+  // 붙이는 오디오 트랙도 당연히 무음이다 — 이건 고장이 아니라 이 제작 유형의 정상 상태.
+  // "최종본은 들려야 한다"는 전제가 나레이션 있는 릴스에만 해당한다는 걸 명시적으로 갈라서,
+  // 나레이션 컷이 하나도 없으면 오디오 트랙 없음/무음 둘 다 fail 대상에서 뺀다(checkTts와
+  // 같은 hasVoiceNarration 기준 재사용 — 두 노드가 "나레이션 있다"는 판단을 따로 안 하게).
+  const hasAnyNarration = (cuts || []).some(c => hasVoiceNarration(c))
   const p = await probeStreams(finalPath)
   let volText = ''
   if (!p?.ok || p.video < 1 || p.duration <= 0.3) issues.push({ level: 'fail', msg: `최종본 손상(비디오 ${p?.video ?? 0}개 · ${(p?.duration || 0).toFixed(1)}초)` })
-  else if (p.audio < 1) issues.push({ level: 'fail', msg: '최종본 오디오 0개' })
+  else if (p.audio < 1 && hasAnyNarration) issues.push({ level: 'fail', msg: '최종본 오디오 0개' })
   else {
     if (p.audio > 1) issues.push({ level: 'warn', msg: `최종본 오디오 스트림 ${p.audio}개(1개여야 함)` })
-    const vol = await meanVolume(finalPath)
-    if (vol === null) issues.push({ level: 'warn', msg: '최종본 음량 측정 실패' })
-    else if (!(vol > -45)) issues.push({ level: 'fail', msg: `최종본 무음(평균 ${vol}dB)` })
-    else volText = ` · 평균 ${vol}dB`
+    if (!hasAnyNarration) {
+      volText = p.audio < 1 ? ' · 나레이션 없는 컷 구성(오디오 트랙 없음 — 정상)' : ' · 나레이션 없는 컷 구성(무음 — 정상)'
+    } else {
+      const vol = await meanVolume(finalPath)
+      if (vol === null) issues.push({ level: 'warn', msg: '최종본 음량 측정 실패' })
+      else if (!(vol > -45)) issues.push({ level: 'fail', msg: `최종본 무음(평균 ${vol}dB)` })
+      else volText = ` · 평균 ${vol}dB`
+    }
     // 지금 05_video 컷 길이 합계와 다르면 다른 컷 구성으로 만든 최종본이다
     if (compose?.complete && Math.abs(p.duration - compose.sumDuration) > 1.5) issues.push({ level: 'warn', msg: `최종본 ${p.duration.toFixed(1)}초 ≠ 현재 컷 합계 ${compose.sumDuration.toFixed(1)}초` })
     let stale = null
