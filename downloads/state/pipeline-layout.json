@@ -1,16 +1,16 @@
 {
   "positions": {
     "trendRadar": {
-      "x": -65,
-      "y": -44
+      "x": -28,
+      "y": 30
     },
     "script": {
-      "x": 377,
-      "y": 91
+      "x": 431,
+      "y": 28
     },
     "bgm": {
-      "x": 935,
-      "y": 679
+      "x": 1059,
+      "y": 1277
     },
     "caption": {
       "x": 2140,
@@ -18,11 +18,11 @@
     },
     "image": {
       "x": 867,
-      "y": 29
+      "y": 6
     },
     "tts": {
-      "x": 880,
-      "y": 1360
+      "x": 1081,
+      "y": 638
     },
     "video": {
       "x": 1300,
@@ -60,11 +60,11 @@
         "cpText",
         "enJaText",
         "VP",
+        "scriptTxt",
         "narration",
-        "bgmMood",
-        "scriptTxt"
+        "bgmMood"
       ]
     }
   },
-  "savedAt": "2026-11-29T06:34:02.130Z"
+  "savedAt": "2026-11-30T14:12:55.085Z"
 }
