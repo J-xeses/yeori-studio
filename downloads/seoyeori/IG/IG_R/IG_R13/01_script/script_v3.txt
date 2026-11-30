@@ -81,6 +81,7 @@ natural-finish makeup, skin looking soft and real rather than airbrushed, sittin
 living-room sofa wearing soft pajama loungewear (a simple oversized top and shorts), a smartphone
 resting face-up on the cushion beside her with its screen softly out of focus, warm daytime light
 coming through a window, a relaxed homey living room with a throw blanket and a small side table,
+1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos visible
 anywhere in frame, no other people in the background, only the one woman in frame, avoid: acne,
 pimples, blemishes, skin blotches, redness, oily shine
@@ -149,6 +150,7 @@ MEDIUM SHOT — the same young Korean woman, same face, same wavy dark brown hai
 soft pajama loungewear from the previous cut, barefoot, standing and stepping quickly toward a home
 entryway with a shoe rack and coat hooks, reaching one hand toward the door area, a hurried but light
 expression,
+1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other
 people in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches,
 redness, oily shine
@@ -219,6 +221,7 @@ MEDIUM CLOSE-UP — the same young Korean woman, same face, same wavy dark brown
 long cream-beige winter puffer coat and a soft knit scarf, standing in a home entryway, reaching into
 her coat pocket and pulling out a plain disposable hand warmer pack, its wrapper a plain unbranded
 white/silver with no visible text or logo, holding it gently in both hands,
+1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text, brand names or
 logos on the hand warmer or packaging, no other people in the background, only the one woman in frame,
 avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
@@ -282,6 +285,7 @@ IP (이미지 프롬프트)
 MEDIUM SHOT — the same young Korean woman, same face, same long cream-beige puffer coat and knit
 scarf as the previous cut, opening a front door and stepping just outside into cool daylight, visible
 breath in the cold air, a soft contented smile looking toward the camera,
+1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other
 people in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches,
 redness, oily shine
