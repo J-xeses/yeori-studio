@@ -1,11 +1,11 @@
 {
-  "activeTab": "monitor",
+  "activeTab": "studio",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
     "remainingChars": 88634
   },
-  "activeEpisodeId": "ep_1794927139043",
+  "activeEpisodeId": "ep_1796050406224",
   "openTabIds": [
     "ep_1787406807164",
     "ep_1786261078428",
@@ -35,7 +35,8 @@
     "ep_1795345374697",
     "ep_1795346971939",
     "ep_1795599907795",
-    "ep_1795883416772"
+    "ep_1795883416772",
+    "ep_1796050406224"
   ],
   "episodes": {
     "ep_1786261078428": {
@@ -15596,267 +15597,427 @@
           }
         }
       }
+    },
+    "ep_1796050406224": {
+      "id": "ep_1796050406224",
+      "episode": {
+        "number": 1007,
+        "title": "잠옷에서 겨울 외출룩으로",
+        "location": "집 (방)",
+        "mood": [
+          "감성",
+          "K문화"
+        ],
+        "cutCount": 4,
+        "contentType": "IG_R",
+        "topicCode": "LIF",
+        "scnCode": "REL",
+        "instaNum": "IG_R13",
+        "character": "서여리 - 20대 초반 한국 여성, 긴 웨이비 다크 브라운 헤어, 자연스러운 피부결, 골드 목걸이, K-모델 포스, 차분하지만 가끔은 엉뚱한 반전매력, AI 크리에이터",
+        "code": "IG_R13",
+        "finishMode": "cutter",
+        "masterCode": "[IG_R13] :: [PL:IG_RL] :: [SP:IN.HM.LR_ENT.LT_DY] :: [CH:YR_VD] :: [SH:SH_WS+SH_MS] :: [F군:미설정]",
+        "epHeaderRaw": "",
+        "scriptTailRaw": "[엔딩 카드] (마지막 1~2초, 오버레이)\n⚠️ 2주 차 기록표 게이트 결과(엔딩 A/B 중 반응이 좋은 쪽)로 최종 확정 — 이 초안은 두 안을 모두 작성.\nA안\nEN: \"Send this to the friend who's always late 💬\"\nJP: いつも遅れる友達に送ってね💬\n(KR 참고역): 항상 늦는 친구에게 보내주세요\nB안\nEN: \"Pajamas or winter outfit — which one are you right now?\"\nJP: パジャマ?冬のお出かけ服?今のあなたは?\n(KR 참고역): 잠옷이에요, 겨울 외출 룩이에요? 지금 당신은 어느 쪽인가요?\n\n[캡션]\nEN: From pajamas to winter outfit in 3 seconds ❄️ Five minutes before meeting a friend, and the hand\n  warmer goes in the pocket first. Send this to the friend who's always late!\nKR: 약속 5분 전, 아직 잠옷이에요. 3초 만에 겨울 외출 준비 끝! 늘 늦는 친구에게 보내주세요.\nJP: 約束の5分前、まだパジャマ。3秒で冬のお出かけスタイルに変身❄️ いつも遅れる友達に送ってね。\n\n[해시태그]\n#KoreanWinter #KoreanFashion #OOTD #AICreator #韓国ファッション #韓国冬\n\n[고정 댓글]\n다음 편: 겨울 길거리 간식 / Next: Korean winter street snacks / 次回:韓国の冬の屋台おやつ\n\n[체크]\n- AI 라벨 부착 확인(게시 시)\n- 전환 전·후 얼굴·헤어·체형 일관성 최우선(룰셋 ①) — 전환 VFX로 얼굴이 왜곡되면 해당 컷 재생성\n- CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — Scene A=잠옷, Scene B=겨울 외출 룩으로 입력해\n  트리거·VFX 조합([[project_change_combo_generator]] 설계: IP는 항상 \"전\" 모습, VP가 트리거→VFX→\n  리빌 전체 서사)\n- 핫팩은 일반 핫팩 정도로만 묘사, 브랜드·포장 글자 노출 금지(브리프 준비사항). \"한국 겨울철 핫팩\n  사용이 보편적\"이라는 전제는 일반적으로 알려진 사실이나, 브리프가 별도로 명시한 확인 항목이므로\n  게시 전 성준님 확인 권장\n- 엔딩 카드 A/B는 2주 차 기록표 게이트 결과로 최종 확정 — 이 초안은 두 안 모두 포함, 임의로 하나를\n  확정하지 않음\n- CUT2·CUT4는 음성 나레이션/대사 없이 온스크린 텍스트만(\"3초만 기다려요!\", \"준비 끝!\") — 04_making\n  자막 단계에서 수동 삽입\n- 이 포맷(변신 전환)은 4주 중 1편만 시험 — 평균 시청·시청 비율(40% 이상 목표, R06 42.2% 기준)을\n  판정 지표로 기록\n- MD(감정) 코드는 추정 표기(MD_PNC 등) — 기존 taxonomy와 대조 확인 권장\n- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서\n  수동 2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수(이 편부터 JP 전면 적용,\n  [[project_ig_script_template_jp_universal_2026_11_25]] 기준 — 해당 메모가 \"IG_R13 이후\"를\n  적용 범위로 명시)\n- 트렌드 그대로 따라하기 금지 — R07 선례처럼 시청 비율이 낮아질 위험, 서여리의 일상 해프닝 위에\n  얹은 구성을 유지할 것"
+      },
+      "cuts": [
+        {
+          "id": "cut-1",
+          "no": 1,
+          "cutTitle": "소파에서 알림 확인",
+          "lipsync": false,
+          "scene": "거실 소파에 맨발·잠옷 차림으로 앉아 있는 서여리, 옆에 놓인 폰 알림 화면(흐리게 처리)이 보임.",
+          "action": "0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~4초 놀라 일어나려는 동작, 나레이션",
+          "character": "서여리",
+          "dialogue": "",
+          "narration": "약속 5분 전… 아직 집이에요.",
+          "subtitle": "약속 5분 전… 아직 집이에요.",
+          "subtitleEn": "Five minutes before I meet my friend… still at home.",
+          "subtitleJa": "約束の5分前…まだ家にいます。",
+          "imagePrompt": "WIDE SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally, \nnatural-finish makeup, skin looking soft and real rather than airbrushed, sitting barefoot on a cozy\nliving-room sofa wearing soft pajama loungewear (a simple oversized top and shorts), a smartphone\nresting face-up on the cushion beside her with its screen softly out of focus, warm daytime light\ncoming through a window, a relaxed homey living room with a throw blanket and a small side table, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos visible\nanywhere in frame, no other people in the background, only the one woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
+          "videoPrompt": "Visual: The woman, barefoot in her pajamas, sits relaxed on the sofa. She notices the phone beside her\nlight up, picks it up and glances at the blurred screen, then sits up straight with a startled, hurried\nlook and begins to rise from the sofa. Her lips stay gently closed and relaxed throughout.\n\nAudio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-4s] a\nseparate off-screen narrator, a calm warm studio-recorded female voice that is different from the\nwoman on screen, says one sentence in Korean: \"약속 5분 전… 아직 집이에요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
+          "voiceSource": "video",
+          "duration": 4,
+          "shotType": "FULLBODY",
+          "cutType": "YEORI",
+          "cutMark": "NORMAL",
+          "beat": "훅",
+          "masterCode": {
+            "sp": "IN.HM.LR.LT_DY",
+            "pl": "YR_VD",
+            "ch": "서여리",
+            "sh": "SH_WS",
+            "ca": "CA_ST",
+            "md": "MD_PNC(추정 — 당황, 서두름)",
+            "ac": "0~2초 소파에 맨발·잠옷 차림으로 앉아 쉬다가 옆에 둔 폰이 울리는 걸 봄 → 2~4초 놀라며 일어나려는",
+            "lookId": "",
+            "du": 4,
+            "audio": {
+              "bgm": "경쾌한 로파이 (0초부터, 잔잔하게)",
+              "voice": "여리 — 담담하지만 약간 다급한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)",
+              "sfx": "폰 알림음(짧게)",
+              "ambience": "거실의 조용한 소음"
+            },
+            "kr": {
+              "sp": "거실 소파, 낮 자연광",
+              "ch": "서여리 — 잠옷 차림, 맨발(집 안 규칙)",
+              "sh": "와이드샷",
+              "ca": "고정",
+              "ac": "0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~4초 놀라 일어나려는 동작, 나레이션",
+              "md": "당황, 서두름"
+            }
+          }
+        },
+        {
+          "id": "cut-2",
+          "no": 2,
+          "cutTitle": "3초 변신 (체인지 생성기 트리거+VFX)",
+          "lipsync": false,
+          "scene": "현관 쪽으로 다급히 다가서는 서여리. 체인지 생성기(트리거+VFX)로 2~3초 안에 잠옷에서 겨울 외출",
+          "action": "0~1초 현관으로 다급히 다가섬(잠옷) → 1~3초 트리거+VFX로 겨울 외출 룩 리빌",
+          "character": "서여리",
+          "dialogue": "",
+          "narration": "",
+          "subtitle": "",
+          "subtitleEn": "Give me three seconds!",
+          "subtitleJa": "3秒だけ待って!",
+          "imagePrompt": "",
+          "videoPrompt": "⚠️ 실제 생성은 체인지 생성기(리텐션 훅 탭 \"체인지 생성기\" 모드) 사용 권장 — Scene A=잠옷(위 IP\n그대로), Scene B=겨울 외출 룩(크림색 롱 패딩 코트+베이지 니트 목도리), 트리거=문/현관 쪽으로\n다가서는 동작, VFX=프리셋 중 산뜻한 리빌 계열 선택, 기존 G2 얼굴 레퍼런스 파이프라인 사용(브리프\n준비사항 §2). 아래는 생성기를 거치지 않고 직접 쓸 경우의 폴백 텍스트:\n\nVisual: The woman steps quickly toward the entryway, still in her pajamas. As she reaches the door\narea, a quick transformation effect sweeps across her — in moments she is revealed wearing a long\nwinter coat and a soft scarf, fully dressed to go out. Her lips stay gently closed throughout; no\nspeaking.\n\nAudio: [0-1s] soft footsteps, no narration. [1-2.2s] a quick whoosh/sparkle transition sound effect\n(change-combo preset). [2.2-3s] a brief settle sound as the new outfit resolves. No spoken narration\nin this cut.\n\nOn-screen text only (no voice): \"3초만 기다려요!\" — added as a burned-in caption in post, not part of\nthe generated voice track. Barefoot or socks only, no shoes worn (indoor home setting).",
+          "duration": 3,
+          "shotType": "FULLBODY",
+          "cutType": "YEORI",
+          "cutMark": "NORMAL",
+          "beat": "",
+          "masterCode": {
+            "sp": "IN.HM.ENT.LT_DY",
+            "pl": "YR_VD",
+            "ch": "서여리",
+            "sh": "SH_MS",
+            "ca": "CA_ST",
+            "md": "MD_PNC(추정 — 다급함) → 전환 완료 후 산뜻함",
+            "ac": "0~1초 현관 쪽으로 다급히 다가서는 잠옷 차림(전 모습) → 1~3초 체인지 생성기 트리거+VFX로 겨울",
+            "lookId": "",
+            "du": 3,
+            "audio": {
+              "bgm": "전환 사운드 큐(체인지 생성기 프리셋에 따름), 리빌 순간 강조",
+              "voice": "없음(이 컷은 음성 나레이션/대사 없이 온스크린 텍스트만 — 자막은 04_making 단계에서 수동 삽입)",
+              "sfx": "전환 VFX 큐(체인지 생성기 프리셋 기본값)",
+              "ambience": "거의 없음(전환 효과음에 묻힘)"
+            },
+            "kr": {
+              "sp": "집 현관, 낮",
+              "ch": "서여리 — 전(잠옷) → 후(겨울 외출 룩) 전환",
+              "sh": "미디엄샷",
+              "ca": "고정",
+              "ac": "0~1초 현관으로 다급히 다가섬(잠옷) → 1~3초 트리거+VFX로 겨울 외출 룩 리빌",
+              "md": "다급함 → 산뜻함"
+            }
+          }
+        },
+        {
+          "id": "cut-3",
+          "no": 3,
+          "cutTitle": "핫팩 챙기기",
+          "lipsync": false,
+          "scene": "현관, 겨울 외출 룩으로 전환 완료. 주머니에서 핫팩을 꺼내 손에 쥠.",
+          "action": "0~3초 주머니를 더듬음 → 3~7초 핫팩을 꺼내 양손으로 쥐며 나레이션",
+          "character": "서여리",
+          "dialogue": "",
+          "narration": "겨울엔 핫팩부터 챙겨요.",
+          "subtitle": "겨울엔 핫팩부터 챙겨요.",
+          "subtitleEn": "In winter, the hand warmer comes first.",
+          "subtitleJa": "冬はまず、ホッカイロを準備します。",
+          "imagePrompt": "MEDIUM CLOSE-UP — the same young Korean woman, same face, same wavy dark brown hair, now wearing a\nlong cream-beige winter puffer coat and a soft knit scarf, standing in a home entryway, reaching into\nher coat pocket and pulling out a plain disposable hand warmer pack, its wrapper a plain unbranded\nwhite/silver with no visible text or logo, holding it gently in both hands, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text, brand names or\nlogos on the hand warmer or packaging, no other people in the background, only the one woman in frame, \navoid: acne, pimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
+          "videoPrompt": "Visual: The woman, now in her long cream puffer coat and scarf, reaches into her coat pocket and pulls\nout a small hand warmer pack with a plain, unmarked wrapper. She holds it in both hands and gives it a\ngentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and\nrelaxed throughout.\n\nAudio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-7s] a separate off-screen\nnarrator, a calm warm studio-recorded female voice that is different from the woman on screen, says\none sentence in Korean: \"겨울엔 핫팩부터 챙겨요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
+          "voiceSource": "video",
+          "duration": 7,
+          "shotType": "CLOSEUP",
+          "cutType": "YEORI",
+          "cutMark": "NORMAL",
+          "beat": "",
+          "masterCode": {
+            "sp": "IN.HM.ENT.LT_DY",
+            "pl": "YR_VD",
+            "ch": "서여리",
+            "sh": "SH_MCU",
+            "ca": "CA_ST",
+            "md": "MD_CNT(만족, 준비완료)",
+            "ac": "0~3초 겨울 외출 룩으로 완전히 갈아입은 모습으로 서서 주머니를 더듬음 → 3~7초 핫팩을 꺼내",
+            "lookId": "",
+            "du": 7,
+            "audio": {
+              "bgm": "로파이 (이어서)",
+              "voice": "여리 — 담담하고 다정한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)",
+              "sfx": "핫팩 포장 가볍게 구겨지는 소리",
+              "ambience": "현관의 조용한 소음"
+            },
+            "kr": {
+              "sp": "집 현관, 낮",
+              "ch": "서여리 — 겨울 외출 룩(크림색 롱 패딩 코트, 베이지 니트 목도리)",
+              "sh": "미디엄 클로즈업",
+              "ca": "고정",
+              "ac": "0~3초 주머니를 더듬음 → 3~7초 핫팩을 꺼내 양손으로 쥐며 나레이션",
+              "md": "만족, 준비완료"
+            }
+          }
+        },
+        {
+          "id": "cut-4",
+          "no": 4,
+          "cutTitle": "문을 열고 나서다, 엔딩카드",
+          "lipsync": false,
+          "scene": "문을 열고 나서는 서여리, 입김. 정적 1~2초(BGM 정지) 후 엔딩 카드.",
+          "action": "0~2초 문을 열고 나서며 입김을 내쉼 → 2~4초 정적, 살짝 웃으며 카메라를 봄",
+          "character": "서여리",
+          "dialogue": "",
+          "narration": "",
+          "subtitle": "",
+          "subtitleEn": "Ready!",
+          "subtitleJa": "準備完了!",
+          "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, same long cream-beige puffer coat and knit\nscarf as the previous cut, opening a front door and stepping just outside into cool daylight, visible\nbreath in the cold air, a soft contented smile looking toward the camera, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other\npeople in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches, \nredness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
+          "videoPrompt": "Visual: The woman opens the front door and steps outside into the cold daylight, a visible puff of\nbreath leaving her mouth. She pauses for a beat, then turns slightly toward the camera with a soft, \nsatisfied smile. Her lips stay gently closed throughout; no speaking.\n\nAudio: [0-2s] the door opening, a light gust of wind. [2-4s] near silence as the background music\ndrops out for about one to two seconds, only the faint sound of cold outdoor air. No spoken narration\nin this cut.\n\nOn-screen text only (no voice): \"준비 끝!\" — added as a burned-in caption in post; the ending card\noverlay follows immediately after this cut in the final edit. Barefoot or socks only, no shoes worn (indoor home setting).",
+          "duration": 4,
+          "shotType": "FULLBODY",
+          "cutType": "YEORI",
+          "cutMark": "NORMAL",
+          "beat": "결말",
+          "masterCode": {
+            "sp": "OUT.HM.ENT.LT_DY",
+            "pl": "YR_VD",
+            "ch": "서여리",
+            "sh": "SH_MS",
+            "ca": "CA_ST",
+            "md": "MD_WRM(따뜻함, 만족)",
+            "ac": "0~2초 현관문을 열고 밖으로 나서며 입김을 내쉼 → 2~4초 정적(BGM 1~2초 정지), 살짝 웃으며 카메라",
+            "lookId": "",
+            "du": 4,
+            "audio": {
+              "bgm": "로파이 → 2~4초 지점 1~2초간 정지(여운) → 엔딩카드에서 페이드아웃",
+              "voice": "없음(음성 나레이션/대사 없음, 온스크린 텍스트만)",
+              "sfx": "문 여는 소리, 바람 소리(약하게)",
+              "ambience": "바깥의 겨울 공기(조용함)"
+            },
+            "kr": {
+              "sp": "집 현관문 밖, 낮",
+              "ch": "서여리 — 겨울 외출 룩 (CUT3과 동일)",
+              "sh": "미디엄샷",
+              "ca": "고정",
+              "ac": "0~2초 문을 열고 나서며 입김을 내쉼 → 2~4초 정적, 살짝 웃으며 카메라를 봄",
+              "md": "따뜻함, 만족"
+            }
+          }
+        }
+      ],
+      "scriptRaw": "",
+      "createdAt": "2026-11-30T14:53:26.224Z"
     }
   },
   "episode": {
-    "number": 10,
-    "title": "'밥 먹었어?'의 숨은 뜻",
+    "number": 1007,
+    "title": "잠옷에서 겨울 외출룩으로",
     "location": "집 (방)",
     "mood": [
-      "K문화",
-      "일상"
+      "감성",
+      "K문화"
     ],
     "cutCount": 4,
     "contentType": "IG_R",
-    "topicCode": "REL",
+    "topicCode": "LIF",
     "scnCode": "REL",
-    "instaNum": "R10",
+    "instaNum": "IG_R13",
     "character": "서여리 - 20대 초반 한국 여성, 긴 웨이비 다크 브라운 헤어, 자연스러운 피부결, 골드 목걸이, K-모델 포스, 차분하지만 가끔은 엉뚱한 반전매력, AI 크리에이터",
-    "code": "IG_R10",
+    "code": "IG_R13",
     "finishMode": "cutter",
-    "masterCode": "[IG_R10] :: [PL:IG_RL] :: [SP:IN.HM.LR.LT_EV] :: [CH:YR_VD+HJ_VD] :: [SH:SH_MCU+SH_MS] :: [F군:미설정]",
-    "epHeaderRaw": ""
+    "masterCode": "[IG_R13] :: [PL:IG_RL] :: [SP:IN.HM.LR_ENT.LT_DY] :: [CH:YR_VD] :: [SH:SH_WS+SH_MS] :: [F군:미설정]",
+    "epHeaderRaw": "",
+    "scriptTailRaw": "[엔딩 카드] (마지막 1~2초, 오버레이)\n⚠️ 2주 차 기록표 게이트 결과(엔딩 A/B 중 반응이 좋은 쪽)로 최종 확정 — 이 초안은 두 안을 모두 작성.\nA안\nEN: \"Send this to the friend who's always late 💬\"\nJP: いつも遅れる友達に送ってね💬\n(KR 참고역): 항상 늦는 친구에게 보내주세요\nB안\nEN: \"Pajamas or winter outfit — which one are you right now?\"\nJP: パジャマ?冬のお出かけ服?今のあなたは?\n(KR 참고역): 잠옷이에요, 겨울 외출 룩이에요? 지금 당신은 어느 쪽인가요?\n\n[캡션]\nEN: From pajamas to winter outfit in 3 seconds ❄️ Five minutes before meeting a friend, and the hand\n  warmer goes in the pocket first. Send this to the friend who's always late!\nKR: 약속 5분 전, 아직 잠옷이에요. 3초 만에 겨울 외출 준비 끝! 늘 늦는 친구에게 보내주세요.\nJP: 約束の5分前、まだパジャマ。3秒で冬のお出かけスタイルに変身❄️ いつも遅れる友達に送ってね。\n\n[해시태그]\n#KoreanWinter #KoreanFashion #OOTD #AICreator #韓国ファッション #韓国冬\n\n[고정 댓글]\n다음 편: 겨울 길거리 간식 / Next: Korean winter street snacks / 次回:韓国の冬の屋台おやつ\n\n[체크]\n- AI 라벨 부착 확인(게시 시)\n- 전환 전·후 얼굴·헤어·체형 일관성 최우선(룰셋 ①) — 전환 VFX로 얼굴이 왜곡되면 해당 컷 재생성\n- CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — Scene A=잠옷, Scene B=겨울 외출 룩으로 입력해\n  트리거·VFX 조합([[project_change_combo_generator]] 설계: IP는 항상 \"전\" 모습, VP가 트리거→VFX→\n  리빌 전체 서사)\n- 핫팩은 일반 핫팩 정도로만 묘사, 브랜드·포장 글자 노출 금지(브리프 준비사항). \"한국 겨울철 핫팩\n  사용이 보편적\"이라는 전제는 일반적으로 알려진 사실이나, 브리프가 별도로 명시한 확인 항목이므로\n  게시 전 성준님 확인 권장\n- 엔딩 카드 A/B는 2주 차 기록표 게이트 결과로 최종 확정 — 이 초안은 두 안 모두 포함, 임의로 하나를\n  확정하지 않음\n- CUT2·CUT4는 음성 나레이션/대사 없이 온스크린 텍스트만(\"3초만 기다려요!\", \"준비 끝!\") — 04_making\n  자막 단계에서 수동 삽입\n- 이 포맷(변신 전환)은 4주 중 1편만 시험 — 평균 시청·시청 비율(40% 이상 목표, R06 42.2% 기준)을\n  판정 지표로 기록\n- MD(감정) 코드는 추정 표기(MD_PNC 등) — 기존 taxonomy와 대조 확인 권장\n- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서\n  수동 2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수(이 편부터 JP 전면 적용,\n  [[project_ig_script_template_jp_universal_2026_11_25]] 기준 — 해당 메모가 \"IG_R13 이후\"를\n  적용 범위로 명시)\n- 트렌드 그대로 따라하기 금지 — R07 선례처럼 시청 비율이 낮아질 위험, 서여리의 일상 해프닝 위에\n  얹은 구성을 유지할 것"
   },
   "cuts": [
     {
       "id": "cut-1",
       "no": 1,
-      "cutTitle": "거실, 지친 서여리, 문자 알림",
+      "cutTitle": "소파에서 알림 확인",
       "lipsync": false,
-      "scene": "거실 소파에 지쳐 늘어진 서여리, 맨발. 폰을 보는데 알림이 뜬다 — 큰 글씨로 '밥 먹었어?'.",
-      "action": "0~4초 소파에 늘어져 지친 채 폰을 봄 → 4~8초 알림(큰 글씨 '밥 먹었어?')이 뜨며 화면을 바라보는 데서 나레이션",
+      "scene": "거실 소파에 맨발·잠옷 차림으로 앉아 있는 서여리, 옆에 놓인 폰 알림 화면(흐리게 처리)이 보임.",
+      "action": "0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~4초 놀라 일어나려는 동작, 나레이션",
       "character": "서여리",
       "dialogue": "",
-      "narration": "(나레이션) 한국에서 '밥 먹었어?'는 진짜 밥 질문이 아니에요.",
-      "subtitle": "한국에서 '밥 먹었어?'는 진짜 밥 질문이 아니에요.",
-      "imagePrompt": "MEDIUM CLOSE-UP — a young Korean woman in her early 20s, long wavy dark brown hair falling loosely, clear healthy skin, smooth even complexion with a soft natural finish, \nwearing a casual lounge t-shirt and soft home pants, barefoot, sitting slouched on a living room sofa in the evening, visibly tired, \nwarm indoor evening lighting, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text on phone screen, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "[0-4s] She sits slumped on her living room sofa, barefoot, scrolling her phone with a tired, blank expression. [4-8s] A notification pops up on her screen; she glances at it with a flat, puzzled look, mouth closed, not speaking. NO dialogue, NO lip movement — the Korean narration (\"한국에서 '밥 먹었어?'는 진짜 밥 질문이 아니에요.\") is added afterward as a separate voice-over in post-production, not generated here. No on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
+      "narration": "약속 5분 전… 아직 집이에요.",
+      "subtitle": "약속 5분 전… 아직 집이에요.",
+      "subtitleEn": "Five minutes before I meet my friend… still at home.",
+      "subtitleJa": "約束の5分前…まだ家にいます。",
+      "imagePrompt": "WIDE SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally, \nnatural-finish makeup, skin looking soft and real rather than airbrushed, sitting barefoot on a cozy\nliving-room sofa wearing soft pajama loungewear (a simple oversized top and shorts), a smartphone\nresting face-up on the cushion beside her with its screen softly out of focus, warm daytime light\ncoming through a window, a relaxed homey living room with a throw blanket and a small side table, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos visible\nanywhere in frame, no other people in the background, only the one woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
+      "videoPrompt": "Visual: The woman, barefoot in her pajamas, sits relaxed on the sofa. She notices the phone beside her\nlight up, picks it up and glances at the blurred screen, then sits up straight with a startled, hurried\nlook and begins to rise from the sofa. Her lips stay gently closed and relaxed throughout.\n\nAudio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-4s] a\nseparate off-screen narrator, a calm warm studio-recorded female voice that is different from the\nwoman on screen, says one sentence in Korean: \"약속 5분 전… 아직 집이에요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
       "voiceSource": "video",
-      "duration": 8,
-      "shotType": "CLOSEUP",
+      "duration": 4,
+      "shotType": "FULLBODY",
       "cutType": "YEORI",
       "cutMark": "NORMAL",
       "beat": "훅",
       "masterCode": {
-        "sp": "IN.HM.LR.LT_EV",
+        "sp": "IN.HM.LR.LT_DY",
         "pl": "YR_VD",
         "ch": "서여리",
-        "sh": "SH_MCU",
+        "sh": "SH_WS",
         "ca": "CA_ST",
-        "md": "MD_COM",
-        "ac": "0~4초 소파에 늘어져 멍하게 폰을 보는 지친 모습 → 4~8초 알림이 뜨며 화면(폰)을 바라보는 데서 나레이션",
+        "md": "MD_PNC(추정 — 당황, 서두름)",
+        "ac": "0~2초 소파에 맨발·잠옷 차림으로 앉아 쉬다가 옆에 둔 폰이 울리는 걸 봄 → 2~4초 놀라며 일어나려는",
         "lookId": "",
-        "du": 8,
+        "du": 4,
         "audio": {
-          "bgm": "잔잔한 로파이 (0초부터)",
-          "voice": "여리 — 나른하고 담담한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(⑬-4, TTS 불필요)",
-          "sfx": "폰 알림음(짧게, 4초 지점)",
-          "ambience": "조용한 저녁 거실"
+          "bgm": "경쾌한 로파이 (0초부터, 잔잔하게)",
+          "voice": "여리 — 담담하지만 약간 다급한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)",
+          "sfx": "폰 알림음(짧게)",
+          "ambience": "거실의 조용한 소음"
         },
         "kr": {
-          "sp": "서여리 집 거실 소파, 저녁 실내조명",
-          "ch": "서여리 — 라운지 홈웨어, 맨발, 머리 풀어 내림",
-          "sh": "미디엄 클로즈업",
+          "sp": "거실 소파, 낮 자연광",
+          "ch": "서여리 — 잠옷 차림, 맨발(집 안 규칙)",
+          "sh": "와이드샷",
           "ca": "고정",
-          "ac": "0~4초 소파에 늘어져 지친 채 폰을 봄 → 4~8초 알림(큰 글씨 '밥 먹었어?')이 뜨며 화면을 바라보는 데서 나레이션",
-          "md": "지침, 무심함"
+          "ac": "0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~4초 놀라 일어나려는 동작, 나레이션",
+          "md": "당황, 서두름"
         }
-      },
-      "captionSegTiming": [
-        [
-          3,
-          8
-        ]
-      ]
+      }
     },
     {
       "id": "cut-2",
       "no": 2,
-      "cutTitle": "답장 치는 손, 의미 설명",
+      "cutTitle": "3초 변신 (체인지 생성기 트리거+VFX)",
       "lipsync": false,
-      "scene": "서여리가 답장을 치는 손(화면은 흐리게, 글자 비노출). 나레이션이 이어지고, 자막으로 실제 답장 내용이 뜬다.",
-      "action": "0~5초 폰 화면(흐리게)에 답장 입력하는 손, 나레이션 → 5~8초 \"아직… 왜?\" 입력 후 전송",
+      "scene": "현관 쪽으로 다급히 다가서는 서여리. 체인지 생성기(트리거+VFX)로 2~3초 안에 잠옷에서 겨울 외출",
+      "action": "0~1초 현관으로 다급히 다가섬(잠옷) → 1~3초 트리거+VFX로 겨울 외출 룩 리빌",
       "character": "서여리",
-      "dialogue": "(자막) 아직… 왜?",
-      "narration": "(나레이션) 걱정된다는 뜻으로 하는 말이에요.",
-      "subtitle": "걱정된다는 뜻으로 하는 말이에요. / 아직… 왜?",
-      "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, same lounge t-shirt, barefoot, \nseated on the sofa, close framing on her hand typing a reply on her phone, the phone screen softly blurred and not legible, warm indoor evening lighting, \npuzzled thoughtful expression, slightly leaning forward, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text on screen, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "[0-5s] Close on her hand typing a reply on her phone (screen softly blurred), puzzled thoughtful expression, mouth closed, not speaking. NO dialogue, NO lip movement — this is a silent beat; the Korean narration (\"걱정된다는 뜻으로 하는 말이에요.\") is added afterward as a separate voice-over in post-production, not generated here. [5-8s] She types a reply and taps send, still silent, mouth closed. No on-screen subtitle text or captions — her typed reply (\"아직… 왜?\") is added as on-screen text in post. Barefoot or socks only, no shoes worn (indoor home setting).",
-      "duration": 8,
+      "dialogue": "",
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "Give me three seconds!",
+      "subtitleJa": "3秒だけ待って!",
+      "imagePrompt": "",
+      "videoPrompt": "⚠️ 실제 생성은 체인지 생성기(리텐션 훅 탭 \"체인지 생성기\" 모드) 사용 권장 — Scene A=잠옷(위 IP\n그대로), Scene B=겨울 외출 룩(크림색 롱 패딩 코트+베이지 니트 목도리), 트리거=문/현관 쪽으로\n다가서는 동작, VFX=프리셋 중 산뜻한 리빌 계열 선택, 기존 G2 얼굴 레퍼런스 파이프라인 사용(브리프\n준비사항 §2). 아래는 생성기를 거치지 않고 직접 쓸 경우의 폴백 텍스트:\n\nVisual: The woman steps quickly toward the entryway, still in her pajamas. As she reaches the door\narea, a quick transformation effect sweeps across her — in moments she is revealed wearing a long\nwinter coat and a soft scarf, fully dressed to go out. Her lips stay gently closed throughout; no\nspeaking.\n\nAudio: [0-1s] soft footsteps, no narration. [1-2.2s] a quick whoosh/sparkle transition sound effect\n(change-combo preset). [2.2-3s] a brief settle sound as the new outfit resolves. No spoken narration\nin this cut.\n\nOn-screen text only (no voice): \"3초만 기다려요!\" — added as a burned-in caption in post, not part of\nthe generated voice track. Barefoot or socks only, no shoes worn (indoor home setting).",
+      "duration": 3,
       "shotType": "FULLBODY",
       "cutType": "YEORI",
       "cutMark": "NORMAL",
       "beat": "",
       "masterCode": {
-        "sp": "IN.HM.LR.LT_EV",
+        "sp": "IN.HM.ENT.LT_DY",
         "pl": "YR_VD",
         "ch": "서여리",
         "sh": "SH_MS",
         "ca": "CA_ST",
-        "md": "MD_SUR",
-        "ac": "0~5초 폰 화면(흐리게)에 답장을 입력하는 손 클로즈업, 나레이션 → 5~8초 \"아직… 왜?\"를 입력하고 보내기 누름",
+        "md": "MD_PNC(추정 — 다급함) → 전환 완료 후 산뜻함",
+        "ac": "0~1초 현관 쪽으로 다급히 다가서는 잠옷 차림(전 모습) → 1~3초 체인지 생성기 트리거+VFX로 겨울",
         "lookId": "",
-        "du": 8,
+        "du": 3,
         "audio": {
-          "bgm": "로파이 (이어서)",
-          "voice": "여리 — 설명하듯 차분한 톤(나레이션) — ※Flow 영상 생성에 화면 밖 V.O.로 직접 포함(⑬-4, TTS 불필요). \"아직… 왜?\"는 음성 아닌 자막(타이핑) 처리",
-          "sfx": "타이핑 소리(가볍게), 전송음",
-          "ambience": "조용한 저녁 거실"
+          "bgm": "전환 사운드 큐(체인지 생성기 프리셋에 따름), 리빌 순간 강조",
+          "voice": "없음(이 컷은 음성 나레이션/대사 없이 온스크린 텍스트만 — 자막은 04_making 단계에서 수동 삽입)",
+          "sfx": "전환 VFX 큐(체인지 생성기 프리셋 기본값)",
+          "ambience": "거의 없음(전환 효과음에 묻힘)"
         },
         "kr": {
-          "sp": "거실 소파 (CUT1과 동일)",
-          "ch": "서여리 (손 클로즈업 위주, 얼굴 일부만)",
-          "sh": "미디엄 샷(손+폰 중심)",
+          "sp": "집 현관, 낮",
+          "ch": "서여리 — 전(잠옷) → 후(겨울 외출 룩) 전환",
+          "sh": "미디엄샷",
           "ca": "고정",
-          "ac": "0~5초 폰 화면(흐리게)에 답장 입력하는 손, 나레이션 → 5~8초 \"아직… 왜?\" 입력 후 전송",
-          "md": "의아함, 호기심"
+          "ac": "0~1초 현관으로 다급히 다가섬(잠옷) → 1~3초 트리거+VFX로 겨울 외출 룩 리빌",
+          "md": "다급함 → 산뜻함"
         }
-      },
-      "overrides": {
-        "dialogue": {
-          "value": "(자막) 아직… 왜?",
-          "at": "2026-11-18T04:44:39.118Z",
-          "reason": "스튜디오 화면에서 직접 수정"
-        }
-      },
-      "captionSegTiming": [
-        [
-          0,
-          5
-        ],
-        [
-          5,
-          8
-        ]
-      ],
-      "captionBurnedIntoBase": false
+      }
     },
     {
       "id": "cut-3",
       "no": 3,
-      "cutTitle": "초인종, 신발 벗는 지아, 도시락",
+      "cutTitle": "핫팩 챙기기",
       "lipsync": false,
-      "scene": "초인종이 울린다. 여리가 문을 열어 지아를 보고 반가운 표정을 짓는다. (컷 전환) 미들샷, 여리가 먼저 \"…진짜 왔어?\" 하고 지아가 \"그럴 줄 알았어. 일단 먹어.\" 하며 도시락을 내민다. 둘이 다정하다.",
-      "action": "[클립1 0~4초] 여리가 문을 활짝 열어 지아를 보고 반가운 표정(대사 없음), 문밖의 지아는 도시락을 살짝 들어 보임 → [클립2 4~8초, 하드컷·미들샷] 지아가 이미 현관 안에 서 있고(양말, 스니커즈는 현관에 가지런히) 여리가 먼저 대사, 이어 지아가 대사하며 도시락을 내밈. 신발 벗는 장면은 직접 연출하지 않고 컷 전환으로 처리",
+      "scene": "현관, 겨울 외출 룩으로 전환 완료. 주머니에서 핫팩을 꺼내 손에 쥠.",
+      "action": "0~3초 주머니를 더듬음 → 3~7초 핫팩을 꺼내 양손으로 쥐며 나레이션",
       "character": "서여리",
-      "dialogue": "여리 \"…진짜 왔어?\" / 지아 \"그럴 줄 알았어. 일단 먹어.\"",
-      "narration": "",
-      "subtitle": "진짜 왔어? / 그럴 줄 알았어. 일단 먹어.",
-      "imagePrompt": "MEDIUM SHOT from inside a Korean apartment entryway (hyeonggwan) looking out through the open front door, evening, warm indoor lighting, the apartment corridor clearly visible OUTSIDE beyond the doorway, fixed camera,\nThe woman on the right (INSIDE the apartment, near the camera, in three-quarter view turned toward the doorway so her face is visible, hand on the door handle, door opened inward toward the right edge of frame): long wavy dark brown hair falling loosely, clear healthy skin, smooth even complexion with a soft natural finish, casual gray lounge t-shirt and soft gray home pants, barefoot, a soft hopeful anticipating look,\nThe woman on the left (standing OUTSIDE in the corridor at the doorway threshold, facing the camera): oval face, large dark brown almond eyes with dramatic curled lashes and subtle winged black eyeliner, softly arched dark brows, full lips in deep mauve-brown, fair warm skin with a small mole near the nose, clear healthy skin, short wavy black bob with wispy curtain bangs, NOT long hair, wearing a cropped black-and-white houndstooth tweed jacket with white buttons over a fitted white ribbed knit top, a black pleated mini skirt, black knee-high socks, white leather sneakers on her feet, delicate silver necklace with a tiny heart pendant, small black shoulder bag, holding a cloth-wrapped lunchbox up in front of her chest with both hands, confident playful grin, DO NOT change clothing,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no clothing logos or text, no other people in the background, only the two named women in frame, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine",
-      "videoPrompt": "[CLIP 1 · 0-4s] Fixed camera INSIDE the apartment entryway looking toward the front door; the apartment corridor is visible outside. The woman on the right (long wavy hair, gray t-shirt and soft gray home pants, barefoot) is in three-quarter view with her face visible, finishing pushing the door fully open with one hand. She sees the woman on the left, and her face lights up into a warm, happy smile of delight. The woman on the left stands OUTSIDE the door, feet planted, does NOT step inside and does NOT touch her white leather sneakers, grinning and lifting the cloth-wrapped lunchbox slightly with both hands. NO dialogue. NO speaking. MOUTH STAYS CLOSED for both women. Quiet evening ambience only. No on-screen subtitle text or captions. No clothing logos or text. No other people in the background, only the two named women in frame.\n\n[CLIP 2 · 4-8s, hard cut to a MEDIUM SHOT, fixed camera inside the entryway facing both women] Now the woman on the left stands INSIDE the entryway beside the other woman, wearing only black knee-high socks, no shoes on her feet; a pair of white sneakers sits neatly on the entryway floor beside the other shoes by the door. She holds the cloth-wrapped lunchbox in front of her chest, smiling warmly. The front door is closed behind them. The woman on the right (barefoot, gray t-shirt, soft gray home pants) turns toward her. Exactly two spoken lines, one speaker at a time, in this order. [0-1.5s of this clip] The woman on the right, with a delighted warm smile, says first in Korean, soft and happy (반말, close friend): \"…진짜 왔어?\" while the woman on the left stays silent with her mouth closed, smiling at her. [1.5-4s] Then the woman on the left, with a playful confident smile, says in Korean (반말): \"그럴 줄 알았어. 일단 먹어.\" and holds the lunchbox out toward her, while the woman on the right stays silent with her mouth closed, smiling warmly and reaching a hand toward the lunchbox. The two stand close together, affectionate and friendly. No on-screen subtitle text or captions. No clothing logos or text. No other people in the background, only the two named women in frame.",
-      "duration": 8,
-      "shotType": "FULLBODY",
+      "dialogue": "",
+      "narration": "겨울엔 핫팩부터 챙겨요.",
+      "subtitle": "겨울엔 핫팩부터 챙겨요.",
+      "subtitleEn": "In winter, the hand warmer comes first.",
+      "subtitleJa": "冬はまず、ホッカイロを準備します。",
+      "imagePrompt": "MEDIUM CLOSE-UP — the same young Korean woman, same face, same wavy dark brown hair, now wearing a\nlong cream-beige winter puffer coat and a soft knit scarf, standing in a home entryway, reaching into\nher coat pocket and pulling out a plain disposable hand warmer pack, its wrapper a plain unbranded\nwhite/silver with no visible text or logo, holding it gently in both hands, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text, brand names or\nlogos on the hand warmer or packaging, no other people in the background, only the one woman in frame, \navoid: acne, pimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
+      "videoPrompt": "Visual: The woman, now in her long cream puffer coat and scarf, reaches into her coat pocket and pulls\nout a small hand warmer pack with a plain, unmarked wrapper. She holds it in both hands and gives it a\ngentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and\nrelaxed throughout.\n\nAudio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-7s] a separate off-screen\nnarrator, a calm warm studio-recorded female voice that is different from the woman on screen, says\none sentence in Korean: \"겨울엔 핫팩부터 챙겨요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
+      "voiceSource": "video",
+      "duration": 7,
+      "shotType": "CLOSEUP",
       "cutType": "YEORI",
       "cutMark": "NORMAL",
       "beat": "",
       "masterCode": {
-        "sp": "IN.HM.ENT.LT_EV",
+        "sp": "IN.HM.ENT.LT_DY",
         "pl": "YR_VD",
-        "ch": "서여리 + 지아",
-        "sh": "SH_MS",
+        "ch": "서여리",
+        "sh": "SH_MCU",
         "ca": "CA_ST",
-        "md": "MD_JOY",
-        "ac": "[클립1 0~4초] 여리가 문을 활짝 열어 지아를 보고 반가운 표정(대사 없음), 문밖의 지아는 도시락을 살짝 들어 보임 → [클립2 4~8초, 하드컷·미들샷] 지아가 이미 현관 안에(양말, 스니커즈는 현관에) → 여리가 먼저 대사, 이어 지아가 대사하며 도시락을 내밈",
+        "md": "MD_CNT(만족, 준비완료)",
+        "ac": "0~3초 겨울 외출 룩으로 완전히 갈아입은 모습으로 서서 주머니를 더듬음 → 3~7초 핫팩을 꺼내",
         "lookId": "",
-        "du": 8,
+        "du": 7,
         "audio": {
-          "bgm": "로파이 (이어서, 살짝 고조)",
-          "voice": "여리 — 놀랍고 반가운 톤(반말, 친구 사이) / 지아 — 확신에 차고 장난스러운 톤(반말)",
-          "sfx": "초인종, 신발 벗는 소리(가볍게)",
-          "ambience": "조용한 저녁 현관"
+          "bgm": "로파이 (이어서)",
+          "voice": "여리 — 담담하고 다정한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)",
+          "sfx": "핫팩 포장 가볍게 구겨지는 소리",
+          "ambience": "현관의 조용한 소음"
         },
         "kr": {
-          "sp": "서여리 집 현관, 저녁 실내조명",
-          "ch": "서여리(거실 홈웨어, 맨발) · 지아(트위드 재킷+화이트 니트+블랙 플리츠 스커트+니삭스, 스니커즈→벗음, 숄더백, 보자기 도시락)",
-          "sh": "[클립1] 현관 안쪽에서 문 방향 와이드~미디엄 투샷 → [클립2, 하드컷] 미들샷 투샷 (각 클립 내 고정 구도)",
+          "sp": "집 현관, 낮",
+          "ch": "서여리 — 겨울 외출 룩(크림색 롱 패딩 코트, 베이지 니트 목도리)",
+          "sh": "미디엄 클로즈업",
           "ca": "고정",
-          "ac": "[클립1 0~4초] 여리가 문을 활짝 열어 지아를 보고 반가운 표정(대사 없음), 문밖의 지아는 도시락을 살짝 들어 보임 → [클립2 4~8초, 하드컷·미들샷] 지아가 이미 현관 안에 서 있고(양말, 스니커즈는 현관에 가지런히) 여리가 먼저 대사, 이어 지아가 대사하며 도시락을 내밈. 신발 벗는 장면은 직접 연출하지 않고 컷 전환으로 처리",
-          "md": "반가움 → 다정함"
+          "ac": "0~3초 주머니를 더듬음 → 3~7초 핫팩을 꺼내 양손으로 쥐며 나레이션",
+          "md": "만족, 준비완료"
         }
-      },
-      "captionSegTiming": [
-        [
-          4,
-          5.5
-        ],
-        [
-          5.5,
-          8
-        ]
-      ],
-      "bubbleScenesSaved": [
-        {
-          "text": "저는 여리 친구 한지아 라고 해요!!  \n잘 부탁드립니다~ 꾸벅 ^^",
-          "position": "top_left",
-          "bubble": "cloud",
-          "color": "white",
-          "start": 0.5,
-          "end": 3.7,
-          "font_size": 40,
-          "bubble_scale": 0.9,
-          "offset_x": 0,
-          "offset_y": -0.05,
-          "angle": 0
-        }
-      ]
+      }
     },
     {
       "id": "cut-4",
       "no": 4,
-      "cutTitle": "거실에서 도시락, 여운, 엔딩카드",
+      "cutTitle": "문을 열고 나서다, 엔딩카드",
       "lipsync": false,
-      "scene": "두 사람이 거실에서 도시락을 나눠 먹는다. 중반에 정적 2~3초(BGM 정지)로 여운을 준 뒤 엔딩카드로 전환.",
-      "action": "0~4초 도시락을 펴놓고 함께 먹음 → 4~6초 정적, 서로 마주 보며 미소 → 6~8초 여리가 카메라를 보며 나레이션",
+      "scene": "문을 열고 나서는 서여리, 입김. 정적 1~2초(BGM 정지) 후 엔딩 카드.",
+      "action": "0~2초 문을 열고 나서며 입김을 내쉼 → 2~4초 정적, 살짝 웃으며 카메라를 봄",
       "character": "서여리",
       "dialogue": "",
-      "narration": "(나레이션) 밥 먹었냐는 말은~... 너가 신경 쓰인다는 뜻이에요.",
-      "subtitle": "밥 먹었냐는 말은, 네가 신경 쓰인다는 뜻이에요.",
-      "imagePrompt": "MEDIUM SHOT — same two young Korean women, same faces, sitting together on the living room floor/low table in the evening, \nThe woman on the right: same lounge t-shirt, barefoot, warm genuine smile. The woman on the left: same short wavy black bob with curtain bangs, same cropped black-and-white houndstooth tweed jacket, white ribbed knit top, black pleated mini skirt, black knee-high socks, silver heart necklace, warm genuine smile, small black shoulder bag resting on the floor beside her, DO NOT change clothing, \na cloth-wrapped lunchbox opened on the table between them with simple home-style side dishes, both eating together with chopsticks, warm cozy indoor lighting, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "[0-4s] The two women sit together at the living room table, eating from the shared lunchbox, warm and relaxed. [4-6s] They pause, chopsticks resting, exchanging a quiet smile — a held breath of stillness, no sound but faint ambient room noise. [6-8s] The woman on the right looks toward camera with a warm soft expression, mouth closed, not speaking on camera. Add an off-screen voice-over narration (V.O. — she does not speak on camera, no lip movement, no mouth movement): a warm, sincere young woman's voice says in Korean: \"밥 먹었냐는 말은, 네가 신경 쓰인다는 뜻이에요.\" No on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
-      "voiceSource": "video",
-      "duration": 8,
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "Ready!",
+      "subtitleJa": "準備完了!",
+      "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, same long cream-beige puffer coat and knit\nscarf as the previous cut, opening a front door and stepping just outside into cool daylight, visible\nbreath in the cold air, a soft contented smile looking toward the camera, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other\npeople in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches, \nredness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
+      "videoPrompt": "Visual: The woman opens the front door and steps outside into the cold daylight, a visible puff of\nbreath leaving her mouth. She pauses for a beat, then turns slightly toward the camera with a soft, \nsatisfied smile. Her lips stay gently closed throughout; no speaking.\n\nAudio: [0-2s] the door opening, a light gust of wind. [2-4s] near silence as the background music\ndrops out for about one to two seconds, only the faint sound of cold outdoor air. No spoken narration\nin this cut.\n\nOn-screen text only (no voice): \"준비 끝!\" — added as a burned-in caption in post; the ending card\noverlay follows immediately after this cut in the final edit. Barefoot or socks only, no shoes worn (indoor home setting).",
+      "duration": 4,
       "shotType": "FULLBODY",
       "cutType": "YEORI",
       "cutMark": "NORMAL",
       "beat": "결말",
       "masterCode": {
-        "sp": "IN.HM.LR.LT_EV",
+        "sp": "OUT.HM.ENT.LT_DY",
         "pl": "YR_VD",
-        "ch": "서여리 + 지아",
+        "ch": "서여리",
         "sh": "SH_MS",
         "ca": "CA_ST",
-        "md": "MD_WRM",
-        "ac": "0~4초 거실 테이블에 도시락을 펴놓고 둘이 함께 먹는 모습 → 4~6초 정적 2초(BGM 정지, 서로 마주 보며 미소) → 6~8초 여리가 카메라를 보며 나레이션",
+        "md": "MD_WRM(따뜻함, 만족)",
+        "ac": "0~2초 현관문을 열고 밖으로 나서며 입김을 내쉼 → 2~4초 정적(BGM 1~2초 정지), 살짝 웃으며 카메라",
         "lookId": "",
-        "du": 8,
+        "du": 4,
         "audio": {
-          "bgm": "로파이 → 4~6초 지점 2초간 완전 정지(여운) → 6초부터 낮게 흐르다 엔딩카드에서 페이드아웃",
-          "voice": "여리 — 잔잔하고 진심 어린 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(⑬-4, TTS 불필요)",
-          "sfx": "도시락 뚜껑 여는 소리, 수저 소리(자연스럽게)",
-          "ambience": "조용한 저녁 거실(정적 구간엔 거의 무음)"
+          "bgm": "로파이 → 2~4초 지점 1~2초간 정지(여운) → 엔딩카드에서 페이드아웃",
+          "voice": "없음(음성 나레이션/대사 없음, 온스크린 텍스트만)",
+          "sfx": "문 여는 소리, 바람 소리(약하게)",
+          "ambience": "바깥의 겨울 공기(조용함)"
         },
         "kr": {
-          "sp": "서여리 집 거실 (CUT1과 동일 공간, 테이블 추가)",
-          "ch": "서여리 · 지아 (CUT3과 동일 옷차림)",
-          "sh": "미디엄 샷, 테이블 사이로 두 사람",
+          "sp": "집 현관문 밖, 낮",
+          "ch": "서여리 — 겨울 외출 룩 (CUT3과 동일)",
+          "sh": "미디엄샷",
           "ca": "고정",
-          "ac": "0~4초 도시락을 펴놓고 함께 먹음 → 4~6초 정적, 서로 마주 보며 미소 → 6~8초 여리가 카메라를 보며 나레이션",
-          "md": "따뜻함, 편안한 친밀감"
+          "ac": "0~2초 문을 열고 나서며 입김을 내쉼 → 2~4초 정적, 살짝 웃으며 카메라를 봄",
+          "md": "따뜻함, 만족"
         }
-      },
-      "overrides": {
-        "narration": {
-          "value": "(나레이션) 밥 먹었냐는 말은~... 너가 신경 쓰인다는 뜻이에요.",
-          "at": "2026-11-17T14:56:17.021Z",
-          "reason": "스튜디오 화면에서 직접 수정"
-        }
-      },
-      "captionSegTiming": [
-        [
-          3,
-          8
-        ]
-      ]
+      }
     }
   ],
   "scriptRaw": "",
@@ -15980,159 +16141,18 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-11-29T05:47:46.734Z",
+  "savedAt": "2026-11-30T14:13:56.177Z",
   "videoTabState": {
-    "videoClips": {
-      "cut-1": [
-        {
-          "url": "blob:http://localhost:5173/6012644c-f396-4f1b-83c9-f2941de2cc80",
-          "name": "Woman_looking_at_phone_a8d1cf0b_1080p.mp4",
-          "duration": 7.93,
-          "trimStart": 0,
-          "trimEnd": 7.93,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1794986379459,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R10\\04_making\\raw\\cut_01_clip_1.mp4"
-        }
-      ],
-      "cut-3": [
-        {
-          "url": "blob:http://localhost:5173/646723ea-3199-485e-9b4c-59931ad54c49",
-          "name": "Untitled_Scene_11-18_07_34_41_20261118163706.mp4",
-          "duration": 7.93,
-          "trimStart": 0,
-          "trimEnd": 7.93,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1794987426504,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R10\\04_making\\raw\\cut_03_clip_1.mp4"
-        }
-      ],
-      "cut-4": [
-        {
-          "url": "blob:http://localhost:5173/b5960113-560f-47e9-9246-5be83014b1f4",
-          "name": "Two_women_eating_lunch_c5f6a98d_1080p.mp4",
-          "duration": 7.93,
-          "trimStart": 0,
-          "trimEnd": 7.93,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1794934071526,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R10\\04_making\\raw\\cut_04_clip_1.mp4"
-        }
-      ],
-      "cut-2": [
-        {
-          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R10/05_video/cut_02.mp4?t=1795345477047",
-          "name": "cut_02.mp4",
-          "duration": 7.94,
-          "trimStart": 0,
-          "trimEnd": 7.94,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R10\\05_video\\cut_02.mp4",
-          "keepAudio": true,
-          "createdAt": 1794997135000
-        }
-      ]
-    },
-    "g4Approved": {
-      "cut-1": true
-    },
-    "selectedCutId": "cut-2",
+    "videoClips": {},
+    "g4Approved": {},
+    "selectedCutId": null,
     "subtitles": {}
   },
   "ttsTabState": {
     "audioUrls": {},
     "audioTexts": {},
-    "g3Confirmed": {
-      "cut-2": true
-    },
-    "focusCutId": null,
-    "voiceTabs": {
-      "cut-2": [
-        {
-          "id": "v1",
-          "label": "목소리 1",
-          "voiceId": "RmYuvmCbqOMBJxDLW4k8"
-        }
-      ],
-      "cut-3": [
-        {
-          "id": "v1",
-          "label": "목소리 1",
-          "voiceId": "RmYuvmCbqOMBJxDLW4k8"
-        }
-      ]
-    },
-    "tracks": {
-      "cut-2__v1": [
-        {
-          "id": "track_1794994126097_2nop",
-          "type": "dialogue",
-          "text": "아직… 왜?",
-          "speaker": null,
-          "url": null,
-          "voiceId": "",
-          "settings": {
-            "speed": 0.95,
-            "stability": 30,
-            "similarity": 75
-          }
-        },
-        {
-          "id": "track_1794994126098_jzsg",
-          "type": "narration",
-          "text": "걱정된다는 뜻으로 하는 말이에요.",
-          "speaker": null,
-          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R10/03_audio/tts-previews/cut_02_track_1794994126098_jzsg.mp3?t=1794994160683",
-          "voiceId": "",
-          "settings": {
-            "speed": 0.85,
-            "stability": 53,
-            "similarity": 75
-          }
-        }
-      ],
-      "cut-3__v1": [
-        {
-          "id": "track_1794994933818_sf9r",
-          "type": "dialogue",
-          "text": "…진짜 왔어?",
-          "speaker": "여리",
-          "url": null,
-          "voiceId": "",
-          "settings": {
-            "speed": 0.95,
-            "stability": 30,
-            "similarity": 75
-          }
-        },
-        {
-          "id": "track_1794994933818_c2xb",
-          "type": "dialogue",
-          "text": "그럴 줄 알았어. 일단 먹어.",
-          "speaker": "지아",
-          "url": null,
-          "voiceId": "",
-          "settings": {
-            "speed": 0.95,
-            "stability": 30,
-            "similarity": 75
-          }
-        }
-      ]
-    },
-    "mergedUrls": {
-      "cut-2__v1": "blob:http://localhost:5173/1347e39d-9db1-4966-92c1-904ce3f653f4"
-    }
+    "g3Confirmed": {},
+    "focusCutId": null
   },
   "voiceInsertState": {
     "tracks": {},
