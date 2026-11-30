@@ -1,0 +1,295 @@
+================================================================
+마스터 코드
+[IG_P07] :: [PL:IG_CR] :: [SP:MIXED] :: [CH:YR_IM] :: [SH:MIXED] :: [F군:미설정]
+================================================================
+에피소드명: 한국 겨울 간식 6가지 (저장용) — 3주차 ③, 12/2 릴스(IG_R14) 후속
+채널: 서여리 인스타그램 캐러셀 (IG_P07) · 게시 12/4(금)
+총 장수: 7장 (표지 1 + 간식 패널 5 + 마무리 1, 6번째 패널은 군고구마·계란빵 묶음)
+원본 브리프: 「서여리 인스타그램 3주 차 제작 브리프.docx」(성준님 작성 2026-11-13) §6 재구성.
+목적: 12/2 릴스(IG_R14)의 후속 저장용 콘텐츠. 메뉴는 일반적인 소개로만 쓰고 가격과 판매처는 적지
+  않는다. 글자는 이미지 생성에 넣지 않고 HTML 그래픽 카드로 얹는다(IG_P06과 동일 방식).
+제작 메모:
+  - CUT2(붕어빵)·CUT3(호떡)은 IG_R14(12/2 릴스) 생성 컷 중 서여리 단독이 잘 나온 스틸 프레임이
+    있으면 재사용 검토(중복 생성 비용 절감) — 없으면 아래 IP로 별도 생성.
+  - CUT6(군고구마·계란빵)은 브리프 원안대로 두 품목을 한 장에 묶어 설명 — 비주얼은 군고구마(드럼통
+    오븐)를 중심으로 하고 계란빵은 카드 텍스트로만 함께 소개.
+  - 이 포맷은 ⚠️ 2026-11-21 교정 기준(IG_P06)을 그대로 따른다 — `[CUT N]` 헤더 + 각 패널 `KR
+    (한글 컨펌본)` 섹션 필수(옛 `[패널 N]` 헤더는 scriptParserV3.js의 V3_CUT_HEADER_RE에 걸리지
+    않아 업로드 400 에러가 난다, [[reference_script_parser_v3]] 참고).
+================================================================
+EP.HEADER
+CHAR  : YEORI.BASE (CUT1~6 실사 등장, CUT7 인물 미등장)
+EP    : IG_P07
+TITLE : 한국 겨울 간식 6가지
+LOOK.A: 서여리 — 패널별 겨울 캐주얼 데일리룩(니트+경량 목도리), 야외·편의점 혼합
+BGM   : 없음(캐러셀, 무음 — 캡션/카드 텍스트 중심)
+================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 1] ─ GRAPHIC | 표지 — 한국 겨울 간식 6가지 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 한국 겨울 간식 6가지 · 캐러셀
+SP: OUT.ST.EV.LT_WM
+PL: YR_IM
+CH: 서여리
+DL: 없음
+NR: 없음
+CP: 6 Korean winter snacks to try
+CT: GRAPHIC
+GTPL: text-card/yeori
+DU: 8
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     겨울 저녁 거리(노점 조명 보케), 야외 — 인물 스틸 단독 촬영, 배경은 후합성용 네거티브
+              스페이스
+CH(캐릭터):   서여리 — 겨울 캐주얼 데일리룩, 밝고 친근한 표정
+DL(대사):     없음
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally,
+natural-finish makeup, skin looking soft and real rather than airbrushed, wearing a cozy winter casual
+outfit (knit sweater, light scarf), standing outdoors on a winter evening street with soft warm
+cart-light bokeh behind her, bright friendly smile looking just off-camera, visible breath in the cold
+air,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, plenty of clean negative space
+around her for a title card overlay, no legible text or logos, no other people, avoid: acne, pimples,
+blemishes, skin blotches, redness, oily shine
+
+제작 노트: 타이포는 굵은 손글씨 계열 + 사진의 네거티브 스페이스에 맞춰 배치(얇은 캡션형 금지, 기존
+썸네일 타이포 원칙과 동일).
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 2] ─ GRAPHIC | 붕어빵 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 한국 겨울 간식 6가지 · 캐러셀
+SP: OUT.ST.EV.LT_WM
+PL: YR_IM
+CH: 서여리
+DL: 없음
+NR: 없음
+CP: Fish-shaped bun with red bean, custard, or chocolate
+CT: GRAPHIC
+GTPL: text-card/yeori
+DU: 8
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     겨울 저녁 거리, 붕어빵 노점 앞
+CH(캐릭터):   서여리 — 겨울 캐주얼 데일리룩
+DL(대사):     없음
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM SHOT — the same young Korean woman, same face, cozy winter casual outfit,
+standing in front of a street-food cart with a fish-shaped waffle pan at dusk, holding a warm
+fish-shaped bun in a small paper wrapper, taking a small bite, pleased expression, steam rising
+softly, warm cart lighting,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage, price tags
+or brand text, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
+
+제작 노트: IG_R14(12/2 릴스) CUT1~2 생성 컷 중 서여리 단독 스틸이 있으면 재사용 검토(중복 생성
+비용 절감).
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 3] ─ GRAPHIC | 호떡 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 한국 겨울 간식 6가지 · 캐러셀
+SP: OUT.ST.EV.LT_WM
+PL: YR_IM
+CH: 서여리
+DL: 없음
+NR: 없음
+CP: Chewy dough filled with brown sugar or honey
+CT: GRAPHIC
+GTPL: text-card/yeori
+DU: 8
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     겨울 저녁 거리, 노점 앞
+CH(캐릭터):   서여리 — 겨울 캐주얼 데일리룩
+DL(대사):     없음
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM SHOT — the same young Korean woman, same face, cozy winter casual outfit,
+holding a warm sweet pancake (hotteok) in a small paper cup, a bite taken showing the soft
+brown-sugar filling, satisfied expression, warm street-cart lighting at dusk,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible signage or brand text,
+no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
+
+제작 노트: IG_R14 CUT3 생성 컷 중 서여리 단독 스틸이 있으면 재사용 검토.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 4] ─ GRAPHIC | 호빵 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 한국 겨울 간식 6가지 · 캐러셀
+SP: IN.CVS.NT.LT_FL
+PL: YR_IM
+CH: 서여리
+DL: 없음
+NR: 없음
+CP: Steamed buns from convenience store warmers: red bean, vegetable, pizza
+CT: GRAPHIC
+GTPL: text-card/yeori
+DU: 8
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     편의점 내부, 밤, 밝은 형광등 조명
+CH(캐릭터):   서여리 — 겨울 캐주얼 데일리룩
+DL(대사):     없음
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM SHOT — the same young Korean woman, same face, cozy winter casual outfit,
+standing inside a convenience store at night, holding a steamed bun with a small tissue, next to a
+steamed-bun warmer whose buttons and labels are softly blurred and illegible, warm satisfied
+expression,
+bright fluorescent store lighting, photorealistic 8K cinematic, natural Korean beauty, vertical 9:16,
+no legible text or brand logos, no other people, avoid: acne, pimples, blemishes, skin blotches,
+redness, oily shine
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 5] ─ GRAPHIC | 어묵 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 한국 겨울 간식 6가지 · 캐러셀
+SP: OUT.ST.EV.LT_WM
+PL: YR_IM
+CH: 서여리
+DL: 없음
+NR: 없음
+CP: Fish cake skewers with warm broth in a paper cup
+CT: GRAPHIC
+GTPL: text-card/yeori
+DU: 8
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     겨울 저녁 길거리 포장마차 앞
+CH(캐릭터):   서여리 — 겨울 캐주얼 데일리룩
+DL(대사):     없음
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM SHOT — the same young Korean woman, same face, cozy winter casual outfit,
+standing at an outdoor street-food stall at dusk, holding a skewer of fish cakes in one hand and a
+small paper cup of warm broth in the other, taking a sip, content expression, warm cart lighting and
+rising steam,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or brand
+text, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 6] ─ GRAPHIC | 군고구마 · 계란빵 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 한국 겨울 간식 6가지 · 캐러셀
+SP: OUT.ST.NT.LT_WM
+PL: YR_IM
+CH: 서여리
+DL: 없음
+NR: 없음
+CP: Roasted sweet potato / Bread with a whole egg inside
+CT: GRAPHIC
+GTPL: text-card/yeori
+DU: 8
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     겨울밤 길거리, 드럼통 오븐 손수레 앞
+CH(캐릭터):   서여리 — 겨울 캐주얼 데일리룩
+DL(대사):     없음
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM SHOT — the same young Korean woman, same face, cozy winter casual outfit,
+standing beside a street vendor's drum-can wood-fire oven cart at night, holding a warm roasted sweet
+potato wrapped in foil, peeling back the skin slightly, warm glowing firelight from the drum oven,
+cozy contented expression,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or brand
+text, no other people, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
+
+제작 노트: 카드 텍스트에는 군고구마와 계란빵 두 품목을 함께 소개(브리프 원안 유지) — 비주얼은
+군고구마 중심, 계란빵은 설명 문구로만 보완.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 7] ─ GRAPHIC | 마무리 — 가장 먼저 먹고 싶은 건? | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 저장 + 질문 + 팔로우
+SP: GR.ED
+PL: GR_ED
+CH: 없음
+DL: 없음
+NR: 없음
+CP: Which one first? Save this for your winter trip
+CT: GRAPHIC
+GTPL: text-card/yeori
+DU: 8
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     텍스트 전용 그래픽 카드(배경 없음)
+CH(캐릭터):   없음
+DL(대사):     없음
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+텍스트 전용 카드 — 이미지 생성 불필요. HTML/그래픽 카드로 직접 제작.
+================================================================
+
+
+[캡션]
+EN: 6 Korean winter snacks to try ❄️ Bungeoppang, hotteok, convenience store steamed buns, fish cake
+  skewers, roasted sweet potato, and egg bread. Which one first? Save this for your winter trip 📌
+KR: 한국 겨울 간식 6가지예요. 붕어빵, 호떡, 편의점 호빵, 어묵, 군고구마, 계란빵. 가장 먼저 먹고
+  싶은 건? 저장해두고 겨울 여행에 써보세요.
+JP: 韓国の冬のおやつ6選❄️ プンオパン、ホットク、コンビニの蒸しパン、おでん串、焼き芋、卵パン。
+  まず食べたいのは?保存して冬の旅行の参考にしてね。
+
+[해시태그]
+#KoreanWinterSnacks #KoreanStreetFood #KoreanDailyLife #AICreator #韓国グルメ #韓国冬
+
+[판정]
+12/2 릴스(IG_R14)의 후속 저장용 캐러셀 — 저장 수가 핵심 지표. 별도 고정 게시물 교체 판정 대상은
+아님(그 판정은 11/27 서울 하루 지도 캐러셀, IG_P06에 적용됨).
+
+[체크]
+- AI 라벨 부착 확인(게시 시, CUT1~6 실사컷 전부 포함)
+- 실제 업소명·간판·가격표 전부 비노출
+- CUT2·CUT3은 IG_R14(12/2 릴스) 완성 후 재사용 여부 먼저 검토(중복 생성 비용 절감)
+- CUT6은 군고구마·계란빵 두 품목을 카드 텍스트로 함께 소개(비주얼은 군고구마 중심) — 브리프 원안
+  그대로 유지
+- 일본어 문구는 게시 전 원어민에 가까운 분 확인
+- 글자는 이미지 생성에 넣지 않고 HTML 그래픽 카드로 별도 제작(cut_0N_graphic.html, IG_P06 템플릿
+  재사용 가능)
+- 이 파일은 `[CUT N]` + `KR (한글 컨펌본)` 구조 — studio_upload_script 업로드 가능한 포맷(IG_P06
+  2026-11-21 재검증 기준과 동일)

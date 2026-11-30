@@ -1,0 +1,349 @@
+================================================================
+마스터 코드
+[IG_R13] :: [PL:IG_RL] :: [SP:IN.HM.LR_ENT.LT_DY] :: [CH:YR_VD] :: [SH:SH_WS+SH_MS] :: [F군:미설정]
+================================================================
+에피소드명: 3초 변신 — 잠옷에서 겨울 외출룩으로 (패션, 체인지 전환 포맷 시험) — 3주차 ①
+채널: 서여리 인스타그램 릴스 (IG_R13) · 게시 11/30(월)
+총 길이: 18초 (4+3+7+4)
+원본 브리프: 「서여리 인스타그램 3주 차 제작 브리프.docx」(성준님 작성 2026-11-13) §4 재구성.
+콘셉트: 약속 5분 전인데 아직 잠옷인 서여리. 친구의 '도착했어' 메시지가 오자 변신 전환으로 순식간에 겨울
+  외출 룩이 완성된다. 사건(5분 전 메시지) → 감정(당황) → 선택(전환으로 해결)의 3막. 트렌드를 그대로
+  따라 하지 않고 서여리의 일상 해프닝 위에 얹는다 — 트렌드 따라하기였던 R07은 시청 비율이 낮았다는
+  선례가 있으므로 이번에도 해프닝(약속 지각 위기)이 중심이고 전환 포맷은 그 위에 얹힌 장치일 뿐이다.
+실험: 체인지(전환) 포맷을 서사 위에 얹어 시험. 판정 기준은 시청 비율 40% 이상(R06 기준 42.2%).
+  이 포맷은 4주 중 1편만 시험하고, 평균 시청과 시청 비율을 판정 지표로 기록한다.
+언어 설계: 2026-11-25 확정된 EN/JP opt-out 기본 원칙(브리프 작성 시점엔 이 편이 JP 비적용이었으나,
+  해당 정책이 "IG_R13 이후 모든 릴스"에 적용되는 것으로 명시되어 있어 이 편부터 반영) — 모든 컷 한국어
+  자막(나레이션) + 일본어 자막(작은 글씨, 2단) + 영어 부제 한 줄(EN, 캡션·카드 참고용).
+  ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서
+  수동으로 한국어 위 / 일본어 아래 2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수.
+  나레이션(NR) 처리: Visual:/Audio: 두 블록 명시 분리 구조 적용(CUT1, CUT3). CUT2·CUT4는 음성
+  나레이션/대사 없이 온스크린 텍스트만 — 자막은 04_making 단계에서 수동 삽입.
+  엔딩 카드: 2주 차 기록표 게이트 결과(엔딩 A vs B 중 반응이 좋은 쪽)로 최종 확정 — 이 초안은 두 안을
+  모두 작성해 둔다(게이트 데이터 미입력 상태이므로 임의로 하나를 확정하지 않음).
+================================================================
+EP.HEADER
+CHAR  : YEORI.BASE
+EP    : IG_R13
+TITLE : 3초 변신 — 잠옷에서 겨울 외출룩으로
+LOOK.A: 서여리 — CUT1~2는 잠옷(실내용, 맨발 — 집 안 규칙), CUT3부터 겨울 외출 룩(크림색 롱 패딩
+  코트, 베이지 니트 목도리)으로 전환(체인지 생성기 트리거+VFX 사용, 컷 사이 전환은 화면 안에서 처리)
+BG.A  : 거실(소파) → 현관 → 현관문 밖
+LIGHT : LT_DY (거실 창문 자연광, 현관은 다소 차분한 실내조명)
+BGM   : 경쾌한 로파이, CUT4 중반 1~2초 정지(여운) 후 엔딩카드
+================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 1] ─ YEORI | 훅 — 소파에서 알림 확인 | 4
+━━━━━━━━━━━━━━━━━━━━━━━━
+OSD(첫 3초 온스크린 텍스트): EN "From pajamas to winter outfit in 3 seconds" / JP "パジャマから3秒で冬のおしゃれに"
+SC: 거실 소파에 맨발·잠옷 차림으로 앉아 있는 서여리, 옆에 놓인 폰 알림 화면(흐리게 처리)이 보임.
+SP: IN.HM.LR.LT_DY
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 약속 5분 전… 아직 집이에요.
+EN: Five minutes before I meet my friend… still at home.
+JP: 約束の5分前…まだ家にいます。
+SH: SH_WS
+CA: CA_ST
+MD: MD_PNC(추정 — 당황, 서두름)
+AC: 0~2초 소파에 맨발·잠옷 차림으로 앉아 쉬다가 옆에 둔 폰이 울리는 걸 봄 → 2~4초 놀라며 일어나려는
+  동작과 함께 나레이션(화면의 알림 내용은 흐리게 처리)
+DU: 4
+CP: 약속 5분 전… 아직 집이에요.
+CT: YEORI
+BEAT: 훅
+오디오:
+  BGM: 경쾌한 로파이 (0초부터, 잔잔하게)
+  음성: 여리 — 담담하지만 약간 다급한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 폰 알림음(짧게)
+  앰비언스: 거실의 조용한 소음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     거실 소파, 낮 자연광
+CH(캐릭터):   서여리 — 잠옷 차림, 맨발(집 안 규칙)
+SH(샷):       와이드샷
+CA(카메라):   고정
+AC(동작):     0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~4초 놀라 일어나려는 동작, 나레이션
+MD(감정):     당황, 서두름
+DL(대사):     없음
+NR(나레이션): 약속 5분 전… 아직 집이에요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+WIDE SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally,
+natural-finish makeup, skin looking soft and real rather than airbrushed, sitting barefoot on a cozy
+living-room sofa wearing soft pajama loungewear (a simple oversized top and shorts), a smartphone
+resting face-up on the cushion beside her with its screen softly out of focus, warm daytime light
+coming through a window, a relaxed homey living room with a throw blanket and a small side table,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos visible
+anywhere in frame, no other people in the background, only the one woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: The woman, barefoot in her pajamas, sits relaxed on the sofa. She notices the phone beside her
+light up, picks it up and glances at the blurred screen, then sits up straight with a startled, hurried
+look and begins to rise from the sofa. Her lips stay gently closed and relaxed throughout.
+
+Audio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-4s] a
+separate off-screen narrator, a calm warm studio-recorded female voice that is different from the
+woman on screen, says one sentence in Korean: "약속 5분 전… 아직 집이에요." The woman's lips never move.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 2] ─ YEORI | 전환 — 3초 변신 (체인지 생성기 트리거+VFX) | 3
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 현관 쪽으로 다급히 다가서는 서여리. 체인지 생성기(트리거+VFX)로 2~3초 안에 잠옷에서 겨울 외출
+  룩으로 전환.
+SP: IN.HM.ENT.LT_DY
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 없음
+CP(온스크린 자막, 음성 없음): 3초만 기다려요!
+EN: Give me three seconds!
+JP: 3秒だけ待って!
+SH: SH_MS
+CA: CA_ST
+MD: MD_PNC(추정 — 다급함) → 전환 완료 후 산뜻함
+AC: 0~1초 현관 쪽으로 다급히 다가서는 잠옷 차림(전 모습) → 1~3초 체인지 생성기 트리거+VFX로 겨울
+  외출 룩으로 순간 전환(리빌)
+DU: 3
+CT: YEORI
+BEAT: 전환
+오디오:
+  BGM: 전환 사운드 큐(체인지 생성기 프리셋에 따름), 리빌 순간 강조
+  음성: 없음(이 컷은 음성 나레이션/대사 없이 온스크린 텍스트만 — 자막은 04_making 단계에서 수동 삽입)
+  효과음: 전환 VFX 큐(체인지 생성기 프리셋 기본값)
+  앰비언스: 거의 없음(전환 효과음에 묻힘)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 현관, 낮
+CH(캐릭터):   서여리 — 전(잠옷) → 후(겨울 외출 룩) 전환
+SH(샷):       미디엄샷
+CA(카메라):   고정
+AC(동작):     0~1초 현관으로 다급히 다가섬(잠옷) → 1~3초 트리거+VFX로 겨울 외출 룩 리빌
+MD(감정):     다급함 → 산뜻함
+DL(대사):     없음
+NR(나레이션): 없음 (온스크린 자막 "3초만 기다려요!"는 음성 없이 텍스트로만 처리)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트) — ⚠️ "전(前)" 모습만 그린다
+━━━━━━━━━━━━━━━━━━━━━━━━
+[[project_change_combo_generator]] 설계 원칙: IP는 항상 트리거 "전" 모습, VP가 트리거→VFX→리빌
+전체 서사를 담당한다(IP가 이미 "후" 모습이면 Veo가 시작 프레임을 강하게 따라가 전환 자체가 재현되지
+않는다 — IG_R08 CUT4 실측 교훈).
+
+MEDIUM SHOT — the same young Korean woman, same face, same wavy dark brown hair, still wearing the
+soft pajama loungewear from the previous cut, barefoot, standing and stepping quickly toward a home
+entryway with a shoe rack and coat hooks, reaching one hand toward the door area, a hurried but light
+expression,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other
+people in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches,
+redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️ 실제 생성은 체인지 생성기(리텐션 훅 탭 "체인지 생성기" 모드) 사용 권장 — Scene A=잠옷(위 IP
+그대로), Scene B=겨울 외출 룩(크림색 롱 패딩 코트+베이지 니트 목도리), 트리거=문/현관 쪽으로
+다가서는 동작, VFX=프리셋 중 산뜻한 리빌 계열 선택, 기존 G2 얼굴 레퍼런스 파이프라인 사용(브리프
+준비사항 §2). 아래는 생성기를 거치지 않고 직접 쓸 경우의 폴백 텍스트:
+
+Visual: The woman steps quickly toward the entryway, still in her pajamas. As she reaches the door
+area, a quick transformation effect sweeps across her — in moments she is revealed wearing a long
+winter coat and a soft scarf, fully dressed to go out. Her lips stay gently closed throughout; no
+speaking.
+
+Audio: [0-1s] soft footsteps, no narration. [1-2.2s] a quick whoosh/sparkle transition sound effect
+(change-combo preset). [2.2-3s] a brief settle sound as the new outfit resolves. No spoken narration
+in this cut.
+
+On-screen text only (no voice): "3초만 기다려요!" — added as a burned-in caption in post, not part of
+the generated voice track.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 3] ─ YEORI | 디테일 — 핫팩 챙기기 | 7
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 현관, 겨울 외출 룩으로 전환 완료. 주머니에서 핫팩을 꺼내 손에 쥠.
+SP: IN.HM.ENT.LT_DY
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 겨울엔 핫팩부터 챙겨요.
+EN: In winter, the hand warmer comes first.
+JP: 冬はまず、ホッカイロを準備します。
+SH: SH_MCU
+CA: CA_ST
+MD: MD_CNT(만족, 준비완료)
+AC: 0~3초 겨울 외출 룩으로 완전히 갈아입은 모습으로 서서 주머니를 더듬음 → 3~7초 핫팩을 꺼내
+  양손으로 쥐고 살짝 흔들며 나레이션
+DU: 7
+CP: 겨울엔 핫팩부터 챙겨요.
+CT: YEORI
+BEAT: 디테일
+오디오:
+  BGM: 로파이 (이어서)
+  음성: 여리 — 담담하고 다정한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 핫팩 포장 가볍게 구겨지는 소리
+  앰비언스: 현관의 조용한 소음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 현관, 낮
+CH(캐릭터):   서여리 — 겨울 외출 룩(크림색 롱 패딩 코트, 베이지 니트 목도리)
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     0~3초 주머니를 더듬음 → 3~7초 핫팩을 꺼내 양손으로 쥐며 나레이션
+MD(감정):     만족, 준비완료
+DL(대사):     없음
+NR(나레이션): 겨울엔 핫팩부터 챙겨요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM CLOSE-UP — the same young Korean woman, same face, same wavy dark brown hair, now wearing a
+long cream-beige winter puffer coat and a soft knit scarf, standing in a home entryway, reaching into
+her coat pocket and pulling out a plain disposable hand warmer pack, its wrapper a plain unbranded
+white/silver with no visible text or logo, holding it gently in both hands,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text, brand names or
+logos on the hand warmer or packaging, no other people in the background, only the one woman in frame,
+avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: The woman, now in her long cream puffer coat and scarf, reaches into her coat pocket and pulls
+out a small hand warmer pack with a plain, unmarked wrapper. She holds it in both hands and gives it a
+gentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and
+relaxed throughout.
+
+Audio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-7s] a separate off-screen
+narrator, a calm warm studio-recorded female voice that is different from the woman on screen, says
+one sentence in Korean: "겨울엔 핫팩부터 챙겨요." The woman's lips never move.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 4] ─ YEORI | 결말 — 문을 열고 나서다, 엔딩카드 | 4
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 문을 열고 나서는 서여리, 입김. 정적 1~2초(BGM 정지) 후 엔딩 카드.
+SP: OUT.HM.ENT.LT_DY
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 없음
+CP(온스크린 자막, 음성 없음): 준비 끝!
+EN: Ready!
+JP: 準備完了!
+SH: SH_MS
+CA: CA_ST
+MD: MD_WRM(따뜻함, 만족)
+AC: 0~2초 현관문을 열고 밖으로 나서며 입김을 내쉼 → 2~4초 정적(BGM 1~2초 정지), 살짝 웃으며 카메라
+  쪽을 봄
+DU: 4
+CT: YEORI
+BEAT: 결말
+오디오:
+  BGM: 로파이 → 2~4초 지점 1~2초간 정지(여운) → 엔딩카드에서 페이드아웃
+  음성: 없음(음성 나레이션/대사 없음, 온스크린 텍스트만)
+  효과음: 문 여는 소리, 바람 소리(약하게)
+  앰비언스: 바깥의 겨울 공기(조용함)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 현관문 밖, 낮
+CH(캐릭터):   서여리 — 겨울 외출 룩 (CUT3과 동일)
+SH(샷):       미디엄샷
+CA(카메라):   고정
+AC(동작):     0~2초 문을 열고 나서며 입김을 내쉼 → 2~4초 정적, 살짝 웃으며 카메라를 봄
+MD(감정):     따뜻함, 만족
+DL(대사):     없음
+NR(나레이션): 없음 (온스크린 자막 "준비 끝!"은 음성 없이 텍스트로만 처리)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM SHOT — the same young Korean woman, same face, same long cream-beige puffer coat and knit
+scarf as the previous cut, opening a front door and stepping just outside into cool daylight, visible
+breath in the cold air, a soft contented smile looking toward the camera,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other
+people in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches,
+redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: The woman opens the front door and steps outside into the cold daylight, a visible puff of
+breath leaving her mouth. She pauses for a beat, then turns slightly toward the camera with a soft,
+satisfied smile. Her lips stay gently closed throughout; no speaking.
+
+Audio: [0-2s] the door opening, a light gust of wind. [2-4s] near silence as the background music
+drops out for about one to two seconds, only the faint sound of cold outdoor air. No spoken narration
+in this cut.
+
+On-screen text only (no voice): "준비 끝!" — added as a burned-in caption in post; the ending card
+overlay follows immediately after this cut in the final edit.
+================================================================
+
+
+[엔딩 카드] (마지막 1~2초, 오버레이)
+⚠️ 2주 차 기록표 게이트 결과(엔딩 A/B 중 반응이 좋은 쪽)로 최종 확정 — 이 초안은 두 안을 모두 작성.
+A안
+EN: "Send this to the friend who's always late 💬"
+JP: いつも遅れる友達に送ってね💬
+(KR 참고역): 항상 늦는 친구에게 보내주세요
+B안
+EN: "Pajamas or winter outfit — which one are you right now?"
+JP: パジャマ?冬のお出かけ服?今のあなたは?
+(KR 참고역): 잠옷이에요, 겨울 외출 룩이에요? 지금 당신은 어느 쪽인가요?
+
+[캡션]
+EN: From pajamas to winter outfit in 3 seconds ❄️ Five minutes before meeting a friend, and the hand
+  warmer goes in the pocket first. Send this to the friend who's always late!
+KR: 약속 5분 전, 아직 잠옷이에요. 3초 만에 겨울 외출 준비 끝! 늘 늦는 친구에게 보내주세요.
+JP: 約束の5分前、まだパジャマ。3秒で冬のお出かけスタイルに変身❄️ いつも遅れる友達に送ってね。
+
+[해시태그]
+#KoreanWinter #KoreanFashion #OOTD #AICreator #韓国ファッション #韓国冬
+
+[고정 댓글]
+다음 편: 겨울 길거리 간식 / Next: Korean winter street snacks / 次回:韓国の冬の屋台おやつ
+
+[체크]
+- AI 라벨 부착 확인(게시 시)
+- 전환 전·후 얼굴·헤어·체형 일관성 최우선(룰셋 ①) — 전환 VFX로 얼굴이 왜곡되면 해당 컷 재생성
+- CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — Scene A=잠옷, Scene B=겨울 외출 룩으로 입력해
+  트리거·VFX 조합([[project_change_combo_generator]] 설계: IP는 항상 "전" 모습, VP가 트리거→VFX→
+  리빌 전체 서사)
+- 핫팩은 일반 핫팩 정도로만 묘사, 브랜드·포장 글자 노출 금지(브리프 준비사항). "한국 겨울철 핫팩
+  사용이 보편적"이라는 전제는 일반적으로 알려진 사실이나, 브리프가 별도로 명시한 확인 항목이므로
+  게시 전 성준님 확인 권장
+- 엔딩 카드 A/B는 2주 차 기록표 게이트 결과로 최종 확정 — 이 초안은 두 안 모두 포함, 임의로 하나를
+  확정하지 않음
+- CUT2·CUT4는 음성 나레이션/대사 없이 온스크린 텍스트만("3초만 기다려요!", "준비 끝!") — 04_making
+  자막 단계에서 수동 삽입
+- 이 포맷(변신 전환)은 4주 중 1편만 시험 — 평균 시청·시청 비율(40% 이상 목표, R06 42.2% 기준)을
+  판정 지표로 기록
+- MD(감정) 코드는 추정 표기(MD_PNC 등) — 기존 taxonomy와 대조 확인 권장
+- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서
+  수동 2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수(이 편부터 JP 전면 적용,
+  [[project_ig_script_template_jp_universal_2026_11_25]] 기준 — 해당 메모가 "IG_R13 이후"를
+  적용 범위로 명시)
+- 트렌드 그대로 따라하기 금지 — R07 선례처럼 시청 비율이 낮아질 위험, 서여리의 일상 해프닝 위에
+  얹은 구성을 유지할 것

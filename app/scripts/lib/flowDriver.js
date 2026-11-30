@@ -31,7 +31,11 @@ export function firstFrameSsim(video, image) {
   } catch { return null }
 }
 
-export const MODELS = ['Omni 1.1 Flash', 'Veo 3.1 - Lite', 'Veo 3.1 - Fast', 'Veo 3.1 - Quality']
+// 2026-11-30: 12/5부터 Omni 1.2만 서비스 제공 정책으로 바뀔 예정(project_flow_character_swap_
+// source_footage_2026_11_27.md 참고) — 실제 Flow 화면 표기를 아직 확인 못 해 'Omni 1.2 Flash'로
+// 추정해 미리 추가해둔다. 정책 전환 후 첫 실행에서 모델 드롭다운 실제 문구를 확인해 이름이 다르면
+// 여기를 고칠 것.
+export const MODELS = ['Omni 1.1 Flash', 'Omni 1.2 Flash', 'Veo 3.1 - Lite', 'Veo 3.1 - Fast', 'Veo 3.1 - Quality']
 const TARGET_SEL = 'button, [role="tab"], [role="menuitem"], [role="radio"]'
 
 // ── 브라우저 안에서 실행되는 탐색 함수들(page.evaluate로 넘기므로 바깥 변수를 참조하면 안 됨) ──
