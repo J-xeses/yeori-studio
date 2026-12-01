@@ -1,5 +1,5 @@
 {
-  "activeTab": "retention",
+  "activeTab": "video",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -15618,7 +15618,7 @@
         "finishMode": "cutter",
         "masterCode": "[IG_R13] :: [PL:IG_RL] :: [SP:IN.HM.LR_ENT.LT_DY] :: [CH:YR_VD] :: [SH:SH_WS+SH_MS] :: [F군:미설정]",
         "epHeaderRaw": "",
-        "scriptTailRaw": "[엔딩 카드] (마지막 1~2초, 오버레이)\n⚠️ 2주 차 기록표 게이트 결과(엔딩 A/B 중 반응이 좋은 쪽)로 최종 확정 — 이 초안은 두 안을 모두 작성.\nA안\nEN: \"Send this to the friend who's always late 💬\"\nJP: いつも遅れる友達に送ってね💬\n(KR 참고역): 항상 늦는 친구에게 보내주세요\nB안\nEN: \"Pajamas or winter outfit — which one are you right now?\"\nJP: パジャマ?冬のお出かけ服?今のあなたは?\n(KR 참고역): 잠옷이에요, 겨울 외출 룩이에요? 지금 당신은 어느 쪽인가요?\n\n[캡션]\nEN: From pajamas to winter outfit in 3 seconds ❄️ Five minutes before meeting a friend, and the hand\n  warmer goes in the pocket first. Send this to the friend who's always late!\nKR: 약속 5분 전, 아직 잠옷이에요. 3초 만에 겨울 외출 준비 끝! 늘 늦는 친구에게 보내주세요.\nJP: 約束の5分前、まだパジャマ。3秒で冬のお出かけスタイルに変身❄️ いつも遅れる友達に送ってね。\n\n[해시태그]\n#KoreanWinter #KoreanFashion #OOTD #AICreator #韓国ファッション #韓国冬\n\n[고정 댓글]\n다음 편: 겨울 길거리 간식 / Next: Korean winter street snacks / 次回:韓国の冬の屋台おやつ\n\n[체크]\n- 2026-12-01: 겨울 외출 룩을 \"크림색 롱 패딩 코트+베이지 니트 목도리\"에서 \"아이보리 크롭 숏패딩\n  재킷+그레이 레깅스+아이보리 퍼 방한 부츠\"로 재설정 — 성준님 제공 레퍼런스 이미지(겨울 외출복\n  패션/e-00 폴더) 반영, 12월 초중반은 완전한 겨울 날씨가 아니라 롱코트보다 가볍고 스타일리시한\n  룩이 어울린다는 피드백에 따름\n- AI 라벨 부착 확인(게시 시)\n- 전환 전·후 얼굴·헤어·체형 일관성 최우선(룰셋 ①) — 전환 VFX로 얼굴이 왜곡되면 해당 컷 재생성\n- CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — Scene A=잠옷, Scene B=겨울 외출 룩으로 입력해\n  트리거·VFX 조합([[project_change_combo_generator]] 설계: IP는 항상 \"전\" 모습, VP가 트리거→VFX→\n  리빌 전체 서사)\n- 핫팩은 일반 핫팩 정도로만 묘사, 브랜드·포장 글자 노출 금지(브리프 준비사항). \"한국 겨울철 핫팩\n  사용이 보편적\"이라는 전제는 일반적으로 알려진 사실이나, 브리프가 별도로 명시한 확인 항목이므로\n  게시 전 성준님 확인 권장\n- 엔딩 카드 A/B는 2주 차 기록표 게이트 결과로 최종 확정 — 이 초안은 두 안 모두 포함, 임의로 하나를\n  확정하지 않음\n- CUT2·CUT4는 음성 나레이션/대사 없이 온스크린 텍스트만(\"3초만 기다려요!\", \"준비 끝!\") — 04_making\n  자막 단계에서 수동 삽입\n- 이 포맷(변신 전환)은 4주 중 1편만 시험 — 평균 시청·시청 비율(40% 이상 목표, R06 42.2% 기준)을\n  판정 지표로 기록\n- MD(감정) 코드는 추정 표기(MD_PNC 등) — 기존 taxonomy와 대조 확인 권장\n- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서\n  수동 2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수(이 편부터 JP 전면 적용,\n  [[project_ig_script_template_jp_universal_2026_11_25]] 기준 — 해당 메모가 \"IG_R13 이후\"를\n  적용 범위로 명시)\n- 트렌드 그대로 따라하기 금지 — R07 선례처럼 시청 비율이 낮아질 위험, 서여리의 일상 해프닝 위에\n  얹은 구성을 유지할 것"
+        "scriptTailRaw": "[엔딩 카드] (마지막 1~2초, 오버레이)\n⚠️ 2주 차 기록표 게이트 결과(엔딩 A/B 중 반응이 좋은 쪽)로 최종 확정 — 이 초안은 두 안을 모두 작성.\nA안\nEN: \"Send this to the friend who's always late 💬\"\nJP: いつも遅れる友達に送ってね💬\n(KR 참고역): 항상 늦는 친구에게 보내주세요\nB안\nEN: \"Pajamas or winter outfit — which one are you right now?\"\nJP: パジャマ?冬のお出かけ服?今のあなたは?\n(KR 참고역): 잠옷이에요, 겨울 외출 룩이에요? 지금 당신은 어느 쪽인가요?\n\n[캡션]\nEN: From pajamas to winter outfit in 3 seconds ❄️ Five minutes before meeting a friend, and the hand\n  warmer goes in the pocket first. Send this to the friend who's always late!\nKR: 약속 5분 전, 아직 잠옷이에요. 3초 만에 겨울 외출 준비 끝! 늘 늦는 친구에게 보내주세요.\nJP: 約束の5分前、まだパジャマ。3秒で冬のお出かけスタイルに変身❄️ いつも遅れる友達に送ってね。\n\n[해시태그]\n#KoreanWinter #KoreanFashion #OOTD #AICreator #韓国ファッション #韓国冬\n\n[고정 댓글]\n다음 편: 겨울 길거리 간식 / Next: Korean winter street snacks / 次回:韓国の冬の屋台おやつ\n\n[체크]\n- 2026-12-01: 겨울 외출 룩을 \"크림색 롱 패딩 코트+베이지 니트 목도리\"에서 \"아이보리 크롭 숏패딩\n  재킷+그레이 레깅스+아이보리 퍼 방한 부츠\"로 재설정 — 성준님 제공 레퍼런스 이미지(겨울 외출복\n  패션/e-00 폴더) 반영, 12월 초중반은 완전한 겨울 날씨가 아니라 롱코트보다 가볍고 스타일리시한\n  룩이 어울린다는 피드백에 따름\n- 2026-12-01: CUT2에 SCENE_A:/SCENE_B: 필드 신설(성준님 지시 — \"Scene A, Scene B 입력은 대본에서\n  직접 연결이 되어야 한다\") — 체인지 생성기(RetentionHookTab.jsx ChangeComboPanel)가 이 컷을\n  \"대상 컷\"으로 고르면 Scene A/B 입력란과 CA_BANK 룩 코드(lookSpace=OT, lookSeason=WI)가 자동으로\n  채워진다. scriptParserV3.js/ScriptGenTab.jsx 양쪽에 SCENE_A/SCENE_B 필드 파싱 추가, proxy.js\n  룩 등록 엔드포인트에 descEn/env/envEn/lighting/lightingEn 저장 추가 — 생성 테스트는 성준님이\n  직접 진행 예정\n- AI 라벨 부착 확인(게시 시)\n- 전환 전·후 얼굴·헤어·체형 일관성 최우선(룰셋 ①) — 전환 VFX로 얼굴이 왜곡되면 해당 컷 재생성\n- CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — 위 SCENE_A/SCENE_B 필드를 \"불러오기\" 버튼으로\n  바로 채울 것(트리거·VFX는 여전히 화면에서 직접 선택, [[project_change_combo_generator]] 설계:\n  IP는 항상 \"전\" 모습, VP가 트리거→VFX→리빌 전체 서사)\n- 핫팩은 일반 핫팩 정도로만 묘사, 브랜드·포장 글자 노출 금지(브리프 준비사항). \"한국 겨울철 핫팩\n  사용이 보편적\"이라는 전제는 일반적으로 알려진 사실이나, 브리프가 별도로 명시한 확인 항목이므로\n  게시 전 성준님 확인 권장\n- 엔딩 카드 A/B는 2주 차 기록표 게이트 결과로 최종 확정 — 이 초안은 두 안 모두 포함, 임의로 하나를\n  확정하지 않음\n- CUT2·CUT4는 음성 나레이션/대사 없이 온스크린 텍스트만(\"3초만 기다려요!\", \"준비 끝!\") — 04_making\n  자막 단계에서 수동 삽입\n- 이 포맷(변신 전환)은 4주 중 1편만 시험 — 평균 시청·시청 비율(40% 이상 목표, R06 42.2% 기준)을\n  판정 지표로 기록\n- MD(감정) 코드는 추정 표기(MD_PNC 등) — 기존 taxonomy와 대조 확인 권장\n- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서\n  수동 2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수(이 편부터 JP 전면 적용,\n  [[project_ig_script_template_jp_universal_2026_11_25]] 기준 — 해당 메모가 \"IG_R13 이후\"를\n  적용 범위로 명시)\n- 트렌드 그대로 따라하기 금지 — R07 선례처럼 시청 비율이 낮아질 위험, 서여리의 일상 해프닝 위에\n  얹은 구성을 유지할 것"
       },
       "cuts": [
         {
@@ -15673,21 +15673,37 @@
           "no": 2,
           "cutTitle": "3초 변신 (체인지 생성기 트리거+VFX)",
           "lipsync": false,
-          "scene": "현관 쪽으로 다급히 다가서는 서여리. 체인지 생성기(트리거+VFX)로 2~3초 안에 잠옷에서 겨울 외출",
+          "scene": "(하드컷, 헤드 휩 모션 효과음) 현관 쪽으로 다급히 다가서는 잠옷 차림(맨발) — 고개를 빠르게 돌릴 때 생기는 모션 블러를 타고 새 룩 등장. 효과가 걷히면 배경이 집 현관로 리빌되고, 아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠+새 배경으로 바뀌어 있다.",
           "action": "0~2초 현관으로 다급히 다가섬(잠옷) → 2~6초 트리거+VFX로 겨울 외출 룩 리빌",
           "character": "서여리",
           "dialogue": "",
           "narration": "",
-          "subtitle": "",
+          "subtitle": "이번엔 이 모습으로.",
           "subtitleEn": "Give me three seconds!",
           "subtitleJa": "3秒だけ待って!",
-          "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, same wavy dark brown hair, still wearing the\nsoft pajama loungewear from the previous cut, barefoot, standing and stepping quickly toward a home\nreaching one hand toward the door area, a hurried but light\nexpression, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other\npeople in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches, \nredness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-          "videoPrompt": "⚠️ 실제 생성은 체인지 생성기(리텐션 훅 탭 \"체인지 생성기\" 모드) 사용 권장 — Scene A=잠옷(위 IP\n그대로), Scene B=겨울 외출 룩(아이보리 크롭 숏패딩 재킷+그레이 레깅스+아이보리 퍼 방한 부츠), 트리거=\n문/현관 쪽으로 다가서는 동작, VFX=프리셋 중 산뜻한 리빌 계열 선택, 기존 G2 얼굴 레퍼런스 파이프라인\n사용(브리프 준비사항 §2). 아래는 생성기를 거치지 않고 직접 쓸 경우의 폴백 텍스트:\n\nVisual: The woman steps quickly toward the entryway, still in her pajamas. As she reaches the door\narea, a quick transformation effect sweeps across her — in moments she is revealed wearing a cropped\nivory-cream puffer jacket, grey fitted leggings, fully dressed\nto go out. Her lips stay gently closed throughout; no speaking.\n\nAudio: [0-2s] soft footsteps, no narration. [2-5s] a quick whoosh/sparkle transition sound effect\n(change-combo preset). [5-6s] a brief settle sound as the new outfit resolves. No spoken narration\nin this cut.\n\nOn-screen text only (no voice): \"3초만 기다려요!\" — added as a burned-in caption in post, not part of\nthe generated voice track. Barefoot or socks only, no shoes worn (indoor home setting).",
+          "imagePrompt": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
+          "videoPrompt": "First 0-2.1s: She initiates a quick head turn whip with motion blur, kinetic motion-blur ribbons unwinding sweeping across the frame — this is the transition moment, beat drop at 1.8s. / Next 2.2-6s: The effect clears to reveal her in a cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots, standing in a home entryway with a shoe rack and jacket hooks, settling into a graceful confident pose, looking directly at camera. NO dialogue. NO speaking. NO lip movement. MOUTH STAYS CLOSED. SILENT FILM.",
           "duration": 6,
           "shotType": "FULLBODY",
           "cutType": "YEORI",
           "cutMark": "NORMAL",
-          "beat": "",
+          "beat": "고조",
+          "sceneA": {
+            "poseKo": "현관 쪽으로 다급히 다가서는 잠옷 차림(맨발)",
+            "poseEn": "stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear",
+            "envEn": "a home entryway with a shoe rack and jacket hooks",
+            "lightingEn": "warm daytime indoor light"
+          },
+          "sceneB": {
+            "outfit": "아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠",
+            "env": "집 현관",
+            "lighting": "낮 실내조명(따뜻한 톤)",
+            "outfitEn": "a cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots",
+            "envEn": "a home entryway with a shoe rack and jacket hooks",
+            "lightingEn": "warm daytime indoor light",
+            "lookSpace": "OT",
+            "lookSeason": "WI"
+          },
           "masterCode": {
             "sp": "IN.HM.ENT.LT_DY",
             "pl": "YR_VD",
@@ -15711,6 +15727,19 @@
               "ca": "고정",
               "ac": "0~2초 현관으로 다급히 다가섬(잠옷) → 2~6초 트리거+VFX로 겨울 외출 룩 리빌",
               "md": "다급함 → 산뜻함"
+            }
+          },
+          "audioNote": "BGM: 이어서, 비트 유지 / 효과음: 헤드 휩 모션 + 카메라 셔터 연타 + 화이트노이즈 휩 (컷 시작 0.2초) / 타점: 1.5초 셔터음 3연타",
+          "overrides": {
+            "imagePrompt": {
+              "value": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
+              "at": "2026-12-01T04:17:49.240Z",
+              "reason": "스튜디오 화면에서 직접 수정"
+            },
+            "videoPrompt": {
+              "value": "First 0-2.1s: She initiates a quick head turn whip with motion blur, kinetic motion-blur ribbons unwinding sweeping across the frame — this is the transition moment, beat drop at 1.8s. / Next 2.2-6s: The effect clears to reveal her in a cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots, standing in a home entryway with a shoe rack and jacket hooks, settling into a graceful confident pose, looking directly at camera. NO dialogue. NO speaking. NO lip movement. MOUTH STAYS CLOSED. SILENT FILM.",
+              "at": "2026-12-01T04:17:49.240Z",
+              "reason": "스튜디오 화면에서 직접 수정"
             }
           }
         },
@@ -15830,7 +15859,7 @@
     "finishMode": "cutter",
     "masterCode": "[IG_R13] :: [PL:IG_RL] :: [SP:IN.HM.LR_ENT.LT_DY] :: [CH:YR_VD] :: [SH:SH_WS+SH_MS] :: [F군:미설정]",
     "epHeaderRaw": "",
-    "scriptTailRaw": "[엔딩 카드] (마지막 1~2초, 오버레이)\n⚠️ 2주 차 기록표 게이트 결과(엔딩 A/B 중 반응이 좋은 쪽)로 최종 확정 — 이 초안은 두 안을 모두 작성.\nA안\nEN: \"Send this to the friend who's always late 💬\"\nJP: いつも遅れる友達に送ってね💬\n(KR 참고역): 항상 늦는 친구에게 보내주세요\nB안\nEN: \"Pajamas or winter outfit — which one are you right now?\"\nJP: パジャマ?冬のお出かけ服?今のあなたは?\n(KR 참고역): 잠옷이에요, 겨울 외출 룩이에요? 지금 당신은 어느 쪽인가요?\n\n[캡션]\nEN: From pajamas to winter outfit in 3 seconds ❄️ Five minutes before meeting a friend, and the hand\n  warmer goes in the pocket first. Send this to the friend who's always late!\nKR: 약속 5분 전, 아직 잠옷이에요. 3초 만에 겨울 외출 준비 끝! 늘 늦는 친구에게 보내주세요.\nJP: 約束の5分前、まだパジャマ。3秒で冬のお出かけスタイルに変身❄️ いつも遅れる友達に送ってね。\n\n[해시태그]\n#KoreanWinter #KoreanFashion #OOTD #AICreator #韓国ファッション #韓国冬\n\n[고정 댓글]\n다음 편: 겨울 길거리 간식 / Next: Korean winter street snacks / 次回:韓国の冬の屋台おやつ\n\n[체크]\n- 2026-12-01: 겨울 외출 룩을 \"크림색 롱 패딩 코트+베이지 니트 목도리\"에서 \"아이보리 크롭 숏패딩\n  재킷+그레이 레깅스+아이보리 퍼 방한 부츠\"로 재설정 — 성준님 제공 레퍼런스 이미지(겨울 외출복\n  패션/e-00 폴더) 반영, 12월 초중반은 완전한 겨울 날씨가 아니라 롱코트보다 가볍고 스타일리시한\n  룩이 어울린다는 피드백에 따름\n- AI 라벨 부착 확인(게시 시)\n- 전환 전·후 얼굴·헤어·체형 일관성 최우선(룰셋 ①) — 전환 VFX로 얼굴이 왜곡되면 해당 컷 재생성\n- CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — Scene A=잠옷, Scene B=겨울 외출 룩으로 입력해\n  트리거·VFX 조합([[project_change_combo_generator]] 설계: IP는 항상 \"전\" 모습, VP가 트리거→VFX→\n  리빌 전체 서사)\n- 핫팩은 일반 핫팩 정도로만 묘사, 브랜드·포장 글자 노출 금지(브리프 준비사항). \"한국 겨울철 핫팩\n  사용이 보편적\"이라는 전제는 일반적으로 알려진 사실이나, 브리프가 별도로 명시한 확인 항목이므로\n  게시 전 성준님 확인 권장\n- 엔딩 카드 A/B는 2주 차 기록표 게이트 결과로 최종 확정 — 이 초안은 두 안 모두 포함, 임의로 하나를\n  확정하지 않음\n- CUT2·CUT4는 음성 나레이션/대사 없이 온스크린 텍스트만(\"3초만 기다려요!\", \"준비 끝!\") — 04_making\n  자막 단계에서 수동 삽입\n- 이 포맷(변신 전환)은 4주 중 1편만 시험 — 평균 시청·시청 비율(40% 이상 목표, R06 42.2% 기준)을\n  판정 지표로 기록\n- MD(감정) 코드는 추정 표기(MD_PNC 등) — 기존 taxonomy와 대조 확인 권장\n- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서\n  수동 2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수(이 편부터 JP 전면 적용,\n  [[project_ig_script_template_jp_universal_2026_11_25]] 기준 — 해당 메모가 \"IG_R13 이후\"를\n  적용 범위로 명시)\n- 트렌드 그대로 따라하기 금지 — R07 선례처럼 시청 비율이 낮아질 위험, 서여리의 일상 해프닝 위에\n  얹은 구성을 유지할 것"
+    "scriptTailRaw": "[엔딩 카드] (마지막 1~2초, 오버레이)\n⚠️ 2주 차 기록표 게이트 결과(엔딩 A/B 중 반응이 좋은 쪽)로 최종 확정 — 이 초안은 두 안을 모두 작성.\nA안\nEN: \"Send this to the friend who's always late 💬\"\nJP: いつも遅れる友達に送ってね💬\n(KR 참고역): 항상 늦는 친구에게 보내주세요\nB안\nEN: \"Pajamas or winter outfit — which one are you right now?\"\nJP: パジャマ?冬のお出かけ服?今のあなたは?\n(KR 참고역): 잠옷이에요, 겨울 외출 룩이에요? 지금 당신은 어느 쪽인가요?\n\n[캡션]\nEN: From pajamas to winter outfit in 3 seconds ❄️ Five minutes before meeting a friend, and the hand\n  warmer goes in the pocket first. Send this to the friend who's always late!\nKR: 약속 5분 전, 아직 잠옷이에요. 3초 만에 겨울 외출 준비 끝! 늘 늦는 친구에게 보내주세요.\nJP: 約束の5分前、まだパジャマ。3秒で冬のお出かけスタイルに変身❄️ いつも遅れる友達に送ってね。\n\n[해시태그]\n#KoreanWinter #KoreanFashion #OOTD #AICreator #韓国ファッション #韓国冬\n\n[고정 댓글]\n다음 편: 겨울 길거리 간식 / Next: Korean winter street snacks / 次回:韓国の冬の屋台おやつ\n\n[체크]\n- 2026-12-01: 겨울 외출 룩을 \"크림색 롱 패딩 코트+베이지 니트 목도리\"에서 \"아이보리 크롭 숏패딩\n  재킷+그레이 레깅스+아이보리 퍼 방한 부츠\"로 재설정 — 성준님 제공 레퍼런스 이미지(겨울 외출복\n  패션/e-00 폴더) 반영, 12월 초중반은 완전한 겨울 날씨가 아니라 롱코트보다 가볍고 스타일리시한\n  룩이 어울린다는 피드백에 따름\n- 2026-12-01: CUT2에 SCENE_A:/SCENE_B: 필드 신설(성준님 지시 — \"Scene A, Scene B 입력은 대본에서\n  직접 연결이 되어야 한다\") — 체인지 생성기(RetentionHookTab.jsx ChangeComboPanel)가 이 컷을\n  \"대상 컷\"으로 고르면 Scene A/B 입력란과 CA_BANK 룩 코드(lookSpace=OT, lookSeason=WI)가 자동으로\n  채워진다. scriptParserV3.js/ScriptGenTab.jsx 양쪽에 SCENE_A/SCENE_B 필드 파싱 추가, proxy.js\n  룩 등록 엔드포인트에 descEn/env/envEn/lighting/lightingEn 저장 추가 — 생성 테스트는 성준님이\n  직접 진행 예정\n- AI 라벨 부착 확인(게시 시)\n- 전환 전·후 얼굴·헤어·체형 일관성 최우선(룰셋 ①) — 전환 VFX로 얼굴이 왜곡되면 해당 컷 재생성\n- CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — 위 SCENE_A/SCENE_B 필드를 \"불러오기\" 버튼으로\n  바로 채울 것(트리거·VFX는 여전히 화면에서 직접 선택, [[project_change_combo_generator]] 설계:\n  IP는 항상 \"전\" 모습, VP가 트리거→VFX→리빌 전체 서사)\n- 핫팩은 일반 핫팩 정도로만 묘사, 브랜드·포장 글자 노출 금지(브리프 준비사항). \"한국 겨울철 핫팩\n  사용이 보편적\"이라는 전제는 일반적으로 알려진 사실이나, 브리프가 별도로 명시한 확인 항목이므로\n  게시 전 성준님 확인 권장\n- 엔딩 카드 A/B는 2주 차 기록표 게이트 결과로 최종 확정 — 이 초안은 두 안 모두 포함, 임의로 하나를\n  확정하지 않음\n- CUT2·CUT4는 음성 나레이션/대사 없이 온스크린 텍스트만(\"3초만 기다려요!\", \"준비 끝!\") — 04_making\n  자막 단계에서 수동 삽입\n- 이 포맷(변신 전환)은 4주 중 1편만 시험 — 평균 시청·시청 비율(40% 이상 목표, R06 42.2% 기준)을\n  판정 지표로 기록\n- MD(감정) 코드는 추정 표기(MD_PNC 등) — 기존 taxonomy와 대조 확인 권장\n- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서\n  수동 2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수(이 편부터 JP 전면 적용,\n  [[project_ig_script_template_jp_universal_2026_11_25]] 기준 — 해당 메모가 \"IG_R13 이후\"를\n  적용 범위로 명시)\n- 트렌드 그대로 따라하기 금지 — R07 선례처럼 시청 비율이 낮아질 위험, 서여리의 일상 해프닝 위에\n  얹은 구성을 유지할 것"
   },
   "cuts": [
     {
@@ -15885,21 +15914,37 @@
       "no": 2,
       "cutTitle": "3초 변신 (체인지 생성기 트리거+VFX)",
       "lipsync": false,
-      "scene": "현관 쪽으로 다급히 다가서는 서여리. 체인지 생성기(트리거+VFX)로 2~3초 안에 잠옷에서 겨울 외출",
+      "scene": "(하드컷, 헤드 휩 모션 효과음) 현관 쪽으로 다급히 다가서는 잠옷 차림(맨발) — 고개를 빠르게 돌릴 때 생기는 모션 블러를 타고 새 룩 등장. 효과가 걷히면 배경이 집 현관로 리빌되고, 아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠+새 배경으로 바뀌어 있다.",
       "action": "0~2초 현관으로 다급히 다가섬(잠옷) → 2~6초 트리거+VFX로 겨울 외출 룩 리빌",
       "character": "서여리",
       "dialogue": "",
       "narration": "",
-      "subtitle": "",
+      "subtitle": "이번엔 이 모습으로.",
       "subtitleEn": "Give me three seconds!",
       "subtitleJa": "3秒だけ待って!",
-      "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, same wavy dark brown hair, still wearing the\nsoft pajama loungewear from the previous cut, barefoot, standing and stepping quickly toward a home\nreaching one hand toward the door area, a hurried but light\nexpression, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other\npeople in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches, \nredness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "⚠️ 실제 생성은 체인지 생성기(리텐션 훅 탭 \"체인지 생성기\" 모드) 사용 권장 — Scene A=잠옷(위 IP\n그대로), Scene B=겨울 외출 룩(아이보리 크롭 숏패딩 재킷+그레이 레깅스+아이보리 퍼 방한 부츠), 트리거=\n문/현관 쪽으로 다가서는 동작, VFX=프리셋 중 산뜻한 리빌 계열 선택, 기존 G2 얼굴 레퍼런스 파이프라인\n사용(브리프 준비사항 §2). 아래는 생성기를 거치지 않고 직접 쓸 경우의 폴백 텍스트:\n\nVisual: The woman steps quickly toward the entryway, still in her pajamas. As she reaches the door\narea, a quick transformation effect sweeps across her — in moments she is revealed wearing a cropped\nivory-cream puffer jacket, grey fitted leggings, fully dressed\nto go out. Her lips stay gently closed throughout; no speaking.\n\nAudio: [0-2s] soft footsteps, no narration. [2-5s] a quick whoosh/sparkle transition sound effect\n(change-combo preset). [5-6s] a brief settle sound as the new outfit resolves. No spoken narration\nin this cut.\n\nOn-screen text only (no voice): \"3초만 기다려요!\" — added as a burned-in caption in post, not part of\nthe generated voice track. Barefoot or socks only, no shoes worn (indoor home setting).",
+      "imagePrompt": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
+      "videoPrompt": "First 0-2.1s: She initiates a quick head turn whip with motion blur, kinetic motion-blur ribbons unwinding sweeping across the frame — this is the transition moment, beat drop at 1.8s. / Next 2.2-6s: The effect clears to reveal her in a cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots, standing in a home entryway with a shoe rack and jacket hooks, settling into a graceful confident pose, looking directly at camera. NO dialogue. NO speaking. NO lip movement. MOUTH STAYS CLOSED. SILENT FILM.",
       "duration": 6,
       "shotType": "FULLBODY",
       "cutType": "YEORI",
       "cutMark": "NORMAL",
-      "beat": "",
+      "beat": "고조",
+      "sceneA": {
+        "poseKo": "현관 쪽으로 다급히 다가서는 잠옷 차림(맨발)",
+        "poseEn": "stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear",
+        "envEn": "a home entryway with a shoe rack and jacket hooks",
+        "lightingEn": "warm daytime indoor light"
+      },
+      "sceneB": {
+        "outfit": "아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠",
+        "env": "집 현관",
+        "lighting": "낮 실내조명(따뜻한 톤)",
+        "outfitEn": "a cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots",
+        "envEn": "a home entryway with a shoe rack and jacket hooks",
+        "lightingEn": "warm daytime indoor light",
+        "lookSpace": "OT",
+        "lookSeason": "WI"
+      },
       "masterCode": {
         "sp": "IN.HM.ENT.LT_DY",
         "pl": "YR_VD",
@@ -15923,6 +15968,19 @@
           "ca": "고정",
           "ac": "0~2초 현관으로 다급히 다가섬(잠옷) → 2~6초 트리거+VFX로 겨울 외출 룩 리빌",
           "md": "다급함 → 산뜻함"
+        }
+      },
+      "audioNote": "BGM: 이어서, 비트 유지 / 효과음: 헤드 휩 모션 + 카메라 셔터 연타 + 화이트노이즈 휩 (컷 시작 0.2초) / 타점: 1.5초 셔터음 3연타",
+      "overrides": {
+        "imagePrompt": {
+          "value": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
+          "at": "2026-12-01T04:17:49.240Z",
+          "reason": "스튜디오 화면에서 직접 수정"
+        },
+        "videoPrompt": {
+          "value": "First 0-2.1s: She initiates a quick head turn whip with motion blur, kinetic motion-blur ribbons unwinding sweeping across the frame — this is the transition moment, beat drop at 1.8s. / Next 2.2-6s: The effect clears to reveal her in a cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots, standing in a home entryway with a shoe rack and jacket hooks, settling into a graceful confident pose, looking directly at camera. NO dialogue. NO speaking. NO lip movement. MOUTH STAYS CLOSED. SILENT FILM.",
+          "at": "2026-12-01T04:17:49.240Z",
+          "reason": "스튜디오 화면에서 직접 수정"
         }
       }
     },
@@ -16117,7 +16175,7 @@
   "creditTracker": {
     "main": {
       "flow": {
-        "remaining": 2,
+        "remaining": 0,
         "dailyTotal": 50,
         "costPerCut": 12
       },
@@ -16141,11 +16199,26 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-11-30T23:23:45.637Z",
+  "savedAt": "2026-12-01T04:08:02.520Z",
   "videoTabState": {
-    "videoClips": {},
+    "videoClips": {
+      "cut-2": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R13/04_making/raw/cut_02_clip_1.mp4?t=1796099661686",
+          "name": "cut_02_clip_1.mp4",
+          "duration": 6.037333,
+          "trimStart": 0,
+          "trimEnd": 6.037333,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_02_clip_1.mp4",
+          "keepAudio": true,
+          "createdAt": 1796099661703
+        }
+      ]
+    },
     "g4Approved": {},
-    "selectedCutId": null,
+    "selectedCutId": "cut-2",
     "subtitles": {}
   },
   "ttsTabState": {
