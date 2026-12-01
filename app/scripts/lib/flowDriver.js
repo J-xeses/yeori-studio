@@ -306,7 +306,7 @@ export async function ensureProject({ port = 9222, projectUrlFile, title, lang =
       for (const el of document.querySelectorAll('button, [role="button"], a')) {
         const txt = (el.textContent || '').trim()
         const r = el.getBoundingClientRect()
-        if (r.width > 0 && r.height > 0 && /새\s*프로젝트|new project|create.{0,10}project/i.test(txt)) return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+        if (r.width > 0 && r.height > 0 && /새.{0,3}프로젝트|new project|create.{0,10}project/i.test(txt)) return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
       }
       return null
     })
@@ -467,7 +467,9 @@ export function flowKit(page) {
     async popupOpen() { return !!(await rectOf('crop_free', 'includes', 'button')) },
     async modelLabel() {
       const p = await rectOf('arrow_drop_down', 'includes', 'button')
-      return p ? norm(p.t).replace('arrow_drop_down', '').trim() : null
+      // 이미지 모델(나노 바나나류)은 라벨 앞에 🍌 이모지가 붙어 나와(2026-12-01 실측) matchesModelLabel의
+      // startsWith(cand) 비교가 항상 실패했다 — 호출부마다 따로 지우던 걸 공용 함수에서 한 번에 처리.
+      return p ? norm(p.t).replace('arrow_drop_down', '').replace(/🍌/g, '').trim() : null
     },
     async promptText() { return page.evaluate(promptBoxProbe, 'text') },
 
@@ -666,7 +668,16 @@ export function flowKit(page) {
         await page.mouse.click(back.x, back.y); await sleep(1500)
       }
     },
-    async isImageMode() { const p = await this.pill(); return !!p && p.includes('🍌') },
+    // 2026-12-01 실측: 하단 요약 pill 텍스트("동영상 · 720p · 8초")가 실제 모드 전환과 무관하게
+    // 고정되어 있어(이미지 모드로 토글해도 안 바뀜) pill 기반 판정이 항상 false로 나와 매번
+    // "이미지 모드 전환 실패"로 조기 실패하던 버그 발견. 토글 자체의 aria-checked(role="radio")가
+    // 유일하게 신뢰 가능한 신호라 이걸로 직접 판정.
+    async isImageMode() {
+      return page.evaluate(() => {
+        const el = Array.from(document.querySelectorAll('button[role="radio"]')).find(e => /^image/.test((e.textContent || '').trim()))
+        return el ? el.getAttribute('aria-checked') === 'true' : false
+      })
+    },
     // 2026-10-15 실측(LF_T01 서브계정, 기존 갤러리가 쌓인 프로젝트에서 처음 발견): Flow가 최근
     // 좌측에 "전체 미디어/이미지/동영상/캐릭터/장면/업로드/도구" 내비게이션을 추가했는데, 그 안의
     // "이미지"/"동영상" 항목도 텍스트가 "image 이미지"/"videocam 동영상"로 시작해 기존
@@ -820,25 +831,37 @@ export function flowKit(page) {
       if (n > 0) throw new Error(`이전 레퍼런스 ${n}개를 비우지 못했습니다(Flow 프롬프트 창을 직접 비워 주세요)`)
     },
     // 생성 직전 검증(이미지): 모드·모델·비율·개수·레퍼런스 수·프롬프트 원문 일치
+    // 2026-12-01 실측: 하단 요약 pill 텍스트가 실제 모드/비율/개수 전환과 무관하게 고정값("Video ·
+    // 720p · 8s crop_9_16 x1" 등)을 보여줘서, pill 기반 검증이 실제로는 아무 상태도 검증 못 하고
+    // 항상 "이미지 모드가 아님"으로 조기 실패하던 버그(isImageMode()와 같은 근본원인). 팝업을 닫지
+    // 않고 그 안의 진짜 토글(role="radio", aria-checked)을 직접 읽어 판정하도록 교체.
     async verifyImageGate(expect) {
       const problems = []
-      await this.closeImagePopup()
-      const pill = await this.pill()
-      if (!pill || !pill.includes('🍌')) problems.push(`이미지 모드가 아님: ${pill}`)
+      if (!(await this.imagePopupOpen())) await this.openImagePopup()
+      const state = await page.evaluate(() => {
+        const radios = Array.from(document.querySelectorAll('button[role="radio"]'))
+        const checkedWithPrefix = (prefix) => radios.some(e => (e.textContent || '').trim().startsWith(prefix) && e.getAttribute('aria-checked') === 'true')
+        const RATIO_PREFIX = { '16:9': 'crop_16_9', '4:3': 'crop_landscape', '1:1': 'crop_square', '3:4': 'crop_portrait', '9:16': 'crop_9_16' }
+        const ratio = Object.entries(RATIO_PREFIX).find(([, pre]) => checkedWithPrefix(pre))?.[0] || null
+        const countEl = radios.find(e => /^x\d$/.test((e.textContent || '').trim()) && e.getAttribute('aria-checked') === 'true')
+        const count = countEl ? Number(countEl.textContent.trim().slice(1)) : null
+        const imageMode = checkedWithPrefix('image')
+        return { ratio, count, imageMode }
+      })
+      if (!state.imageMode) problems.push('이미지 모드가 아님')
       else {
-        const want = expect.model.replace(/🍌/g, '').trim()
-        const cur = norm(pill).replace(/🍌/g, '').replace(/\s*crop_.*$/, '').trim()
-        if (!this.matchesModelLabel(cur, want)) problems.push(`모델 불일치: 기대 ${want} / 현재 ${cur}`)
-        const icon = { '16:9': 'crop_16_9', '9:16': 'crop_9_16', '4:3': 'crop_landscape', '1:1': 'crop_square', '3:4': 'crop_portrait' }[expect.ratio]
-        if (icon && !pill.includes(icon)) problems.push(`비율 불일치: 기대 ${expect.ratio} / ${pill}`)
-        if (expect.count && !new RegExp(`x${expect.count}$`).test(norm(pill))) problems.push(`개수 불일치: 기대 x${expect.count} / ${pill}`)
+        const curModel = (await this.modelLabel() || '').trim()
+        if (!this.matchesModelLabel(curModel, expect.model)) problems.push(`모델 불일치: 기대 ${expect.model} / 현재 ${curModel}`)
+        if (expect.ratio && state.ratio !== expect.ratio) problems.push(`비율 불일치: 기대 ${expect.ratio} / 현재 ${state.ratio || '알 수 없음'}`)
+        if (expect.count && state.count !== expect.count) problems.push(`개수 불일치: 기대 x${expect.count} / 현재 ${state.count != null ? 'x' + state.count : '알 수 없음'}`)
       }
       if (expect.refs != null) { const n = await this.refCount(); if (n !== expect.refs) problems.push(`레퍼런스 수 불일치: 기대 ${expect.refs} / 현재 ${n}`) }
       if (expect.prompt != null) {
         const want = norm(String(expect.prompt).replace(/\s*\n+\s*/g, ' ')), got = norm(await this.promptText())
         if (got !== want) problems.push('프롬프트가 스튜디오 원문과 다름')
       }
-      return { ok: problems.length === 0, problems, pill }
+      const summary = `image=${state.imageMode} ratio=${state.ratio || '?'} count=${state.count != null ? 'x' + state.count : '?'}`
+      return { ok: problems.length === 0, problems, pill: summary }
     },
 
     // ── 이미지 결과 감지·저장 ───────────────────────────────────────
