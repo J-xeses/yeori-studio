@@ -1,5 +1,5 @@
 {
-  "activeTab": "video",
+  "activeTab": "monitor",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -15666,7 +15666,8 @@
               "ac": "0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~6초 놀라 일어나려는 동작, 나레이션",
               "md": "당황, 서두름"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         },
         {
           "id": "cut-2",
@@ -15729,6 +15730,7 @@
               "md": "다급함 → 산뜻함"
             }
           },
+          "captionBurnedIntoBase": false,
           "overrides": {
             "imagePrompt": {
               "value": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
@@ -15787,7 +15789,8 @@
               "ac": "0~3초 주머니를 더듬음 → 3~8초 핫팩을 꺼내 양손으로 쥐며 나레이션",
               "md": "만족, 준비완료"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         },
         {
           "id": "cut-4",
@@ -15799,7 +15802,7 @@
           "character": "서여리",
           "dialogue": "",
           "narration": "",
-          "subtitle": "",
+          "subtitle": "준비 끝!",
           "subtitleEn": "Ready!",
           "subtitleJa": "準備完了!",
           "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, same cropped ivory-cream puffer jacket, grey\nopening a front door and stepping just\noutside into cool daylight, visible breath in the cold air, a soft contented smile looking toward the\ncamera, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other\npeople in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches, \nredness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
@@ -15833,7 +15836,8 @@
               "ac": "0~2초 문을 열고 나서며 입김을 내쉼 → 2~4초 정적, 살짝 웃으며 카메라를 봄",
               "md": "따뜻함, 만족"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         }
       ],
       "scriptRaw": "",
@@ -15906,7 +15910,8 @@
           "ac": "0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~6초 놀라 일어나려는 동작, 나레이션",
           "md": "당황, 서두름"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     },
     {
       "id": "cut-2",
@@ -15969,6 +15974,7 @@
           "md": "다급함 → 산뜻함"
         }
       },
+      "captionBurnedIntoBase": false,
       "overrides": {
         "imagePrompt": {
           "value": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
@@ -16027,7 +16033,8 @@
           "ac": "0~3초 주머니를 더듬음 → 3~8초 핫팩을 꺼내 양손으로 쥐며 나레이션",
           "md": "만족, 준비완료"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     },
     {
       "id": "cut-4",
@@ -16039,7 +16046,7 @@
       "character": "서여리",
       "dialogue": "",
       "narration": "",
-      "subtitle": "",
+      "subtitle": "준비 끝!",
       "subtitleEn": "Ready!",
       "subtitleJa": "準備完了!",
       "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, same cropped ivory-cream puffer jacket, grey\nopening a front door and stepping just\noutside into cool daylight, visible breath in the cold air, a soft contented smile looking toward the\ncamera, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other\npeople in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches, \nredness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
@@ -16073,7 +16080,8 @@
           "ac": "0~2초 문을 열고 나서며 입김을 내쉼 → 2~4초 정적, 살짝 웃으며 카메라를 봄",
           "md": "따뜻함, 만족"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     }
   ],
   "scriptRaw": "",
@@ -16138,25 +16146,43 @@
     "shadowColor": "#000000",
     "bold": true,
     "textY": 70,
-    "ratio": "16:9",
+    "ratio": "9:16",
     "bgImageUrl": "",
     "posterLayers": []
   },
   "publishing": {
     "youtube": {
-      "title": "",
-      "description": "",
-      "tags": ""
+      "title": "일상공감 🧸 잠옷 입고 약속 5분 전? 3초 겨울 외출룩 변신",
+      "description": "일상공감 100% — 약속 5분 전에도 아직 집에서 잠옷 입고 있는 거, 저만 그런 거 아니죠? 😅\n이런 순간의 감정표현이 너무 솔직해서 영상으로 담아봤어요.\n핫팩 하나 챙겨 쥐고 문 열고 나가는 그 느낌, 겨울마다 반복되는 일상공감 그 자체예요.\n추운 날 외출 준비하는 현실적인 감정표현, 공감되면 좋아요 꾹 눌러주세요 🧡\n\n#일상공감 #겨울외출룩 #감정표현 #겨울패션 #변신영상 #쇼츠",
+      "tags": "일상공감, 감정표현, 겨울외출룩, 잠옷변신, 약속5분전, 겨울패션, 핫팩, 변신영상, 겨울코디, 일상브이로그, 공감영상, 쇼츠, 겨울일상, 패션쇼츠, 현실공감",
+      "titleEn": "Relatable Winter Glow-Up 🧸→🧥 Ready in 3 Seconds When You're Late",
+      "descriptionEn": "That feeling when you're still in your pajamas 5 minutes before meeting your friend — totally relatable, right? 😅\nThis video captures those honest, everyday emotions we all share but rarely talk about.\nGrabbing a hand warmer on the way out the door? Peak winter energy, and honestly the most relatable moment of the season.\nIf these little everyday emotions hit close to home, drop a like and share with someone who gets it 🧡\n\n#winterfashion #relatable #getreadywithme #winteroutfit #transformation",
+      "tagsEn": "relatable, everyday emotions, winter outfit, get ready with me, pajamas to outfit, winter fashion, hand warmer, transformation, winter vibes, running late, fashion shorts, cozy winter, GRWM, relatable moments, winter glow up",
+      "titleJa": "あるある冬支度 🧸→🧥 約束5分前にパジャマ姿…3秒で完成！",
+      "descriptionJa": "約束の5分前にまだソファでゴロゴロしてる——これ、あるあるですよね？😅\nそんなリアルな日常のあるある感情を、思いっきり映像にしてみました。\nカイロをポケットに突っ込んでドアを開ける瞬間、冬になるたびに繰り返す日常のあるある、みんなも絶対経験してると思う 🔥\nこういうリアルな感情表現に共感してくれたら、高評価&コメントで教えてください 🧡\n\n#あるある #冬コーデ #変身動画 #日常vlog #ショート動画",
+      "tagsJa": "あるある, 日常の感情, 冬コーデ, パジャマから外出, 約束5分前, カイロ, 変身動画, 冬ファッション, 冬支度, 日常vlog, 共感動画, ショート動画, 冬の朝, おしゃれ変身, リアル日常"
     },
     "instagram": {
-      "title": "",
-      "description": "",
-      "tags": ""
+      "title": "약속 5분 전 현실 🧸→🧥 3초 겨울 변신",
+      "description": "약속 5분 전인데 아직 소파에 있는 거… 이거 일상공감 맞죠? 😂\n핫팩 하나 챙기면 용기가 생기는 그 감정표현, 겨울만 되면 더 진해지는 것 같아요 🔥\n추운 날 외출하는 순간의 일상공감, 여러분도 느끼고 있나요?\n\n공감되면 친구 태그해줘요 👇",
+      "tags": "#일상공감 #감정표현 #겨울외출룩 #잠옷변신 #약속5분전 #겨울패션 #핫팩필수 #변신영상 #겨울코디 #현실공감 #겨울일상 #패션릴스 #릴스 #일상브이로그 #겨울준비",
+      "titleEn": "5 mins late & still in pajamas 😭 → Winter ready in 3 sec ✨",
+      "descriptionEn": "Tell me this is relatable — couch, pajamas, 5 minutes to go 😂\nThere's something about grabbing a hand warmer that just wakes you up for real. Those little everyday emotions hit different in winter ❄️🔥\nTag a friend who needs to see this level of relatable energy 👇",
+      "tagsEn": "#relatable #everydayemotions #winteroutfit #pajamastooutfit #getreadywithme #winterfashion #handwarmer #wintervibes #runninglate #transformationvideo #winterlook #reels #fashionreels #cozywinter #relatablecontent",
+      "titleJa": "約束5分前でまだパジャマ 😭 → 冬コーデに3秒変身 ✨",
+      "descriptionJa": "これ絶対あるある……ソファでゴロゴロしながらスマホ確認、ってやつ 😂\nカイロを手に取った瞬間だけ、ちょっとやる気が出る——あの感情表現、わかりますか？❄️🔥\n冬の日常あるある、共感したら友達をタグしてね 👇",
+      "tagsJa": "#あるある #日常の感情 #冬コーデ #パジャマから外出 #約束5分前 #カイロ #変身動画 #冬ファッション #冬支度 #共感動画 #リール #おしゃれ変身 #冬の朝 #日常vlog #冬あるある"
     },
     "tiktok": {
-      "title": "",
-      "description": "",
-      "tags": ""
+      "title": "약속 5분 전 아직 잠옷 🫠 → 3초 변신 완료 🧥",
+      "description": "이게 바로 겨울 아침 일상공감 아닌가요 😂 핫팩 챙기는 그 감정표현까지 완벽 재현했어요 🔥 여러분도 이런 적 있죠?",
+      "tags": "#일상공감 #감정표현 #겨울변신 #약속5분전 #잠옷에서외출룩 #핫팩 #겨울패션 #변신 #현실공감 #겨울일상 #틱톡패션 #공감영상",
+      "titleEn": "Still in pajamas 5 mins before leaving 🫠 → 3-sec winter glow-up 🧥❄️",
+      "descriptionEn": "The most relatable winter moment ever 😂 Grabbing that hand warmer = finally feeling those get-up-and-go emotions kicking in 🔥 Who else does this??",
+      "tagsEn": "#relatable #everydayemotions #winteroutfit #pajamastooutfit #getreadywithme #handwarmer #winterfashion #runninglate #transformation #wintervibes #relatablecontent #fashiontiktok",
+      "titleJa": "約束5分前もパジャマです 🫠 → 3秒で冬コーデ完成 🧥❄️",
+      "descriptionJa": "これ冬の日常あるある No.1 じゃないですか？😂 カイロ持った瞬間だけやる気MAXになる感情表現、共感しかない 🔥 みんなも同じよね？",
+      "tagsJa": "#あるある #日常の感情 #冬コーデ #変身動画 #パジャマから外出 #カイロ #冬ファッション #約束遅刻 #冬あるある #共感動画 #TikTokファッション #日常vlog"
     }
   },
   "channelKeywords": [
@@ -16259,7 +16285,12 @@
         }
       ]
     },
-    "g4Approved": {},
+    "g4Approved": {
+      "cut-4": true,
+      "cut-3": true,
+      "cut-2": true,
+      "cut-1": true
+    },
     "selectedCutId": "cut-4",
     "subtitles": {}
   },

@@ -406,5 +406,46 @@
         "order": 0
       }
     ]
+  },
+  "1007": {
+    "updatedAt": "2026-12-01T07:00:03.770Z",
+    "clips": [
+      {
+        "clipId": "c-1007-01-a",
+        "sourceCutNo": 1,
+        "sourceFile": "cut_01.mp4",
+        "trimInSec": 0,
+        "trimOutSec": 5.973,
+        "effect": null,
+        "order": 0
+      },
+      {
+        "clipId": "c-1007-02-a",
+        "sourceCutNo": 2,
+        "sourceFile": "cut_02.mp4",
+        "trimInSec": 0,
+        "trimOutSec": 6.037,
+        "effect": null,
+        "order": 1
+      },
+      {
+        "clipId": "c-1007-03-a",
+        "sourceCutNo": 3,
+        "sourceFile": "cut_03.mp4",
+        "trimInSec": 0,
+        "trimOutSec": 8.042,
+        "effect": null,
+        "order": 2
+      },
+      {
+        "clipId": "c-1007-04-a",
+        "sourceCutNo": 4,
+        "sourceFile": "cut_04.mp4",
+        "trimInSec": 0,
+        "trimOutSec": 3.933333,
+        "effect": null,
+        "order": 3
+      }
+    ]
   }
 }
