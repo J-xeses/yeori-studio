@@ -4,7 +4,7 @@
 ================================================================
 에피소드명: 3초 변신 — 잠옷에서 겨울 외출룩으로 (패션, 체인지 전환 포맷 시험) — 3주차 ①
 채널: 서여리 인스타그램 릴스 (IG_R13) · 게시 11/30(월)
-총 길이: 18초 (4+3+7+4)
+총 길이: 24초 (6+6+8+4)
 원본 브리프: 「서여리 인스타그램 3주 차 제작 브리프.docx」(성준님 작성 2026-11-13) §4 재구성.
 콘셉트: 약속 5분 전인데 아직 잠옷인 서여리. 친구의 '도착했어' 메시지가 오자 변신 전환으로 순식간에 겨울
   외출 룩이 완성된다. 사건(5분 전 메시지) → 감정(당황) → 선택(전환으로 해결)의 3막. 트렌드를 그대로
@@ -37,7 +37,7 @@ BGM   : 경쾌한 로파이, CUT4 중반 1~2초 정지(여운) 후 엔딩카드
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
-[CUT 1] ─ YEORI | 훅 — 소파에서 알림 확인 | 4
+[CUT 1] ─ YEORI | 훅 — 소파에서 알림 확인 | 6
 ━━━━━━━━━━━━━━━━━━━━━━━━
 OSD(첫 3초 온스크린 텍스트): EN "From pajamas to winter outfit in 3 seconds" / JP "パジャマから3秒で冬のおしゃれに"
 SC: 거실 소파에 맨발·잠옷 차림으로 앉아 있는 서여리, 옆에 놓인 폰 알림 화면(흐리게 처리)이 보임.
@@ -51,9 +51,9 @@ JP: 約束の5分前…まだ家にいます。
 SH: SH_WS
 CA: CA_ST
 MD: MD_PNC(추정 — 당황, 서두름)
-AC: 0~2초 소파에 맨발·잠옷 차림으로 앉아 쉬다가 옆에 둔 폰이 울리는 걸 봄 → 2~4초 놀라며 일어나려는
+AC: 0~2초 소파에 맨발·잠옷 차림으로 앉아 쉬다가 옆에 둔 폰이 울리는 걸 봄 → 2~6초 놀라며 일어나려는
   동작과 함께 나레이션(화면의 알림 내용은 흐리게 처리)
-DU: 4
+DU: 6
 CP: 약속 5분 전… 아직 집이에요.
 CT: YEORI
 BEAT: 훅
@@ -70,7 +70,7 @@ SP(장소):     거실 소파, 낮 자연광
 CH(캐릭터):   서여리 — 잠옷 차림, 맨발(집 안 규칙)
 SH(샷):       와이드샷
 CA(카메라):   고정
-AC(동작):     0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~4초 놀라 일어나려는 동작, 나레이션
+AC(동작):     0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~6초 놀라 일어나려는 동작, 나레이션
 MD(감정):     당황, 서두름
 DL(대사):     없음
 NR(나레이션): 약속 5분 전… 아직 집이에요.
@@ -95,7 +95,7 @@ Visual: The woman, barefoot in her pajamas, sits relaxed on the sofa. She notice
 light up, picks it up and glances at the blurred screen, then sits up straight with a startled, hurried
 look and begins to rise from the sofa. Her lips stay gently closed and relaxed throughout.
 
-Audio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-4s] a
+Audio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-6s] a
 separate off-screen narrator, a calm warm studio-recorded female voice that is different from the
 woman on screen, says one sentence in Korean: "약속 5분 전… 아직 집이에요." The woman's lips never move.
 
@@ -103,7 +103,7 @@ No on-screen subtitle text or captions.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
-[CUT 2] ─ YEORI | 전환 — 3초 변신 (체인지 생성기 트리거+VFX) | 3
+[CUT 2] ─ YEORI | 전환 — 3초 변신 (체인지 생성기 트리거+VFX) | 6
 ━━━━━━━━━━━━━━━━━━━━━━━━
 SC: 현관 쪽으로 다급히 다가서는 서여리. 체인지 생성기(트리거+VFX)로 2~3초 안에 잠옷에서 겨울 외출
   룩으로 전환.
@@ -118,9 +118,9 @@ JP: 3秒だけ待って!
 SH: SH_MS
 CA: CA_ST
 MD: MD_PNC(추정 — 다급함) → 전환 완료 후 산뜻함
-AC: 0~1초 현관 쪽으로 다급히 다가서는 잠옷 차림(전 모습) → 1~3초 체인지 생성기 트리거+VFX로 겨울
+AC: 0~2초 현관 쪽으로 다급히 다가서는 잠옷 차림(전 모습) → 2~6초 체인지 생성기 트리거+VFX로 겨울
   외출 룩으로 순간 전환(리빌)
-DU: 3
+DU: 6
 CT: YEORI
 BEAT: 전환
 오디오:
@@ -136,7 +136,7 @@ SP(장소):     집 현관, 낮
 CH(캐릭터):   서여리 — 전(잠옷) → 후(겨울 외출 룩) 전환
 SH(샷):       미디엄샷
 CA(카메라):   고정
-AC(동작):     0~1초 현관으로 다급히 다가섬(잠옷) → 1~3초 트리거+VFX로 겨울 외출 룩 리빌
+AC(동작):     0~2초 현관으로 다급히 다가섬(잠옷) → 2~6초 트리거+VFX로 겨울 외출 룩 리빌
 MD(감정):     다급함 → 산뜻함
 DL(대사):     없음
 NR(나레이션): 없음 (온스크린 자막 "3초만 기다려요!"는 음성 없이 텍스트로만 처리)
@@ -170,8 +170,8 @@ area, a quick transformation effect sweeps across her — in moments she is reve
 ivory-cream puffer jacket, grey fitted leggings, and chunky cream faux-fur winter boots, fully dressed
 to go out. Her lips stay gently closed throughout; no speaking.
 
-Audio: [0-1s] soft footsteps, no narration. [1-2.2s] a quick whoosh/sparkle transition sound effect
-(change-combo preset). [2.2-3s] a brief settle sound as the new outfit resolves. No spoken narration
+Audio: [0-2s] soft footsteps, no narration. [2-5s] a quick whoosh/sparkle transition sound effect
+(change-combo preset). [5-6s] a brief settle sound as the new outfit resolves. No spoken narration
 in this cut.
 
 On-screen text only (no voice): "3초만 기다려요!" — added as a burned-in caption in post, not part of
@@ -179,7 +179,7 @@ the generated voice track.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
-[CUT 3] ─ YEORI | 디테일 — 핫팩 챙기기 | 7
+[CUT 3] ─ YEORI | 디테일 — 핫팩 챙기기 | 8
 ━━━━━━━━━━━━━━━━━━━━━━━━
 SC: 현관, 겨울 외출 룩으로 전환 완료. 주머니에서 핫팩을 꺼내 손에 쥠.
 SP: IN.HM.ENT.LT_DY
@@ -192,9 +192,9 @@ JP: 冬はまず、ホッカイロを準備します。
 SH: SH_MCU
 CA: CA_ST
 MD: MD_CNT(만족, 준비완료)
-AC: 0~3초 겨울 외출 룩으로 완전히 갈아입은 모습으로 서서 주머니를 더듬음 → 3~7초 핫팩을 꺼내
+AC: 0~3초 겨울 외출 룩으로 완전히 갈아입은 모습으로 서서 주머니를 더듬음 → 3~8초 핫팩을 꺼내
   양손으로 쥐고 살짝 흔들며 나레이션
-DU: 7
+DU: 8
 CP: 겨울엔 핫팩부터 챙겨요.
 CT: YEORI
 BEAT: 디테일
@@ -211,7 +211,7 @@ SP(장소):     집 현관, 낮
 CH(캐릭터):   서여리 — 겨울 외출 룩(아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠)
 SH(샷):       미디엄 클로즈업
 CA(카메라):   고정
-AC(동작):     0~3초 주머니를 더듬음 → 3~7초 핫팩을 꺼내 양손으로 쥐며 나레이션
+AC(동작):     0~3초 주머니를 더듬음 → 3~8초 핫팩을 꺼내 양손으로 쥐며 나레이션
 MD(감정):     만족, 준비완료
 DL(대사):     없음
 NR(나레이션): 겨울엔 핫팩부터 챙겨요.
@@ -237,7 +237,7 @@ pulls out a small hand warmer pack with a plain, unmarked wrapper. She holds it 
 gentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and
 relaxed throughout.
 
-Audio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-7s] a separate off-screen
+Audio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-8s] a separate off-screen
 narrator, a calm warm studio-recorded female voice that is different from the woman on screen, says
 one sentence in Korean: "겨울엔 핫팩부터 챙겨요." The woman's lips never move.
 
@@ -297,7 +297,7 @@ redness, oily shine
 ━━━━━━━━━━━━━━━━━━━━━━━━
 VP (영상 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-Visual: The woman opens the front door and steps outside into the cold daylight, a visible puff of
+Visual: The woman opens outwards the front door and steps outside into the cold daylight, a visible puff of
 breath leaving her mouth. She pauses for a beat, then turns slightly toward the camera with a soft,
 satisfied smile. Her lips stay gently closed throughout; no speaking.
 
