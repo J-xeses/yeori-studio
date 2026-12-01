@@ -15635,7 +15635,7 @@
           "subtitleEn": "Five minutes before I meet my friend… still at home.",
           "subtitleJa": "約束の5分前…まだ家にいます。",
           "imagePrompt": "WIDE SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally, \nnatural-finish makeup, skin looking soft and real rather than airbrushed, sitting barefoot on a cozy\nliving-room sofa wearing soft pajama loungewear (a simple oversized top and shorts), a smartphone\nresting face-up on the cushion beside her with its screen softly out of focus, warm daytime light\ncoming through a window, a relaxed homey living room with a throw blanket and a small side table, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos visible\nanywhere in frame, no other people in the background, only the one woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-          "videoPrompt": "Visual: The woman, barefoot in her pajamas, sits relaxed on the sofa. She notices the phone beside her\nlight up, picks it up and glances at the blurred screen, then sits up straight with a startled, hurried\nlook and begins to rise from the sofa. Her lips stay gently closed and relaxed throughout.\n\nAudio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-6s] a\nseparate off-screen narrator, a calm warm studio-recorded female voice that is different from the\nwoman on screen, says one sentence in Korean: \"약속 5분 전… 아직 집이에요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
+          "videoPrompt": "Visual: The woman, barefoot in her pajamas, sits relaxed on the sofa. She notices the phone beside her\nlight up, picks it up and glances at the blurred screen, then sits up straight with a startled, hurried\nlook and begins to rise from the sofa. Her lips stay gently closed and relaxed throughout.\n\nAudio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-6s] a second woman who is completely different from the woman on screen, present only as an\noff-screen narrator with a calm warm studio-recorded voice, says one sentence in Korean: \"약속 5분 전… 아직 집이에요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
           "voiceSource": "video",
           "duration": 6,
           "shotType": "FULLBODY",
@@ -15673,12 +15673,12 @@
           "no": 2,
           "cutTitle": "3초 변신 (체인지 생성기 트리거+VFX)",
           "lipsync": false,
-          "scene": "(하드컷, 헤드 휩 모션 효과음) 현관 쪽으로 다급히 다가서는 잠옷 차림(맨발) — 고개를 빠르게 돌릴 때 생기는 모션 블러를 타고 새 룩 등장. 효과가 걷히면 배경이 집 현관로 리빌되고, 아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠+새 배경으로 바뀌어 있다.",
+          "scene": "현관 쪽으로 다급히 다가서는 서여리. 체인지 생성기(트리거+VFX)로 2~3초 안에 잠옷에서 겨울 외출",
           "action": "0~2초 현관으로 다급히 다가섬(잠옷) → 2~6초 트리거+VFX로 겨울 외출 룩 리빌",
           "character": "서여리",
           "dialogue": "",
           "narration": "",
-          "subtitle": "이번엔 이 모습으로.",
+          "subtitle": "3초만 기다려요!",
           "subtitleEn": "Give me three seconds!",
           "subtitleJa": "3秒だけ待って!",
           "imagePrompt": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
@@ -15687,7 +15687,7 @@
           "shotType": "FULLBODY",
           "cutType": "YEORI",
           "cutMark": "NORMAL",
-          "beat": "고조",
+          "beat": "",
           "sceneA": {
             "poseKo": "현관 쪽으로 다급히 다가서는 잠옷 차림(맨발)",
             "poseEn": "stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear",
@@ -15729,7 +15729,6 @@
               "md": "다급함 → 산뜻함"
             }
           },
-          "audioNote": "BGM: 이어서, 비트 유지 / 효과음: 헤드 휩 모션 + 카메라 셔터 연타 + 화이트노이즈 휩 (컷 시작 0.2초) / 타점: 1.5초 셔터음 3연타",
           "overrides": {
             "imagePrompt": {
               "value": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
@@ -15757,7 +15756,7 @@
           "subtitleEn": "In winter, the hand warmer comes first.",
           "subtitleJa": "冬はまず、ホッカイロを準備します。",
           "imagePrompt": "MEDIUM CLOSE-UP — the same young Korean woman, same face, same wavy dark brown hair, now wearing a\ncropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings visible at\nthe hem, standing in a home entryway, reaching into\nher jacket pocket and pulling out a plain disposable hand warmer pack, its wrapper a plain unbranded\nwhite/silver with no visible text or logo, holding it gently in both hands, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text, brand names or\nlogos on the hand warmer or packaging, no other people in the background, only the one woman in frame, \navoid: acne, pimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-          "videoPrompt": "Visual: The woman, now in her cropped ivory-cream puffer jacket, reaches into her jacket pocket and\npulls out a small hand warmer pack with a plain, unmarked wrapper. She holds it in both hands and gives it a\ngentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and\nrelaxed throughout.\n\nAudio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-8s] a separate off-screen\nnarrator, a calm warm studio-recorded female voice that is different from the woman on screen, says\none sentence in Korean: \"겨울엔 핫팩부터 챙겨요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
+          "videoPrompt": "Visual: The woman, now in her cropped ivory-cream puffer jacket, reaches into her jacket pocket and\npulls out a small hand warmer pack with a plain, unmarked wrapper. She holds it in both hands and gives it a\ngentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and\nrelaxed throughout.\n\nAudio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-8s] a second woman who is completely different from the woman on screen, present only as an\noff-screen narrator with a calm warm studio-recorded voice, says\none sentence in Korean: \"겨울엔 핫팩부터 챙겨요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
           "voiceSource": "video",
           "duration": 8,
           "shotType": "CLOSEUP",
@@ -15876,7 +15875,7 @@
       "subtitleEn": "Five minutes before I meet my friend… still at home.",
       "subtitleJa": "約束の5分前…まだ家にいます。",
       "imagePrompt": "WIDE SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally, \nnatural-finish makeup, skin looking soft and real rather than airbrushed, sitting barefoot on a cozy\nliving-room sofa wearing soft pajama loungewear (a simple oversized top and shorts), a smartphone\nresting face-up on the cushion beside her with its screen softly out of focus, warm daytime light\ncoming through a window, a relaxed homey living room with a throw blanket and a small side table, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos visible\nanywhere in frame, no other people in the background, only the one woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "Visual: The woman, barefoot in her pajamas, sits relaxed on the sofa. She notices the phone beside her\nlight up, picks it up and glances at the blurred screen, then sits up straight with a startled, hurried\nlook and begins to rise from the sofa. Her lips stay gently closed and relaxed throughout.\n\nAudio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-6s] a\nseparate off-screen narrator, a calm warm studio-recorded female voice that is different from the\nwoman on screen, says one sentence in Korean: \"약속 5분 전… 아직 집이에요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
+      "videoPrompt": "Visual: The woman, barefoot in her pajamas, sits relaxed on the sofa. She notices the phone beside her\nlight up, picks it up and glances at the blurred screen, then sits up straight with a startled, hurried\nlook and begins to rise from the sofa. Her lips stay gently closed and relaxed throughout.\n\nAudio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-6s] a second woman who is completely different from the woman on screen, present only as an\noff-screen narrator with a calm warm studio-recorded voice, says one sentence in Korean: \"약속 5분 전… 아직 집이에요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
       "voiceSource": "video",
       "duration": 6,
       "shotType": "FULLBODY",
@@ -15914,12 +15913,12 @@
       "no": 2,
       "cutTitle": "3초 변신 (체인지 생성기 트리거+VFX)",
       "lipsync": false,
-      "scene": "(하드컷, 헤드 휩 모션 효과음) 현관 쪽으로 다급히 다가서는 잠옷 차림(맨발) — 고개를 빠르게 돌릴 때 생기는 모션 블러를 타고 새 룩 등장. 효과가 걷히면 배경이 집 현관로 리빌되고, 아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠+새 배경으로 바뀌어 있다.",
+      "scene": "현관 쪽으로 다급히 다가서는 서여리. 체인지 생성기(트리거+VFX)로 2~3초 안에 잠옷에서 겨울 외출",
       "action": "0~2초 현관으로 다급히 다가섬(잠옷) → 2~6초 트리거+VFX로 겨울 외출 룩 리빌",
       "character": "서여리",
       "dialogue": "",
       "narration": "",
-      "subtitle": "이번엔 이 모습으로.",
+      "subtitle": "3초만 기다려요!",
       "subtitleEn": "Give me three seconds!",
       "subtitleJa": "3秒だけ待って!",
       "imagePrompt": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
@@ -15928,7 +15927,7 @@
       "shotType": "FULLBODY",
       "cutType": "YEORI",
       "cutMark": "NORMAL",
-      "beat": "고조",
+      "beat": "",
       "sceneA": {
         "poseKo": "현관 쪽으로 다급히 다가서는 잠옷 차림(맨발)",
         "poseEn": "stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear",
@@ -15970,7 +15969,6 @@
           "md": "다급함 → 산뜻함"
         }
       },
-      "audioNote": "BGM: 이어서, 비트 유지 / 효과음: 헤드 휩 모션 + 카메라 셔터 연타 + 화이트노이즈 휩 (컷 시작 0.2초) / 타점: 1.5초 셔터음 3연타",
       "overrides": {
         "imagePrompt": {
           "value": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
@@ -15998,7 +15996,7 @@
       "subtitleEn": "In winter, the hand warmer comes first.",
       "subtitleJa": "冬はまず、ホッカイロを準備します。",
       "imagePrompt": "MEDIUM CLOSE-UP — the same young Korean woman, same face, same wavy dark brown hair, now wearing a\ncropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings visible at\nthe hem, standing in a home entryway, reaching into\nher jacket pocket and pulling out a plain disposable hand warmer pack, its wrapper a plain unbranded\nwhite/silver with no visible text or logo, holding it gently in both hands, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text, brand names or\nlogos on the hand warmer or packaging, no other people in the background, only the one woman in frame, \navoid: acne, pimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "Visual: The woman, now in her cropped ivory-cream puffer jacket, reaches into her jacket pocket and\npulls out a small hand warmer pack with a plain, unmarked wrapper. She holds it in both hands and gives it a\ngentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and\nrelaxed throughout.\n\nAudio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-8s] a separate off-screen\nnarrator, a calm warm studio-recorded female voice that is different from the woman on screen, says\none sentence in Korean: \"겨울엔 핫팩부터 챙겨요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
+      "videoPrompt": "Visual: The woman, now in her cropped ivory-cream puffer jacket, reaches into her jacket pocket and\npulls out a small hand warmer pack with a plain, unmarked wrapper. She holds it in both hands and gives it a\ngentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and\nrelaxed throughout.\n\nAudio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-8s] a second woman who is completely different from the woman on screen, present only as an\noff-screen narrator with a calm warm studio-recorded voice, says\none sentence in Korean: \"겨울엔 핫팩부터 챙겨요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
       "voiceSource": "video",
       "duration": 8,
       "shotType": "CLOSEUP",
@@ -16218,21 +16216,51 @@
       ],
       "cut-1": [
         {
-          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R13/04_making/raw/cut_01_clip_1.mp4?t=1796099905114",
-          "name": "cut_01_clip_1.mp4",
-          "duration": 6.037333,
+          "url": "blob:http://localhost:5173/438b697f-20ce-419a-80f2-d909e9ab1309",
+          "name": "Woman_reacting_to_phone_notifica…_3486bab6_720p.mp4",
+          "duration": 5.97,
           "trimStart": 0,
-          "trimEnd": 6.037333,
+          "trimEnd": 5.97,
           "useFullDuration": true,
           "ratio": "9:16",
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_01_clip_1.mp4",
+          "staging": false,
           "keepAudio": true,
-          "createdAt": 1796099905139
+          "createdAt": 1796103714251,
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_01_clip_2.mp4"
+        }
+      ],
+      "cut-3": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R13/04_making/raw/cut_03_clip_1.mp4?t=1796106652424",
+          "name": "cut_03_clip_1.mp4",
+          "duration": 8.042667,
+          "trimStart": 0,
+          "trimEnd": 8.042667,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_03_clip_1.mp4",
+          "keepAudio": true,
+          "createdAt": 1796106652439
+        }
+      ],
+      "cut-4": [
+        {
+          "url": "blob:http://localhost:5173/84c1a7f6-cfd4-4335-825f-1cd85a5a814f",
+          "name": "Woman_stepping_outside_smiling_11079fdb_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1796089465710,
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_04_clip_1.mp4"
         }
       ]
     },
     "g4Approved": {},
-    "selectedCutId": "cut-2",
+    "selectedCutId": "cut-4",
     "subtitles": {}
   },
   "ttsTabState": {

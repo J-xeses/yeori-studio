@@ -95,9 +95,8 @@ Visual: The woman, barefoot in her pajamas, sits relaxed on the sofa. She notice
 light up, picks it up and glances at the blurred screen, then sits up straight with a startled, hurried
 look and begins to rise from the sofa. Her lips stay gently closed and relaxed throughout.
 
-Audio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-6s] a
-separate off-screen narrator, a calm warm studio-recorded female voice that is different from the
-woman on screen, says one sentence in Korean: "약속 5분 전… 아직 집이에요." The woman's lips never move.
+Audio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-6s] a second woman who is completely different from the woman on screen, present only as an
+off-screen narrator with a calm warm studio-recorded voice, says one sentence in Korean: "약속 5분 전… 아직 집이에요." The woman's lips never move.
 
 No on-screen subtitle text or captions.
 
@@ -241,8 +240,8 @@ pulls out a small hand warmer pack with a plain, unmarked wrapper. She holds it 
 gentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and
 relaxed throughout.
 
-Audio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-8s] a separate off-screen
-narrator, a calm warm studio-recorded female voice that is different from the woman on screen, says
+Audio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-8s] a second woman who is completely different from the woman on screen, present only as an
+off-screen narrator with a calm warm studio-recorded voice, says
 one sentence in Korean: "겨울엔 핫팩부터 챙겨요." The woman's lips never move.
 
 No on-screen subtitle text or captions.
