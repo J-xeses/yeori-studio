@@ -25,8 +25,11 @@ EP.HEADER
 CHAR  : YEORI.BASE + JIA (characters.json jia)
 EP    : IG_R14
 TITLE : 머리부터? 꼬리부터? — 겨울 길거리 붕어빵 논쟁
-LOOK.A: 서여리 — 크림색 롱 패딩 코트, 베이지 니트 목도리 (CUT1~4 동일)
-LOOK.B: 지아 — 블랙 울 코트, 레드 니트 목도리 (CUT1~4 동일, characters.json jia 참조)
+LOOK.A: 서여리 — 아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠 (CUT1~4 동일 —
+  2026-12-01 레퍼런스 이미지 반영, 롱 패딩코트 대신 가볍고 스타일리시한 룩으로 변경)
+LOOK.B: 지아 — 블랙 퍼트리밍 크롭 재킷, 블랙 미니스커트, 블랙 시어 타이츠, 블랙 청키 부츠 (CUT1~4
+  동일, characters.json jia 참조 — 2026-12-01 레퍼런스 이미지 반영, 울 롱코트 대신 가볍고
+  스타일리시한 룩으로 변경)
 BG.A  : 겨울 저녁 거리(붕어빵 노점) → 편의점 앞(호빵 기계)
 LIGHT : LT_WM (겨울 저녁 노점 특유의 따뜻한 조명)
 BGM   : 잔잔한 어쿠스틱, CUT4 중반 2~3초 정지(여운) 후 엔딩카드
@@ -64,7 +67,7 @@ BEAT: 훅
 KR (한글 컨펌본)
 ━━━━━━━━━━━━━━━━━━━━━━━━
 SP(장소):     겨울 저녁 거리, 붕어빵 노점 앞, 따뜻한 조명
-CH(캐릭터):   서여리·지아 — 각자 겨울 외출 코트, 목도리
+CH(캐릭터):   서여리·지아 — 각자 겨울 외출 룩(EP.HEADER LOOK.A/B 참조)
 SH(샷):       와이드샷
 CA(카메라):   고정
 AC(동작):     0~4초 노점 앞에 나란히 서서 입김을 내쉼 → 4~7초 노점을 보며 나레이션
@@ -80,11 +83,13 @@ street in front of a small street-food cart with a fish-shaped waffle pan, warm 
 steam rising, visible breath in the cold air, the cart's signage and price board softly blurred and
 illegible,
 The woman on the right: long wavy dark brown hair falling naturally, natural-finish makeup, skin
-looking soft and real rather than airbrushed, wearing a long cream-beige winter puffer coat and a
-beige knit scarf, hands tucked into her coat pockets,
+looking soft and real rather than airbrushed, wearing a cropped ivory-cream puffer jacket with a soft
+faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots, hands tucked
+into her jacket pockets,
 The woman on the left: oval face, large dark brown almond eyes with dramatic curled lashes and subtle
-winged black eyeliner, short wavy black bob with wispy curtain bangs, wearing a black wool coat and a
-red knit scarf, hands tucked into her coat pockets,
+winged black eyeliner, short wavy black bob with wispy curtain bangs, wearing a black cropped jacket
+with a soft faux-fur trim, a black mini skirt, sheer black tights, and black chunky platform boots,
+hands tucked into her jacket pockets,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage, price tags
 or brand text, no identifiable real business markings, no other people in the background, only the two
 named women in frame, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
@@ -135,7 +140,7 @@ BEAT: 갈등
 KR (한글 컨펌본)
 ━━━━━━━━━━━━━━━━━━━━━━━━
 SP(장소):     겨울 저녁 거리, 노점 앞 (CUT1과 동일 공간)
-CH(캐릭터):   서여리·지아 — 동일 코트·목도리 (CUT1과 동일)
+CH(캐릭터):   서여리·지아 — 동일 룩 (CUT1과 동일)
 SH(샷):       미디엄샷
 CA(카메라):   고정
 AC(동작):     0~4초 지아가 붕어빵을 가르며 "머리부터" 주장 → 4~8초 여리가 "꼬리부터" 주장, 장난스러운
@@ -147,13 +152,13 @@ NR(나레이션): 없음
 ━━━━━━━━━━━━━━━━━━━━━━━━
 IP (이미지 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-MEDIUM SHOT — the same two young Korean women, same faces, same coats and scarves as the previous
+MEDIUM SHOT — the same two young Korean women, same faces, same outfits as the previous
 cut, standing close together under the cart's warm light, one holding an open paper bag with a
 fish-shaped bun, both reaching toward it,
-The woman on the right (long wavy dark brown hair, cream puffer coat, beige scarf — the same woman as
-in the previous cut): pointing playfully toward the tail end of the bun, bright competitive smile,
-The woman on the left (short wavy black bob, black wool coat, red scarf — the same woman as in the
-previous cut): holding the paper bag, pointing toward the head end of the bun, firm playful expression,
+The woman on the right (long wavy dark brown hair, cropped ivory-cream puffer jacket, grey leggings —
+the same woman as in the previous cut): pointing playfully toward the tail end of the bun, bright competitive smile,
+The woman on the left (short wavy black bob, black fur-trimmed cropped jacket, black mini skirt — the
+same woman as in the previous cut): holding the paper bag, pointing toward the head end of the bun, firm playful expression,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage, price tags
 or brand text, no other people in the background, only the two named women in frame, avoid: acne,
 pimples, blemishes, skin blotches, redness, oily shine
@@ -161,11 +166,11 @@ pimples, blemishes, skin blotches, redness, oily shine
 ━━━━━━━━━━━━━━━━━━━━━━━━
 VP (영상 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-Visual: [0-4s] The woman on the left (short black bob, red scarf, the same woman as in the previous
-cut) holds up the paper bag with the fish-shaped bun and points toward its head end with a firm,
-playful look. [4-8s] The woman on the right (long dark brown hair, beige scarf, the same woman as in
-the previous cut) playfully points toward the tail end instead, grinning, a light teasing back-and-
-forth between them.
+Visual: [0-4s] The woman on the left (short black bob, black fur-trimmed jacket, the same woman as in
+the previous cut) holds up the paper bag with the fish-shaped bun and points toward its head end with a
+firm, playful look. [4-8s] The woman on the right (long dark brown hair, cream puffer jacket, the same
+woman as in the previous cut) playfully points toward the tail end instead, grinning, a light teasing
+back-and-forth between them.
 
 Audio:
 - 0.0s-4.0s: the woman on the left (short black bob), playful and firm, says in Korean (반말): "나는
@@ -208,7 +213,7 @@ BEAT: 화해
 KR (한글 컨펌본)
 ━━━━━━━━━━━━━━━━━━━━━━━━
 SP(장소):     겨울 저녁 거리 → 편의점 앞
-CH(캐릭터):   서여리·지아 — 동일 코트·목도리
+CH(캐릭터):   서여리·지아 — 동일 룩
 SH(샷):       미디엄샷
 CA(카메라):   고정
 AC(동작):     0~4초 호떡을 종이컵에 나눠 담아 함께 먹음 → 4~8초 편의점 앞 호빵 찜기를 가리키며 나레이션
@@ -219,13 +224,13 @@ NR(나레이션): 붕어빵, 호떡, 편의점 호빵까지. 겨울 간식은 �
 ━━━━━━━━━━━━━━━━━━━━━━━━
 IP (이미지 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-MEDIUM SHOT — the same two young Korean women, same faces, same coats and scarves as the previous
+MEDIUM SHOT — the same two young Korean women, same faces, same outfits as the previous
 cut, standing together near a convenience store front at dusk, one holding two small paper cups with
 a sweet pancake (hotteok) split between them, warm storefront light glowing behind,
-The woman on the right (long wavy dark brown hair, cream puffer coat, beige scarf — the same woman as
-in the previous cut): taking a bite from her paper cup, content expression,
-The woman on the left (short wavy black bob, black wool coat, red scarf — the same woman as in the
-previous cut): pointing toward a steamed-bun warmer visible through the store window, the warmer's
+The woman on the right (long wavy dark brown hair, cropped ivory-cream puffer jacket, grey leggings —
+the same woman as in the previous cut): taking a bite from her paper cup, content expression,
+The woman on the left (short wavy black bob, black fur-trimmed cropped jacket, black mini skirt — the
+same woman as in the previous cut): pointing toward a steamed-bun warmer visible through the store window, the warmer's
 buttons and labels softly blurred and illegible,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible store signage, brand
 names or logos, no other people in the background, only the two named women in frame, avoid: acne,
@@ -277,7 +282,7 @@ BEAT: 결말
 KR (한글 컨펌본)
 ━━━━━━━━━━━━━━━━━━━━━━━━
 SP(장소):     겨울 저녁 거리 (CUT3과 동일 공간대)
-CH(캐릭터):   서여리·지아 — 동일 코트·목도리
+CH(캐릭터):   서여리·지아 — 동일 룩
 SH(샷):       미디엄샷
 CA(카메라):   고정
 AC(동작):     0~3초 나란히 걸으며 간식 먹음 → 3~5초 정적 → 5~7초 서로를 보며 웃으며 나레이션
@@ -288,7 +293,7 @@ NR(나레이션): 몸도 마음도 따뜻해지는 간식이에요.
 ━━━━━━━━━━━━━━━━━━━━━━━━
 IP (이미지 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-MEDIUM SHOT — the same two young Korean women, same faces, same coats and scarves as the previous
+MEDIUM SHOT — the same two young Korean women, same faces, same outfits as the previous
 cut, walking side by side on the winter evening street, breath visible in the cold air, each still
 holding a bit of their street snack, warm contented smiles,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos,
@@ -339,6 +344,11 @@ JP: 頭から?しっぽから?🐟 韓国の冬の定番「プンオパン」は
 おやつ6選
 
 [체크]
+- 2026-12-01: 겨울 외출 룩을 서여리는 "크림색 롱 패딩 코트+베이지 니트 목도리"에서 "아이보리 크롭
+  숏패딩 재킷+그레이 레깅스+아이보리 퍼 방한 부츠"로, 지아는 "블랙 울 코트+레드 니트 목도리"에서
+  "블랙 퍼트리밍 크롭 재킷+블랙 미니스커트+블랙 시어 타이츠+블랙 청키 부츠"로 재설정 — 성준님 제공
+  레퍼런스 이미지(겨울 외출복 패션/e-00 폴더) 반영, 12월 초중반은 완전한 겨울 날씨가 아니라 롱코트
+  보다 가볍고 스타일리시한 룩이 어울린다는 피드백에 따름
 - AI 라벨 부착 확인(게시 시)
 - 노점 간판·가격표 글자 흐리게, 실제 업소 특정 금지, 배경 인물은 서여리 연출에 개입하지 않게(브리프
   준비사항)

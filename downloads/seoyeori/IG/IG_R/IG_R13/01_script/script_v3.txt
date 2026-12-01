@@ -26,8 +26,10 @@ EP.HEADER
 CHAR  : YEORI.BASE
 EP    : IG_R13
 TITLE : 3초 변신 — 잠옷에서 겨울 외출룩으로
-LOOK.A: 서여리 — CUT1~2는 잠옷(실내용, 맨발 — 집 안 규칙), CUT3부터 겨울 외출 룩(크림색 롱 패딩
-  코트, 베이지 니트 목도리)으로 전환(체인지 생성기 트리거+VFX 사용, 컷 사이 전환은 화면 안에서 처리)
+LOOK.A: 서여리 — CUT1~2는 잠옷(실내용, 맨발 — 집 안 규칙), CUT3부터 겨울 외출 룩(아이보리 크롭
+  숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠 — 2026-12-01 레퍼런스 이미지 반영, 12월 초중반
+  날씨엔 롱 패딩코트 대신 가볍고 스타일리시한 룩으로 변경)으로 전환(체인지 생성기 트리거+VFX 사용,
+  컷 사이 전환은 화면 안에서 처리)
 BG.A  : 거실(소파) → 현관 → 현관문 밖
 LIGHT : LT_DY (거실 창문 자연광, 현관은 다소 차분한 실내조명)
 BGM   : 경쾌한 로파이, CUT4 중반 1~2초 정지(여운) 후 엔딩카드
@@ -142,31 +144,31 @@ NR(나레이션): 없음 (온스크린 자막 "3초만 기다려요!"는 음성 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 IP (이미지 프롬프트) — ⚠️ "전(前)" 모습만 그린다
 ━━━━━━━━━━━━━━━━━━━━━━━━
-[[project_change_combo_generator]] 설계 원칙: IP는 항상 트리거 "전" 모습, VP가 트리거→VFX→리빌
-전체 서사를 담당한다(IP가 이미 "후" 모습이면 Veo가 시작 프레임을 강하게 따라가 전환 자체가 재현되지
-않는다 — IG_R08 CUT4 실측 교훈).
-
 MEDIUM SHOT — the same young Korean woman, same face, same wavy dark brown hair, still wearing the
 soft pajama loungewear from the previous cut, barefoot, standing and stepping quickly toward a home
-entryway with a shoe rack and coat hooks, reaching one hand toward the door area, a hurried but light
+entryway with a shoe rack and jacket hooks, reaching one hand toward the door area, a hurried but light
 expression,
 1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other
 people in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches,
 redness, oily shine
 
+[[project_change_combo_generator]] 설계 원칙: IP는 항상 트리거 "전" 모습, VP가 트리거→VFX→리빌
+전체 서사를 담당한다(IP가 이미 "후" 모습이면 Veo가 시작 프레임을 강하게 따라가 전환 자체가 재현되지
+않는다 — IG_R08 CUT4 실측 교훈).
+
 ━━━━━━━━━━━━━━━━━━━━━━━━
 VP (영상 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
 ⚠️ 실제 생성은 체인지 생성기(리텐션 훅 탭 "체인지 생성기" 모드) 사용 권장 — Scene A=잠옷(위 IP
-그대로), Scene B=겨울 외출 룩(크림색 롱 패딩 코트+베이지 니트 목도리), 트리거=문/현관 쪽으로
-다가서는 동작, VFX=프리셋 중 산뜻한 리빌 계열 선택, 기존 G2 얼굴 레퍼런스 파이프라인 사용(브리프
-준비사항 §2). 아래는 생성기를 거치지 않고 직접 쓸 경우의 폴백 텍스트:
+그대로), Scene B=겨울 외출 룩(아이보리 크롭 숏패딩 재킷+그레이 레깅스+아이보리 퍼 방한 부츠), 트리거=
+문/현관 쪽으로 다가서는 동작, VFX=프리셋 중 산뜻한 리빌 계열 선택, 기존 G2 얼굴 레퍼런스 파이프라인
+사용(브리프 준비사항 §2). 아래는 생성기를 거치지 않고 직접 쓸 경우의 폴백 텍스트:
 
 Visual: The woman steps quickly toward the entryway, still in her pajamas. As she reaches the door
-area, a quick transformation effect sweeps across her — in moments she is revealed wearing a long
-winter coat and a soft scarf, fully dressed to go out. Her lips stay gently closed throughout; no
-speaking.
+area, a quick transformation effect sweeps across her — in moments she is revealed wearing a cropped
+ivory-cream puffer jacket, grey fitted leggings, and chunky cream faux-fur winter boots, fully dressed
+to go out. Her lips stay gently closed throughout; no speaking.
 
 Audio: [0-1s] soft footsteps, no narration. [1-2.2s] a quick whoosh/sparkle transition sound effect
 (change-combo preset). [2.2-3s] a brief settle sound as the new outfit resolves. No spoken narration
@@ -206,7 +208,7 @@ BEAT: 디테일
 KR (한글 컨펌본)
 ━━━━━━━━━━━━━━━━━━━━━━━━
 SP(장소):     집 현관, 낮
-CH(캐릭터):   서여리 — 겨울 외출 룩(크림색 롱 패딩 코트, 베이지 니트 목도리)
+CH(캐릭터):   서여리 — 겨울 외출 룩(아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠)
 SH(샷):       미디엄 클로즈업
 CA(카메라):   고정
 AC(동작):     0~3초 주머니를 더듬음 → 3~7초 핫팩을 꺼내 양손으로 쥐며 나레이션
@@ -218,8 +220,9 @@ NR(나레이션): 겨울엔 핫팩부터 챙겨요.
 IP (이미지 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
 MEDIUM CLOSE-UP — the same young Korean woman, same face, same wavy dark brown hair, now wearing a
-long cream-beige winter puffer coat and a soft knit scarf, standing in a home entryway, reaching into
-her coat pocket and pulling out a plain disposable hand warmer pack, its wrapper a plain unbranded
+cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings visible at
+the hem, standing in a home entryway, reaching into
+her jacket pocket and pulling out a plain disposable hand warmer pack, its wrapper a plain unbranded
 white/silver with no visible text or logo, holding it gently in both hands,
 1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text, brand names or
@@ -229,8 +232,8 @@ avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
 ━━━━━━━━━━━━━━━━━━━━━━━━
 VP (영상 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-Visual: The woman, now in her long cream puffer coat and scarf, reaches into her coat pocket and pulls
-out a small hand warmer pack with a plain, unmarked wrapper. She holds it in both hands and gives it a
+Visual: The woman, now in her cropped ivory-cream puffer jacket, reaches into her jacket pocket and
+pulls out a small hand warmer pack with a plain, unmarked wrapper. She holds it in both hands and gives it a
 gentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and
 relaxed throughout.
 
@@ -282,9 +285,10 @@ NR(나레이션): 없음 (온스크린 자막 "준비 끝!"은 음성 없이 텍
 ━━━━━━━━━━━━━━━━━━━━━━━━
 IP (이미지 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-MEDIUM SHOT — the same young Korean woman, same face, same long cream-beige puffer coat and knit
-scarf as the previous cut, opening a front door and stepping just outside into cool daylight, visible
-breath in the cold air, a soft contented smile looking toward the camera,
+MEDIUM SHOT — the same young Korean woman, same face, same cropped ivory-cream puffer jacket, grey
+leggings and chunky cream faux-fur boots as the previous cut, opening a front door and stepping just
+outside into cool daylight, visible breath in the cold air, a soft contented smile looking toward the
+camera,
 1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other
 people in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches,
@@ -330,6 +334,10 @@ JP: 約束の5分前、まだパジャマ。3秒で冬のお出かけスタイ�
 다음 편: 겨울 길거리 간식 / Next: Korean winter street snacks / 次回:韓国の冬の屋台おやつ
 
 [체크]
+- 2026-12-01: 겨울 외출 룩을 "크림색 롱 패딩 코트+베이지 니트 목도리"에서 "아이보리 크롭 숏패딩
+  재킷+그레이 레깅스+아이보리 퍼 방한 부츠"로 재설정 — 성준님 제공 레퍼런스 이미지(겨울 외출복
+  패션/e-00 폴더) 반영, 12월 초중반은 완전한 겨울 날씨가 아니라 롱코트보다 가볍고 스타일리시한
+  룩이 어울린다는 피드백에 따름
 - AI 라벨 부착 확인(게시 시)
 - 전환 전·후 얼굴·헤어·체형 일관성 최우선(룰셋 ①) — 전환 VFX로 얼굴이 왜곡되면 해당 컷 재생성
 - CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — Scene A=잠옷, Scene B=겨울 외출 룩으로 입력해
