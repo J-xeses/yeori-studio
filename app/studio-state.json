@@ -16215,6 +16215,20 @@
           "keepAudio": true,
           "createdAt": 1796099661703
         }
+      ],
+      "cut-1": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R13/04_making/raw/cut_01_clip_1.mp4?t=1796099905114",
+          "name": "cut_01_clip_1.mp4",
+          "duration": 6.037333,
+          "trimStart": 0,
+          "trimEnd": 6.037333,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_01_clip_1.mp4",
+          "keepAudio": true,
+          "createdAt": 1796099905139
+        }
       ]
     },
     "g4Approved": {},
