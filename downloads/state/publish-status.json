@@ -82,5 +82,50 @@
       "title": "P01 웹툰 자기소개",
       "note": "2026-09-27 18:00 게시(5장 캐러셀) — studio-state.json에 이 에피소드 번호 레코드 없음, code 키로 백필"
     }
+  },
+  "10": {
+    "instagram": {
+      "publishedAt": 1795109760000,
+      "permalink": "https://www.instagram.com/reel/Df6qsNjBBwH/",
+      "code": "IG_R10",
+      "title": "R10 '밥 먹었어?'의 숨은 뜻",
+      "note": "2026-11-19 17:36 게시(스튜디오 밖 업로드, 인스타 동기화로 ops.json엔 반영됐으나 publish-status.json 누락분) — 2026-12-01 백필"
+    }
+  },
+  "201": {
+    "instagram": {
+      "publishedAt": 1795351560000,
+      "permalink": "https://www.instagram.com/reel/DgB34UnhXZe/",
+      "code": "IG_P05",
+      "title": "서울에서 매일 듣는 한국어 표현",
+      "note": "2026-11-22 12:46 게시(스튜디오 밖 업로드, 인스타 동기화로 ops.json엔 반영됐으나 publish-status.json 누락분) — 2026-12-01 백필"
+    }
+  },
+  "1004": {
+    "instagram": {
+      "publishedAt": 1795547760000,
+      "permalink": "https://www.instagram.com/reel/DgHuDb8BPGX/",
+      "code": "IG_R11",
+      "title": "하루 끝에 나를 돌보는 5분",
+      "note": "2026-11-24 19:16 게시(스튜디오 밖 업로드, 인스타 동기화로 ops.json엔 반영됐으나 publish-status.json 누락분) — 2026-12-01 백필"
+    }
+  },
+  "1005": {
+    "instagram": {
+      "publishedAt": 1795715700000,
+      "permalink": "https://www.instagram.com/reel/DgMuXBYAsDH/",
+      "code": "IG_R12",
+      "title": "R12 3분만 더! 찜질방 생존기",
+      "note": "2026-11-26 17:55 게시(스튜디오 밖 업로드, 인스타 동기화로 ops.json엔 반영됐으나 publish-status.json 누락분) — 2026-12-01 백필"
+    }
+  },
+  "1006": {
+    "instagram": {
+      "publishedAt": 1795979880000,
+      "permalink": "https://www.instagram.com/reel/DgUmS9NBO4G/",
+      "code": "IG_P06",
+      "title": "서여리의 서울 하루 지도",
+      "note": "2026-11-29 19:18 게시(스튜디오 밖 업로드, 인스타 동기화로 ops.json엔 반영됐으나 publish-status.json 누락분) — 2026-12-01 백필"
+    }
   }
 }
