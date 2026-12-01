@@ -7860,13 +7860,21 @@ app.delete('/api/story-archive/:id', (req, res) => {
 // 채운다. loadCharacters/saveCharacters 는 /api/characters 와 동일 함수(proxy.js:2198).
 app.post('/api/characters/:id/looks', (req, res) => {
   try {
-    const { spaceCode, seasonCode, desc, file = '', season = '' } = req.body || {}
+    // 2026-12-01: descEn/env/envEn/lighting/lightingEn 추가 — 체인지 생성기에서 대본의 SCENE_B를
+    // 그대로 불러와 등록할 때(ChangeComboPanel) 영문 설명까지 같이 저장해, 나중에 이 룩을 다시
+    // 꺼내 쓸 때 IP/VP용 영문 프롬프트를 다시 타이핑할 필요가 없게 한다. 전부 선택값 — 기존
+    // 수동 등록(한글 desc만)도 그대로 동작.
+    const { spaceCode, seasonCode, desc, descEn = '', env = '', envEn = '', lighting = '', lightingEn = '', file = '', season = '' } = req.body || {}
     const chars = loadCharacters()
     const c = chars[req.params.id]
     if (!c) return res.status(404).json({ error: `캐릭터 없음: ${req.params.id}` })
     c.looks = c.looks || {}
     const lookId = nextLookId(Object.keys(c.looks), spaceCode, seasonCode)
-    c.looks[lookId] = { file, desc: desc || '', season }
+    c.looks[lookId] = {
+      file, desc: desc || '', season,
+      ...(descEn ? { descEn } : {}), ...(env ? { env } : {}), ...(envEn ? { envEn } : {}),
+      ...(lighting ? { lighting } : {}), ...(lightingEn ? { lightingEn } : {}),
+    }
     saveCharacters(chars)
     res.json({ ok: true, lookId, look: c.looks[lookId] })
   } catch (err) { res.status(400).json({ error: err.message }) }

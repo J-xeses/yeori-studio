@@ -120,6 +120,8 @@ CA: CA_ST
 MD: MD_PNC(추정 — 다급함) → 전환 완료 후 산뜻함
 AC: 0~2초 현관 쪽으로 다급히 다가서는 잠옷 차림(전 모습) → 2~6초 체인지 생성기 트리거+VFX로 겨울
   외출 룩으로 순간 전환(리빌)
+SCENE_A: poseKo=현관 쪽으로 다급히 다가서는 잠옷 차림(맨발) | poseEn=stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear | envEn=a home entryway with a shoe rack and jacket hooks | lightingEn=warm daytime indoor light
+SCENE_B: outfit=아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠 | env=집 현관 | lighting=낮 실내조명(따뜻한 톤) | outfitEn=a cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots | envEn=a home entryway with a shoe rack and jacket hooks | lightingEn=warm daytime indoor light | lookSpace=OT | lookSeason=WI
 DU: 6
 CT: YEORI
 BEAT: 전환
@@ -160,10 +162,12 @@ redness, oily shine
 ━━━━━━━━━━━━━━━━━━━━━━━━
 VP (영상 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-⚠️ 실제 생성은 체인지 생성기(리텐션 훅 탭 "체인지 생성기" 모드) 사용 권장 — Scene A=잠옷(위 IP
-그대로), Scene B=겨울 외출 룩(아이보리 크롭 숏패딩 재킷+그레이 레깅스+아이보리 퍼 방한 부츠), 트리거=
-문/현관 쪽으로 다가서는 동작, VFX=프리셋 중 산뜻한 리빌 계열 선택, 기존 G2 얼굴 레퍼런스 파이프라인
-사용(브리프 준비사항 §2). 아래는 생성기를 거치지 않고 직접 쓸 경우의 폴백 텍스트:
+⚠️ 실제 생성은 체인지 생성기(리텐션 훅 탭 "체인지 생성기" 모드) 사용 권장 — 위 SCENE_A:/SCENE_B:
+필드가 이 컷(CUT2)에 이미 들어있으므로, 생성기 화면에서 "대상 컷 선택"으로 이 컷을 고르고
+"📥 이 컷의 SCENE_A/SCENE_B 불러오기"를 누르면 Scene A/B·CA_BANK 룩 코드(OT_WI)까지 자동으로
+채워진다(2026-12-01, 수동 재입력 없이 대본↔생성기 직결). 트리거=문/현관 쪽으로 다가서는 동작,
+VFX=프리셋 중 산뜻한 리빌 계열 선택, 기존 G2 얼굴 레퍼런스 파이프라인 사용(브리프 준비사항 §2).
+아래는 생성기를 거치지 않고 직접 쓸 경우의 폴백 텍스트(SCENE_A/SCENE_B와 동일 내용):
 
 Visual: The woman steps quickly toward the entryway, still in her pajamas. As she reaches the door
 area, a quick transformation effect sweeps across her — in moments she is revealed wearing a cropped
@@ -338,11 +342,17 @@ JP: 約束の5分前、まだパジャマ。3秒で冬のお出かけスタイ�
   재킷+그레이 레깅스+아이보리 퍼 방한 부츠"로 재설정 — 성준님 제공 레퍼런스 이미지(겨울 외출복
   패션/e-00 폴더) 반영, 12월 초중반은 완전한 겨울 날씨가 아니라 롱코트보다 가볍고 스타일리시한
   룩이 어울린다는 피드백에 따름
+- 2026-12-01: CUT2에 SCENE_A:/SCENE_B: 필드 신설(성준님 지시 — "Scene A, Scene B 입력은 대본에서
+  직접 연결이 되어야 한다") — 체인지 생성기(RetentionHookTab.jsx ChangeComboPanel)가 이 컷을
+  "대상 컷"으로 고르면 Scene A/B 입력란과 CA_BANK 룩 코드(lookSpace=OT, lookSeason=WI)가 자동으로
+  채워진다. scriptParserV3.js/ScriptGenTab.jsx 양쪽에 SCENE_A/SCENE_B 필드 파싱 추가, proxy.js
+  룩 등록 엔드포인트에 descEn/env/envEn/lighting/lightingEn 저장 추가 — 생성 테스트는 성준님이
+  직접 진행 예정
 - AI 라벨 부착 확인(게시 시)
 - 전환 전·후 얼굴·헤어·체형 일관성 최우선(룰셋 ①) — 전환 VFX로 얼굴이 왜곡되면 해당 컷 재생성
-- CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — Scene A=잠옷, Scene B=겨울 외출 룩으로 입력해
-  트리거·VFX 조합([[project_change_combo_generator]] 설계: IP는 항상 "전" 모습, VP가 트리거→VFX→
-  리빌 전체 서사)
+- CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — 위 SCENE_A/SCENE_B 필드를 "불러오기" 버튼으로
+  바로 채울 것(트리거·VFX는 여전히 화면에서 직접 선택, [[project_change_combo_generator]] 설계:
+  IP는 항상 "전" 모습, VP가 트리거→VFX→리빌 전체 서사)
 - 핫팩은 일반 핫팩 정도로만 묘사, 브랜드·포장 글자 노출 금지(브리프 준비사항). "한국 겨울철 핫팩
   사용이 보편적"이라는 전제는 일반적으로 알려진 사실이나, 브리프가 별도로 명시한 확인 항목이므로
   게시 전 성준님 확인 권장

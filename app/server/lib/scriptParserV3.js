@@ -21,7 +21,28 @@ const V3_CUT_HEADER_RE = /^\[CUT\s+(\d+)\]\s*(.*)$/
 // 설계 체크 기능. src/tabs/ScriptGenTab.jsx 와 함께 유지.
 // EN/JP: 자막 영어/일본어 번역(DL/NR과 같은 화면에 동시 병기) — 2026-11-23 추가.
 // src/tabs/ScriptGenTab.jsx 와 반드시 함께 유지.
-const V3_MAIN_FIELD_RE = /^(SC|SP|PL|CH|DL|NR|EN|JP|CP|CPP|CT|SH|CA|MD|AC|LOOK_ID|DU|SEG|SEGT|SEGP|AU|BEAT|HTML|SRC|BQ|URL|CLIP|MOTION|GTPL):\s?(.*)$/
+// SCENE_A/SCENE_B: 체인지(트랜지션) 조합 생성기의 "전/후" 장면 묘사를 대본에 직접 저장 —
+// 2026-12-01 성준님 지시("Scene A, Scene B 입력은 대본에서 직접 연결이 되어야 한다") 반영.
+// 한 줄에 "key=value | key=value" 형식(" | "로 구분, parseSceneKV 참고). SCENE_A는 changeEffects.js
+// buildRevealCut()의 sceneA(poseKo/poseEn/envEn/lightingEn)와, SCENE_B는 sceneB(outfit/env/
+// lighting/outfitEn/envEn/lightingEn)+CA_BANK 룩 등록용 lookSpace/lookSeason(LK_ 코드 체계,
+// [[project_ca_bank_academy]])와 동일한 키를 쓴다. src/tabs/ScriptGenTab.jsx 와 반드시 함께 유지.
+const V3_MAIN_FIELD_RE = /^(SC|SP|PL|CH|DL|NR|EN|JP|CP|CPP|CT|SH|CA|MD|AC|LOOK_ID|DU|SEG|SEGT|SEGP|AU|BEAT|HTML|SRC|BQ|URL|CLIP|MOTION|GTPL|SCENE_A|SCENE_B):\s?(.*)$/
+
+// "key=value | key=value" → { key: value, ... }. 값이 하나도 없으면 null.
+// src/tabs/ScriptGenTab.jsx의 동일 함수(및 역변환 formatSceneKV)와 반드시 함께 유지.
+export function parseSceneKV(raw) {
+  if (!raw) return null
+  const out = {}
+  for (const part of String(raw).split(/\s\|\s/)) {
+    const i = part.indexOf('=')
+    if (i < 0) continue
+    const k = part.slice(0, i).trim()
+    const v = part.slice(i + 1).trim()
+    if (k && v) out[k] = v
+  }
+  return Object.keys(out).length ? out : null
+}
 
 // 자유 텍스트(한글/영문/오탈자 섞여도)를 7종 표준 비트로 정규화. 매칭 안 되면 ''(미태깅).
 const BEAT_CANON = ['훅', '긴장', '반전', '안정', '고조', '결말', '시그']
@@ -441,6 +462,11 @@ export function parseCutsV3(raw) {
       ...(cutMotion ? { motion: cutMotion } : {}),
       ...(graphicTemplate ? { graphicTemplate } : {}),
       ...(clip ? { clipUrl: clip.url, clipSeek: clip.seekSec, clipDuration: clip.durationSec } : {}),
+      // SCENE_A/SCENE_B: 체인지 생성기(RetentionHookTab.jsx ChangeComboPanel)가 이 컷을 "대상
+      // 컷"으로 고르면 여기서 바로 불러와 쓴다 — 2026-12-01, 사람이 매번 Scene A/B를 다시 타이핑
+      // 하지 않게 하기 위함. 값이 있을 때만 실음.
+      ...(parseSceneKV(fields.SCENE_A) ? { sceneA: parseSceneKV(fields.SCENE_A) } : {}),
+      ...(parseSceneKV(fields.SCENE_B) ? { sceneB: parseSceneKV(fields.SCENE_B) } : {}),
       masterCode: {
         sp: fields.SP || '', pl: fields.PL || '', ch: fields.CH || '',
         sh: shCode, ca: fields.CA || '', md: fields.MD || '', ac: fields.AC || '',

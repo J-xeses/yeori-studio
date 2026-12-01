@@ -712,6 +712,31 @@ function ChangeComboPanel({ state, dispatch }) {
     loadOptions()
   }
 
+  // 2026-12-01 — 성준님 지시: "Scene A, Scene B 입력은 대본에서 직접 연결이 되어야 한다."
+  // 대본(script_v3.txt)의 SCENE_A:/SCENE_B: 필드(scriptParserV3.js parseSceneKV, cut.sceneA/
+  // cut.sceneB로 파싱됨)가 있는 컷을 고르면 그 내용을 그대로 이 패널의 Scene A/B 입력란에
+  // 채운다 — 사람이 IP/VP에 이미 써둔 내용을 다시 타이핑할 필요 없음. lookSpace/lookSeason이
+  // 같이 있으면 CA_BANK 룩 코드 선택(lkSpace/lkSeason)도 같이 맞춘다.
+  const loadFromCut = () => {
+    const cut = (state.cuts || []).find((c) => c.id === targetCutId)
+    if (!cut) { setBuildError('먼저 위에서 대상 컷을 선택하세요.'); return }
+    if (!cut.sceneA && !cut.sceneB) {
+      setBuildError(`CUT${cut.no}에는 SCENE_A:/SCENE_B: 필드가 없습니다 — 대본에 추가하거나, 아래에서 프리셋/직접입력을 쓰세요.`)
+      return
+    }
+    setSceneA({
+      poseKo: cut.sceneA?.poseKo || '', poseEn: cut.sceneA?.poseEn || '',
+      envEn: cut.sceneA?.envEn || '', lightingEn: cut.sceneA?.lightingEn || '',
+    })
+    setSceneB({
+      outfit: cut.sceneB?.outfit || '', env: cut.sceneB?.env || '', lighting: cut.sceneB?.lighting || '',
+      outfitEn: cut.sceneB?.outfitEn || '', envEn: cut.sceneB?.envEn || '', lightingEn: cut.sceneB?.lightingEn || '',
+    })
+    if (cut.sceneB?.lookSpace) setLkSpace(cut.sceneB.lookSpace)
+    if (cut.sceneB?.lookSeason) setLkSeason(cut.sceneB.lookSeason)
+    setBuildResult(null); setBuildError(''); setApplyMsg(''); setRegisterMsg('')
+  }
+
   const pickRandom = () => {
     if (!options.triggers.length) return
     const t = options.triggers[Math.floor(Math.random() * options.triggers.length)]
@@ -746,9 +771,15 @@ function ChangeComboPanel({ state, dispatch }) {
   const registerLook = async () => {
     if (!sceneB.outfit) return
     setRegisterMsg('')
+    // 2026-12-01: 대본(SCENE_B)에서 불러온 영문/배경/조명 설명까지 같이 등록 — 이후 이 룩을
+    // 다시 꺼내 쓸 때 IP/VP용 영문 프롬프트를 다시 타이핑하지 않아도 되게(proxy.js 확장).
     const r = await fetch(`${SERVER}/api/characters/yeori/looks`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ spaceCode: lkSpace, seasonCode: lkSeason, desc: sceneB.outfit, season: options.lkSeasonCodes?.[lkSeason] || '' }),
+      body: JSON.stringify({
+        spaceCode: lkSpace, seasonCode: lkSeason, desc: sceneB.outfit, season: options.lkSeasonCodes?.[lkSeason] || '',
+        descEn: sceneB.outfitEn || '', env: sceneB.env || '', envEn: sceneB.envEn || '',
+        lighting: sceneB.lighting || '', lightingEn: sceneB.lightingEn || '',
+      }),
     })
     const d = await r.json()
     if (!r.ok) { setRegisterMsg(`❌ ${d.error || '등록 실패'}`); return }
@@ -771,6 +802,22 @@ function ChangeComboPanel({ state, dispatch }) {
     <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
     <div style={{ flex: '2 1 600px', minWidth: 320 }}>
       <div className={styles.result} style={{ marginBottom: 14 }}>
+        {/* 2026-12-01 — 대본에서 Scene A/B 직접 불러오기. 컷 목록에 📜가 붙은 컷은 이미 대본에
+            SCENE_A:/SCENE_B: 필드가 있다는 뜻(IP/VP에 이미 써둔 내용과 같은 원천) — 그 컷을
+            고르고 불러오면 아래 Scene A/B 입력란이 자동으로 채워진다. */}
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 10 }}>
+          <label style={{ fontSize: 11, color: '#888' }}>📜 대본에서 불러오기</label>
+          <select className={styles.textarea} style={{ width: 'auto', minWidth: 220 }} value={targetCutId}
+            onChange={(e) => { setTargetCutId(e.target.value); setBuildError('') }}>
+            <option value="">대상 컷 선택…</option>
+            {(state.cuts || []).map((c) => (
+              <option key={c.id} value={c.id}>
+                CUT{c.no}{(c.sceneA || c.sceneB) ? ' 📜' : ''} — {(c.cutTitle || c.scene || '').slice(0, 30)}
+              </option>
+            ))}
+          </select>
+          <button className={styles.copyBtn} disabled={!targetCutId} onClick={loadFromCut}>📥 이 컷의 SCENE_A/SCENE_B 불러오기</button>
+        </div>
         {/* 연출 & VFX — ①트리거, ②VFX만(③Scene B는 아래 "Look 사전등록" 행으로 이동) */}
         <div className={styles.columns}>
           <div className={styles.column}>
