@@ -1,70 +1,88 @@
 {
   "positions": {
     "trendRadar": {
-      "x": -34,
-      "y": 31
+      "x": -107,
+      "y": 36
     },
     "script": {
-      "x": 412,
+      "x": 355,
       "y": 35
     },
     "bgm": {
-      "x": 1059,
-      "y": 1277
+      "x": 1379,
+      "y": 1181
     },
     "caption": {
-      "x": 2140,
-      "y": 40
+      "x": 2523,
+      "y": 45
     },
     "image": {
-      "x": 853,
-      "y": 35
+      "x": 831,
+      "y": 37
     },
     "tts": {
-      "x": 1081,
-      "y": 638
+      "x": 1191,
+      "y": 613
     },
     "video": {
-      "x": 1300,
-      "y": 40
+      "x": 1614,
+      "y": -88
     },
     "compose": {
-      "x": 1720,
-      "y": 40
+      "x": 2083,
+      "y": 42
     },
     "preview": {
-      "x": 2560,
-      "y": 40
+      "x": 3211,
+      "y": 104
     },
     "finalize": {
-      "x": 2980,
-      "y": 40
+      "x": 3772,
+      "y": 597
     },
     "checkup": {
-      "x": 3400,
-      "y": 40
+      "x": 4290,
+      "y": 408
     },
     "agentApp": {
-      "x": 2140,
-      "y": 844
+      "x": 2531,
+      "y": -652
     },
     "pipelineLeader": {
-      "x": 2556,
-      "y": 846
+      "x": 3091,
+      "y": -533
     }
   },
   "portOrder": {
     "script": {
       "outputs": [
         "IP",
-        "cpText",
         "VP",
-        "enJaText",
         "scriptTxt",
+        "cpText",
+        "enJaText",
         "narration",
+        "dialogue",
         "bgmMood"
+      ]
+    },
+    "video": {
+      "inputs": [
+        "VP",
+        "startFrame",
+        "dialogueAudio"
+      ]
+    },
+    "image": {
+      "inputs": [
+        "IP",
+        "charRef"
+      ],
+      "outputs": [
+        "selectedImage",
+        "candidates"
       ]
     }
   },
-  "savedAt": "2026-12-02T08:43:00.192Z"
+  "savedAt": "2026-12-02T12:35:17.059Z"
 }
