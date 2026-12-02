@@ -1,0 +1,120 @@
+{
+  "positions": {
+    "trendRadar": {
+      "x": -16,
+      "y": 49
+    },
+    "script": {
+      "x": 415,
+      "y": 48
+    },
+    "bgm": {
+      "x": 2109,
+      "y": 831
+    },
+    "caption": {
+      "x": 2525,
+      "y": 44
+    },
+    "image": {
+      "x": 844,
+      "y": 47
+    },
+    "tts": {
+      "x": 1266,
+      "y": 478
+    },
+    "video": {
+      "x": 1699,
+      "y": -62
+    },
+    "compose": {
+      "x": 2109,
+      "y": 47
+    },
+    "preview": {
+      "x": 2952,
+      "y": -34
+    },
+    "finalize": {
+      "x": 3384,
+      "y": 48
+    },
+    "checkup": {
+      "x": 3797,
+      "y": 49
+    },
+    "agentApp": {
+      "x": 2524,
+      "y": -627
+    },
+    "pipelineLeader": {
+      "x": 2950,
+      "y": -624
+    }
+  },
+  "portOrder": {
+    "script": {
+      "outputs": [
+        "IP",
+        "VP",
+        "scriptTxt",
+        "cpText",
+        "enJaText",
+        "bgmMood",
+        "narration",
+        "dialogue"
+      ]
+    },
+    "video": {
+      "inputs": [
+        "VP",
+        "startFrame",
+        "dialogueAudio"
+      ]
+    },
+    "image": {
+      "inputs": [
+        "IP",
+        "charRef"
+      ],
+      "outputs": [
+        "selectedImage",
+        "candidates"
+      ]
+    },
+    "tts": {
+      "outputs": [
+        "dialogueMp3",
+        "narrationMp3"
+      ]
+    },
+    "agentApp": {
+      "inputs": [
+        "candidates",
+        "cutVideo"
+      ],
+      "outputs": [
+        "leaderLog",
+        "reviewLog"
+      ]
+    },
+    "finalize": {
+      "inputs": [
+        "narrationMp3",
+        "previewFile",
+        "cutVideo",
+        "caption",
+        "bgm"
+      ]
+    },
+    "preview": {
+      "inputs": [
+        "narrationMp3",
+        "cutVideo",
+        "caption"
+      ]
+    }
+  },
+  "savedAt": "2026-12-02T13:04:44.585Z"
+}

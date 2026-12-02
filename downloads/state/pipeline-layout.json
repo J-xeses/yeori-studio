@@ -1,56 +1,60 @@
 {
   "positions": {
     "trendRadar": {
-      "x": -107,
-      "y": 36
+      "x": -16,
+      "y": 49
     },
     "script": {
-      "x": 355,
-      "y": 35
+      "x": 415,
+      "y": 48
     },
     "bgm": {
-      "x": 1379,
-      "y": 1181
+      "x": 2109,
+      "y": 831
     },
     "caption": {
-      "x": 2523,
-      "y": 45
+      "x": 2525,
+      "y": 44
     },
     "image": {
-      "x": 831,
-      "y": 37
+      "x": 844,
+      "y": 47
     },
     "tts": {
-      "x": 1191,
-      "y": 613
+      "x": 1266,
+      "y": 478
     },
     "video": {
-      "x": 1614,
-      "y": -88
+      "x": 1699,
+      "y": -62
     },
     "compose": {
-      "x": 2083,
-      "y": 42
+      "x": 2109,
+      "y": 47
     },
     "preview": {
-      "x": 3211,
-      "y": 104
+      "x": 2952,
+      "y": -34
+    },
+    "makingAssemble": {
+      "x": 2950,
+      "y": 330
     },
     "finalize": {
-      "x": 3772,
-      "y": 597
+      "x": 3384,
+      "y": 48
     },
     "checkup": {
-      "x": 4290,
-      "y": 408
+      "x": 3797,
+      "y": 49
     },
     "agentApp": {
-      "x": 2531,
-      "y": -652
+      "x": 2524,
+      "y": -627
     },
     "pipelineLeader": {
-      "x": 3091,
-      "y": -533
+      "x": 2950,
+      "y": -624
     }
   },
   "portOrder": {
@@ -61,9 +65,9 @@
         "scriptTxt",
         "cpText",
         "enJaText",
+        "bgmMood",
         "narration",
-        "dialogue",
-        "bgmMood"
+        "dialogue"
       ]
     },
     "video": {
@@ -82,7 +86,39 @@
         "selectedImage",
         "candidates"
       ]
+    },
+    "tts": {
+      "outputs": [
+        "dialogueMp3",
+        "narrationMp3"
+      ]
+    },
+    "agentApp": {
+      "inputs": [
+        "candidates",
+        "cutVideo"
+      ],
+      "outputs": [
+        "leaderLog",
+        "reviewLog"
+      ]
+    },
+    "finalize": {
+      "inputs": [
+        "narrationMp3",
+        "previewFile",
+        "cutVideo",
+        "caption",
+        "bgm"
+      ]
+    },
+    "preview": {
+      "inputs": [
+        "narrationMp3",
+        "cutVideo",
+        "caption"
+      ]
     }
   },
-  "savedAt": "2026-12-02T12:35:17.059Z"
+  "savedAt": "2026-12-02T13:04:44.585Z"
 }

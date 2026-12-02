@@ -301,11 +301,42 @@ export const PIPELINE_NODES = [
       { key: 'subtitle', label: '자막 번인', type: 'select', options: ['켜기', '끄기'], value: '켜기' },
     ],
   },
+  // ── 메이킹 필름 조립(2026-12-02 신설, 임시 배선) — 성준님 질문("빠른조립형 에피소드도 메이킹
+  //   탭을 거쳐가지 않나? 회로도에 표시가 안 돼 있었나?")으로 실제 코드(EditMetaTab.jsx 517~554행,
+  //   proxy.js 3889~3916행)를 확인해보니 맞았다 — 지금까지 13개 노드는 본조립(cutter) 경로(컷→
+  //   바로 finalize)만 그리고 있었고, 빠른조립(assemble)이 실제로 거치는 이 단계는 전혀 없었다.
+  //   빠른조립 실행 순서: ①메이킹 필름 조립(컷 이어붙이기) → ②발행 자리로 승격 → ③(cutter와
+  //   동일하게) finalize 도 그대로 호출 — 즉 finalize 로 가는 길은 안 바뀌고, 그 "앞에" 이 단계가
+  //   하나 더 추가되는 구조. ②의 산출물(ep{N}_raw.mp4)은 finalize 의 07_output 과는 별개 파일로,
+  //   체크업 노드 아래 PublishingTab.jsx 의 /api/check-final·/api/package-final 이 "진짜 최종본
+  //   (ep{N}_final.mp4)이 없으면 대신 쓰는" 롱폼/패키징 경로로 빠진다 — 지금까지 이 경로도 입력
+  //   포트가 없어 안 보였다. 위치는 "현재 배치 유지, 빈 공간에 임시 배치"(성준님 지시) — preview
+  //   바로 아래(사용 중이던 x≈2952 대역), bgm(y:831)보다 위의 빈 공간에 둠(pipeline-layout.json
+  //   "positions.makingAssemble" 참고). 포트 순서·정확한 위치는 1차 정리 때처럼 추후 다시 조정 예정.
+  {
+    id: 'makingAssemble', no: 'MK', icon: 'layers', label: '메이킹 필름 조립', sub: '빠른조립(assemble) 전용 — 컷 이어붙이기 → 발행 자리 승격', tab: 'making',
+    code: [
+      'src/tabs/EditMetaTab.jsx (빠른조립 자동실행 ③④단계 — 메이킹 필름 조립 → 발행 자리 승격)',
+      'src/tabs/MakingTab.jsx (하단 "전체 조립" 버튼 — 수동 실행)',
+      'server/proxy.js · /api/making-assemble (assembleMakingFilm)',
+      'server/proxy.js · /api/promote-making-to-raw',
+    ],
+    inputs: [
+      { port: 'cutVideo', kind: 'video', from: 'caption.cutVideo', text: '자막 확정 후 컷별 "실제 쓸 파일"(05_video, pickCutSource 규칙) — finalize와 같은 소스' },
+    ],
+    outputs: [
+      { port: 'makingFilm', kind: 'video', text: 'downloads/making/ep{N}/ep{N}_making.mp4 (컷 전체 이어붙인 필름)' },
+      { port: 'rawOutput', kind: 'video', text: 'downloads/output/ep{N}/ep{N}_raw.mp4 (발행 파이프라인 자리로 승격 — finalize의 07_output과 별개 파일)' },
+    ],
+  },
   {
     id: 'checkup', no: '08', icon: 'check', label: '체크업 · 퍼블리싱', sub: '최종본 확인·업로드', tab: 'checkup', health: true, path: 'state/reel-overrides/<code>.json',
     code: ['src/tabs/CheckupTab.jsx', 'src/tabs/PublishingTab.jsx', 'server/lib/igPublish.js', 'server/lib/publishStatus.js', 'server/lib/reelOverrides.js'],
     inputs: [
       { port: 'finalOutput', kind: 'video', from: 'finalize.finalOutput', text: '07_output 최종본' },
+      // 2026-12-02 신설: 위 makingAssemble 노드 참고 — /api/check-final·/api/package-final 가
+      // "ep{N}_final.mp4(진짜 최종본) 없으면 대신 찾는" 롱폼/패키징 경로(빠른조립 전용).
+      { port: 'rawOutput', kind: 'video', from: 'makingAssemble.rawOutput', text: 'ep{N}_raw.mp4 — finalOutput 없을 때 check-final·package-final 이 대신 쓰는 롱폼/패키징 경로' },
       // 2026-11-16 계획 → 2026-11-18~19 실제 구현 완료: 체크업 탭에 BGM 미리듣기 토글(메인 영상과
       // 함께 재생) + 곡위치 슬라이더(bgmOffsetSec, 전주 건너뛰기 등 "곡의 어느 지점을 영상과 맞출지")
       // + 구간별 음량 보정(gainSegments)이 생겼다 — 둘 다 /api/reel-finalize/override로 즉시 저장되고
