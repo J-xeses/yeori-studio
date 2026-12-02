@@ -4,7 +4,7 @@
 ================================================================
 에피소드명: 머리부터? 꼬리부터? — 겨울 길거리 붕어빵 논쟁 (음식, 지아 등장, 일본어 병기) — 3주차 ②
 채널: 서여리 인스타그램 릴스 (IG_R14) · 게시 12/2(수)
-총 길이: 30초 (7+8+8+7)
+총 길이: 32초 (8+8+8+8)
 원본 브리프: 「서여리 인스타그램 3주 차 제작 브리프.docx」(성준님 작성 2026-11-13) §5 재구성.
 콘셉트: 겨울 저녁, 붕어빵 노점 앞에서 서여리와 지아가 '머리부터? 꼬리부터?' 논쟁을 벌인다. 사건(먹는
   방식 충돌) → 감정(티격태격) → 선택(결국 서로 반씩). 문화 포인트는 겨울이면 길거리에 붕어빵·호떡·
@@ -37,7 +37,7 @@ BGM   : 잔잔한 어쿠스틱, CUT4 중반 2~3초 정지(여운) 후 엔딩카�
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
-[CUT 1] ─ YEORI+JIA | 훅 — 노점 앞, 겨울엔 3천 원 | 7
+[CUT 1] ─ YEORI+JIA | 훅 — 노점 앞, 겨울엔 3천 원 | 8
 ━━━━━━━━━━━━━━━━━━━━━━━━
 OSD(첫 3초 온스크린 텍스트): EN "Head first or tail first? The Korean winter snack debate" / JP "頭から?しっぽから?韓国の冬のおやつ論争"
 SC: 겨울 저녁 거리, 붕어빵 노점 앞에 나란히 선 두 사람, 입김.
@@ -52,8 +52,8 @@ SH: SH_WS
 CA: CA_ST
 MD: MD_CLM(기대, 편안함)
 AC: 0~4초 겨울 저녁 거리의 붕어빵 노점(틀 모양 와플팬, 김 나는 모습) 앞에 나란히 선 두 사람, 입김
-  → 4~7초 노점을 바라보며 나레이션
-DU: 7
+  → 4~8초 노점을 바라보며 나레이션
+DU: 8
 CP: 겨울엔 늘 3천 원쯤은 챙겨 다니라는 말이 있어요.
 CT: YEORI
 BEAT: 훅
@@ -70,7 +70,7 @@ SP(장소):     겨울 저녁 거리, 붕어빵 노점 앞, 따뜻한 조명
 CH(캐릭터):   서여리·지아 — 각자 겨울 외출 룩(EP.HEADER LOOK.A/B 참조)
 SH(샷):       와이드샷
 CA(카메라):   고정
-AC(동작):     0~4초 노점 앞에 나란히 서서 입김을 내쉼 → 4~7초 노점을 보며 나레이션
+AC(동작):     0~4초 노점 앞에 나란히 서서 입김을 내쉼 → 4~8초 노점을 보며 나레이션
 MD(감정):     기대, 편안함
 DL(대사):     없음
 NR(나레이션): 겨울엔 늘 3천 원쯤은 챙겨 다니라는 말이 있어요.
@@ -101,7 +101,7 @@ Visual: Both women stand side by side in front of the street-food cart, breath v
 evening air, looking at the warm steam rising from the fish-shaped waffle pan with curious, pleasant
 expressions. Both women's lips stay gently closed and relaxed throughout.
 
-Audio: [0-4s] only the faint sizzle of the cart and ambient street sound. [4-7s] a third woman who is completely different from both women on screen, present only as an
+Audio: [0-4s] only the faint sizzle of the cart and ambient street sound. [4-8s] a third woman who is completely different from both women on screen, present only as an
 off-screen narrator with a calm warm studio-recorded voice, says one sentence in Korean: "겨울엔 늘 3천 원쯤은 챙겨 다니라는 말이 있어요." Both
 women's lips never move.
 
@@ -251,7 +251,7 @@ No on-screen subtitle text or captions.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
-[CUT 4] ─ YEORI+JIA | 결말 — 나란히 걸으며, 엔딩카드 | 7
+[CUT 4] ─ YEORI+JIA | 결말 — 나란히 걸으며, 엔딩카드 | 8
 ━━━━━━━━━━━━━━━━━━━━━━━━
 SC: 입김 나는 얼굴로 나란히 걸으며 먹음. 정적 2~3초(BGM 정지) 후 엔딩 카드.
 SP: OUT.ST.EV.LT_WM
@@ -264,9 +264,9 @@ JP: 体も心もあったまるおやつです。
 SH: SH_MS
 CA: CA_ST
 MD: MD_WRM(따뜻함, 여운)
-AC: 0~3초 입김 나는 얼굴로 나란히 걸으며 간식을 먹음 → 3~5초 정적(BGM 2초 정지) → 5~7초 서로를
+AC: 0~3초 입김 나는 얼굴로 나란히 걸으며 간식을 먹음 → 3~5초 정적(BGM 2초 정지) → 5~8초 서로를
   보며 웃으며 나레이션
-DU: 7
+DU: 8
 CP: 몸도 마음도 따뜻해지는 간식이에요.
 CT: YEORI
 BEAT: 결말
@@ -283,7 +283,7 @@ SP(장소):     겨울 저녁 거리 (CUT3과 동일 공간대)
 CH(캐릭터):   서여리·지아 — 동일 룩
 SH(샷):       미디엄샷
 CA(카메라):   고정
-AC(동작):     0~3초 나란히 걸으며 간식 먹음 → 3~5초 정적 → 5~7초 서로를 보며 웃으며 나레이션
+AC(동작):     0~3초 나란히 걸으며 간식 먹음 → 3~5초 정적 → 5~8초 서로를 보며 웃으며 나레이션
 MD(감정):     따뜻함, 여운
 DL(대사):     없음
 NR(나레이션): 몸도 마음도 따뜻해지는 간식이에요.
@@ -306,7 +306,7 @@ taking a small bite of their snack. They slow their pace, glance at each other, 
 smile. Both women's lips stay gently closed and relaxed throughout.
 
 Audio: [0-3s] only the faint sound of footsteps and cold evening air. [3-5s] near silence as the
-background music drops out for about two seconds. [5-7s] a third woman who is completely different from both women on screen, present only as an
+background music drops out for about two seconds. [5-8s] a third woman who is completely different from both women on screen, present only as an
 off-screen narrator with a calm warm studio-recorded voice, says
 one sentence in Korean: "몸도 마음도 따뜻해지는 간식이에요." Both women's lips never move.
 

@@ -1,5 +1,5 @@
 {
-  "nextIdx": 12,
+  "nextIdx": 2,
   "runs": [
     {
       "at": "2026-11-04T04:46:44.793Z",
@@ -60,7 +60,19 @@
       "added": 2,
       "searches": 6,
       "errors": []
+    },
+    {
+      "at": "2026-12-02T08:16:20.614Z",
+      "handles": [
+        "runwayapp",
+        "rozy.gram",
+        "lilmiquela"
+      ],
+      "found": 2,
+      "added": 2,
+      "searches": 6,
+      "errors": []
     }
   ],
-  "lastRun": "2026-11-25T06:57:41.271Z"
+  "lastRun": "2026-12-02T08:16:20.614Z"
 }
