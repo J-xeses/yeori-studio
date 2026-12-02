@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, createContext, useContext, memo } from 'react'
-import { ReactFlow, ReactFlowProvider, Background, Controls, MiniMap, Handle, Position, addEdge, useNodesState, useEdgesState, useReactFlow } from '@xyflow/react'
+import { ReactFlow, ReactFlowProvider, Background, Controls, MiniMap, Handle, Position, addEdge, useNodesState, useEdgesState, useReactFlow, useUpdateNodeInternals } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { useApp } from '../context/AppContext'
 import { getGPointSummary } from '../lib/gpoints'
@@ -101,9 +101,12 @@ function useInterval(fn, ms, deps) {
 // Handle 연결 제스처(마우스다운 드래그로 새 배선 긋기)와 이벤트 체계가 달라 서로 안 끼어든다 — 단,
 // 손잡이엔 "nodrag"를 붙여 React Flow가 이걸 "노드 전체 드래그" 시작으로 오인하지 않게 한다. 포트
 // 이름·연결 설명은 그대로, 전선은 Handle id(포트 이름)로 꽂히므로 순서를 바꿔도 배선은 전혀 안 끊긴다
-// (화면 위치만 움직인다 — React Flow가 Handle의 새 DOM 위치를 반응형으로 다시 읽어 전선이 자석처럼
-// 따라온다). 같은 노드·같은 방향(입력↔입력, 출력↔출력) 안에서만 놓을 수 있다 — 다른 노드나 반대
-// 방향에 놓으면(onReorder 호출부의 side/nodeId 대조) 조용히 무시된다.
+// (화면 위치만 움직인다 — 2026-12-02 정정: React Flow는 이걸 "반응형으로" 알아서 읽어주지 않는다.
+// 카드 전체 높이가 그대로라 내부 ResizeObserver도 안 반응해서, PipelineNode 쪽에서
+// useUpdateNodeInternals 를 직접 불러줘야 전선이 자석처럼 새 위치로 따라온다 — 안 부르면 배선이
+// 옛 좌표에 어긋난 채로 남는다, 성준님이 실측으로 재현한 버그). 같은 노드·같은 방향(입력↔입력,
+// 출력↔출력) 안에서만 놓을 수 있다 — 다른 노드나 반대 방향에 놓으면(onReorder 호출부의
+// side/nodeId 대조) 조용히 무시된다.
 function PortRow({ side, p, nodeId, index, onReorder }) {
   const color = PORT_KINDS[p.kind]?.color || PORT_KINDS.text.color
   const isIn = side === 'in'
@@ -157,6 +160,11 @@ const PipelineNode = memo(function PipelineNode({ id, data, selected }) {
     list.splice(toIndex, 0, moved)
     setPortOrderFor(id, side === 'in' ? 'inputs' : 'outputs', list)
   }, [orderedInputs, orderedOutputs, id, setPortOrderFor])
+  // 포트 순서가 바뀌어도 카드 전체 높이는 그대로라 React Flow의 내부 ResizeObserver가 전혀 반응하지
+  // 않는다 — Handle의 새 DOM 위치를 React Flow에게 직접 알려주지 않으면 배선이 옛 좌표에 그대로
+  // 꽂힌 채 "자석처럼 따라오지" 않는다(실측: 드래그 재배치 직후 배선이 포트에 안 붙고 어긋나 보임).
+  const updateNodeInternals = useUpdateNodeInternals()
+  useEffect(() => { updateNodeInternals(id) }, [orderedInputs, orderedOutputs, id, updateNodeInternals])
   const [askNote, setAskNote] = useState(false)
   useEffect(() => {
     if (!askNote) return

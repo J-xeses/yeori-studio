@@ -1,7 +1,7 @@
 {
   "positions": {
     "trendRadar": {
-      "x": -28,
+      "x": -211,
       "y": 30
     },
     "script": {
@@ -17,8 +17,8 @@
       "y": 40
     },
     "image": {
-      "x": 867,
-      "y": 6
+      "x": 861,
+      "y": -2
     },
     "tts": {
       "x": 1081,
@@ -58,13 +58,13 @@
       "outputs": [
         "IP",
         "cpText",
-        "enJaText",
         "VP",
+        "enJaText",
         "scriptTxt",
         "narration",
         "bgmMood"
       ]
     }
   },
-  "savedAt": "2026-11-30T14:12:55.085Z"
+  "savedAt": "2026-12-02T06:34:05.079Z"
 }
