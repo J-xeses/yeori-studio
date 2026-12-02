@@ -289,20 +289,25 @@ const nodeTypes = { pipeline: PipelineNode, draft: DraftNode }
 
 const toFlowNodes = (positions) => PIPELINE_NODES.map(def => ({ id: def.id, type: 'pipeline', position: positions[def.id], data: { def }, deletable: false }))
 
-export default function PipelineMonitorTab() {
+// templateMode: 성준님 요청(2026-12-02) — "회로도 세팅용 별도 페이지". 에피소드 실측 상태(health)·
+// G포인트 진행률이 섞이면 배선색이 실측색과 템플릿 기본색으로 나뉘어 헷갈린다("선 색상 등 혼돈요소").
+// 캔버스·포트 드래그·배선 편집 로직은 「파이프라인 모니터」와 완전히 동일하게 재사용하고, 에피소드에
+// 묶인 4개 폴링(flow/ready·flow/active·리더 상태·pipeline-health)만 꺼서 모든 노드가 중립(idle)
+// 상태로 보이게 한다 — 배선 간섭·누락만 순수하게 보고 정리할 수 있는 화면.
+export default function PipelineMonitorTab({ templateMode = false }) {
   return (
     <ReactFlowProvider>
-      <Workbench />
+      <Workbench templateMode={templateMode} />
     </ReactFlowProvider>
   )
 }
 
-function Workbench() {
+function Workbench({ templateMode = false }) {
   const { state, dispatch } = useApp()
   const { episode, cuts } = state
-  const cutsTotal = cuts.length
+  const cutsTotal = templateMode ? 0 : cuts.length
   const epCode = resolveEpisodeCode(episode)
-  const gSummary = cutsTotal > 0 ? getGPointSummary(epCode, cutsTotal) : { g1: 0, g2: 0, g3: 0, g4: 0, g5: 0, total: 0 }
+  const gSummary = (!templateMode && cutsTotal > 0) ? getGPointSummary(epCode, cutsTotal) : { g1: 0, g2: 0, g3: 0, g4: 0, g5: 0, total: 0 }
 
   const [flowReady, setFlowReady] = useState(null) // { chrome, flowTab, busy }
   const [activeJob, setActiveJob] = useState(null) // { active, jobId, state, steps, error }
@@ -588,27 +593,30 @@ function Workbench() {
   const setVar = useCallback((key, value) => setVars(v => ({ ...v, [key]: value })), [])
   const openTab = useCallback((tab) => dispatch({ type: 'SET_TAB', p: tab }), [dispatch])
 
-  // ── 폴링(기존 그대로) ──
+  // ── 폴링(기존 그대로) — templateMode 에서는 전부 꺼서 에피소드 실측 상태가 섞여 들어오지 않게 한다 ──
   useInterval(() => {
+    if (templateMode) return
     fetch(`${API}/api/flow/ready`).then(r => r.json()).then(setFlowReady).catch(() => setFlowReady(null))
-  }, 6000, [])
+  }, 6000, [templateMode])
 
   useInterval(() => {
+    if (templateMode) return
     fetch(`${API}/api/flow/active`).then(r => r.json()).then(setActiveJob).catch(() => setActiveJob(null))
-  }, 2000, [])
+  }, 2000, [templateMode])
 
   useInterval(() => {
+    if (templateMode) return
     fetch(`${API}/api/pipeline-leader-status`).then(r => r.json()).then(d => setLeaderRunning(!!d.running)).catch(() => setLeaderRunning(null))
-  }, 10000, [])
+  }, 10000, [templateMode])
 
   // 실파일 판정 — 파일이 안 바뀌면 서버가 캐시로 바로 답하므로(수십 ms) 15초마다 물어봐도 가볍다
   useInterval(() => {
-    if (!epCode) { setHealth(null); return }
+    if (templateMode || !epCode) { setHealth(null); return }
     fetch(`${API}/api/pipeline-health?code=${encodeURIComponent(epCode)}`)
       .then(r => r.json())
       .then(d => setHealth(d.ok ? d : { error: d.error || '실측 실패' }))
       .catch(() => setHealth({ error: '서버 연결 안 됨' }))
-  }, 15000, [epCode])
+  }, 15000, [templateMode, epCode])
 
   useEffect(() => {
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight
@@ -748,7 +756,7 @@ function Workbench() {
   return (
     <div className={s.page}>
       <div className={s.header}>
-        <div className={s.eyebrow}>PIPELINE WORKBENCH · {epCode || '—'}</div>
+        <div className={s.eyebrow}>PIPELINE WORKBENCH · {templateMode ? '템플릿 세팅' : (epCode || '—')}</div>
         <div className={s.statusRow}>
           {/* 2026-11-19: 알약 클릭 → 관련 노드만 캔버스에서 강조("연계 활성화"). 같은 알약을 다시 누르면 해제. */}
           <StatusPill ok={flowReady?.chrome} label="Flow Chrome" onClick={() => togglePillHighlight('flow')} active={highlightKey === 'flow'} title="클릭 — 이미지·영상 생성 노드 강조" />

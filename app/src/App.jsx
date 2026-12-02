@@ -39,6 +39,7 @@ const TAB_MAP = {
     editmeta: EditMetaTab,
     storyarchive: StoryArchiveTab,
     monitor: PipelineMonitorTab,
+    pipelineTemplate: () => <PipelineMonitorTab templateMode />,
     making: MakingTab,
     taskqueue: TaskQueueTab,
 }

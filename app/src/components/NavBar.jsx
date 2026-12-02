@@ -20,6 +20,7 @@ const TABS = [
   { id: 'publishing',    label: '퍼블리싱',          icon: '🚀' },
   { id: 'dashboard',     label: '대시보드',           icon: '📊' },
   { id: 'monitor',       label: '파이프라인 모니터',   icon: '🔌' },
+  { id: 'pipelineTemplate', label: '회로도 세팅',       icon: '🧩' },
   { id: 'credits',       label: '일일 크레딧',        icon: '🎟️' },
   { id: 'storyarchive',  label: '스토리 아카이브',    icon: '📚' },
   // 2026-10-14 — 성준님 확정: 큐/워커는 살아있지만(Task Scheduler 정상, 25분 주기) 8/29
