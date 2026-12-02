@@ -76,6 +76,12 @@ export const PIPELINE_NODES = [
       { port: 'IP', kind: 'text', text: '컷별 이미지 프롬프트' },
       { port: 'VP', kind: 'text', text: '컷별 영상 프롬프트·세그 분할' },
       { port: 'narration', kind: 'text', text: '컷별 나레이션 텍스트(대사 컷 제외)' },
+      // 2026-12-02(성준님 — 힉스필드 라인 대응): Veo는 VP 안에 묻힌 발화 블록을 네이티브로
+      // 직접 생성·립싱크하지만, 힉스필드는 MAGI-2(기업형, 현재 사용불가) 외 모델은 영상·대사를
+      // 따로 생성하고 립싱크는 영상생성 시점에 "완성된 음성"을 입력으로 받아야 한다 — 그래서
+      // 발화 텍스트를 narration과 같은 모양으로 별도 포트로 꺼내둔다(VP 쪽 발화 블록은 그대로 유지,
+      // Veo 경로는 지금처럼 VP만 보고 가면 됨 — 이 포트는 힉스필드 경로를 쓸 때만 소비됨).
+      { port: 'dialogue', kind: 'text', text: '컷별 대사 텍스트(발화 컷만) — 힉스필드 등 "영상·대사 별도생성" 경로의 립싱크용 음성 선생성 입력' },
       { port: 'bgmMood', kind: 'text', text: '헤더·컷별 "BGM:" 문구(분위기 초안, tagsFromText 매칭 대상)' },
       // 2026-11-19 감사(누락 배선 점검): scriptTxt 를 받는 노드가 하나도 없다 — 그런데 정상이다.
       // 실제 코드(proxy.js resolveEpisodeCuts)는 위 IP·VP·narration 을 "따로 전달받는" 게
@@ -201,9 +207,13 @@ export const PIPELINE_NODES = [
     code: ['src/tabs/TTSTab.jsx', 'server/lib/ttsText.js', 'src/lib/freeTts.js', 'server/lib/voiceQa.js'],
     inputs: [
       { port: 'narration', kind: 'text', from: 'script.narration', text: '컷별 나레이션 텍스트' },
+      // 2026-12-02(힉스필드 라인 대응): Veo 경로는 안 씀(대사가 VP에 묻혀 Veo가 직접 생성) —
+      // 영상·대사 별도생성 경로(힉스필드 MAGI-2 제외 등)에서만 이 입력으로 대사 음성을 먼저 만든다.
+      { port: 'dialogue', kind: 'text', from: 'script.dialogue', text: '컷별 대사 텍스트(발화 컷만, 립싱크용 선생성)' },
     ],
     outputs: [
       { port: 'narrationMp3', kind: 'audio', text: '03_audio/cut_NN_nr.mp3' },
+      { port: 'dialogueMp3', kind: 'audio', text: '03_audio/cut_NN_dl.mp3 (힉스필드 등 립싱크용 선생성 음성 — Veo 경로는 미사용)' },
     ],
     vars: [
       { key: 'provider', label: '음성 엔진', type: 'select', options: ['ElevenLabs', '무료(msedge-tts)'], value: 'ElevenLabs' },
@@ -216,12 +226,15 @@ export const PIPELINE_NODES = [
     inputs: [
       { port: 'startFrame', kind: 'image', from: 'image.selectedImage', text: 'G2 승인 이미지(시작 프레임)' },
       { port: 'VP', kind: 'text', from: 'script.VP', text: '컷별 영상 프롬프트·세그 분할' },
+      // 2026-12-02(힉스필드 라인 대응): route가 Flow/Veo일 땐 비워둠(대사가 VP 안에 있어 생성기가
+      // 직접 처리) — Higgsfield(MAGI-2 제외)일 때만 채워서 립싱크 입력으로 쓴다.
+      { port: 'dialogueAudio', kind: 'audio', from: 'tts.dialogueMp3', text: '대사 음성(힉스필드 등 영상·대사 별도생성 경로의 립싱크 입력 — Flow/Veo 경로는 비워둠)' },
     ],
     outputs: [
-      { port: 'rawClip', kind: 'video', text: '04_making/raw/cut_NN_clip_K.mp4 (Flow/Veo 원본)' },
+      { port: 'rawClip', kind: 'video', text: '04_making/raw/cut_NN_clip_K.mp4 (Flow/Veo/Higgsfield 원본)' },
     ],
     vars: [
-      { key: 'route', label: '생성 경로', type: 'select', options: ['Flow (무료)', 'Veo API (유료·긴급)'], value: 'Flow (무료)' },
+      { key: 'route', label: '생성 경로', type: 'select', options: ['Flow (무료)', 'Veo API (유료·긴급)', 'Higgsfield (MAGI-2 제외)'], value: 'Flow (무료)' },
       { key: 'duration', label: '생성 단위(초)', type: 'select', options: ['8', '10'], value: '8' },
     ],
   },
