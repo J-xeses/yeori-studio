@@ -1141,11 +1141,27 @@ const SEASON_OPTIONS = [
 // phrase는 레퍼런스 이미지가 아직 없을 때만 쓰이는 placeholder 텍스트 — 실제로는 cabRefImageFor('baseChar', code)
 // 로 연결된 "유지" 이미지가 진짜 기준이 된다(이 이미지를 Flow에 레퍼런스로 첨부하면, 변형 옵션 텍스트만으로도
 // 정체성이 복제되지 않는다 — 코드→텍스트 변환 취약점을 이미지 앵커로 보완하는 효과도 있음).
+// ── 고정 뼈대(SKELETON) — 12/3 성준님 통찰: "BASE_CHAR_* 스타일(어반시크/럭셔리글램 등)이 달라져도
+// 체형·얼굴형은 전부 똑같아야, 묶어서 하나의 시스템이 보장하는 캐릭터 레퍼런스가 된다." 그래서 체형·얼굴형을
+// 스타일 아카타입 안에 흩어놓지 않고, 모든 BASE_CHAR_* 생성에 항상 강제로 들어가는 고정 구문 하나로 뺐다.
+// 지금은 "고르는 옵션"이 아니라 "고정해두는 기준선" — 시즌1은 이 1개뿐. (향후 선택지로 늘릴 수도 있지만
+// 그건 그 자체로 또 하나의 코드체계가 되므로 지금 범위 밖.)
+const SKELETON_PHRASE = 'an oval face shape with a soft defined jawline and balanced symmetrical features, dark expressive eyes; 1:8 head-to-body ratio with slim model-like body proportions, long legs, slender waist — this exact face shape and body proportion must stay identical across every style variation';
+const SKELETON_SIG = ['oval face', 'slim model-like body proportions'];
 const BASE_CHAR_OPTIONS = [
   { code: 'BASE_CHAR_01', label: 'BASE_CHAR_01 어반 시크', phrase: 'a young Korean woman with a sleek urban-chic style, confident neutral expression', sig: 'urban-chic base' },
   { code: 'BASE_CHAR_02', label: 'BASE_CHAR_02 내추럴 캐주얼', phrase: 'a young Korean woman with a soft natural-casual style, warm friendly expression', sig: 'natural-casual base' },
   { code: 'BASE_CHAR_03', label: 'BASE_CHAR_03 미니멀 오피스', phrase: 'a young Korean woman with a clean minimal-office style, composed professional expression', sig: 'minimal-office base' },
+  { code: 'BASE_CHAR_04', label: 'BASE_CHAR_04 러블리 페미닌', phrase: 'a young Korean woman with a soft romantic feminine style, gentle warm smile', sig: 'lovely-feminine base' },
+  { code: 'BASE_CHAR_05', label: 'BASE_CHAR_05 스트릿 캐주얼', phrase: 'a young Korean woman with a street-casual style with a sporty edge, relaxed confident expression', sig: 'street-casual base' },
+  { code: 'BASE_CHAR_06', label: 'BASE_CHAR_06 럭셔리 글램', phrase: 'a young Korean woman with a glamorous upscale style, elegant composed expression', sig: 'luxury-glam base' },
+  { code: 'BASE_CHAR_07', label: 'BASE_CHAR_07 스포티 액티브', phrase: 'a young Korean woman with an athletic sporty style, energetic bright expression', sig: 'sporty-active base' },
+  { code: 'BASE_CHAR_08', label: 'BASE_CHAR_08 빈티지 레트로', phrase: 'a young Korean woman with a retro-vintage style, playful nostalgic expression', sig: 'vintage-retro base' },
 ];
+// 빈 화면(막막함) 문제 — 12/3 성준님 피드백: "진입장벽" 원칙(초기 전략 결정)은 UI 설계뿐 아니라 콘텐츠
+// 자체에도 적용된다. 코드만 있고 고를 사진이 하나도 없는 화면은 신규 고객에게 첫 관문에서 멈추게 만든다 —
+// 위 8개를 "시즌 1 기본값"으로 미리 채워두는 이유. 실제 서비스에서도 이 칸은 항상 선택지가 채워진
+// 상태로 시작해야 한다(빈 피커 금지).
 // ── 변형 옵션(ID_*) — BASE_CHAR_* 위에 "살짝" 얹는 델타. 단독으로 정체성을 조립하지 않는다 —
 // cabIdentityFromCodes()가 "베이스는 그대로, 이 부분만 바꿔라"는 형태로 descriptor를 조립한다.
 // phrase=실제 프롬프트에 들어가는 영문 문구, sig=qcSignature에 쓰일 짧은 식별 키워드.
@@ -2086,7 +2102,10 @@ function cabIdentityPillsHtml(options, currentValue, field) {
     const thumb = ref
       ? `<img src="${escapeHtml(mediaUrl(ref))}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;display:block;margin-bottom:3px" onerror="this.style.display='none'">`
       : `<div style="width:40px;height:40px;border-radius:6px;background:#eee;color:#999;font-size:10px;display:flex;align-items:center;justify-content:center;margin-bottom:3px">사진없음</div>`;
-    return `<div class="pill ${on ? 'on' : ''}" style="display:inline-flex;flex-direction:column;align-items:center;height:auto;padding:6px" onclick="cabSetField('${field}','${escapeHtml(o.code)}')" title="${escapeHtml(o.label)}">
+    // 12/3 "코드 클릭이 안된다" 피드백 — 선택돼도 티가 잘 안 나서 눌렀는지 구분이 안 됐을 수 있어
+    // 배경색+체크 배지+토스트로 눈에 띄게 확인 가능하게 함(클릭 자체가 안 먹는 건지 구분용)
+    return `<div class="pill ${on ? 'on' : ''}" style="display:inline-flex;flex-direction:column;align-items:center;height:auto;padding:6px;position:relative;${on ? 'background:rgba(29,158,117,0.18) !important' : ''}" onclick="cabSetField('${field}','${escapeHtml(o.code)}'); showToast((cab['${field}']==='${escapeHtml(o.code)}' ? '✓ 선택: ' : '선택 해제: ') + '${escapeHtml(o.label)}')" title="${escapeHtml(o.label)}">
+      ${on ? `<span style="position:absolute;top:-2px;right:-2px;background:var(--teal);color:#fff;border-radius:999px;width:16px;height:16px;font-size:10px;line-height:16px;text-align:center">✓</span>` : ''}
       ${thumb}<span>${escapeHtml(o.code)}</span>
     </div>`;
   }).join('');
@@ -3157,8 +3176,8 @@ function cabIdentityFromCodes() {
   ];
   const phrases = [], sigs = [], negatives = [];
   if (base) {
-    phrases.push(`same character as ${base.code} reference photo — do not redesign (${base.phrase})`);
-    sigs.push(base.sig);
+    phrases.push(`same character as ${base.code} reference photo — do not redesign (${SKELETON_PHRASE}; ${base.phrase})`);
+    sigs.push(...SKELETON_SIG, base.sig);
   } else {
     negatives.push('(베이스 캐릭터 보드 미선택 — 정체성 식별 불가)');
   }
@@ -3269,15 +3288,18 @@ async function cabPostLog(body) {
   return d;
 }
 async function cabRecordAttempt() {
-  if (!cab.charId) { showToast('캐릭터를 먼저 고르세요'); return; }
+  // 신규 캐릭터 정체성(useIdentity) 모드는 01 캐릭터 카드를 숨겨서 cab.charId를 고를 방법이 없다 —
+  // 이 모드일 땐 캐릭터 선택을 요구하지 않고 고정 플레이스홀더('new')로 기록한다(12/3 등록 안 되던 버그 수정).
+  const charId = cab.useIdentity ? 'new' : cab.charId;
+  if (!cab.useIdentity && !cab.charId) { showToast('캐릭터를 먼저 고르세요'); return; }
   if (!cab.lastPrompt) { showToast('기록할 조합이 없어요'); return; }
   try {
     const qc = cab.lastIdentityQC
       ? cabCheckIdentityQCDirect(cab.lastIdentityQC.qcSignature, cab.lastIdentityQC.negativePrompt, cab.lastPrompt)
-      : cabCheckIdentityQC(cab.charId, cab.lastPrompt);
-    const d = await cabPostLog({ character: cab.charId, prompt: cab.lastPrompt, result: 'pending', note: cab.lastCode });
+      : cabCheckIdentityQC(charId, cab.lastPrompt);
+    const d = await cabPostLog({ character: charId, prompt: cab.lastPrompt, result: 'pending', note: cab.lastCode });
     const identity = cab.useIdentity ? { baseChar: cab.baseChar, hair: cab.hair, skin: cab.skin, sig: cab.sig, body: cab.body } : null;
-    cab.attempts.unshift({ category: 'look', lookKey: d.lookKey, character: cab.charId, prompt: cab.lastPrompt, note: cab.lastCode, result: 'pending', qc, identity, image: '' });
+    cab.attempts.unshift({ category: 'look', lookKey: d.lookKey, character: charId, prompt: cab.lastPrompt, note: cab.lastCode, result: 'pending', qc, identity, image: '' });
     renderCabAttempts();
     showToast(qc.pass ? `✓ ${d.lookKey} 기록` : `✓ ${d.lookKey} 기록 (⚠️ 품질 QC 미달: ${[...qc.missing, ...qc.violations].join(', ')})`);
   } catch (e) { showToast('서버에 기록하지 못했어요 (서버 꺼짐?)'); }
