@@ -931,6 +931,25 @@
             <div class="card-h"><span class="idx">01</span>👤 캐릭터</div>
             <div class="kw-wrap" id="cab-pills-char"></div>
           </div>
+          <!-- 신규 캐릭터 정체성(코드 조합) 실험 — characters.json 고정 descriptor 대신, 헤어/피부/시그니처/체형
+               코드만 골라 descriptor·QC 기준을 즉석 조립한다. 텍스트 직접입력 없음(설계 원칙: 코드가 입력 창구). -->
+          <div class="card" style="margin-bottom:12px">
+            <div class="card-h"><span class="idx">ID</span>🧬 신규 캐릭터 정체성(코드 조합·실험)
+              <label style="margin-left:12px;font-size:12px;font-weight:400">
+                <input type="checkbox" id="cab-identity-toggle" onchange="cabToggleIdentityMode(this.checked)"> 이 조합으로 테스트
+              </label>
+            </div>
+            <div id="cab-identity-body" style="display:none">
+              <div class="field-label">헤어(ID_HAIR_)</div>
+              <div class="kw-wrap" id="cab-pills-hair" style="margin-bottom:8px"></div>
+              <div class="field-label">피부·톤(ID_SKIN_)</div>
+              <div class="kw-wrap" id="cab-pills-skin" style="margin-bottom:8px"></div>
+              <div class="field-label">시그니처(ID_SIG_)</div>
+              <div class="kw-wrap" id="cab-pills-sig" style="margin-bottom:8px"></div>
+              <div class="field-label">체형(ID_BODY_)</div>
+              <div class="kw-wrap" id="cab-pills-body"></div>
+            </div>
+          </div>
           <div class="g g2" style="margin-bottom:12px">
             <div class="card">
               <div class="card-h"><span class="idx">02</span>👗 룩(LOOK)</div>
@@ -1110,6 +1129,27 @@ const BOTTOM_OPTIONS = [
 const SEASON_OPTIONS = [
   { code: 'SS', label: 'SS 봄/여름' },
   { code: 'FW', label: 'FW 가을/겨울' },
+];
+// ── 캐릭터 정체성 코드(ID_*) — "신규 캐릭터 조합" 실험용. TOP/BOTTOM처럼 코드 버튼으로 고르면
+// cabIdentityFromCodes()가 descriptor/qcSignature/negativePrompt를 자동 조립한다(텍스트 직접입력 없음).
+// phrase=실제 프롬프트에 들어가는 영문 문구, sig=qcSignature에 쓰일 짧은 식별 키워드.
+const ID_HAIR_OPTIONS = [
+  { code: 'ID_HAIR_01', label: 'ID_HAIR_01 긴 웨이브', phrase: 'long wavy dark brown hair, NOT short hair', sig: 'wavy' },
+  { code: 'ID_HAIR_02', label: 'ID_HAIR_02 단발 밥', phrase: 'short bob haircut with wispy curtain bangs, NOT long hair', sig: 'bob' },
+  { code: 'ID_HAIR_03', label: 'ID_HAIR_03 높은 묶은머리', phrase: 'hair tied up in a high messy bun, NOT worn loose or short', sig: 'bun' },
+];
+const ID_SKIN_OPTIONS = [
+  { code: 'ID_SKIN_01', label: 'ID_SKIN_01 웜톤', phrase: 'warm fair skin tone with a subtle natural texture, appearing no older than 22-23', sig: 'warm' },
+  { code: 'ID_SKIN_02', label: 'ID_SKIN_02 포슬린톤', phrase: 'porcelain-fair skin with a soft pink flush', sig: 'porcelain' },
+];
+const ID_SIG_OPTIONS = [
+  { code: 'ID_SIG_01', label: 'ID_SIG_01 골드 목걸이', phrase: 'delicate gold necklace', sig: 'necklace' },
+  { code: 'ID_SIG_02', label: 'ID_SIG_02 코 옆 점', phrase: 'a small mole near the nose', sig: 'mole' },
+  { code: 'ID_SIG_03', label: 'ID_SIG_03 볼 옆 뷰티마크', phrase: 'a beauty mark near the right cheekbone', sig: 'beauty mark' },
+];
+const ID_BODY_OPTIONS = [
+  { code: 'ID_BODY_01', label: 'ID_BODY_01 모델 비율', phrase: '1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure', sig: 'model proportions' },
+  { code: 'ID_BODY_02', label: 'ID_BODY_02 소프트 체형', phrase: 'soft rounded proportions, petite frame', sig: 'petite' },
 ];
 // ── 컷 설계(Phase 3) 옵션 ─────────────────────────────────────────────────────
 const CUT_EMOTION_OPTIONS = [
@@ -2014,6 +2054,30 @@ function pillsHtml(options, currentValue, onclickTemplate, cls) {
 function setPills(containerId, options, currentValue, onclickTemplate, cls) {
   const el = document.getElementById(containerId);
   if (el) el.innerHTML = pillsHtml(options, currentValue, onclickTemplate, cls);
+}
+
+// ID_HAIR/ID_SKIN/ID_SIG/ID_BODY 전용 — 텍스트 코드 대신, 그 코드로 "유지"된 시도에 연결된 레퍼런스
+// 이미지가 있으면 사진으로 보여준다(성준님 방침: 대분류는 사진으로 고르는 게 텍스트보다 수월·정확하고,
+// 그 사진은 반드시 우리 Flow 생성물이어야 함 — 외부 사진 업로드는 쓰지 않는다). 없으면 "사진 없음" placeholder.
+function cabRefImageFor(field, code) {
+  const a = cab.attempts.find(x => x.result === 'kept' && x.image && x.identity && x.identity[field] === code);
+  return a ? a.image : null;
+}
+function cabIdentityPillsHtml(options, currentValue, field) {
+  return options.map(o => {
+    const on = currentValue === o.code;
+    const ref = cabRefImageFor(field, o.code);
+    const thumb = ref
+      ? `<img src="${escapeHtml(mediaUrl(ref))}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;display:block;margin-bottom:3px" onerror="this.style.display='none'">`
+      : `<div style="width:40px;height:40px;border-radius:6px;background:#eee;color:#999;font-size:10px;display:flex;align-items:center;justify-content:center;margin-bottom:3px">사진없음</div>`;
+    return `<div class="pill ${on ? 'on' : ''}" style="display:inline-flex;flex-direction:column;align-items:center;height:auto;padding:6px" onclick="cabSetField('${field}','${escapeHtml(o.code)}')" title="${escapeHtml(o.label)}">
+      ${thumb}<span>${escapeHtml(o.code)}</span>
+    </div>`;
+  }).join('');
+}
+function setIdentityPills(containerId, options, currentValue, field) {
+  const el = document.getElementById(containerId);
+  if (el) el.innerHTML = cabIdentityPillsHtml(options, currentValue, field);
 }
 
 function renderPipelineFlow(d) {
@@ -3034,6 +3098,7 @@ const cab = {
   charId: null, look: '', top: '', bottom: '', season: '', mood: '', shot: '',
   expandedChar: null,  // 사이드바 트리에서 룩 목록을 펼친 캐릭터
   lastCode: '', lastPrompt: '',
+  useIdentity: false, hair: '', skin: '', sig: '', body: '', lastIdentityQC: null,  // 신규 캐릭터 정체성 코드 실험
 };
 
 function cabChar(id) { return (characters || {})[id] || null; }
@@ -3042,19 +3107,46 @@ function cabChar(id) { return (characters || {})[id] || null; }
 // ScriptGenTab.jsx의 failItems 체크와 같은 철학(결정론적, 비차단 경고)을 데이터 기반으로 일반화한 것 — 서여리 하드코딩 없음.
 function cabCheckIdentityQC(charId, promptText) {
   const c = cabChar(charId);
+  return cabCheckIdentityQCDirect((c && c.qcSignature) || [], (c && c.negativePrompt) || '', promptText);
+}
+// charId 조회 없이 qcSignature/negativePrompt를 바로 받는 버전 — "신규 캐릭터 조합"(cabIdentityFromCodes)처럼
+// characters.json에 아직 없는 조합을 코드만으로 QC할 때 쓴다. 위 cabCheckIdentityQC는 이걸 감싼 것.
+function cabCheckIdentityQCDirect(qcSignature, negativePrompt, promptText) {
   const text = String(promptText || '').toLowerCase();
   const missing = [], violations = [];
-  if (c) {
-    (c.qcSignature || []).forEach(kw => {
-      if (!text.includes(String(kw).toLowerCase())) missing.push(kw);
+  (qcSignature || []).forEach(kw => {
+    if (!text.includes(String(kw).toLowerCase())) missing.push(kw);
+  });
+  if (negativePrompt) {
+    negativePrompt.split(',').map(s => s.trim()).filter(s => s.length > 8).forEach(clause => {
+      if (text.includes(clause.toLowerCase())) violations.push(clause);
     });
-    if (c.negativePrompt) {
-      c.negativePrompt.split(',').map(s => s.trim()).filter(s => s.length > 8).forEach(clause => {
-        if (text.includes(clause.toLowerCase())) violations.push(clause);
-      });
-    }
   }
   return { pass: missing.length === 0 && violations.length === 0, missing, violations };
+}
+// 헤어/피부/시그니처/체형 코드(ID_*) 선택값을 합쳐 descriptor(영문 문구)·qcSignature·negativePrompt를
+// 자동 조립한다 — 사람이 문장을 직접 쓰지 않는다. 카테고리별로 고르지 않은 나머지 코드들의 phrase는
+// negativePrompt에 자동으로 들어간다(YEORI_* 패턴과 같은 "대비되는 드리프트 문구" 역할).
+function cabIdentityFromCodes() {
+  const groups = [
+    { options: ID_HAIR_OPTIONS, code: cab.hair },
+    { options: ID_SKIN_OPTIONS, code: cab.skin },
+    { options: ID_SIG_OPTIONS, code: cab.sig },
+    { options: ID_BODY_OPTIONS, code: cab.body },
+  ];
+  const phrases = [], sigs = [], negatives = [];
+  groups.forEach(({ options, code }) => {
+    if (code) {
+      const picked = options.find(o => o.code === code);
+      if (picked) { phrases.push(picked.phrase); sigs.push(picked.sig); }
+    }
+    options.filter(o => o.code !== code).forEach(o => negatives.push(o.phrase));
+  });
+  return {
+    descriptor: phrases.join(', ') || '(정체성 코드 미선택)',
+    qcSignature: sigs,
+    negativePrompt: negatives.join(', '),
+  };
 }
 
 // 캐릭터 1명의 룩 목록 — codebook.LOOK_BANK(지금은 서여리 전용, meta.character_id=yeori) 와
@@ -3151,9 +3243,12 @@ async function cabRecordAttempt() {
   if (!cab.charId) { showToast('캐릭터를 먼저 고르세요'); return; }
   if (!cab.lastPrompt) { showToast('기록할 조합이 없어요'); return; }
   try {
-    const qc = cabCheckIdentityQC(cab.charId, cab.lastPrompt);
+    const qc = cab.lastIdentityQC
+      ? cabCheckIdentityQCDirect(cab.lastIdentityQC.qcSignature, cab.lastIdentityQC.negativePrompt, cab.lastPrompt)
+      : cabCheckIdentityQC(cab.charId, cab.lastPrompt);
     const d = await cabPostLog({ character: cab.charId, prompt: cab.lastPrompt, result: 'pending', note: cab.lastCode });
-    cab.attempts.unshift({ category: 'look', lookKey: d.lookKey, character: cab.charId, prompt: cab.lastPrompt, note: cab.lastCode, result: 'pending', qc });
+    const identity = cab.useIdentity ? { hair: cab.hair, skin: cab.skin, sig: cab.sig, body: cab.body } : null;
+    cab.attempts.unshift({ category: 'look', lookKey: d.lookKey, character: cab.charId, prompt: cab.lastPrompt, note: cab.lastCode, result: 'pending', qc, identity, image: '' });
     renderCabAttempts();
     showToast(qc.pass ? `✓ ${d.lookKey} 기록` : `✓ ${d.lookKey} 기록 (⚠️ 품질 QC 미달: ${[...qc.missing, ...qc.violations].join(', ')})`);
   } catch (e) { showToast('서버에 기록하지 못했어요 (서버 꺼짐?)'); }
@@ -3239,10 +3334,26 @@ async function cabSetResult(category, lookKey, result, character) {
   } catch (e) { showToast('결과를 기록하지 못했어요'); }
 }
 const CAB_RESULT_LABEL = { pending: '대기', kept: '유지', discarded: '폐기' };
+// 시도에 레퍼런스 이미지(우리 Flow 생성 결과물)를 연결 — 외부 사진은 쓰지 않는다(성준님 방침).
+// 경로는 기존 downloads/ 관행대로 상대경로를 붙여넣는다(mediaUrl이 그대로 서빙). 서버 저장은 안 함(이번 범위 밖).
+function cabAttachAttemptImage(category, lookKey, character, inputEl) {
+  const a = cabFindAttempt(category, lookKey, character);
+  if (!a) return;
+  const path = (inputEl.value || '').trim();
+  if (!path) { showToast('이미지 경로를 입력하세요'); return; }
+  a.image = path;
+  renderCabAttempts();
+  showToast('✓ 레퍼런스 이미지 연결');
+}
 function renderCabAttempts() {
   const el = document.getElementById('cab-attempts');
   if (!el) return;
   el.innerHTML = cab.attempts.length ? cab.attempts.map(a => `<div class="cab-attempt">
+    ${a.image
+      ? `<img src="${escapeHtml(mediaUrl(a.image))}" title="${escapeHtml(a.image)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px" onerror="this.style.display='none'">`
+      : a.result === 'kept'
+        ? `<input placeholder="downloads/... 경로" style="width:150px;margin-right:6px" onkeydown="if(event.key==='Enter'){cabAttachAttemptImage('${a.category}','${escapeHtml(a.lookKey)}','${a.character}', this)}">`
+        : ''}
     <span class="cab-attempt-key">${a.category && a.category !== 'look' ? `<span class="cab-attempt-cat">[${CAB_CATEGORY_LABEL[a.category]}]</span> ` : ''}${escapeHtml(a.lookKey)}</span>
     <span class="cab-attempt-prompt" title="${escapeHtml(a.prompt)}">${escapeHtml(a.prompt)}</span>
     ${a.qc && !a.qc.pass ? `<span class="cab-attempt-res discarded" title="${escapeHtml([...(a.qc.missing||[]), ...(a.qc.violations||[])].join(', '))}">⚠️ QC 미달</span>` : ''}
@@ -3324,6 +3435,12 @@ function cabSelectChar(id) { cab.charId = id; cab.expandedChar = id; cab.look = 
 function cabToggleCharExpand(id) { cab.expandedChar = cab.expandedChar === id ? null : id; renderCaBankSidebar(); }
 function cabSelectLook(id, code) { cab.charId = id; cab.expandedChar = id; cab.look = code; renderCaBankTab(); }
 function cabSetField(field, code) { cab[field] = cab[field] === code ? '' : code; renderCaBankTab(); }
+function cabToggleIdentityMode(checked) {
+  cab.useIdentity = checked;
+  const body = document.getElementById('cab-identity-body');
+  if (body) body.style.display = checked ? '' : 'none';
+  renderCaBankTab();
+}
 
 // ── 사이드바(CA_BANK 전용) — 캐릭터(+룩 아코디언) / 코드 분류(LOOK·TOP·BOTTOM·SEASON·표정·샷) ──
 function renderCaBankSidebar() {
@@ -3398,6 +3515,10 @@ function renderCabSimulator() {
   setPills('cab-pills-top', TOP_OPTIONS, cab.top, "cabSetField('top','{v}')");
   setPills('cab-pills-bottom', BOTTOM_OPTIONS, cab.bottom, "cabSetField('bottom','{v}')");
   setPills('cab-pills-season', SEASON_OPTIONS, cab.season, "cabSetField('season','{v}')");
+  setIdentityPills('cab-pills-hair', ID_HAIR_OPTIONS, cab.hair, 'hair');
+  setIdentityPills('cab-pills-skin', ID_SKIN_OPTIONS, cab.skin, 'skin');
+  setIdentityPills('cab-pills-sig', ID_SIG_OPTIONS, cab.sig, 'sig');
+  setIdentityPills('cab-pills-body', ID_BODY_OPTIONS, cab.body, 'body');
   const moodEl = document.getElementById('cab-pills-mood');
   if (moodEl) moodEl.innerHTML = MOOD_OPTIONS.length ? pillsHtml(MOOD_OPTIONS, cab.mood, "cabSetField('mood','{v}')") : `<div class="cab-hint">코드북 로딩 전이에요.</div>`;
   const shotEl = document.getElementById('cab-pills-shot');
@@ -3410,7 +3531,8 @@ function renderCabSimulator() {
   const tbsPart = [cab.top || '-', cab.bottom || '-', cab.season || '-'].join('.');
   const moodCode = cab.mood || 'MD_미선택';
   const shotCode = cab.shot || 'SH_미선택';
-  cab.lastCode = `${charCode} :: ${lookCode} :: ${tbsPart} :: ${moodCode} :: ${shotCode}`;
+  const idPart = cab.useIdentity ? [cab.hair || '-', cab.skin || '-', cab.sig || '-', cab.body || '-'].join('.') : null;
+  cab.lastCode = `${charCode} :: ${lookCode} :: ${tbsPart} :: ${moodCode} :: ${shotCode}` + (idPart ? ` :: ID[${idPart}]` : '');
   const codeEl = document.getElementById('cab-code-preview');
   if (codeEl) codeEl.innerHTML = `<span class="cp-a">${escapeHtml(charCode)}</span> <span class="cp-m">::</span> <span class="cp-b">${escapeHtml(lookCode)}</span> <span class="cp-m">::</span> <span class="cp-d">${escapeHtml(tbsPart)}</span> <span class="cp-m">::</span> <span class="cp-c">${escapeHtml(moodCode)}</span> <span class="cp-m">::</span> <span class="cp-b">${escapeHtml(shotCode)}</span>`;
 
@@ -3420,12 +3542,19 @@ function renderCabSimulator() {
   const tbsExtra = [cab.top, cab.bottom, cab.season].filter(Boolean)
     .map(code => (([...TOP_OPTIONS, ...BOTTOM_OPTIONS, ...SEASON_OPTIONS].find(o => o.code === code)) || {}).label || code)
     .join(', ');
+  // useIdentity면 characters.json의 고정 descriptor 대신 ID_* 코드 조합으로 즉석 조립한 descriptor를 쓴다 —
+  // "신규 캐릭터 조합" 실험은 텍스트 직접입력 없이 코드 선택만으로 descriptor/QC 기준을 만드는 게 목적.
+  const identity = cab.useIdentity ? cabIdentityFromCodes() : null;
+  const baseDescriptor = identity
+    ? identity.descriptor
+    : ((cabChar((lookEntry && lookEntry.ownerId) || cab.charId) || {}).descriptor || (cab.charId ? '(descriptor 없음)' : '(캐릭터 미선택)'));
   const promptText = [
-    (cabChar((lookEntry && lookEntry.ownerId) || cab.charId) || {}).descriptor || (cab.charId ? '(descriptor 없음)' : '(캐릭터 미선택)'),
+    baseDescriptor,
     lookEntry ? `wearing ${lookEntry.desc || lookEntry.label}` : null,
     tbsExtra || null, moodEn, shotEn,
   ].filter(Boolean).join(', ');
   cab.lastPrompt = promptText;
+  cab.lastIdentityQC = identity ? { qcSignature: identity.qcSignature, negativePrompt: identity.negativePrompt } : null;
   const promptEl = document.getElementById('cab-prompt-preview');
   if (promptEl) promptEl.textContent = promptText;
   const flowEl = document.getElementById('cab-flow-name');

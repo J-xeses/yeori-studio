@@ -65,15 +65,32 @@ export function sanitizePositions(input) {
   return out
 }
 
+// 2026-12-03(성준님 — "콘텐츠 유형별 템플릿" 2차 작업): disabledNodes — 템플릿에서 "이 노드는
+// 이 유형엔 안 쓰인다"를 표시하는 용도(예: 본조립형 템플릿의 makingAssemble). positions·portOrder와
+// 같은 패턴(검증 → sanitize → 저장)으로 세 번째 필드로 추가. 전역 pipeline-layout.json 도 같은
+// 로더를 쓰지만 거기선 그냥 항상 빈 배열([])로 남는다(그 파일엔 이 개념이 없음 — 보내는 쪽이 없음).
+function sanitizeNodeIdList(list) {
+  if (list === undefined) return undefined
+  if (!Array.isArray(list)) throw Object.assign(new Error('disabledNodes 는 배열이어야 합니다'), { statusCode: 400 })
+  if (list.length > MAX_NODES) throw Object.assign(new Error(`노드가 너무 많습니다(최대 ${MAX_NODES})`), { statusCode: 400 })
+  const out = []
+  for (const id of list) {
+    if (!ID_RE.test(String(id))) throw Object.assign(new Error(`잘못된 노드 id: ${String(id).slice(0, 64)}`), { statusCode: 400 })
+    out.push(String(id))
+  }
+  return out
+}
+
 export function loadPipelineLayout(file = PIPELINE_LAYOUT_PATH) {
   try {
     const j = JSON.parse(fs.readFileSync(file, 'utf-8'))
     return {
       positions: j && typeof j.positions === 'object' && j.positions ? j.positions : {},
       portOrder: j && typeof j.portOrder === 'object' && j.portOrder && !Array.isArray(j.portOrder) ? j.portOrder : {},
+      disabledNodes: Array.isArray(j?.disabledNodes) ? j.disabledNodes.filter(x => typeof x === 'string') : [],
       savedAt: j?.savedAt || null,
     }
-  } catch { return { positions: {}, portOrder: {}, savedAt: null } }   // 한 번도 저장 안 됨(또는 파일 손상) → 프론트가 자동 배치/기본 순서
+  } catch { return { positions: {}, portOrder: {}, disabledNodes: [], savedAt: null } }   // 한 번도 저장 안 됨(또는 파일 손상) → 프론트가 자동 배치/기본 순서
 }
 
 // positions는 통째 교체(프론트가 항상 화면의 전체 노드 좌표를 보낸다 — 기존 그대로).
@@ -81,7 +98,7 @@ export function loadPipelineLayout(file = PIPELINE_LAYOUT_PATH) {
 // (포트 하나 드래그할 때마다 전체 캔버스 좌표를 다시 보낼 필요 없게). 값이 { inputs:[], outputs:[] }도
 // 아니고 아예 빈 객체({})면(= sanitizePortOrder가 걸러낸 "기본값으로 되돌리기") 그 노드 키를 지운다.
 // 임시 파일에 쓰고 rename — 쓰다 죽어도 반쪽 파일이 남지 않게.
-export function savePipelineLayout(positions, portOrderPatch, file = PIPELINE_LAYOUT_PATH) {
+export function savePipelineLayout(positions, portOrderPatch, file = PIPELINE_LAYOUT_PATH, disabledNodes) {
   const prev = loadPipelineLayout(file)
   const nextPositions = positions !== undefined ? sanitizePositions(positions) : prev.positions
   let nextPortOrder = prev.portOrder
@@ -93,12 +110,52 @@ export function savePipelineLayout(positions, portOrderPatch, file = PIPELINE_LA
       else delete nextPortOrder[id]   // 그 노드는 inputs·outputs 둘 다 없는 패치 = 기본값으로 되돌리기
     }
   }
-  const out = { positions: nextPositions, portOrder: nextPortOrder, savedAt: new Date().toISOString() }
+  const nextDisabled = disabledNodes !== undefined ? sanitizeNodeIdList(disabledNodes) : prev.disabledNodes
+  const out = { positions: nextPositions, portOrder: nextPortOrder, disabledNodes: nextDisabled, savedAt: new Date().toISOString() }
   fs.mkdirSync(path.dirname(file), { recursive: true })
   const tmp = `${file}.tmp`
   fs.writeFileSync(tmp, JSON.stringify(out, null, 2), 'utf-8')
   fs.renameSync(tmp, file)
   return out
+}
+
+// 2026-12-03 신설 — 콘텐츠 유형별 템플릿(2차 작업). 축 2개만: 빠른조립형/본조립형(finishMode,
+// 기존 src/lib/finishMode.js 값 재사용) × 16:9/9:16(ratio) = 4개 고정 조합(롱폼·숏폼·릴스·포스트가
+// "처음부터 끝까지 정상 진행됐을 때"를 반영). "스크립트 불필요형" 등은 템플릿 축이 아니라 에피소드별
+// 진행 조건이라 여기 포함 안 함(성준님 확정, 2026-12-02). id 는 파일명·URL에 그대로 쓰이므로
+// ID_RE 통과하는 영문 조합만 — 라벨은 화면 표시용.
+export const PIPELINE_TEMPLATES = [
+  { id: 'assemble-16x9', label: '빠른조립형 · 16:9', finishMode: 'assemble', ratio: '16:9' },
+  { id: 'assemble-9x16', label: '빠른조립형 · 9:16', finishMode: 'assemble', ratio: '9:16' },
+  { id: 'cutter-16x9',   label: '본조립형 · 16:9',   finishMode: 'cutter',   ratio: '16:9' },
+  { id: 'cutter-9x16',   label: '본조립형 · 9:16',   finishMode: 'cutter',   ratio: '9:16' },
+]
+const PIPELINE_TEMPLATE_DIR = mp.statePath('pipeline-templates')
+function pipelineTemplateFile(id) {
+  const def = PIPELINE_TEMPLATES.find(t => t.id === id)
+  if (!def) throw Object.assign(new Error(`알 수 없는 템플릿 id: ${String(id).slice(0, 64)}`), { statusCode: 404 })
+  return path.join(PIPELINE_TEMPLATE_DIR, `${id}.json`)
+}
+
+// GET /api/pipeline-templates·/api/pipeline-templates/:id·PUT /api/pipeline-templates/:id 등록.
+// loadPipelineLayout/savePipelineLayout 을 그대로 재사용(file 인자가 이미 범용이라 템플릿별
+// 파일 경로만 바꿔 호출하면 된다 — 검증·sanitize·atomic write 전부 공용).
+export function mountPipelineTemplates(app) {
+  app.get('/api/pipeline-templates', (_req, res) => {
+    res.json({ ok: true, templates: PIPELINE_TEMPLATES.map(t => ({ ...t, savedAt: loadPipelineLayout(pipelineTemplateFile(t.id)).savedAt })) })
+  })
+  app.get('/api/pipeline-templates/:id', (req, res) => {
+    try { res.json({ ok: true, ...loadPipelineLayout(pipelineTemplateFile(req.params.id)) }) }
+    catch (e) { res.status(e.statusCode || 500).json({ ok: false, error: e.message }) }
+  })
+  app.put('/api/pipeline-templates/:id', (req, res) => {
+    const { positions, portOrder, disabledNodes } = req.body || {}
+    if (positions === undefined && portOrder === undefined && disabledNodes === undefined) {
+      return res.status(400).json({ ok: false, error: 'positions·portOrder·disabledNodes 중 하나는 필요합니다' })
+    }
+    try { res.json({ ok: true, ...savePipelineLayout(positions, portOrder, pipelineTemplateFile(req.params.id), disabledNodes) }) }
+    catch (e) { res.status(e.statusCode || 500).json({ ok: false, error: e.message }) }
+  })
 }
 
 // GET/PUT /api/pipeline-layout 등록. file 인자는 테스트용(임시 파일로 같은 라우트 코드를 검증).

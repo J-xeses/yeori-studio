@@ -173,8 +173,10 @@ const PipelineNode = memo(function PipelineNode({ id, data, selected }) {
   }, [askNote])
 
   const problem = live.state === 'fail' || live.state === 'warn'
-  const badgeText = live.health?.state ? HEALTH_LABEL[live.health.state] : STATE_LABEL[live.state] || '대기'
-  const badgeKind = live.state === 'fail' ? 'fail' : live.state === 'warn' ? 'warn' : live.state === 'active' ? 'active' : (live.state === 'done' || live.state === 'partial') ? 'ok' : 'idle'
+  // 2026-12-03: 템플릿이 "이 노드는 이 유형엔 안 쓴다"고 표시한 경우(disabledNodes, 예: 본조립형의
+  // makingAssemble) — 실측 상태 배지 대신 "미사용(템플릿)"으로 덮어써서 idle(그냥 대기 중)과 헷갈리지 않게 한다.
+  const badgeText = live.disabledForTemplate ? '미사용(템플릿)' : live.health?.state ? HEALTH_LABEL[live.health.state] : STATE_LABEL[live.state] || '대기'
+  const badgeKind = live.disabledForTemplate ? 'idle' : live.state === 'fail' ? 'fail' : live.state === 'warn' ? 'warn' : live.state === 'active' ? 'active' : (live.state === 'done' || live.state === 'partial') ? 'ok' : 'idle'
   // 2026-11-19(성준님 — "카드 상단 색상 띠는 삭제, 테두리색으로 간소화"): 별도 띠 대신 테두리 자체를
   // 유형색(G게이트=초록/결정·운영=보라/외부=회색)으로 — 단, 경고·단선·진행중은 여전히 그 알림색이
   // 이긴다(단선 신호가 무조건 우선한다는 원칙은 안 건드림). 그래서 그 세 상태일 때만 인라인
@@ -354,6 +356,19 @@ function Workbench({ templateMode = false }) {
   const [portOrder, setPortOrder] = useState({})
   const portOrderRef = useRef(portOrder)
   useEffect(() => { portOrderRef.current = portOrder }, [portOrder])
+  // 2026-12-03(성준님 — "콘텐츠 유형별 워크벤치" 2차 작업): templateMode 안에서만 쓰는 템플릿
+  // 전환기. templateId=''(기본) = 지금까지와 완전히 동일하게 전역 pipeline-layout.json("표준")을
+  // 편집 — 기존 동작 100% 보존. 4개 중 하나를 고르면 그 템플릿 전용 파일(/api/pipeline-templates/:id)
+  // 로 모든 불러오기·저장이 바뀐다(아래 layoutBase). 일반 "파이프라인 모니터"(templateMode=false)
+  // 에선 이 선택기 자체가 안 보이므로 항상 ''(전역) 그대로.
+  const [templates, setTemplates] = useState([])
+  const [templateId, setTemplateId] = useState('')
+  const [disabledNodes, setDisabledNodes] = useState([])
+  useEffect(() => {
+    if (!templateMode) return
+    fetch(`${API}/api/pipeline-templates`).then(r => r.json()).then(d => { if (d?.ok) setTemplates(d.templates) }).catch(() => {})
+  }, [templateMode])
+  const layoutBase = templateMode && templateId ? `/api/pipeline-templates/${templateId}` : '/api/pipeline-layout'
   const [portResetArmed, setPortResetArmed] = useState(false)
   const [vars, setVars] = useState({})
   const { getNodes, fitView, screenToFlowPosition } = useReactFlow()
@@ -390,12 +405,13 @@ function Workbench({ templateMode = false }) {
   useEffect(() => {
     let alive = true
     Promise.all([
-      fetch(`${API}/api/pipeline-layout`).then(r => r.json()).catch(() => null),
+      fetch(`${API}${layoutBase}`).then(r => r.json()).catch(() => null),
       fetch(`${API}/api/pipeline-draft-nodes`).then(r => r.json()).catch(() => null),
     ]).then(([layoutD, draftD]) => {
       if (!alive) return
       const positions = layoutD?.positions || {}
       setPortOrder(layoutD?.portOrder || {})
+      setDisabledNodes(Array.isArray(layoutD?.disabledNodes) ? layoutD.disabledNodes : [])
       const drafts = Array.isArray(draftD?.drafts) ? draftD.drafts : []
       setDraftNodes(drafts)
       const real = toFlowNodes(autoLayout(PIPELINE_NODES, positions))
@@ -409,27 +425,26 @@ function Workbench({ templateMode = false }) {
       if (!layoutD) setSaveState({ kind: 'error', msg: '배치 불러오기 실패 — 자동 배치로 표시' })
     }).finally(() => { if (alive) setLayoutReady(true) })
     return () => { alive = false }
-  }, [setNodes])
+  }, [setNodes, layoutBase])
 
   const saveLayout = useCallback((list) => {
     const positions = Object.fromEntries(list.map(n => [n.id, { x: n.position.x, y: n.position.y }]))
     setSaveState({ kind: 'saving' })
-    fetch(`${API}/api/pipeline-layout`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ positions }) })
+    fetch(`${API}${layoutBase}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ positions }) })
       .then(r => r.json())
       .then(d => setSaveState(d.ok ? { kind: 'saved', at: d.savedAt } : { kind: 'error', msg: d.error || '저장 실패' }))
       .catch(() => setSaveState({ kind: 'error', msg: '배치 저장 실패 — 서버 연결 확인' }))
-  }, [])
+  }, [layoutBase])
 
-  // 포트 순서 저장 — positions 와 별개 필드(portOrder)로, 노드 단위 병합(/api/pipeline-layout PUT 이
-  // 서버에서 병합). 한 번의 드롭이 곧 한 번의 저장이라 드래그 좌표 저장(saveLayout)과 똑같이
-  // 디바운스 없이 즉시 호출한다.
+  // 포트 순서 저장 — positions 와 별개 필드(portOrder)로, 노드 단위 병합(PUT 이 서버에서 병합).
+  // 한 번의 드롭이 곧 한 번의 저장이라 드래그 좌표 저장(saveLayout)과 똑같이 디바운스 없이 즉시 호출한다.
   const savePortOrderPatch = useCallback((patch) => {
     setSaveState({ kind: 'saving' })
-    fetch(`${API}/api/pipeline-layout`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ portOrder: patch }) })
+    fetch(`${API}${layoutBase}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ portOrder: patch }) })
       .then(r => r.json())
       .then(d => setSaveState(d.ok ? { kind: 'saved', at: d.savedAt } : { kind: 'error', msg: d.error || '포트 순서 저장 실패' }))
       .catch(() => setSaveState({ kind: 'error', msg: '포트 순서 저장 실패 — 서버 연결 확인' }))
-  }, [])
+  }, [layoutBase])
   const setPortOrderFor = useCallback((nodeId, side, names) => {
     const merged = { ...(portOrderRef.current[nodeId] || {}), [side]: names }
     setPortOrder(prev => ({ ...prev, [nodeId]: merged }))
@@ -689,6 +704,9 @@ function Workbench({ templateMode = false }) {
   const highlightSig = highlightIds ? [...highlightIds].sort().join(',') : ''
 
   // 노드별 실시간 값 합성 → LiveCtx 로 커스텀 노드에 전달
+  // 2026-12-03: disabledNodes(템플릿의 "이 유형엔 안 쓰임" 표시, 예: 본조립형의 makingAssemble)도
+  // highlightIds와 같은 dimmed 취급 — 둘 다 "지금 이 맥락에선 흐리게"라는 같은 시각 언어라 재사용.
+  const disabledSet = new Set(disabledNodes)
   const byId = {}
   for (const def of PIPELINE_NODES) {
     const h = healthOf(def)
@@ -698,7 +716,8 @@ function Workbench({ templateMode = false }) {
       evidence: evidenceOf(def),
       issueTip: h?.issues?.length ? h.issues.map(x => (x.cut != null ? `컷${x.cut} ` : '') + x.msg).join('\n') : undefined,
       gateDone: def.gate ? (gSummary[def.gate] ?? 0) : null,
-      dimmed: !!highlightIds && !highlightIds.has(def.id),
+      dimmed: (!!highlightIds && !highlightIds.has(def.id)) || disabledSet.has(def.id),
+      disabledForTemplate: disabledSet.has(def.id),
     }
   }
   const liveCtxValue = { byId, cutsTotal, vars, setVar, openTab, portOrder, setPortOrderFor, resetPortOrderFor }
@@ -718,7 +737,7 @@ function Workbench({ templateMode = false }) {
   // 그대로 두고, 정상 배선만 포트 색(PORT_KINDS — 텍스트/이미지/영상·음성, 이미 있는 "포트 색"
   // 범례와 같은 기준)으로 세분화한다.
   const styledEdges = edges.map(e => {
-    const dim = !!highlightIds && !(highlightIds.has(e.source) || highlightIds.has(e.target))
+    const dim = (!!highlightIds && !(highlightIds.has(e.source) || highlightIds.has(e.target))) || disabledSet.has(e.source) || disabledSet.has(e.target)
     // reconnectable: true — 실선 포함 전부 끝을 드래그해 다른 포트로 옮기거나 뗄 수 있다(위 onReconnect* 참고).
     if (e.data?.user) return { ...e, type: 'default', reconnectable: true, style: { stroke: USER_EDGE_COLOR, strokeWidth: 2, strokeDasharray: '2 5', opacity: dim ? 0.15 : 1 } }
     if (e.planned) return { ...e, type: 'default', reconnectable: true, label: '계획', labelStyle: { fill: PLANNED_EDGE_COLOR, fontSize: 10 }, style: { stroke: PLANNED_EDGE_COLOR, strokeWidth: 1.5, strokeDasharray: '4 4', opacity: dim ? 0.1 : 0.7 } }
@@ -757,6 +776,16 @@ function Workbench({ templateMode = false }) {
     <div className={s.page}>
       <div className={s.header}>
         <div className={s.eyebrow}>PIPELINE WORKBENCH · {templateMode ? '템플릿 세팅' : (epCode || '—')}</div>
+        {templateMode && (
+          // 2026-12-03 신설 — 콘텐츠 유형별 템플릿(빠른조립형/본조립형 × 16:9/9:16) 전환기.
+          // ''(표준)을 고르면 지금까지와 똑같이 전역 pipeline-layout.json을 그대로 편집한다.
+          <div className={s.statusRow} title="템플릿을 고르면 그 템플릿 전용 배치·배선을 불러오고, 여기서 바꾸는 건 그 템플릿에만 저장됩니다.">
+            <select className={s.varInput} style={{ minWidth: 200 }} value={templateId} onChange={e => setTemplateId(e.target.value)}>
+              <option value="">표준(공용 회로도)</option>
+              {templates.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
+            </select>
+          </div>
+        )}
         <div className={s.statusRow}>
           {/* 2026-11-19: 알약 클릭 → 관련 노드만 캔버스에서 강조("연계 활성화"). 같은 알약을 다시 누르면 해제. */}
           <StatusPill ok={flowReady?.chrome} label="Flow Chrome" onClick={() => togglePillHighlight('flow')} active={highlightKey === 'flow'} title="클릭 — 이미지·영상 생성 노드 강조" />
