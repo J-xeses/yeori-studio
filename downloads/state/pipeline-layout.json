@@ -9,12 +9,12 @@
       "y": 48
     },
     "bgm": {
-      "x": 2109,
-      "y": 831
+      "x": 2107,
+      "y": 829
     },
     "caption": {
       "x": 2525,
-      "y": 44
+      "y": 18
     },
     "image": {
       "x": 844,
@@ -33,28 +33,28 @@
       "y": 47
     },
     "preview": {
-      "x": 2952,
+      "x": 2946,
       "y": -34
     },
-    "makingAssemble": {
-      "x": 2950,
-      "y": 330
-    },
     "finalize": {
-      "x": 3384,
-      "y": 48
+      "x": 3362,
+      "y": 46
+    },
+    "makingAssemble": {
+      "x": 2997,
+      "y": 665
     },
     "checkup": {
-      "x": 3797,
-      "y": 49
+      "x": 3783,
+      "y": 48
     },
     "agentApp": {
       "x": 2524,
       "y": -627
     },
     "pipelineLeader": {
-      "x": 2950,
-      "y": -624
+      "x": 2945,
+      "y": -627
     }
   },
   "portOrder": {
@@ -107,18 +107,31 @@
       "inputs": [
         "narrationMp3",
         "previewFile",
-        "cutVideo",
         "caption",
+        "cutVideo",
         "bgm"
       ]
     },
     "preview": {
       "inputs": [
         "narrationMp3",
-        "cutVideo",
-        "caption"
+        "caption",
+        "cutVideo"
+      ]
+    },
+    "caption": {
+      "outputs": [
+        "styleDecided",
+        "cutVideo"
+      ]
+    },
+    "checkup": {
+      "inputs": [
+        "rawOutput",
+        "finalOutput",
+        "bgmPreview"
       ]
     }
   },
-  "savedAt": "2026-12-02T13:04:44.585Z"
+  "savedAt": "2026-12-02T13:49:11.991Z"
 }
