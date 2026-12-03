@@ -1035,6 +1035,40 @@ app.get('/api/academy-summary', (req, res) => {
   catch (err) { res.json({}) }
 })
 
+// ── GET/POST /api/ca-bank-identity-images — BASE_CHAR_/ID_* 코드별 레퍼런스 이미지 경로 영속화.
+// (12/4) 전엔 클라 세션(cab.identityImages) 전용이라 새로고침마다 다시 붙여야 했다 — 성준님 피드백으로
+// 서버 파일 하나(identity_images.json)에 저장해 재방문해도 유지되게 함. { "field:code": "상대경로" } 형태.
+const CAB_IDENTITY_IMAGES_PATH = () => path.join(mp.caBankDir(), 'identity_images.json')
+app.get('/api/ca-bank-identity-images', (req, res) => {
+  try {
+    const p = CAB_IDENTITY_IMAGES_PATH()
+    res.json({ ok: true, images: fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf-8')) : {} })
+  } catch (err) { res.json({ ok: true, images: {} }) }
+})
+// ── GET /api/ca-bank-base-boards — base_boards/ 폴더 안의 이미지 파일명을 그대로 나열.
+// (12/4) "파일 경로를 직접 복붙+파일명까지 타이핑해야 하냐" 피드백 — BASE_CHAR_0X_로 시작하는 파일명
+// 규칙만 지키면(예: BASE_CHAR_01_urban_chic.png) 아무것도 입력 안 해도 코드가 자동으로 그 사진을 찾는다.
+app.get('/api/ca-bank-base-boards', (req, res) => {
+  try {
+    const dir = mp.caBankDir('base_boards')
+    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)) : []
+    res.json({ ok: true, files })
+  } catch (err) { res.json({ ok: true, files: [] }) }
+})
+app.post('/api/ca-bank-identity-images', (req, res) => {
+  const { key, path: imgPath } = req.body || {}
+  if (!key) return res.status(400).json({ ok: false, error: 'key 필요' })
+  try {
+    const p = CAB_IDENTITY_IMAGES_PATH()
+    const data = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf-8')) : {}
+    const v = (imgPath || '').trim()
+    if (v) data[key] = v; else delete data[key]
+    fs.mkdirSync(mp.caBankDir(), { recursive: true })
+    fs.writeFileSync(p, JSON.stringify(data, null, 2), 'utf-8')
+    res.json({ ok: true })
+  } catch (err) { res.json({ ok: false, error: err.message }) }
+})
+
 // ── POST /api/genline-review — 컷별 현장 판단·반영을 파일로 떨군다 (도구는 결과만 남기고 빠짐).
 // downloads/…/{code}/01_script/.genline-review.json 에 append. IP 초안·대본 수정안·재생성 노트.
 //   { episodeId, cutNo, kind('ip'|'script'|'note'|'verdict'), value, meta }
