@@ -927,19 +927,23 @@
 
         <section class="phase">
           <div class="phase-head"><span class="phase-no">P1</span><span class="phase-title">시뮬레이터</span><span class="phase-desc">캐릭터 · 룩 · 상/하의 · 시즌 · 표정 · 샷을 골라 코드·이미지 프롬프트를 조합(읽기 전용 — 저장하지 않음)</span></div>
-          <div class="card" style="margin-bottom:12px">
+          <div class="card" style="margin-bottom:12px" id="cab-card-char">
             <div class="card-h"><span class="idx">01</span>👤 캐릭터</div>
             <div class="kw-wrap" id="cab-pills-char"></div>
           </div>
-          <!-- 신규 캐릭터 정체성(코드 조합) 실험 — characters.json 고정 descriptor 대신, 헤어/피부/시그니처/체형
-               코드만 골라 descriptor·QC 기준을 즉석 조립한다. 텍스트 직접입력 없음(설계 원칙: 코드가 입력 창구). -->
+          <!-- 신규 캐릭터 정체성(베이스 보드 + 변형 옵션) 실험 — characters.json 고정 descriptor 대신,
+               "게임 캐릭터 설정"처럼 기본 캐릭터 보드를 먼저 고르고 그 위에 변형 옵션을 살짝 얹어 조립한다.
+               텍스트 직접입력 없음(설계 원칙: 코드가 입력 창구). 베이스는 매번 재조립이 아니라 고정 기준. -->
           <div class="card" style="margin-bottom:12px">
-            <div class="card-h"><span class="idx">ID</span>🧬 신규 캐릭터 정체성(코드 조합·실험)
+            <div class="card-h"><span class="idx">ID</span>🧬 신규 캐릭터 정체성(베이스 보드 + 변형 옵션·실험)
               <label style="margin-left:12px;font-size:12px;font-weight:400">
                 <input type="checkbox" id="cab-identity-toggle" onchange="cabToggleIdentityMode(this.checked)"> 이 조합으로 테스트
               </label>
             </div>
             <div id="cab-identity-body" style="display:none">
+              <div class="field-label">① 기본 캐릭터 보드(BASE_CHAR_) — 먼저 선택</div>
+              <div class="kw-wrap" id="cab-pills-basechar" style="margin-bottom:12px"></div>
+              <div class="field-label" style="margin-top:4px">② 변형 옵션 — 위 보드 위에 살짝 얹을 변화만 선택</div>
               <div class="field-label">헤어(ID_HAIR_)</div>
               <div class="kw-wrap" id="cab-pills-hair" style="margin-bottom:8px"></div>
               <div class="field-label">피부·톤(ID_SKIN_)</div>
@@ -952,9 +956,11 @@
           </div>
           <div class="g g2" style="margin-bottom:12px">
             <div class="card">
-              <div class="card-h"><span class="idx">02</span>👗 룩(LOOK)</div>
-              <div class="cab-look-col" id="cab-pills-look" style="margin-bottom:6px"></div>
-              <div style="margin-bottom:10px"><button class="cab-copy-btn" style="margin-left:0" onclick="cabAddCustomLook()">+ 룩 추가</button><span class="cab-hint" style="margin-left:8px">초안 — 새로고침하면 사라져요</span></div>
+              <div id="cab-look-block">
+                <div class="card-h"><span class="idx">02</span>👗 룩(LOOK)</div>
+                <div class="cab-look-col" id="cab-pills-look" style="margin-bottom:6px"></div>
+                <div style="margin-bottom:10px"><button class="cab-copy-btn" style="margin-left:0" onclick="cabAddCustomLook()">+ 룩 추가</button><span class="cab-hint" style="margin-left:8px">초안 — 새로고침하면 사라져요</span></div>
+              </div>
               <div class="field-label">상의(선택)</div>
               <div class="kw-wrap" id="cab-pills-top" style="margin-bottom:8px"></div>
               <div class="field-label">하의(선택)</div>
@@ -994,7 +1000,7 @@
             <div id="cab-attempts"></div>
           </div>
           <!-- 오더 접수 → 자동 구성 → 승인 — 빈 턴어라운드/표정 슬롯을 골라 기존 시도 기록 파이프라인(/api/academy-log)으로 일괄 등록. 생성 호출 없음 -->
-          <div class="card" style="margin-top:12px">
+          <div class="card" style="margin-top:12px" id="cab-card-order">
             <div class="card-h"><span class="idx">06</span>📦 오더 (자동 구성)</div>
             <div class="cab-order-form">
               <select id="cab-order-char"></select>
@@ -1130,8 +1136,18 @@ const SEASON_OPTIONS = [
   { code: 'SS', label: 'SS 봄/여름' },
   { code: 'FW', label: 'FW 가을/겨울' },
 ];
-// ── 캐릭터 정체성 코드(ID_*) — "신규 캐릭터 조합" 실험용. TOP/BOTTOM처럼 코드 버튼으로 고르면
-// cabIdentityFromCodes()가 descriptor/qcSignature/negativePrompt를 자동 조립한다(텍스트 직접입력 없음).
+// ── 기본 캐릭터 보드(BASE_CHAR_*) — "게임 캐릭터 설정"처럼, 조립이 아니라 먼저 베이스 스타일(보드)를
+// 고르고 그 위에 변형 옵션(ID_*)을 살짝 얹는 구조(성준님 12/3 피드백: 레퍼런스 캐릭터 시트 참고).
+// phrase는 레퍼런스 이미지가 아직 없을 때만 쓰이는 placeholder 텍스트 — 실제로는 cabRefImageFor('baseChar', code)
+// 로 연결된 "유지" 이미지가 진짜 기준이 된다(이 이미지를 Flow에 레퍼런스로 첨부하면, 변형 옵션 텍스트만으로도
+// 정체성이 복제되지 않는다 — 코드→텍스트 변환 취약점을 이미지 앵커로 보완하는 효과도 있음).
+const BASE_CHAR_OPTIONS = [
+  { code: 'BASE_CHAR_01', label: 'BASE_CHAR_01 어반 시크', phrase: 'a young Korean woman with a sleek urban-chic style, confident neutral expression', sig: 'urban-chic base' },
+  { code: 'BASE_CHAR_02', label: 'BASE_CHAR_02 내추럴 캐주얼', phrase: 'a young Korean woman with a soft natural-casual style, warm friendly expression', sig: 'natural-casual base' },
+  { code: 'BASE_CHAR_03', label: 'BASE_CHAR_03 미니멀 오피스', phrase: 'a young Korean woman with a clean minimal-office style, composed professional expression', sig: 'minimal-office base' },
+];
+// ── 변형 옵션(ID_*) — BASE_CHAR_* 위에 "살짝" 얹는 델타. 단독으로 정체성을 조립하지 않는다 —
+// cabIdentityFromCodes()가 "베이스는 그대로, 이 부분만 바꿔라"는 형태로 descriptor를 조립한다.
 // phrase=실제 프롬프트에 들어가는 영문 문구, sig=qcSignature에 쓰일 짧은 식별 키워드.
 const ID_HAIR_OPTIONS = [
   { code: 'ID_HAIR_01', label: 'ID_HAIR_01 긴 웨이브', phrase: 'long wavy dark brown hair, NOT short hair', sig: 'wavy' },
@@ -3098,7 +3114,7 @@ const cab = {
   charId: null, look: '', top: '', bottom: '', season: '', mood: '', shot: '',
   expandedChar: null,  // 사이드바 트리에서 룩 목록을 펼친 캐릭터
   lastCode: '', lastPrompt: '',
-  useIdentity: false, hair: '', skin: '', sig: '', body: '', lastIdentityQC: null,  // 신규 캐릭터 정체성 코드 실험
+  useIdentity: false, baseChar: '', hair: '', skin: '', sig: '', body: '', lastIdentityQC: null,  // 신규 캐릭터 정체성 코드 실험(베이스 보드 + 변형 옵션)
 };
 
 function cabChar(id) { return (characters || {})[id] || null; }
@@ -3124,10 +3140,15 @@ function cabCheckIdentityQCDirect(qcSignature, negativePrompt, promptText) {
   }
   return { pass: missing.length === 0 && violations.length === 0, missing, violations };
 }
-// 헤어/피부/시그니처/체형 코드(ID_*) 선택값을 합쳐 descriptor(영문 문구)·qcSignature·negativePrompt를
-// 자동 조립한다 — 사람이 문장을 직접 쓰지 않는다. 카테고리별로 고르지 않은 나머지 코드들의 phrase는
-// negativePrompt에 자동으로 들어간다(YEORI_* 패턴과 같은 "대비되는 드리프트 문구" 역할).
+// 베이스 캐릭터 보드(BASE_CHAR_*) 1개 + 변형 옵션(ID_*) 선택값을 합쳐 descriptor(영문 문구)·qcSignature·
+// negativePrompt를 자동 조립한다 — 사람이 문장을 직접 쓰지 않는다. "조립"이 아니라 "베이스는 고정, 이 부분만
+// 변형"하는 형태로 문구를 짠다: 베이스가 선택되면 descriptor 맨 앞에 "같은 인물(베이스 레퍼런스 사진과 동일)"을
+// 못박고, 나머지 카테고리들은 "이 부분만 바꿔라"는 델타로만 붙는다. 베이스를 고르지 않은 나머지 보드들과
+// 카테고리별로 고르지 않은 나머지 코드들의 phrase는 negativePrompt에 자동으로 들어간다(YEORI_* 패턴과 같은
+// "대비되는 드리프트 문구" 역할). 실전에서는 베이스의 "유지" 레퍼런스 이미지를 Flow에 직접 첨부하고, 여기서
+// 나온 텍스트는 그 위에 얹을 변형 지시문으로만 쓰는 게 이상적(이미지가 진짜 정체성 앵커, 텍스트는 델타).
 function cabIdentityFromCodes() {
+  const base = BASE_CHAR_OPTIONS.find(o => o.code === cab.baseChar);
   const groups = [
     { options: ID_HAIR_OPTIONS, code: cab.hair },
     { options: ID_SKIN_OPTIONS, code: cab.skin },
@@ -3135,13 +3156,21 @@ function cabIdentityFromCodes() {
     { options: ID_BODY_OPTIONS, code: cab.body },
   ];
   const phrases = [], sigs = [], negatives = [];
+  if (base) {
+    phrases.push(`same character as ${base.code} reference photo — do not redesign (${base.phrase})`);
+    sigs.push(base.sig);
+  } else {
+    negatives.push('(베이스 캐릭터 보드 미선택 — 정체성 식별 불가)');
+  }
+  BASE_CHAR_OPTIONS.filter(o => o.code !== cab.baseChar).forEach(o => negatives.push(`do not drift toward ${o.code} (${o.phrase})`));
   groups.forEach(({ options, code }) => {
     if (code) {
       const picked = options.find(o => o.code === code);
-      if (picked) { phrases.push(picked.phrase); sigs.push(picked.sig); }
+      if (picked) { phrases.push(`apply only this variation — keep everything else identical: ${picked.phrase}`); sigs.push(picked.sig); }
     }
     options.filter(o => o.code !== code).forEach(o => negatives.push(o.phrase));
   });
+  if (base) negatives.push('keep face identity, body proportions and skin tone identical to the base reference photo except for the stated variation');
   return {
     descriptor: phrases.join(', ') || '(정체성 코드 미선택)',
     qcSignature: sigs,
@@ -3247,7 +3276,7 @@ async function cabRecordAttempt() {
       ? cabCheckIdentityQCDirect(cab.lastIdentityQC.qcSignature, cab.lastIdentityQC.negativePrompt, cab.lastPrompt)
       : cabCheckIdentityQC(cab.charId, cab.lastPrompt);
     const d = await cabPostLog({ character: cab.charId, prompt: cab.lastPrompt, result: 'pending', note: cab.lastCode });
-    const identity = cab.useIdentity ? { hair: cab.hair, skin: cab.skin, sig: cab.sig, body: cab.body } : null;
+    const identity = cab.useIdentity ? { baseChar: cab.baseChar, hair: cab.hair, skin: cab.skin, sig: cab.sig, body: cab.body } : null;
     cab.attempts.unshift({ category: 'look', lookKey: d.lookKey, character: cab.charId, prompt: cab.lastPrompt, note: cab.lastCode, result: 'pending', qc, identity, image: '' });
     renderCabAttempts();
     showToast(qc.pass ? `✓ ${d.lookKey} 기록` : `✓ ${d.lookKey} 기록 (⚠️ 품질 QC 미달: ${[...qc.missing, ...qc.violations].join(', ')})`);
@@ -3435,10 +3464,17 @@ function cabSelectChar(id) { cab.charId = id; cab.expandedChar = id; cab.look = 
 function cabToggleCharExpand(id) { cab.expandedChar = cab.expandedChar === id ? null : id; renderCaBankSidebar(); }
 function cabSelectLook(id, code) { cab.charId = id; cab.expandedChar = id; cab.look = code; renderCaBankTab(); }
 function cabSetField(field, code) { cab[field] = cab[field] === code ? '' : code; renderCaBankTab(); }
+// 신규 캐릭터 보드 모드(성준님 12/3 피드백: "UI가 너무 광범위해서 원하는 부분만 선택하기 어렵다") —
+// 기존 특정 캐릭터(서여리/지아/지유)·그 캐릭터 전용 룩·오더 자동구성은 이 모드와 무관하므로 숨긴다.
+// 상의/하의/시즌/표정/샷은 애초에 특정 캐릭터에 안 묶인 범용 코드라 그대로 둔다(둘 다 쓸 수 있어야 범용 구조).
 function cabToggleIdentityMode(checked) {
   cab.useIdentity = checked;
   const body = document.getElementById('cab-identity-body');
   if (body) body.style.display = checked ? '' : 'none';
+  ['cab-card-char', 'cab-look-block', 'cab-card-order'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = checked ? 'none' : '';
+  });
   renderCaBankTab();
 }
 
@@ -3515,6 +3551,7 @@ function renderCabSimulator() {
   setPills('cab-pills-top', TOP_OPTIONS, cab.top, "cabSetField('top','{v}')");
   setPills('cab-pills-bottom', BOTTOM_OPTIONS, cab.bottom, "cabSetField('bottom','{v}')");
   setPills('cab-pills-season', SEASON_OPTIONS, cab.season, "cabSetField('season','{v}')");
+  setIdentityPills('cab-pills-basechar', BASE_CHAR_OPTIONS, cab.baseChar, 'baseChar');
   setIdentityPills('cab-pills-hair', ID_HAIR_OPTIONS, cab.hair, 'hair');
   setIdentityPills('cab-pills-skin', ID_SKIN_OPTIONS, cab.skin, 'skin');
   setIdentityPills('cab-pills-sig', ID_SIG_OPTIONS, cab.sig, 'sig');
@@ -3531,10 +3568,16 @@ function renderCabSimulator() {
   const tbsPart = [cab.top || '-', cab.bottom || '-', cab.season || '-'].join('.');
   const moodCode = cab.mood || 'MD_미선택';
   const shotCode = cab.shot || 'SH_미선택';
-  const idPart = cab.useIdentity ? [cab.hair || '-', cab.skin || '-', cab.sig || '-', cab.body || '-'].join('.') : null;
-  cab.lastCode = `${charCode} :: ${lookCode} :: ${tbsPart} :: ${moodCode} :: ${shotCode}` + (idPart ? ` :: ID[${idPart}]` : '');
+  const idPart = cab.useIdentity ? [cab.baseChar || '베이스미선택', cab.hair || '-', cab.skin || '-', cab.sig || '-', cab.body || '-'].join('.') : null;
+  // 신규 캐릭터 모드에서는 CHAR_미선택/LOOK_미선택 같은, 이 모드와 무관한 기존 캐릭터·룩 플레이스홀더를
+  // 코드 줄에 섞지 않는다 — ID[...] 를 맨 앞에 두고 범용 코드(상/하의/시즌/표정/샷)만 뒤에 붙인다.
+  cab.lastCode = cab.useIdentity
+    ? `ID[${idPart}] :: ${tbsPart} :: ${moodCode} :: ${shotCode}`
+    : `${charCode} :: ${lookCode} :: ${tbsPart} :: ${moodCode} :: ${shotCode}`;
   const codeEl = document.getElementById('cab-code-preview');
-  if (codeEl) codeEl.innerHTML = `<span class="cp-a">${escapeHtml(charCode)}</span> <span class="cp-m">::</span> <span class="cp-b">${escapeHtml(lookCode)}</span> <span class="cp-m">::</span> <span class="cp-d">${escapeHtml(tbsPart)}</span> <span class="cp-m">::</span> <span class="cp-c">${escapeHtml(moodCode)}</span> <span class="cp-m">::</span> <span class="cp-b">${escapeHtml(shotCode)}</span>`;
+  if (codeEl) codeEl.innerHTML = cab.useIdentity
+    ? `<span class="cp-c">ID[${escapeHtml(idPart)}]</span> <span class="cp-m">::</span> <span class="cp-d">${escapeHtml(tbsPart)}</span> <span class="cp-m">::</span> <span class="cp-c">${escapeHtml(moodCode)}</span> <span class="cp-m">::</span> <span class="cp-b">${escapeHtml(shotCode)}</span>`
+    : `<span class="cp-a">${escapeHtml(charCode)}</span> <span class="cp-m">::</span> <span class="cp-b">${escapeHtml(lookCode)}</span> <span class="cp-m">::</span> <span class="cp-d">${escapeHtml(tbsPart)}</span> <span class="cp-m">::</span> <span class="cp-c">${escapeHtml(moodCode)}</span> <span class="cp-m">::</span> <span class="cp-b">${escapeHtml(shotCode)}</span>`;
 
   const lookEntry = looks.find(l => l.code === cab.look);
   const moodEn = cab.mood ? (MOOD_EN[cab.mood] || labelOf(MOOD_OPTIONS, cab.mood)) : null;
