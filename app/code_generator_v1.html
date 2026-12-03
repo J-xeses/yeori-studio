@@ -3038,6 +3038,25 @@ const cab = {
 
 function cabChar(id) { return (characters || {})[id] || null; }
 
+// 캐릭터 무관 범용 품질 QC — characters.json의 qcSignature(식별 필수 키워드)/negativePrompt(드리프트 문구) 기반.
+// ScriptGenTab.jsx의 failItems 체크와 같은 철학(결정론적, 비차단 경고)을 데이터 기반으로 일반화한 것 — 서여리 하드코딩 없음.
+function cabCheckIdentityQC(charId, promptText) {
+  const c = cabChar(charId);
+  const text = String(promptText || '').toLowerCase();
+  const missing = [], violations = [];
+  if (c) {
+    (c.qcSignature || []).forEach(kw => {
+      if (!text.includes(String(kw).toLowerCase())) missing.push(kw);
+    });
+    if (c.negativePrompt) {
+      c.negativePrompt.split(',').map(s => s.trim()).filter(s => s.length > 8).forEach(clause => {
+        if (text.includes(clause.toLowerCase())) violations.push(clause);
+      });
+    }
+  }
+  return { pass: missing.length === 0 && violations.length === 0, missing, violations };
+}
+
 // 캐릭터 1명의 룩 목록 — codebook.LOOK_BANK(지금은 서여리 전용, meta.character_id=yeori) 와
 // characters.json 캐릭터별 looks{} 를 합친다. 같은 코드가 두 군데 다 있으면(예: LOOK_NT) dupeCodebook=true
 // 로 표시해 ca-bank-academy-proposal.md §1 이 지적한 중복을 감추지 않고 그대로 드러낸다(이 라운드는 읽기 전용).
@@ -3132,10 +3151,11 @@ async function cabRecordAttempt() {
   if (!cab.charId) { showToast('캐릭터를 먼저 고르세요'); return; }
   if (!cab.lastPrompt) { showToast('기록할 조합이 없어요'); return; }
   try {
+    const qc = cabCheckIdentityQC(cab.charId, cab.lastPrompt);
     const d = await cabPostLog({ character: cab.charId, prompt: cab.lastPrompt, result: 'pending', note: cab.lastCode });
-    cab.attempts.unshift({ category: 'look', lookKey: d.lookKey, character: cab.charId, prompt: cab.lastPrompt, note: cab.lastCode, result: 'pending' });
+    cab.attempts.unshift({ category: 'look', lookKey: d.lookKey, character: cab.charId, prompt: cab.lastPrompt, note: cab.lastCode, result: 'pending', qc });
     renderCabAttempts();
-    showToast(`✓ ${d.lookKey} 기록`);
+    showToast(qc.pass ? `✓ ${d.lookKey} 기록` : `✓ ${d.lookKey} 기록 (⚠️ 품질 QC 미달: ${[...qc.missing, ...qc.violations].join(', ')})`);
   } catch (e) { showToast('서버에 기록하지 못했어요 (서버 꺼짐?)'); }
 }
 // 보드(턴어라운드/표정) 빈 슬롯에서 바로 시도 기록 — 같은 cab.attempts 목록에 쌓인다. 슬롯 키가 곧 lookKey.
@@ -3147,13 +3167,14 @@ async function cabRecordSlotAttempt(category, slotKey, promptText, character, qu
   // 조합 코드(cab.lastCode)는 시뮬레이터 선택 캐릭터 기준이라, 다른 캐릭터로 기록할 땐 붙이지 않는다
   const note = charId === cab.charId ? (cab.lastCode || '') : '';
   try {
+    const qc = cabCheckIdentityQC(charId, promptText);
     const d = await cabPostLog({ character: charId, category, lookKey: slotKey, prompt: promptText, result: 'pending', note });
     // 같은 슬롯을 다시 기록하면 기존 행을 대체(서버도 같은 키 갱신 줄)
     const prev = cab.attempts.find(x => x.character === charId && x.category === category && x.lookKey === slotKey);
     cab.attempts = cab.attempts.filter(x => x !== prev);
-    cab.attempts.unshift({ category, lookKey: d.lookKey, character: charId, prompt: promptText, note, result: 'pending', promoted: !!(prev && prev.promoted) });
+    cab.attempts.unshift({ category, lookKey: d.lookKey, character: charId, prompt: promptText, note, result: 'pending', promoted: !!(prev && prev.promoted), qc });
     renderCabAttempts();
-    if (!quiet) showToast(`✓ ${CAB_CATEGORY_LABEL[category]} ${d.lookKey} 기록`);
+    if (!quiet) showToast(qc.pass ? `✓ ${CAB_CATEGORY_LABEL[category]} ${d.lookKey} 기록` : `✓ ${CAB_CATEGORY_LABEL[category]} ${d.lookKey} 기록 (⚠️ 품질 QC 미달: ${[...qc.missing, ...qc.violations].join(', ')})`);
     return true;
   } catch (e) { if (!quiet) showToast('서버에 기록하지 못했어요 (서버 꺼짐?)'); return false; }
 }
@@ -3224,6 +3245,7 @@ function renderCabAttempts() {
   el.innerHTML = cab.attempts.length ? cab.attempts.map(a => `<div class="cab-attempt">
     <span class="cab-attempt-key">${a.category && a.category !== 'look' ? `<span class="cab-attempt-cat">[${CAB_CATEGORY_LABEL[a.category]}]</span> ` : ''}${escapeHtml(a.lookKey)}</span>
     <span class="cab-attempt-prompt" title="${escapeHtml(a.prompt)}">${escapeHtml(a.prompt)}</span>
+    ${a.qc && !a.qc.pass ? `<span class="cab-attempt-res discarded" title="${escapeHtml([...(a.qc.missing||[]), ...(a.qc.violations||[])].join(', '))}">⚠️ QC 미달</span>` : ''}
     <span class="cab-attempt-res ${a.result}">${CAB_RESULT_LABEL[a.result] || a.result}</span>
     <button class="cab-copy-btn" ${a.result === 'kept' ? 'disabled' : ''} onclick="cabSetResult('${a.category}','${escapeHtml(a.lookKey)}','kept','${a.character}')">유지</button>
     <button class="cab-copy-btn" ${a.result === 'discarded' ? 'disabled' : ''} onclick="cabSetResult('${a.category}','${escapeHtml(a.lookKey)}','discarded','${a.character}')">폐기</button>

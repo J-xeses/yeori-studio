@@ -82,7 +82,8 @@
       ]
     },
     "looks": {},
-    "negativePrompt": "hazel-brown eyes drifting to dark brown or black, single eyelids converting to double eyelids, cheek moles/freckles disappearing, soft oval face sharpening into a V-line or angular jaw, center part shifting or hair gaining bangs, cupid's bow lip definition flattening, warm ivory skin cooling to pale porcelain, eyebrows thickening or over-arching."
+    "negativePrompt": "hazel-brown eyes drifting to dark brown or black, single eyelids converting to double eyelids, cheek moles/freckles disappearing, soft oval face sharpening into a V-line or angular jaw, center part shifting or hair gaining bangs, cupid's bow lip definition flattening, warm ivory skin cooling to pale porcelain, eyebrows thickening or over-arching.",
+    "qcSignature": ["necklace", "hazel-brown"]
   },
   "jia": {
     "id": "jia",
@@ -112,7 +113,9 @@
     "voiceId": "5n5gqmaQi9Ewevrz7bOS",
     "voiceName": "Sian - Tender, Calm & Clear (지아 기준 목소리, 성준님 기획 — TTS탭과 일치)",
     "voicePrompt": "Han Jia voice: young Korean woman in her early 20s, slightly lower and a little husky, quick casual delivery with big reactions, standard Seoul accent",
-    "voiceRef": "downloads/seoyeori/characters/voice_ref/jia.mp3"
+    "voiceRef": "downloads/seoyeori/characters/voice_ref/jia.mp3",
+    "negativePrompt": "large dark brown eyes shrinking into a monolid without curled lashes or winged eyeliner, cupid's bow lip definition flattening or color shifting away from mauve-brown, mole near the nose disappearing, short wavy bob growing long or losing its wispy curtain bangs, fair warm skin cooling to pale porcelain or turning overly tan, nose widening or losing its refined straight shape, softly arched brows becoming straight or over-arched.",
+    "qcSignature": ["bob", "mauve-brown"]
   },
   "jiyu": {
     "id": "jiyu",
@@ -152,7 +155,9 @@
       }
     },
     "voicePrompt": "Jiyu voice: young Korean woman in her early 20s, bright and higher-pitched but clearly adult, fast speech, laughs easily, standard Seoul accent",
-    "voiceRef": "downloads/seoyeori/characters/voice_ref/jiyu.mp3"
+    "voiceRef": "downloads/seoyeori/characters/voice_ref/jiyu.mp3",
+    "negativePrompt": "dark brown eyes losing their gentle curved smile-shape, soft rounded face sharpening into an angular or V-line jaw, porcelain-fair skin with pink flush turning sallow or overly tan, full straight bangs disappearing or hairline changing, very long straight glossy black hair shortening to shoulder-length or becoming wavy or curly, coral-red lip tint shifting to a different color or disappearing, small chin widening.",
+    "qcSignature": ["coral-red", "long"]
   },
   "_voiceNote": "voiceId = ElevenLabs 목소리(클론/프리셋). STS·TTS 공용. ⚠️ 실제 우선순위: ttsSettings.speakerVoices(TTS탭 화자별 목소리) > 여기(시드). TTS탭에서 바꾸면 그게 최신.",
   "yeori_nt": {
@@ -184,6 +189,8 @@
     "id": "yeori_nt",
     "voicePrompt": "Seo Yeori voice: young Korean woman in her early 20s, soft mid-pitched voice, clear and gently breathy, warm and calm, standard Seoul accent, never shrill or childish",
     "voiceRef": "downloads/seoyeori/characters/voice_ref/yeori_nt.mp3",
-    "personaOf": "yeori"
+    "personaOf": "yeori",
+    "negativePrompt": "hair let down loose or worn short instead of tied up in a high messy bun, hazel-brown eyes drifting to dark brown or black, soft oval face sharpening into a V-line or angular jaw, beauty mark near the right cheekbone disappearing, warm fair skin cooling to pale porcelain.",
+    "qcSignature": ["bun"]
   }
 }
