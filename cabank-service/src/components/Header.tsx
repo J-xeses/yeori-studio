@@ -12,6 +12,9 @@ export function HeaderFallback() {
           <Link href="/gallery" className="transition hover:text-neutral-900">
             갤러리
           </Link>
+          <Link href="/tools/image-to-prompt" className="transition hover:text-neutral-900">
+            이미지→프롬프트
+          </Link>
         </nav>
       </div>
     </header>
@@ -30,6 +33,9 @@ export async function Header() {
         <nav className="flex items-center gap-8 text-sm font-medium text-neutral-500">
           <Link href="/gallery" className="transition hover:text-neutral-900">
             갤러리
+          </Link>
+          <Link href="/tools/image-to-prompt" className="transition hover:text-neutral-900">
+            이미지→프롬프트
           </Link>
           {session?.user ? (
             <Link

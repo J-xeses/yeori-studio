@@ -2188,6 +2188,24 @@ app.get('/api/scan-images', (req, res) => {
   res.json({ images })
 })
 
+// ── GET /api/image-meta — genImageForCut이 남긴 진단용 사이드카(.meta.json) 조회 ──────────
+// rel: /downloads/ 다음의 상대경로(이미지 자체의 url에서 그대로 추출 가능). 이미지 확장자를
+// .meta.json으로 바꿔 같은 디렉토리에서 찾는다. Flow/수동업로드 이미지는 사이드카가 없으므로
+// meta:null로 "진단 정보 없음"을 구분해서 알려준다(에러로 취급하지 않음).
+app.get('/api/image-meta', (req, res) => {
+  const rel = req.query.rel
+  if (!rel || typeof rel !== 'string') return res.status(400).json({ error: 'rel 파라미터 필요' })
+  const abs = path.resolve(mp.DOWNLOADS, '.' + path.sep + rel)
+  if (!abs.startsWith(path.resolve(mp.DOWNLOADS) + path.sep)) return res.status(400).json({ error: '잘못된 경로' })
+  const metaAbs = abs.replace(/\.(jpg|jpeg|png|webp)$/i, '.meta.json')
+  if (!fs.existsSync(metaAbs)) return res.json({ meta: null })
+  try {
+    res.json({ meta: JSON.parse(fs.readFileSync(metaAbs, 'utf-8')) })
+  } catch (e) {
+    res.status(500).json({ error: e.message })
+  }
+})
+
 // ── POST /api/upload-cut-image — "드래그 배정" 화면에서 파일 1개를 특정 컷의 후보(A/B/C...)로 저장 ──
 // Flow가 만드는 A/B 후보와 같은 자리(cut_NN_a/_b)에 저장한다. /api/scan-media(스튜디오 탭이
 // 실제 첫 렌더에서 쓰는 스캔, 위 2231행)는 `_[a-z0-9]{1,2}` 전부를 인식해 A/B를 넘는 슬롯도
@@ -2564,17 +2582,18 @@ async function generateNanoBananaImage(apiKey, prompt, refImages = [], aspectRat
   }
   const d = await r.json()
   const img = (d.candidates?.[0]?.content?.parts || []).find(p => p.inlineData?.mimeType?.startsWith('image/'))
+  const finishReason = d.candidates?.[0]?.finishReason || null
   if (!img) {
-    const fin = d.candidates?.[0]?.finishReason
-    throw new Error(`${model}: 응답에 이미지 없음${fin ? ` (finishReason: ${fin})` : ''}`)
+    throw new Error(`${model}: 응답에 이미지 없음${finishReason ? ` (finishReason: ${finishReason})` : ''}`)
   }
-  return { model, buffer: Buffer.from(img.inlineData.data, 'base64') }
+  return { model, buffer: Buffer.from(img.inlineData.data, 'base64'), finishReason }
 }
 
 // 캐릭터 id 목록 → 참조 이미지(base64) + descriptor 문자열
 function characterRefsAndDescriptors(charIds) {
   const chars = loadCharacters()
   const refImages = []
+  const refFiles = []   // [{ id, file }] — 실제로 첨부된 레퍼런스 파일(진단용, genImageForCut 메타에 기록)
   const descriptors = []
   const negatives = []
   for (const id of charIds) {
@@ -2584,13 +2603,14 @@ function characterRefsAndDescriptors(charIds) {
       const abs = path.join(MEDIA_ROOT, rel)
       if (fs.existsSync(abs)) {
         refImages.push({ mimeType: 'image/jpeg', data: fs.readFileSync(abs).toString('base64') })
+        refFiles.push({ id, file: rel })
         break
       }
     }
     if (c.descriptor) descriptors.push(`${c.name || id}: ${c.descriptor}`)
     if (c.negativePrompt) negatives.push(c.negativePrompt)
   }
-  return { refImages, descriptorText: descriptors.join('\n'), negativePromptText: negatives.join(', ') }
+  return { refImages, refFiles, descriptorText: descriptors.join('\n'), negativePromptText: negatives.join(', ') }
 }
 
 app.get('/api/characters', (req, res) => {
@@ -2674,7 +2694,7 @@ async function genImageForCut(ep, cut, { apiKey, modelKey = NANO_BANANA_DEFAULT,
   const ratioMatch = basePrompt.match(/\b(16:9|9:16|1:1|4:5|3:4|4:3)\b/)
   const aspectRatio = ratioMatch ? ratioMatch[1] : null
   const charIds = resolveChToCharacterIds(cut.masterCode?.ch)
-  const { refImages, descriptorText, negativePromptText } = characterRefsAndDescriptors(charIds)
+  const { refImages, refFiles, descriptorText, negativePromptText } = characterRefsAndDescriptors(charIds)
   // 얼굴 일관성 강화 3종(2026-10-12, Character Consistency Studio 레퍼런스 분석 기반):
   // ① 강한 지시문 ② 전신/와이드샷 망원렌즈 토큰(cut.shotType, scriptParserV3.js 기존 판별 재사용)
   // ③ 캐릭터별 네거티브 프롬프트(/api/characters/:id/analyze 에서 함께 생성·캐싱)
@@ -2711,6 +2731,17 @@ async function genImageForCut(ep, cut, { apiKey, modelKey = NANO_BANANA_DEFAULT,
   const file = `cut_${padded}_${slot}.jpg`
   fs.writeFileSync(path.join(imgDir, file), gen.buffer)
   ensureThumbnail(imgDir, file)
+  // 진단용 사이드카(2026-12-04) — "레퍼런스가 실제로 붙었는지/프롬프트가 그대로 갔는지 확인할
+  // 방법이 없다"는 지적(성준님)에 대응. 실제로 전송한 최종 프롬프트 전문과 첨부된 레퍼런스
+  // 파일 경로, 모델 응답의 finishReason까지 그대로 남겨서 품질 문제가 레퍼런스 미첨부/프롬프트
+  // 누락/모델 자체 중 어디서 난 것인지 사후에 구분할 수 있게 한다. 이미지 파일명과 1:1 대응.
+  const metaFile = file.replace(/\.(jpg|jpeg|png|webp)$/i, '.meta.json')
+  fs.writeFileSync(path.join(imgDir, metaFile), JSON.stringify({
+    cutNo: cut.no, model: gen.model, finishReason: gen.finishReason,
+    aspectRatio: aspectRatio || '(프롬프트 추론)',
+    characters: charIds, refFiles, prompt,
+    generatedAt: new Date().toISOString(),
+  }, null, 2))
   return {
     cutNo: cut.no, status: 'ok', file, model: gen.model,
     aspectRatio: aspectRatio || '(프롬프트 추론)', promptChars: prompt.length,

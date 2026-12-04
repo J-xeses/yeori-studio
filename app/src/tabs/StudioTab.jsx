@@ -115,26 +115,6 @@ function extractImageFilename(url) {
   }
 }
 
-// ── Gemini 이미지 생성 (Vercel 프록시 경유) ───────────────────
-// 한국 네트워크 차단 우회: 브라우저 → Vercel(미국) → Google API
-async function generateImageWithGemini(prompt, apiKey) {
-  const response = await fetch('/api/gemini', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt, apiKey }),
-  })
-
-  if (!response.ok) {
-    const err = await response.json()
-    throw new Error(err.error || `프록시 오류 ${response.status}`)
-  }
-
-  const data = await response.json()
-  if (!data.success) throw new Error(data.error || '이미지 생성 실패')
-
-  return `data:${data.mimeType};base64,${data.imageData}`
-}
-
 // 비교 슬롯(작은 고정 박스)용 축소본 URL — .../02_images/cut_NN_a.jpg?t=.. → .../02_images/_thumb/cut_NN_a.jpg?t=..
 // 서버가 못 만들었으면(옛 이미지, ffmpeg 실패 등) <img onError>가 원본 url로 되돌린다.
 function thumbUrl(url) {
@@ -144,7 +124,7 @@ function thumbUrl(url) {
 
 export default function StudioTab() {
   const { state, dispatch } = useApp()
-  const { cuts, apiKeys } = state
+  const { cuts } = state
   // episode.code(3차 정식 필드) 우선, 레거시 에피소드는 과도기 방식(번호)으로 대체
   const episodeCode = resolveEpisodeCode(state.episode)
   const [images, setImages] = useState({})      // cut.id → [url, url, ...]
@@ -156,6 +136,25 @@ export default function StudioTab() {
   const [g2Approved, setG2Approved] = useState({})
   const [checklist, setChecklist] = useState({})       // cut.id → { [imgIdx]: { scores:{key:0|1|2}, note } } — 이미지별 채점
   const [checklistTarget, setChecklistTarget] = useState(null) // { cutId, idx } | null — 채점 팝업이 열려있는 컷+이미지
+  // 2026-12-04: "레퍼런스가 실제로 붙었는지/프롬프트가 그대로 갔는지 확인할 방법이 없다"는
+  // 지적(성준님) 대응 — genImageForCut이 남긴 사이드카(.meta.json)를 읽어 보여주는 팝업.
+  // genInfo: null(닫힘) | 'loading' | { meta:{...}|null, error? }
+  const [genInfoTarget, setGenInfoTarget] = useState(null) // { cutId, idx } | null
+  const [genInfo, setGenInfo] = useState(null)
+  const openGenInfo = async (cut, idx, url) => {
+    setGenInfoTarget({ cutId: cut.id, idx })
+    setGenInfo('loading')
+    const m = url.match(/\/downloads\/(.+?)(?:\?.*)?$/)
+    if (!m) { setGenInfo({ meta: null, error: 'downloads 경로가 아닌 이미지(수동 업로드 등)' }); return }
+    try {
+      const r = await fetch(`http://localhost:3001/api/image-meta?rel=${encodeURIComponent(m[1])}`)
+      const d = await r.json()
+      if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`)
+      setGenInfo({ meta: d.meta })
+    } catch (e) {
+      setGenInfo({ meta: null, error: e.message })
+    }
+  }
   // 비교뷰 화면비율 — 에피소드 유형 기본값(LF/SF=16:9, 그 외=9:16), 사용자 선택은 AppContext 에 영속.
   const epRatio = contentRatio(state.episode)
   const imageRatio = state.studioTabState?.imageRatio || {}
@@ -411,25 +410,6 @@ export default function StudioTab() {
       setCopiedId(cutId)
       setTimeout(() => setCopiedId(null), 2000)
     })
-  }
-
-  // ── 단일 컷 이미지 자동 생성 ──────────────────────────────────
-  const generateSingleImage = async (cut) => {
-    if (!apiKeys.gemini) { alert('GEMINI API 키를 입력하세요!'); return }
-    if (!cut.imagePrompt) { alert(`CUT ${cut.no} 프롬프트가 없어요!`); return }
-    setGenerating(prev => ({ ...prev, [cut.id]: true }))
-    try {
-      const imgUrl = await generateImageWithGemini(cut.imagePrompt, apiKeys.gemini)
-      setImages(prev => {
-        const existing = Array.isArray(prev[cut.id]) ? prev[cut.id] : (prev[cut.id] ? [prev[cut.id]] : [])
-        return { ...prev, [cut.id]: [...existing, imgUrl] }
-      })
-      setSelectedImage(prev => ({ ...prev, [cut.id]: 0 }))
-    } catch(e) {
-      alert(`CUT ${cut.no} 생성 실패: ${e.message}`)
-    } finally {
-      setGenerating(prev => ({ ...prev, [cut.id]: false }))
-    }
   }
 
   // ── 단일 컷 Flow 재생성 ────────────────────────────────────────
@@ -1069,6 +1049,9 @@ export default function StudioTab() {
                           </button>
                         )
                       })()}
+                      <button className={s.genInfoBadge}
+                        onClick={e => { e.stopPropagation(); openGenInfo(cut, idx, url) }}
+                        title="이 이미지를 생성할 때 실제로 보낸 프롬프트·레퍼런스·모델 보기">ℹ️</button>
                       <button className={s.compareRemove} onClick={async e => {
                         e.stopPropagation()
                         if (!(await deleteCutImageFile(cut, url))) return
@@ -1107,7 +1090,7 @@ export default function StudioTab() {
                     {generating[cut.id] ? (
                       <>
                         <span style={{ fontSize: 24, animation: 'spin 1s linear infinite' }}>⟳</span>
-                        <span style={{ fontSize: 11, color: 'var(--purple)' }}>{selected === 'Flow' ? 'Flow 생성 중...' : 'Gemini 생성 중...'}</span>
+                        <span style={{ fontSize: 11, color: 'var(--purple)' }}>Flow 생성 중...</span>
                       </>
                     ) : (
                       <>
@@ -1243,14 +1226,20 @@ export default function StudioTab() {
                       alert('프록시 서버를 먼저 실행해주세요 (npm run studio)')
                       return
                     }
+                    // 2026-12-04: Imagen/Midjourney/DALL-E 3/Stable Diffusion/Zemith는 복사용
+                    // 프롬프트 스타일 이름일 뿐 실제 연동이 없다(copyPrompt에서만 쓰임) — 전엔
+                    // 여기서 캐릭터 레퍼런스도 없고 저품질 모델부터 시도하는 구버전 /api/gemini를
+                    // 조용히 대신 호출하고 있었다(죽은 경로, 품질저하 원인으로 성준님 보고).
+                    // VideoTab의 비Flow 툴 처리(2179행)와 동일하게 "준비 중" 안내로 통일 —
+                    // 실제 Gemini 생성은 "🤖 이미지 생성" 버튼(genImageForCut, 레퍼런스 자동첨부)만 쓴다.
+                    if (selected !== 'Flow') {
+                      alert(`${selected} 연동은 아직 준비 중입니다 — 지금은 Flow로 재생성하거나, 아래 "🤖 이미지 생성" 버튼을 쓰세요.`)
+                      return
+                    }
                     setConfirmed(p => ({ ...p, [cut.id]: false }))
                     setChecklist(p => ({ ...p, [cut.id]: {} }))
                     setImages(p => { const n = {...p}; delete n[cut.id]; return n })
-                    if (selected === 'Flow') {
-                      runFlowForCut(cut)
-                    } else if (apiKeys.gemini && cut.imagePrompt) {
-                      generateSingleImage(cut)
-                    }
+                    runFlowForCut(cut)
                   }}>
                   🔄 재생성
                 </button>
@@ -1404,6 +1393,45 @@ export default function StudioTab() {
           </div>
         )
       })()}
+      {genInfoTarget && (
+        <div className={s.checklistOverlay} onClick={() => setGenInfoTarget(null)}>
+          <div className={s.checklistModal} onClick={e => e.stopPropagation()}>
+            <div className={s.checklistTitle}>
+              CUT {cuts.find(c => c.id === genInfoTarget.cutId)?.no} · {String.fromCharCode(97 + genInfoTarget.idx).toUpperCase()} 생성 정보
+            </div>
+            {genInfo === 'loading' ? (
+              <div style={{ fontSize: 11.5, color: 'var(--text-3)', marginTop: 8 }}>불러오는 중…</div>
+            ) : genInfo?.error ? (
+              <div style={{ fontSize: 11.5, color: 'var(--red)', marginTop: 8 }}>조회 실패: {genInfo.error}</div>
+            ) : !genInfo?.meta ? (
+              <div style={{ fontSize: 11.5, color: 'var(--text-3)', marginTop: 8 }}>
+                진단 정보 없음 — Flow로 생성했거나 수동 업로드한 이미지는 사이드카가 없습니다.
+                "🤖 이미지 생성" 버튼(Gemini/Nano Banana)으로 만든 이미지만 기록됩니다.
+              </div>
+            ) : (
+              <div style={{ fontSize: 11.5, marginTop: 8, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div><b>모델</b>: {genInfo.meta.model} {genInfo.meta.finishReason ? `(finishReason: ${genInfo.meta.finishReason})` : ''}</div>
+                <div><b>화면비</b>: {genInfo.meta.aspectRatio}</div>
+                <div><b>생성 시각</b>: {genInfo.meta.generatedAt}</div>
+                <div>
+                  <b>첨부된 레퍼런스 얼굴</b>: {genInfo.meta.refFiles?.length
+                    ? genInfo.meta.refFiles.map(r => `${r.id} (${r.file})`).join(', ')
+                    : '없음 — CH 필드로 매칭되는 캐릭터가 없었거나 레퍼런스 이미지 파일이 없었습니다.'}
+                </div>
+                <div>
+                  <b>실제로 전송한 프롬프트 전문</b>
+                  <pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontSize: 11, background: 'var(--bg-input)', border: '1px solid var(--border)', borderRadius: 4, padding: 8, marginTop: 4, maxHeight: 280, overflowY: 'auto' }}>
+                    {genInfo.meta.prompt}
+                  </pre>
+                </div>
+              </div>
+            )}
+            <div className={s.checklistActions}>
+              <button className={s.checklistClose} onClick={() => setGenInfoTarget(null)}>닫기</button>
+            </div>
+          </div>
+        </div>
+      )}
       </div>
     </div>
     </div>
