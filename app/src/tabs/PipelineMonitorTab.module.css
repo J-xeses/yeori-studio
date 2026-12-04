@@ -224,6 +224,12 @@
 /* 실측 근거 한 줄 — 왜 이 색인지. 정상일 땐 머리 아래 옅게, 경고·단선일 땐 연결 섹션의 경고 줄로 간다 */
 .nodeEvidence { font-family: var(--mono); font-size: 10px; line-height: 1.45; color: var(--muted); padding: 0 12px 10px; overflow-wrap: anywhere; }
 
+/* 2026-12-04(Phase4): 이 에피소드가 실제로 쓰는 조건부 서브경로(STS·PIP 등) — 문제 없으면 보라,
+   배선 누락 등 문제가 있으면 경고색으로. 실측 상태 배지와 별개로 늘 보여서 "진짜 뭘 타고 있는지"를 안다. */
+.condPath { margin: 0 12px 8px; font-family: var(--mono); font-size: 10px; line-height: 1.4; padding: 4px 8px; border-radius: 6px; overflow-wrap: anywhere; }
+.condPathOk { color: #b48cff; background: rgba(168,120,255,.08); border: 1px solid rgba(168,120,255,.3); }
+.condPathWarn { color: var(--hold); background: rgba(255,210,63,.07); border: 1px solid rgba(255,210,63,.3); }
+
 .badge { flex: none; font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; border: 1px solid #3a3025; color: var(--muted); white-space: nowrap; }
 .badge_ok { border-color: rgba(78,230,168,.4); color: var(--ok); background: rgba(78,230,168,.07); }
 .badge_warn { border-color: rgba(255,210,63,.45); color: var(--hold); background: rgba(255,210,63,.07); }

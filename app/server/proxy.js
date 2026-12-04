@@ -2599,12 +2599,16 @@ function characterRefsAndDescriptors(charIds) {
   for (const id of charIds) {
     const c = chars[id]
     if (!c) continue
+    // 2026-12-04 "더블체인 레퍼런스"(성준님 실전 노하우) — 전신/와이드 샷은 closeup 한 장만
+    // 주면 얼굴이 작게 나와 identity가 흐트러지기 쉽다(IG_R14 cut_01 WIDE 실측: 레퍼런스·프롬프트
+    // 전부 정상인데도 드리프트, 같은 레퍼런스의 cut_02 MEDIUM은 한 번에 정확히 나옴 — 거리 문제).
+    // closeup과 face를 하나만 골라 붙이던 걸(first-found, break) 둘 다 체이닝해서 같은 얼굴을
+    // 다른 크롭/각도로 두 번 보여준다 — nb2(2.1)가 전신샷에 pro보다 유리하다는 것도 성준님 경험.
     for (const rel of [c.closeup, c.face].filter(Boolean)) {
       const abs = path.join(MEDIA_ROOT, rel)
       if (fs.existsSync(abs)) {
         refImages.push({ mimeType: 'image/jpeg', data: fs.readFileSync(abs).toString('base64') })
         refFiles.push({ id, file: rel })
-        break
       }
     }
     if (c.descriptor) descriptors.push(`${c.name || id}: ${c.descriptor}`)
@@ -2682,7 +2686,7 @@ function ensureThumbnail(imgDir, filename) {
   } catch { /* 썸네일 실패해도 원본엔 지장 없음 — 프런트가 원본으로 폴백 */ }
 }
 
-async function genImageForCut(ep, cut, { apiKey, modelKey = NANO_BANANA_DEFAULT, promptOverride = '', keepExisting = false } = {}) {
+async function genImageForCut(ep, cut, { apiKey, modelKey = NANO_BANANA_DEFAULT, promptOverride = '', keepExisting = false, charIdsOverride = null } = {}) {
   const epNum = ep.episode?.number
   const imgDir = mp.imagesDir(epNum)
   fs.mkdirSync(imgDir, { recursive: true })
@@ -2693,7 +2697,9 @@ async function genImageForCut(ep, cut, { apiKey, modelKey = NANO_BANANA_DEFAULT,
 
   const ratioMatch = basePrompt.match(/\b(16:9|9:16|1:1|4:5|3:4|4:3)\b/)
   const aspectRatio = ratioMatch ? ratioMatch[1] : null
-  const charIds = resolveChToCharacterIds(cut.masterCode?.ch)
+  // charIdsOverride: CH 필드 자동 해석이 틀렸을 때(매칭 실패→primary 폴백 등) 사용자가 ℹ️
+  // 생성정보 팝업에서 이 컷 한정으로 지정한 캐릭터. 지정됐으면 CH 해석을 건너뛴다.
+  const charIds = charIdsOverride || resolveChToCharacterIds(cut.masterCode?.ch)
   const { refImages, refFiles, descriptorText, negativePromptText } = characterRefsAndDescriptors(charIds)
   // 얼굴 일관성 강화 3종(2026-10-12, Character Consistency Studio 레퍼런스 분석 기반):
   // ① 강한 지시문 ② 전신/와이드샷 망원렌즈 토큰(cut.shotType, scriptParserV3.js 기존 판별 재사용)
@@ -2739,7 +2745,7 @@ async function genImageForCut(ep, cut, { apiKey, modelKey = NANO_BANANA_DEFAULT,
   fs.writeFileSync(path.join(imgDir, metaFile), JSON.stringify({
     cutNo: cut.no, model: gen.model, finishReason: gen.finishReason,
     aspectRatio: aspectRatio || '(프롬프트 추론)',
-    characters: charIds, refFiles, prompt,
+    characters: charIds, charSource: charIdsOverride ? 'override' : 'ch-field', refFiles, prompt,
     generatedAt: new Date().toISOString(),
   }, null, 2))
   return {
@@ -2761,10 +2767,13 @@ function newGenlineJob(kind, epNum, cutNos) {
   return job
 }
 
-// POST /api/genline/generate — { episodeId, cutNos:[..], kind:'image', model?, promptOverride?, keepExisting? }
+// POST /api/genline/generate — { episodeId, cutNos:[..], kind:'image', model?, promptOverride?, keepExisting?, charIdsOverride? }
+// charIdsOverride: ["yeori","jia"] 등 — CH 필드 자동 해석(resolveChToCharacterIds) 결과가 틀렸을 때
+// (매칭 실패 → primary로 조용히 폴백되는 경우 등) 이 컷 한정으로 캐릭터를 직접 지정해서 재생성.
+// cutNos.length===1 일 때만 적용(promptOverride와 동일 제약) — characters.json은 안 건드림.
 // 인증 없음(file:// Field Gate 전용, /api/genline-* 와 같은 패턴). 잡 생성 후 { jobId } 반환.
 app.post('/api/genline/generate', async (req, res) => {
-  const { episodeId, cutNos, kind = 'image', model, promptOverride = '', keepExisting = true } = req.body || {}
+  const { episodeId, cutNos, kind = 'image', model, promptOverride = '', keepExisting = true, charIdsOverride } = req.body || {}
   if (!episodeId || !Array.isArray(cutNos) || !cutNos.length) return res.status(400).json({ ok: false, error: 'episodeId, cutNos[] 필요' })
   if (kind !== 'image') return res.status(400).json({ ok: false, error: '현재 kind=image 만 지원 (영상은 외부 도구 — v0.3)' })
   try {
@@ -2776,6 +2785,9 @@ app.post('/api/genline/generate', async (req, res) => {
     const modelKey = ['flash', 'nb2', 'pro'].includes(model) ? model : NANO_BANANA_DEFAULT
     const cuts = (ep.cuts || []).filter(c => cutNos.includes(c.no))
     if (!cuts.length) return res.status(400).json({ ok: false, error: '해당 컷 없음' })
+    const validCharOverride = cutNos.length === 1 && Array.isArray(charIdsOverride) && charIdsOverride.length
+      ? charIdsOverride.filter(id => typeof id === 'string' && id.trim()).map(id => id.trim())
+      : null
 
     const job = newGenlineJob('image', ep.episode?.number, cuts.map(c => c.no))
     res.json({ ok: true, jobId: job.id, total: job.total })
@@ -2785,7 +2797,7 @@ app.post('/api/genline/generate', async (req, res) => {
       const GAP = 18_000
       for (let i = 0; i < cuts.length; i++) {
         try {
-          const r = await genImageForCut(ep, cuts[i], { apiKey, modelKey, promptOverride: cutNos.length === 1 ? promptOverride : '', keepExisting })
+          const r = await genImageForCut(ep, cuts[i], { apiKey, modelKey, promptOverride: cutNos.length === 1 ? promptOverride : '', keepExisting, charIdsOverride: validCharOverride })
           job.results.push(r)
         } catch (e) {
           job.results.push({ cutNo: cuts[i].no, status: 'error', error: e.message })

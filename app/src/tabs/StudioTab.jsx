@@ -141,9 +141,13 @@ export default function StudioTab() {
   // genInfo: null(닫힘) | 'loading' | { meta:{...}|null, error? }
   const [genInfoTarget, setGenInfoTarget] = useState(null) // { cutId, idx } | null
   const [genInfo, setGenInfo] = useState(null)
+  // CH 필드 자동 해석이 틀렸을 때(예: primary로 조용히 폴백) 이 컷 한정으로 다시 지정할
+  // 캐릭터 id 목록 — meta를 불러오면 "현재 쓰인 캐릭터"로 초기화해서 바로 체크박스로 보여줌.
+  const [genInfoOverride, setGenInfoOverride] = useState([])
   const openGenInfo = async (cut, idx, url) => {
     setGenInfoTarget({ cutId: cut.id, idx })
     setGenInfo('loading')
+    setGenInfoOverride([])
     const m = url.match(/\/downloads\/(.+?)(?:\?.*)?$/)
     if (!m) { setGenInfo({ meta: null, error: 'downloads 경로가 아닌 이미지(수동 업로드 등)' }); return }
     try {
@@ -151,9 +155,22 @@ export default function StudioTab() {
       const d = await r.json()
       if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`)
       setGenInfo({ meta: d.meta })
+      if (d.meta?.characters) setGenInfoOverride(d.meta.characters)
     } catch (e) {
       setGenInfo({ meta: null, error: e.message })
     }
+  }
+  // 2026-12-04: ℹ️를 이미지마다 항상 띄우는 건 번잡하다(성준님) — 문제 있어 보이는 이미지만
+  // 🚩로 "검토함"에 보내고, 진단정보/캐릭터 재지정 같은 세부 조치는 검토함에서 그 이미지를
+  // 열었을 때만 보여준다. reviewQueue: [{ cutId, idx, url }] — 세션 로컬(새로고침 시 초기화),
+  // 트리아지용이라 영속화까지는 불필요.
+  const [reviewQueue, setReviewQueue] = useState([])
+  const [reviewQueueOpen, setReviewQueueOpen] = useState(false)
+  const isFlagged = (cutId, idx) => reviewQueue.some(q => q.cutId === cutId && q.idx === idx)
+  const toggleReviewFlag = (cut, idx, url) => {
+    setReviewQueue(prev => isFlagged(cut.id, idx)
+      ? prev.filter(q => !(q.cutId === cut.id && q.idx === idx))
+      : [...prev, { cutId: cut.id, idx, url }])
   }
   // 비교뷰 화면비율 — 에피소드 유형 기본값(LF/SF=16:9, 그 외=9:16), 사용자 선택은 AppContext 에 영속.
   const epRatio = contentRatio(state.episode)
@@ -173,14 +190,17 @@ export default function StudioTab() {
   // 메시지(imgGenMsg)로만 안내.
   const [imgGenBusy, setImgGenBusy] = useState({})   // cut.id → true
   const [imgGenMsg, setImgGenMsg] = useState({})     // cut.id → 진행/결과 메시지
-  const generateImageForCut = async (cut) => {
+  const generateImageForCut = async (cut, { charIdsOverride } = {}) => {
     if (!cut.imagePrompt?.trim()) { setImgGenMsg(p => ({ ...p, [cut.id]: '❌ 프롬프트가 없습니다' })); return }
     setImgGenBusy(p => ({ ...p, [cut.id]: true }))
-    setImgGenMsg(p => ({ ...p, [cut.id]: '요청 중…' }))
+    setImgGenMsg(p => ({ ...p, [cut.id]: charIdsOverride?.length ? `요청 중… (캐릭터 재지정: ${charIdsOverride.join(', ')})` : '요청 중…' }))
     try {
       const r = await fetch('http://localhost:3001/api/genline/generate', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ episodeId: state.activeEpisodeId, cutNos: [cut.no], kind: 'image', keepExisting: true }),
+        body: JSON.stringify({
+          episodeId: state.activeEpisodeId, cutNos: [cut.no], kind: 'image', keepExisting: true,
+          ...(charIdsOverride?.length ? { charIdsOverride } : {}),
+        }),
       })
       const d = await r.json()
       if (!r.ok || !d.ok) throw new Error(d.error || '이미지 생성 요청 실패')
@@ -229,6 +249,13 @@ export default function StudioTab() {
       }
     }
     check()
+  }, [])
+
+  // 캐릭터 레지스트리(characters.json) — ℹ️ 생성정보 팝업의 "캐릭터 재지정" 드롭다운용.
+  // 한 번만 불러와도 충분(세션 중 레지스트리가 바뀔 일은 거의 없음).
+  const [charRegistry, setCharRegistry] = useState({})
+  useEffect(() => {
+    fetch('http://localhost:3001/api/characters').then(r => r.json()).then(d => setCharRegistry(d.characters || {})).catch(() => {})
   }, [])
 
   // ── 에피소드 변경 시 미디어 자동 스캔 ──────────────────────────────
@@ -842,6 +869,12 @@ export default function StudioTab() {
             label: '🔄 다시 불러오기 (정리 없이)',
             onClick: reloadExistingImages,
           },
+          {
+            key: 'review-queue', variant: reviewQueue.length ? 'accent' : 'default', disabled: !reviewQueue.length,
+            title: '🚩로 표시한 이미지들 — 진단정보·캐릭터 재지정 등 세부 조치는 여기서',
+            label: `🚩 검토함 (${reviewQueue.length})`,
+            onClick: () => setReviewQueueOpen(true),
+          },
         ]}
       />
       <div className={s.root}>
@@ -1049,9 +1082,9 @@ export default function StudioTab() {
                           </button>
                         )
                       })()}
-                      <button className={s.genInfoBadge}
-                        onClick={e => { e.stopPropagation(); openGenInfo(cut, idx, url) }}
-                        title="이 이미지를 생성할 때 실제로 보낸 프롬프트·레퍼런스·모델 보기">ℹ️</button>
+                      <button className={`${s.reviewFlag} ${isFlagged(cut.id, idx) ? s.reviewFlagActive : ''}`}
+                        onClick={e => { e.stopPropagation(); toggleReviewFlag(cut, idx, url) }}
+                        title={isFlagged(cut.id, idx) ? '검토함에서 빼기' : '레퍼런스/품질 문제 있어 보임 — 검토함으로 보내기'}>🚩</button>
                       <button className={s.compareRemove} onClick={async e => {
                         e.stopPropagation()
                         if (!(await deleteCutImageFile(cut, url))) return
@@ -1393,11 +1426,51 @@ export default function StudioTab() {
           </div>
         )
       })()}
-      {genInfoTarget && (
+      {reviewQueueOpen && (
+        <div className={s.checklistOverlay} onClick={() => setReviewQueueOpen(false)}>
+          <div className={s.checklistModal} onClick={e => e.stopPropagation()}>
+            <div className={s.checklistTitle}>🚩 검토함 ({reviewQueue.length})</div>
+            {!reviewQueue.length ? (
+              <div style={{ fontSize: 11.5, color: 'var(--text-3)', marginTop: 8 }}>표시된 이미지가 없습니다.</div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 8 }}>
+                {reviewQueue.map(q => {
+                  const qCut = cuts.find(c => c.id === q.cutId)
+                  return (
+                    <div key={`${q.cutId}_${q.idx}`} style={{
+                      display: 'flex', alignItems: 'center', gap: 10, padding: 6,
+                      border: '1px solid var(--border)', borderRadius: 6,
+                    }}>
+                      <img src={thumbUrl(q.url)} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = q.url }}
+                        alt="" style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4, flexShrink: 0 }} />
+                      <div style={{ fontSize: 11.5, flex: 1 }}>CUT {qCut?.no} · {String.fromCharCode(97 + q.idx).toUpperCase()}</div>
+                      <button className={s.checklistDone}
+                        onClick={() => { setReviewQueueOpen(false); openGenInfo(qCut, q.idx, q.url) }}>진단 열기</button>
+                      <button className={s.checklistClose}
+                        onClick={() => setReviewQueue(prev => prev.filter(x => !(x.cutId === q.cutId && x.idx === q.idx)))}>✕</button>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+            <div className={s.checklistActions}>
+              <button className={s.checklistClose} onClick={() => setReviewQueueOpen(false)}>닫기</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {genInfoTarget && (() => {
+        const infoCut = cuts.find(c => c.id === genInfoTarget.cutId)
+        const toggleOverrideChar = (id) => setGenInfoOverride(prev =>
+          prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id])
+        const overrideChanged = genInfo?.meta
+          && (genInfoOverride.length !== (genInfo.meta.characters || []).length
+            || genInfoOverride.some(id => !(genInfo.meta.characters || []).includes(id)))
+        return (
         <div className={s.checklistOverlay} onClick={() => setGenInfoTarget(null)}>
           <div className={s.checklistModal} onClick={e => e.stopPropagation()}>
             <div className={s.checklistTitle}>
-              CUT {cuts.find(c => c.id === genInfoTarget.cutId)?.no} · {String.fromCharCode(97 + genInfoTarget.idx).toUpperCase()} 생성 정보
+              CUT {infoCut?.no} · {String.fromCharCode(97 + genInfoTarget.idx).toUpperCase()} 생성 정보
             </div>
             {genInfo === 'loading' ? (
               <div style={{ fontSize: 11.5, color: 'var(--text-3)', marginTop: 8 }}>불러오는 중…</div>
@@ -1417,12 +1490,42 @@ export default function StudioTab() {
                   <b>첨부된 레퍼런스 얼굴</b>: {genInfo.meta.refFiles?.length
                     ? genInfo.meta.refFiles.map(r => `${r.id} (${r.file})`).join(', ')
                     : '없음 — CH 필드로 매칭되는 캐릭터가 없었거나 레퍼런스 이미지 파일이 없었습니다.'}
+                  {genInfo.meta.charSource === 'override' && <span style={{ color: 'var(--purple)' }}> (수동 재지정됨)</span>}
                 </div>
                 <div>
                   <b>실제로 전송한 프롬프트 전문</b>
                   <pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontSize: 11, background: 'var(--bg-input)', border: '1px solid var(--border)', borderRadius: 4, padding: 8, marginTop: 4, maxHeight: 280, overflowY: 'auto' }}>
                     {genInfo.meta.prompt}
                   </pre>
+                </div>
+                {/* 2026-12-04: CH 필드 자동 해석이 틀렸을 때(매칭 실패→primary 캐릭터로 조용히
+                    폴백 등) 이 컷 한정으로 캐릭터를 직접 골라 재생성. characters.json은 안 건드림
+                    — "이 컷만" 교체가 필요하다는 성준님 판단(characters.json 전역 교체는 보류). */}
+                <div>
+                  <b>캐릭터 재지정</b> (레퍼런스가 엉뚱하게 붙었을 때 — 다시 고르고 재생성)
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+                    {Object.entries(charRegistry).filter(([id, c]) => id && c?.name).map(([id, c]) => (
+                      <label key={id} style={{
+                        display: 'flex', alignItems: 'center', gap: 4, fontSize: 11, cursor: 'pointer',
+                        padding: '2px 8px', borderRadius: 10, border: '1px solid var(--border)',
+                        background: genInfoOverride.includes(id) ? 'var(--purple)22' : 'transparent',
+                      }}>
+                        <input type="checkbox" checked={genInfoOverride.includes(id)} onChange={() => toggleOverrideChar(id)} />
+                        {c.name || id}
+                      </label>
+                    ))}
+                  </div>
+                  <button className={s.checklistDone} style={{ marginTop: 8 }}
+                    disabled={!overrideChanged || !genInfoOverride.length || imgGenBusy[genInfoTarget.cutId]}
+                    onClick={() => {
+                      generateImageForCut(infoCut, { charIdsOverride: genInfoOverride })
+                      // 재생성을 걸었으니 이 플래그는 처리 완료 — 검토함에서 빼둔다(새 이미지는
+                      // 생성 끝나면 목록 맨 뒤에 새로 붙고, 플래그는 따로 다시 달면 됨).
+                      setReviewQueue(prev => prev.filter(q => !(q.cutId === genInfoTarget.cutId && q.idx === genInfoTarget.idx)))
+                      setGenInfoTarget(null)
+                    }}>
+                    {imgGenBusy[genInfoTarget.cutId] ? '⏳ 생성 중…' : '🔄 이 캐릭터로 재생성'}
+                  </button>
                 </div>
               </div>
             )}
@@ -1431,7 +1534,8 @@ export default function StudioTab() {
             </div>
           </div>
         </div>
-      )}
+        )
+      })()}
       </div>
     </div>
     </div>

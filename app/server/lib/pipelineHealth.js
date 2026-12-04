@@ -124,10 +124,24 @@ async function checkTts({ cuts, gp, dirs }) {
 }
 
 // 영상 생성(04_making/raw) — Flow 원본 클립이 읽히는가. 업로드 소스로 만든 에피소드는 raw 가 없을 수 있어 "없음"은 문제가 아니다.
-async function checkRaw({ dirs, code, episodeId, active }) {
+async function checkRaw({ dirs, code, episodeId, active, cuts = [] }) {
   const files = listDir(dirs.raw).filter(f => /^cut_\d+.*\.mp4$/i.test(f))
   const issues = []; let verified = 0
   const cutSet = new Set()
+  // 2026-12-04(Phase4 — "실제 진행 경로를 워크벤치에 배선·상태표시"): STS(server/lib/sts.js
+  // runSts, 대사 목소리 → 캐릭터/진행자 음성 교체)는 05_video/cut_NN_final.mp4를 만든다.
+  // 실측해보니 mediaPaths.js pickCutSource는 _subtitle·_overlay만 인식하고 _final은 전혀 모른다
+  // — 즉 이 파일이 있어도 compose 실측(아래 checkCompose)·미리듣기·최종화·메이킹 필름 조립
+  // (assembleMakingFilm)이 전부 pickCutSource를 거치므로 STS 결과가 조용히 무시되고 원본
+  // 목소리 그대로 최종본까지 간다 — G4 승인·납품(copyToDeliverables)만 _final을 우선해서 골라서
+  // "반영된 것처럼" 보였을 뿐이다. 고치기 전엔 "쓰고 있는데 실제로는 안 반영됨"을 경고로 띄운다.
+  const stsCuts = []
+  for (const cut of cuts) {
+    if (fs.existsSync(path.join(dirs.video, `cut_${pad(cut.no)}_final.mp4`))) stsCuts.push(cut.no)
+  }
+  if (stsCuts.length) {
+    issues.push({ level: 'warn', msg: `STS 적용 ${nums(stsCuts)}컷 — pickCutSource가 _final을 인식 못 해 최종 조립·미리듣기·메이킹 조립엔 반영 안 됨(배선 누락)` })
+  }
   for (const f of files) {
     const p = await probeStreams(path.join(dirs.raw, f))
     const no = Number((f.match(/^cut_(\d+)/i) || [])[1])
@@ -163,7 +177,7 @@ async function checkRaw({ dirs, code, episodeId, active }) {
       clipLeakText = ` · 클립 슬롯 ${slotN}개 중 타에피소드 혼입 ${leakN}건`
     }
   }
-  return finish({ issues, verified, total: files.length, okText: `원본 클립 ${verified}개(컷 ${cutSet.size}개) 읽힘${clipLeakText}`, emptyText: 'Flow 원본 클립 없음' })
+  return finish({ issues, verified, total: files.length, okText: `원본 클립 ${verified}개(컷 ${cutSet.size}개) 읽힘${clipLeakText}`, emptyText: 'Flow 원본 클립 없음', extra: { stsCuts } })
 }
 
 // 06_publishing 의 영상 탭 미리듣기 결과 중 최종화가 실제로 가져다 쓸 파일 — reelFinalize.js finalizeReel 의 소스 선택과 같은 규칙.
@@ -185,6 +199,11 @@ function pickVideoTabResult(dirs, no, baseM) {
 async function checkCompose({ cuts, gp, dirs }) {
   const issues = []; let verified = 0
   const silent = []; let sumDur = 0
+  // 2026-12-04(Phase4): PIP 합성(cut.pipSegments)은 이 노드 "합성" 버튼 안에서 renderPipComposite가
+  // 선행 처리하는 조건부 서브경로(pipelineNodes.js compose 노드 주석) — 결과는 그대로 cut_NN.mp4에
+  // 합쳐져서 아래 루프의 일반 검사(재생 가능·오디오 등)로 이미 검증된다. 여기선 "이 에피소드가
+  // 실제로 이 경로를 쓰고 있다"는 사실만 뽑아 배지로 보여준다(문제 여부는 아래 검사 결과가 말해줌).
+  const pipCuts = cuts.filter(c => c.pipSegments && Object.keys(c.pipSegments).length > 0).map(c => c.no)
   for (const cut of cuts) {
     const base = path.join(dirs.video, `cut_${pad(cut.no)}.mp4`)
     const st = statOf(base)
@@ -202,7 +221,7 @@ async function checkCompose({ cuts, gp, dirs }) {
     verified++
   }
   const okText = `컷 영상 ${verified}/${cuts.length}개 재생 가능${silent.length ? ` · 무음 컷 ${nums(silent)}(대사 없음)` : ''}`
-  return finish({ issues, verified, total: cuts.length, okText, emptyText: '컷 영상 아직 없음', extra: { silentCuts: silent, sumDuration: Number(sumDur.toFixed(2)) } })
+  return finish({ issues, verified, total: cuts.length, okText, emptyText: '컷 영상 아직 없음', extra: { silentCuts: silent, sumDuration: Number(sumDur.toFixed(2)), pipCuts } })
 }
 
 // 나레이션 미리듣기(06_publishing/cut_NN_final·preview.mp4) — 11/9 사고가 터진 바로 그 파일.

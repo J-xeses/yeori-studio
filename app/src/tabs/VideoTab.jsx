@@ -1634,6 +1634,10 @@ export default function VideoTab() {
       url: item.url, name: item.file.name, duration: item.duration, trimStart: 0, trimEnd: item.duration,
       useFullDuration: true, ratio: item.ratio, staging: true, keepAudio: defaultKeepAudio(cut),
       createdAt: item.file.lastModified || Date.now(),
+      // 2026-12-04(Phase4 — 실제 진행 경로 표시 준비): Flow/Veo 생성 클립과 구분하는 필드가 전혀
+      // 없어서 "이 컷은 실촬영 영상이다"를 지금은 코드로 못 찾는다 — 앞으로의 배정부터는 표시해
+      // 둔다(과거에 이미 배정된 클립은 이 필드가 없어 소급 감지는 안 됨, 성준님께 별도 전달).
+      source: 'manual-footage',
     }
     // 드래그 배정은 handleVideoUpload의 append 분기와 달리 한 번에 파일 하나씩만 처리되므로
     // (트레이에서 항목 하나를 특정 컷 하나에 떨어뜨리는 단발 동작) 여러 파일이 동시에 같은
