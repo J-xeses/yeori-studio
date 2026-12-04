@@ -146,6 +146,8 @@ export const PIPELINE_NODES = [
   //   compose(05) 산출물 자체를 덮어쓰는 식으로 들어가서(pickCutSource 가 더 최신 파일을 고름)
   //   compose 보다 앞단이 아니라 옆에서 같은 cut_NN.mp4 자리를 놓고 경쟁하는 입력이기 때문.
   //   아직 pipelineHealth.js 실측은 없음(bgm 노드와 같은 이유로 보류) — 코드 경로 확인만 끝난 상태.
+  //   2026-12-04: STS(server/lib/sts.js, 대사 목소리 → 캐릭터/진행자 음성 교체)도 같은 패턴의
+  //   두 번째 사례 — video(04) 노드 code 목록 주석 참고.
   {
     id: 'caption', no: 'CP', icon: 'subtitle', label: '자막', sub: 'KR/EN/JA 작성 → 스타일·타이밍 → 번인', tab: 'video',
     code: [
@@ -222,7 +224,20 @@ export const PIPELINE_NODES = [
   },
   {
     id: 'video', no: '04', icon: 'clapper', label: '영상 생성', sub: 'Flow 원본 클립', tab: 'video', health: true, path: '04_making/raw',
-    code: ['scripts/flow-submit.js', 'scripts/lib/flowDriver.js', 'server/lib/veoApi.js', 'src/lib/videoPolicy.js'],
+    // 2026-12-04(16:9 롱폼 축 확인차 점검 — 성준님 지적: "진행자 등장엔 STS(내 목소리 나레이션),
+    // 실촬영 영상도 들어갈 수 있다"): 둘 다 이미 구현된 기존 경로였다 — 새 노드·새 포트는 안 둔다.
+    // ① STS(server/lib/sts.js runSts, /api/genline/sts·/api/checkup-voice-fix)는 이 노드가 아니라
+    //   05_video/cut_NN.mp4 자리를 두고 compose 산출물과 "경쟁하는 입력"이다 — 위 caption 노드
+    //   주석의 CapCut 모션자막(yeori_subtitle.py)과 완전히 같은 패턴(pickCutSource가 더 최신
+    //   파일을 고름)이라 그쪽과 같은 이유로 포트 없이 code 목록에만 적는다.
+    // ② 실촬영 영상은 VideoTab.jsx "🎯 드래그 배정"으로 Flow/Veo 생성을 완전히 건너뛰고 사람이
+    //   직접 파일(실촬영본 포함)을 이 노드의 출력 자리에 배정하는 기존 수동 경로 — 역시 새 포트 불필요.
+    code: [
+      'scripts/flow-submit.js', 'scripts/lib/flowDriver.js', 'server/lib/veoApi.js', 'src/lib/videoPolicy.js',
+      'server/lib/sts.js (runSts — 대사 영상 목소리를 캐릭터/진행자 음성으로 교체, cut_NN_final.mp4)',
+      'server/proxy.js · /api/genline/sts · /api/checkup-voice-fix',
+      'src/tabs/VideoTab.jsx (🎯 드래그 배정 — Flow/Veo 생성 대신 실촬영 등 외부 파일 직접 배정)',
+    ],
     inputs: [
       { port: 'startFrame', kind: 'image', from: 'image.selectedImage', text: 'G2 승인 이미지(시작 프레임)' },
       { port: 'VP', kind: 'text', from: 'script.VP', text: '컷별 영상 프롬프트·세그 분할' },
@@ -240,7 +255,12 @@ export const PIPELINE_NODES = [
   },
   {
     id: 'compose', no: '05', icon: 'layers', label: '합성 · 컷 영상', sub: 'G4 · raw → 컷 영상', tab: 'video', gate: 'g4', health: true, path: '05_video',
-    code: ['src/tabs/VideoTab.jsx', 'src/tabs/MakingTab.jsx', 'server/proxy.js · /api/run-ffmpeg', 'src/lib/cutDuration.js'],
+    // 2026-12-04: PIP(그룹소개 리액션 합성 등)는 이 노드 "합성" 버튼 안에서 cut.pipSegments가
+    // 있을 때만 먼저 끼어드는 서브단계(renderPipComposite)다 — 별도 노드 아님, 조건부 내부 경로.
+    code: [
+      'src/tabs/VideoTab.jsx', 'src/tabs/MakingTab.jsx', 'server/proxy.js · /api/run-ffmpeg', 'src/lib/cutDuration.js',
+      'server/proxy.js · renderPipComposite · /api/render-pip-composite (cut.pipSegments 있을 때만 선행 합성)',
+    ],
     inputs: [
       { port: 'rawClip', kind: 'video', from: 'video.rawClip', text: '원본 클립(세그 조합·트림)' },
     ],
