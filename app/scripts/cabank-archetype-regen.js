@@ -8,8 +8,11 @@
  *
  * 이 스크립트는 그 교훈에 flow-image.js가 이미 쓰는 "레퍼런스 이미지 첨부 + identity lock 문구"
  * 방식(이게 원래 코드 주석에도 "이미지가 진짜 정체성 앵커, 텍스트는 델타"로 이상적이라고 적혀 있었음,
- * code_generator_v1.html 3221행)을 더해, ID_HAIR_01.jpg(검증된 베이스라인 얼굴)를 레퍼런스로 첨부하고
- * 아카타입별로는 헤어·의상 델타만 텍스트로 주는 방식으로 CU-front 1장씩만 먼저 테스트한다.
+ * code_generator_v1.html 3221행)을 더해, BASE_CHAR_01(어반시크) 보드의 CU-front 패널을 크롭한
+ * 앵커 이미지를 레퍼런스로 첨부하고 아카타입별로는 헤어·의상 델타만 텍스트로 주는 방식으로
+ * CU-front 1장씩만 먼저 테스트한다. 2026-12-04 아침: 성준님이 메인 계정 Flow 창
+ * "12월 03 cabank gen"(기존 9컷이 이미 있는 프로젝트)에서 이어가자고 해서 그 프로젝트를 그대로 쓴다
+ * (새 프로젝트를 만들면 전날 밤처럼 "설정 팝업이 열리지 않습니다" 오류가 반복됐음).
  *
  * 사용법:
  *   node scripts/cabank-archetype-regen.js --dry
@@ -22,16 +25,17 @@
 import fs from 'fs'
 import path from 'path'
 import * as mp from '../server/lib/mediaPaths.js'
-import { attachFlow, flowKit, sleep, ensureProject } from './lib/flowDriver.js'
+import { attachFlow, flowKit, sleep } from './lib/flowDriver.js'
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true] }))
 const PROFILE_PORTS = { main: 9222, sub: 9223 }
-const profile = args.profile === 'main' ? 'main' : 'sub'
+const profile = args.profile === 'sub' ? 'sub' : 'main'
 const flowPort = PROFILE_PORTS[profile]
+const EXISTING_PROJECT_ID = '7793ba18-fb32-4e3a-b1ed-ce53e289a527' // "12월 03 cabank gen" (메인 계정)
 const confirm = !!args.confirm
 const only = args.only ? String(args.only).split(',').map(s => s.trim()) : null
 
-const ANCHOR = path.join(mp.DOWNLOADS, 'seoyeori', 'characters', '_cabank_test', 'ID_HAIR_01.jpg')
+const ANCHOR = path.join(mp.DOWNLOADS, 'seoyeori', 'ca_bank', 'base_boards', '_anchor', 'BASE_CHAR_01_cu_front_anchor.jpg')
 const OUT_DIR = path.join(mp.DOWNLOADS, 'seoyeori', 'ca_bank', 'base_boards', '_v2_test')
 fs.mkdirSync(OUT_DIR, { recursive: true })
 const USAGE_PATH = mp.statePath('flow-image-usage-cabank-test.json')
@@ -66,19 +70,16 @@ function buildPrompt(delta) {
 }
 
 async function main() {
-  if (!fs.existsSync(ANCHOR)) throw new Error(`레퍼런스 앵커 이미지가 없습니다: ${ANCHOR} (먼저 cabank-test-gen.js로 ID_HAIR_01을 생성하세요)`)
-  const targets = only ? ARCHETYPES.filter(a => only.includes(a.code)) : ARCHETYPES
+  if (!fs.existsSync(ANCHOR)) throw new Error(`레퍼런스 앵커 이미지가 없습니다: ${ANCHOR}`)
+  // BASE_CHAR_01은 그 자체가 앵커라 기본 실행에서는 제외 — 다시 만들고 싶으면 --only=BASE_CHAR_01로 명시
+  const targets = only ? ARCHETYPES.filter(a => only.includes(a.code)) : ARCHETYPES.filter(a => a.code !== 'BASE_CHAR_01')
   if (!targets.length) throw new Error('--only 에 해당하는 코드가 없습니다: ' + only)
   console.log(`앵커: ${ANCHOR}`)
-  console.log(`대상 ${targets.length}개 (profile=${profile}, 포트 ${flowPort})`)
+  console.log(`대상 ${targets.length}개 (profile=${profile}, 포트 ${flowPort}, 프로젝트 ${EXISTING_PROJECT_ID})`)
   for (const a of targets) console.log(`  ${a.code} (${a.label}): ${a.delta}`)
   if (!confirm) { console.log('\n--dry — 계획만 출력, Flow 접속 없음'); return }
 
-  const projectUrlFile = path.join(OUT_DIR, `project_url_${profile}.txt`)
-  const { projectId, created } = await ensureProject({ port: flowPort, projectUrlFile, title: 'CA_BANK_ARCHETYPE_V2', lang: 'en' })
-  console.log(`Flow 프로젝트 ${created ? '새로 생성' : '재사용'}`)
-
-  const { page, release, emulated } = await attachFlow({ port: flowPort, projectId, lang: 'en' })
+  const { page, release, emulated } = await attachFlow({ port: flowPort, projectId: EXISTING_PROJECT_ID, lang: 'en' })
   const kit = flowKit(page)
   try {
     if (emulated) console.log('Flow 창이 작아 화면 크기를 임시 보정')
