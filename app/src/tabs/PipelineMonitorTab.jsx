@@ -200,8 +200,8 @@ const PipelineNode = memo(function PipelineNode({ id, data, selected }) {
           조건부 서브경로(STS·PIP, server/lib/pipelineHealth.js checkRaw·checkCompose 실측) — 문제
           없으면 보라 칩, 배선 누락 같은 문제가 있으면 위 badge의 경고와 별개로 늘 떠 있는다. */}
       {id === 'video' && live.health?.stsCuts?.length > 0 && (
-        <div className={`${s.condPath} ${s.condPathWarn}`} title="server/lib/sts.js runSts가 만든 05_video/cut_NN_final.mp4 — mediaPaths.js pickCutSource가 이 파일명을 몰라 최종 조립·미리듣기·메이킹 필름 조립 어디에도 반영되지 않습니다(배선 누락, 2026-12-04 발견).">
-          🔀 STS 적용 {live.health.stsCuts.join('·')}컷 — 최종 조립 미반영(배선 누락)
+        <div className={`${s.condPath} ${s.condPathOk}`} title="server/lib/sts.js runSts가 만든 05_video/cut_NN_final.mp4 — mediaPaths.js pickCutSource가 '최신 파생본 우선' 규칙으로 인식해 최종 조립·미리듣기·메이킹 필름 조립에 그대로 반영됩니다(2026-12-04 배선 누락 발견·수정).">
+          🔀 STS 적용 {live.health.stsCuts.join('·')}컷
         </div>
       )}
       {id === 'compose' && live.health?.pipCuts?.length > 0 && (

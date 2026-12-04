@@ -294,6 +294,10 @@ IP (이미지 프롬프트)
 MEDIUM SHOT — the same two young Korean women, same faces, same outfits as the previous
 cut, walking side by side on the winter evening street, breath visible in the cold air, each still
 holding a bit of their street snack, warm contented smiles,
+The woman on the right (long wavy dark brown hair, cropped ivory-cream puffer jacket, grey leggings —
+the same woman as in the previous cut): smiling warmly while taking a small bite of her snack,
+The woman on the left (short wavy black bob, black fur-trimmed cropped jacket, black mini skirt — the
+same woman as in the previous cut): glancing over with a soft, content smile,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos,
 no other people in the background, only the two named women in frame, avoid: acne, pimples, blemishes,
 skin blotches, redness, oily shine

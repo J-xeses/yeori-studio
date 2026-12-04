@@ -181,13 +181,18 @@ export function toMediaUrl(abs) {
 // 최종본·조립·미리보기가 전부 같은 규칙으로 고르도록 여기 한 곳에 둔다(2026-10-07, 성준님 A안):
 //   · 파생본은 원본 cut_NN.mp4 보다 나중에 만든 것만 유효(원본을 다시 만들면 옛 파생본은 무시)
 //   · 유효한 파생본이 둘이면 더 나중에 만든 쪽(= 마지막으로 확인한 결과)
-// 반환: { path, derived: 'subtitle' | 'overlay' | null } — 원본도 없으면 path:null
+// 2026-12-04(Phase4 조사 중 실측 발견·성준님 확인 후 수정): STS(server/lib/sts.js runSts, 대사
+// 목소리 → 캐릭터/진행자 음성 교체)가 만드는 cut_NN_final.mp4가 여기 빠져 있었다 — 그 결과 STS를
+// 돌려도 이 함수를 거치는 모든 소비처(미리듣기·최종 조립 reelFinalize.js·메이킹 필름 조립
+// assembleMakingFilm)가 원본 목소리 그대로 쓰고 있었다(G4 승인 화면만 별도로 _final을 직접 찾아
+// "반영된 것처럼" 보였을 뿐). 'final'을 같은 "최신 파생본 우선" 규칙에 그대로 합류시킨다.
+// 반환: { path, derived: 'subtitle' | 'overlay' | 'final' | null } — 원본도 없으면 path:null
 export function pickCutSource(videoDirPath, no) {
   const p = String(no).padStart(2, '0')
   const base = path.join(videoDirPath, `cut_${p}.mp4`)
   const baseM = fs.existsSync(base) ? fs.statSync(base).mtimeMs : null
   let best = null
-  for (const kind of ['subtitle', 'overlay']) {
+  for (const kind of ['subtitle', 'overlay', 'final']) {
     const f = path.join(videoDirPath, `cut_${p}_${kind}.mp4`)
     if (!fs.existsSync(f)) continue
     const m = fs.statSync(f).mtimeMs

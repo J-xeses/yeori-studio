@@ -129,18 +129,15 @@ async function checkRaw({ dirs, code, episodeId, active, cuts = [] }) {
   const issues = []; let verified = 0
   const cutSet = new Set()
   // 2026-12-04(Phase4 — "실제 진행 경로를 워크벤치에 배선·상태표시"): STS(server/lib/sts.js
-  // runSts, 대사 목소리 → 캐릭터/진행자 음성 교체)는 05_video/cut_NN_final.mp4를 만든다.
-  // 실측해보니 mediaPaths.js pickCutSource는 _subtitle·_overlay만 인식하고 _final은 전혀 모른다
-  // — 즉 이 파일이 있어도 compose 실측(아래 checkCompose)·미리듣기·최종화·메이킹 필름 조립
-  // (assembleMakingFilm)이 전부 pickCutSource를 거치므로 STS 결과가 조용히 무시되고 원본
-  // 목소리 그대로 최종본까지 간다 — G4 승인·납품(copyToDeliverables)만 _final을 우선해서 골라서
-  // "반영된 것처럼" 보였을 뿐이다. 고치기 전엔 "쓰고 있는데 실제로는 안 반영됨"을 경고로 띄운다.
+  // runSts, 대사 목소리 → 캐릭터/진행자 음성 교체)는 05_video/cut_NN_final.mp4를 만든다. 발견 당시
+  // mediaPaths.js pickCutSource가 _subtitle·_overlay만 인식하고 _final은 몰라 STS 결과가 compose·
+  // 미리듣기·최종화·메이킹 필름 조립 어디에도 반영 안 되는 배선 누락이었음 — 성준님 확인 후
+  // pickCutSource(같은 턴)와 /api/subtitle/render 입력 선택(proxy.js)에 'final'을 같은 "최신
+  // 파생본 우선" 규칙으로 합류시켜 수정 완료. 이제 정상 반영되므로 PIP와 같이 정보 표시만 한다
+  // (issues엔 안 넣음 — 문제가 아니라 "이 경로를 쓰고 있다"는 사실).
   const stsCuts = []
   for (const cut of cuts) {
     if (fs.existsSync(path.join(dirs.video, `cut_${pad(cut.no)}_final.mp4`))) stsCuts.push(cut.no)
-  }
-  if (stsCuts.length) {
-    issues.push({ level: 'warn', msg: `STS 적용 ${nums(stsCuts)}컷 — pickCutSource가 _final을 인식 못 해 최종 조립·미리듣기·메이킹 조립엔 반영 안 됨(배선 누락)` })
   }
   for (const f of files) {
     const p = await probeStreams(path.join(dirs.raw, f))

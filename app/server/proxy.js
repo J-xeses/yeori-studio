@@ -4030,16 +4030,21 @@ app.get('/api/reel-finalize/plan', async (req, res) => {
     const code = resolveEpisodeCode(ep.episode, epId)
     const cuts = resolveEpisodeCuts(ep, code)
     if (!cuts.length) return res.status(400).json({ error: '컷/대본이 없습니다 (스크립트 업로드 또는 01_script 확인)' })
-    const { decideCut, sfxEffective, ffprobeDuration } = await import('./lib/reelFinalize.js')
+    const { decideCut, sfxEffective, ffprobeDuration, overlaySuppressesCaption } = await import('./lib/reelFinalize.js')
     const vdir = mp.videoDir(req.query.epNum)
     // 실제 최종화(finalizeReel)와 같은 규칙으로 보여준다 — 메이킹 탭 자막·말풍선본을 쓰는 컷과
     // 텍스트카드 컷은 자막 번인 생략. (미리보기는 "자막 굽는다"인데 실제는 안 굽는 불일치 방지)
+    // 2026-12-04(STS 배선누락 수정과 함께 정정): 이 미리보기는 지금까지 pk.derived가 있으면
+    // 무조건 "번인 생략"으로 표시해서, 실제 finalizeReel(overlaySuppressesCaption — 말풍선
+    // 노출구간과 안 겹치면 같이 번인)과 종종 어긋났다(그 함수를 공유하려던 2026-11-19 취지와
+    // 반대). pickCutSource가 이제 'final'(STS, 화면엔 전혀 안 그림)도 derived로 반환하면서
+    // 이 불일치가 더 눈에 띄게 돼 — 미리보기도 같은 함수로 판정하게 맞춘다.
     const mm = readCutManifest(req.query.epNum)
     const base = cuts.slice().sort((a, b) => a.no - b.no).map((c) => {
       const d = decideCut(c)
       const pk = mp.pickCutSource(vdir, c.no)
       let captionSkipReason = null
-      if (pk.derived) captionSkipReason = pk.derived === 'subtitle' ? '메이킹 탭 모션 자막본 사용' : '메이킹 탭 손글씨·말풍선본 사용'
+      if (pk.derived && overlaySuppressesCaption(vdir, c, pk.derived)) captionSkipReason = pk.derived === 'subtitle' ? '메이킹 탭 모션 자막본 사용' : '메이킹 탭 손글씨·말풍선본 사용'
       else if (mm[String(c.no)]?.selfText === true) captionSkipReason = '텍스트카드(화면 글자 포함)'
       if (captionSkipReason) d.caption = null
       // 효과음: 실제로 들어갈 시작 초·음량(%)을 같이 내려준다 — 메이킹 탭 표가 그대로 보여주고 고친다
@@ -12111,11 +12116,18 @@ app.post('/api/subtitle/render', async (req, res) => {
     const padded = String(cutNo).padStart(2, '0')
     workDir = mp.videoDir(epNum)
     const overlayP = path.join(workDir, `cut_${padded}_overlay.mp4`)
+    const finalP = path.join(workDir, `cut_${padded}_final.mp4`)
     const baseP = path.join(workDir, `cut_${padded}.mp4`)
-    // 손글씨본(_overlay)은 "지금의 cut_NN.mp4 위에 만든 것"일 때만 쓴다. 컷을 다시 만들면
-    // 예전 _overlay 는 옛 화면 그대로라, 그 위에 자막을 얹으면 옛 컷이 되살아난다
-    // (실측 2026-10-07: R02 컷2 — 8/30 깨진 말풍선본 위에 자막이 올라감).
-    inputPath = (stackOnOverlay && isFreshDerivative(overlayP, baseP)) ? overlayP : baseP
+    // 손글씨본(_overlay)·STS 목소리교체본(_final)은 "지금의 cut_NN.mp4 위에 만든 것"일 때만 쓴다.
+    // 컷을 다시 만들면 예전 파생본은 옛 화면/목소리 그대로라, 그 위에 자막을 얹으면 그 옛 내용이
+    // 되살아난다(_overlay는 실측 2026-10-07: R02 컷2 — 8/30 깨진 말풍선본 위에 자막이 올라감).
+    // 2026-12-04(STS 배선누락 수정과 함께): mediaPaths.js pickCutSource와 같은 "신선한 파생본 중
+    // 더 나중에 만든 쪽" 규칙을 여기도 맞춘다 — _subtitle 자신은 제외(자막을 자막 위에 쌓지 않음).
+    const freshOverlay = stackOnOverlay && isFreshDerivative(overlayP, baseP)
+    const freshFinal = stackOnOverlay && isFreshDerivative(finalP, baseP)
+    inputPath = (freshOverlay && freshFinal)
+      ? (fs.statSync(overlayP).mtimeMs >= fs.statSync(finalP).mtimeMs ? overlayP : finalP)
+      : freshOverlay ? overlayP : freshFinal ? finalP : baseP
     outStem = path.join(workDir, `cut_${padded}_subtitle`)
     configPath = path.join(workDir, `cut_${padded}_subtitle_config.json`)
     if (!fs.existsSync(inputPath)) {

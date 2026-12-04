@@ -3272,6 +3272,7 @@ export default function MakingTab() {
               <b>{fi.file}</b>
               {fi.derived === 'subtitle' && ' — 자막 효과를 얹은 결과입니다(이 컷은 최종본에서 자막을 따로 굽지 않음).'}
               {fi.derived === 'overlay' && ' — 말풍선·손글씨를 얹은 결과입니다(이 컷은 최종본에서 자막을 따로 굽지 않음).'}
+              {fi.derived === 'final' && ' — STS로 목소리를 교체한 결과입니다(화면은 원본과 동일, 자막은 최종 영상 조립 단계에서 평소처럼 번인됨).'}
               {!fi.derived && ' — 원본 화면입니다. 자막은 최종 영상 조립 단계에서 대본 자막으로 자동으로 들어갑니다.'}
               {' '}수정 {new Date(fi.mtimeMs).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
             </div>
@@ -3281,7 +3282,9 @@ export default function MakingTab() {
             <div className={s.editorActions}>
               <button className={s.previewBtn} onClick={() => setBigFinal(v => !v)}>{bigFinal ? '작게 보기' : '🔍 크게 보기'}</button>
             </div>
-            {fi.derived && (
+            {/* /api/cut-derived/clear는 subtitle·overlay 파생본만 되돌린다(_final은 대상 아님) —
+                2026-12-04: 'final'(STS)일 땐 눌러도 아무 일 안 하는 죽은 버튼이 되므로 숨긴다. */}
+            {(fi.derived === 'subtitle' || fi.derived === 'overlay') && (
               <div className={s.editorActions}>
                 <button className={s.previewBtn} disabled={!!clearBusy[cut.no]} onClick={() => clearDerived(cut)}>
                   {clearBusy[cut.no] ? '⏳' : '얹은 자막·말풍선 떼고 원본으로'}

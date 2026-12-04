@@ -420,6 +420,12 @@ export function hasVoiceNarration(cut) {
 // 모니터만 구식 기준으로 계속 경고를 띄우는 또 다른 "따로 노는 두 판정" 사고가 난다
 // (오늘 바로 그 사고가 한 번 났다 — 모니터가 이 함수 신설 전 기준 그대로 재경고함).
 export function overlaySuppressesCaption(vdir, cut, kind) {
+  // 2026-12-04(STS 배선누락 수정 — mediaPaths.js pickCutSource가 이제 'final'도 고름): STS는
+  // 목소리만 바꾸고 화면엔 아무것도 안 그리므로, 모션 자막·손글씨 오버레이와 달리 자막을 대체할
+  // 이유가 전혀 없다 — 여기서 걸러두지 않으면 아래 "kind !== 'overlay'면 항상 대체" 규칙에
+  // 걸려 STS를 쓴 컷마다 자막이 조용히 사라진다(이 함수를 고치기 전엔 'final'이라는 kind
+  // 자체가 없어서 생기지 않던 문제).
+  if (kind === 'final') return false
   if (kind !== 'overlay') return true   // 모션 자막(kind:'subtitle')은 그 자체가 자막이므로 항상 대체
   if (!Array.isArray(cut.captionSegTiming) || !cut.captionSegTiming.length) return true   // 판단 재료 없음 → 안전하게 생략
   let cfg
@@ -740,6 +746,8 @@ export async function finalizeReel(p) {
       if (d.caption && suppress) {
         d.caption = null
         log(`컷 ${cut.no}: 메이킹 탭 ${picked.derived === 'subtitle' ? '모션 자막' : '손글씨·말풍선'}본 사용(${path.basename(src)}) — 자막 번인 생략`)
+      } else if (d.caption && picked.derived === 'final') {
+        log(`컷 ${cut.no}: STS 목소리교체본 사용(${path.basename(src)}) — 화면 자막과 무관, 그대로 번인`)
       } else if (d.caption) {
         log(`컷 ${cut.no}: 메이킹 탭 손글씨·말풍선본 사용(${path.basename(src)}) — 말풍선 노출 구간과 안 겹쳐 실제 대사 자막도 같이 번인`)
       }

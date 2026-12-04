@@ -1,5 +1,5 @@
 {
-  "activeTab": "monitor",
+  "activeTab": "studio",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -16151,7 +16151,7 @@
           "subtitle": "몸도 마음도 따뜻해지는 간식이에요.",
           "subtitleEn": "Snacks that warm your body and your heart.",
           "subtitleJa": "体も心もあったまるおやつです。",
-          "imagePrompt": "MEDIUM SHOT — the same two young Korean women, same faces, same outfits as the previous\ncut, walking side by side on the winter evening street, breath visible in the cold air, each still\nholding a bit of their street snack, warm contented smiles,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos,\nno other people in the background, only the two named women in frame, avoid: acne, pimples, blemishes,\nskin blotches, redness, oily shine",
+          "imagePrompt": "MEDIUM SHOT — the same two young Korean women, same faces, same outfits as the previous\ncut, walking side by side on the winter evening street, breath visible in the cold air, each still\nholding a bit of their street snack, warm contented smiles,\nThe woman on the right (long wavy dark brown hair, cropped ivory-cream puffer jacket, grey leggings —\nthe same woman as in the previous cut): smiling warmly while taking a small bite of her snack,\nThe woman on the left (short wavy black bob, black fur-trimmed cropped jacket, black mini skirt — the\nsame woman as in the previous cut): glancing over with a soft, content smile,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos,\nno other people in the background, only the two named women in frame, avoid: acne, pimples, blemishes,\nskin blotches, redness, oily shine",
           "videoPrompt": "Visual: Both women walk side by side along the evening street, visible breath in the cold air, each\ntaking a small bite of their snack. They slow their pace, glance at each other, and share a warm\nsmile. Both women's lips stay gently closed and relaxed throughout.\n\nAudio: [0-3s] only the faint sound of footsteps and cold evening air. [3-5s] near silence as the\nbackground music drops out for about two seconds. [5-8s] a third woman who is completely different from both women on screen, present only as an\noff-screen narrator with a calm warm studio-recorded voice, says\none sentence in Korean: \"몸도 마음도 따뜻해지는 간식이에요.\" Both women's lips never move.\n\nNo on-screen subtitle text or captions.",
           "voiceSource": "video",
           "duration": 8,
@@ -16364,7 +16364,7 @@
       "subtitle": "몸도 마음도 따뜻해지는 간식이에요.",
       "subtitleEn": "Snacks that warm your body and your heart.",
       "subtitleJa": "体も心もあったまるおやつです。",
-      "imagePrompt": "MEDIUM SHOT — the same two young Korean women, same faces, same outfits as the previous\ncut, walking side by side on the winter evening street, breath visible in the cold air, each still\nholding a bit of their street snack, warm contented smiles,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos,\nno other people in the background, only the two named women in frame, avoid: acne, pimples, blemishes,\nskin blotches, redness, oily shine",
+      "imagePrompt": "MEDIUM SHOT — the same two young Korean women, same faces, same outfits as the previous\ncut, walking side by side on the winter evening street, breath visible in the cold air, each still\nholding a bit of their street snack, warm contented smiles,\nThe woman on the right (long wavy dark brown hair, cropped ivory-cream puffer jacket, grey leggings —\nthe same woman as in the previous cut): smiling warmly while taking a small bite of her snack,\nThe woman on the left (short wavy black bob, black fur-trimmed cropped jacket, black mini skirt — the\nsame woman as in the previous cut): glancing over with a soft, content smile,\nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no visible shop signage or logos,\nno other people in the background, only the two named women in frame, avoid: acne, pimples, blemishes,\nskin blotches, redness, oily shine",
       "videoPrompt": "Visual: Both women walk side by side along the evening street, visible breath in the cold air, each\ntaking a small bite of their snack. They slow their pace, glance at each other, and share a warm\nsmile. Both women's lips stay gently closed and relaxed throughout.\n\nAudio: [0-3s] only the faint sound of footsteps and cold evening air. [3-5s] near silence as the\nbackground music drops out for about two seconds. [5-8s] a third woman who is completely different from both women on screen, present only as an\noff-screen narrator with a calm warm studio-recorded voice, says\none sentence in Korean: \"몸도 마음도 따뜻해지는 간식이에요.\" Both women's lips never move.\n\nNo on-screen subtitle text or captions.",
       "voiceSource": "video",
       "duration": 8,
@@ -16520,7 +16520,7 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-04T09:57:16.368Z",
+  "savedAt": "2026-12-04T12:30:35.370Z",
   "videoTabState": {
     "videoClips": {},
     "g4Approved": {},

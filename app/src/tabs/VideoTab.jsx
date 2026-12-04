@@ -2754,7 +2754,11 @@ export default function VideoTab() {
           }
           const previewClip = clips[isSelected ? selectedClipIdx : 0] || clips[0]
           const bigRow = (vChk?.cuts || []).find(r => r.no === selCut.no)
-          const bigHasDerived = !!bigRow?.finalDerived
+          // 2026-12-04(STS 배선누락 수정과 함께 정정): finalDerived==='final'(STS 목소리교체)은
+          // 화면엔 아무것도 안 얹은 원본 그대로라 "말풍선·자막 포함" 취급하면 안 된다(STS는 자막을
+          // 전혀 안 건드림, server/lib/reelFinalize.js overlaySuppressesCaption 참고) — subtitle·
+          // overlay만 해당.
+          const bigHasDerived = bigRow?.finalDerived === 'subtitle' || bigRow?.finalDerived === 'overlay'
           // 2026-11-13 — "탭 이동 후 돌아오면 다시 깨진 편집용 클립으로 돌아간다" 신고: 토글
           // 버튼으로 고른 'final'은 이 컴포넌트의 로컬 state(bigPreviewMode)라 탭을 벗어나
           // VideoTab이 언마운트되면(다른 탭 클릭) 그대로 사라진다. 그 상태에서 기본값이
@@ -3515,17 +3519,22 @@ export default function VideoTab() {
                   // 쪽 자막은 그대로 유지 — 여긴 순수 미리보기 영상만.
                   return (
                     <div className={s.field} style={{ marginTop: 8 }}>
+                      {/* 2026-12-04(STS 배선누락 수정과 함께 정정): finalDerived==='final'(STS)은
+                          화면·자막과 무관(목소리만 교체) — "자막은 따로 굽지 않습니다"·자막 시작
+                          입력 비활성화는 subtitle·overlay(메이킹 탭에서 실제로 화면에 얹은 파생본)
+                          일 때만 맞는 말이다. */}
                       <label style={{ color: 'var(--accent, #8b5cf6)' }}>✅ 최종 합성본 — 위 세그 목록은 편집용 원본만 보여줍니다, 실제 저장되는 파일은 이것입니다
-                        {finalRow?.finalDerived ? ` · 메이킹 탭 ${finalRow.finalDerived === 'subtitle' ? '모션 자막' : '손글씨·말풍선'}본(${finalName}) — 최종 영상 조립에 이대로 들어가고 자막은 따로 굽지 않습니다` : ''}</label>
+                        {(finalRow?.finalDerived === 'subtitle' || finalRow?.finalDerived === 'overlay') ? ` · 메이킹 탭 ${finalRow.finalDerived === 'subtitle' ? '모션 자막' : '손글씨·말풍선'}본(${finalName}) — 최종 영상 조립에 이대로 들어가고 자막은 따로 굽지 않습니다` : ''}
+                        {finalRow?.finalDerived === 'final' ? ` · STS 목소리교체본(${finalName}) — 화면은 원본과 동일, 자막은 평소처럼 번인됩니다` : ''}</label>
                       <video key={finalUrl} src={finalUrl} controls style={{ width: '100%', maxHeight: 260, background: '#000', borderRadius: 6 }} />
                       {isReel && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6, flexWrap: 'wrap' }}>
                           <label style={{ margin: 0 }}>이 컷 자막 시작(초)</label>
-                          <input type="number" step="0.1" min="0" style={{ width: 70 }} disabled={!!finalRow?.finalDerived}
+                          <input type="number" step="0.1" min="0" style={{ width: 70 }} disabled={finalRow?.finalDerived === 'subtitle' || finalRow?.finalDerived === 'overlay'}
                             value={Number(selCut.captionStartSec) || 0}
                             onChange={e => saveCaptionStart(selCut.no, e.target.value)} />
                           <span style={{ fontSize: 11, color: 'var(--text-3)' }}>
-                            {finalRow?.finalDerived
+                            {(finalRow?.finalDerived === 'subtitle' || finalRow?.finalDerived === 'overlay')
                               ? '이 컷은 메이킹 탭에서 얹은 자막·말풍선을 그대로 쓰므로 여기 설정은 적용되지 않습니다 — 메이킹 탭에서 조정하세요.'
                               : '최종 영상 조립에서 이 컷 자막이 이 시각부터 뜹니다(이 미리보기 영상에는 자막이 없고, 위 화면 미리보기와 최종본에 반영).'}
                           </span>

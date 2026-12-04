@@ -336,6 +336,31 @@ function applyPrivateCastGuard(sceneKr, chField, ip, vp) {
   return { ip: finish(ip), vp: finish(vp) }
 }
 
+// ── "이전 컷과 같은 복장" 텍스트만 있고 실제 복장 재지정 절이 빠진 경우 자동 보강 (2026-12-04) ──
+// src/tabs/ScriptGenTab.jsx와 동일하게 유지. 성준님 실측(IG_R14 CUT4): IP가 "same outfits as
+// the previous cut"라고만 쓰고 CUT2/CUT3처럼 캐릭터별 복장을 괄호로 다시 명시하는 절이 없으면,
+// 이미지 생성 쪽은 얼굴 레퍼런스만 들고 있어 실제 의상을 알 길이 없어 매번 다른 옷을 지어냈다
+// (finishReason은 매번 정상 STOP이라 레퍼런스/파이프라인 버그가 아니라 대본 쪽 누락이었음).
+// 직전에 같은 CH(캐릭터 조합)로 복장을 구체적으로 명시한 컷의 문구를 그대로 이어붙인다.
+const OUTFIT_CONTINUITY_RE = /same\s+outfits?\s+as\s+the\s+previous\s+cut/i
+const OUTFIT_DESCRIPTOR_TEST_RE = /The woman on the (?:left|right) \([^)]*\)/i
+const OUTFIT_DESCRIPTOR_MATCH_RE = /The woman on the (?:left|right) \([^)]*\)/gi
+// 괄호 안 물리묘사+의상만 뽑는다(그 뒤 ": <이 컷만의 동작>" 절은 재사용하면 새 장면의 행동
+// 묘사와 모순되므로 일부러 버린다).
+function extractOutfitDescriptors(ip) {
+  if (!ip) return null
+  const matches = ip.match(OUTFIT_DESCRIPTOR_MATCH_RE)
+  if (!matches || matches.length < 2) return null // 양쪽 다 있어야 완전한 세트로 간주
+  return matches.map(m => `${m}.`).join('\n')
+}
+function applyOutfitContinuityGuard(ip, lastOutfitDescriptors) {
+  if (!ip || !OUTFIT_CONTINUITY_RE.test(ip)) return ip
+  if (OUTFIT_DESCRIPTOR_TEST_RE.test(ip)) return ip // 이미 이 컷 자체에 구체적으로 재명시돼 있음
+  if (!lastOutfitDescriptors) return ip // 빌려올 선례가 없으면 과잉수정 방지로 원본 유지
+  if (!/\nphotorealistic/i.test(ip)) return ip // 삽입 지점(photorealistic 줄) 못 찾으면 원본 유지
+  return ip.replace(/\nphotorealistic/i, `\n${lastOutfitDescriptors}\n\nphotorealistic`)
+}
+
 // ── 나레이션 컷 "무발화" 지시 강화 (2026-09-29 SF_E11 컷3·6 실측 확정 표준) ───────────
 // 대사(DL) 없이 나레이션(NR)만 있는 컷의 VP 끝에 반드시 아래 표준 문구를 붙인다 — 이게
 // 없으면 Veo가 감정 표현 구간(체념·한숨 등)에서 스스로 입모양/중얼거림을 만들어내는 사고가
@@ -365,6 +390,10 @@ function applyNarrationSilentGuard(dl, nr, vp) {
 export function parseCutsV3(raw) {
   const rawCuts = splitV3Cuts(raw)
   if (!rawCuts.length) return []
+
+  // CH(캐릭터 조합)별로 "마지막으로 복장을 구체적으로 명시한 컷"의 문구를 기억해둔다 —
+  // applyOutfitContinuityGuard가 다음 컷에 빌려줄 선례. src/tabs/ScriptGenTab.jsx와 동일.
+  const outfitDescriptorsByCh = {}
 
   return rawCuts.map(rc => {
     const { fields, audio } = parseV3MainBlock(rc.mainLines)
@@ -411,6 +440,10 @@ export function parseCutsV3(raw) {
     const spaceDetectionText = `${fields.SC || ''} ${kr.SP || ''}`
     const barefootGuarded = applyIndoorBarefootGuard(spaceDetectionText, kr.AC, ip, vp)
     const castGuarded = applyPrivateCastGuard(spaceDetectionText, fields.CH, barefootGuarded.ip, barefootGuarded.vp)
+    const chKey = (fields.CH || '').trim()
+    const outfitGuardedIp = applyOutfitContinuityGuard(castGuarded.ip, outfitDescriptorsByCh[chKey])
+    const freshOutfitDescriptors = extractOutfitDescriptors(outfitGuardedIp)
+    if (freshOutfitDescriptors) outfitDescriptorsByCh[chKey] = freshOutfitDescriptors
     const silentGuardedVp = applyNarrationSilentGuard(dl, nr, castGuarded.vp)
     // 2026-11-18(IG_R10 실측): voiceSource를 사람이 따로 표시해두는 값으로 두면, 대본을
     // 다시 파싱할 때마다(이 함수가 매번 cuts를 새로 만듦) 날아간다 — VP 문구 자체가 이미
@@ -431,7 +464,7 @@ export function parseCutsV3(raw) {
       narration: nr,
       subtitleEn,
       subtitleJa,
-      imagePrompt: castGuarded.ip,
+      imagePrompt: outfitGuardedIp,
       videoPrompt: silentGuardedVp,
       ...(voiceSource ? { voiceSource } : {}),
       duration: parseInt(fields.DU, 10) || 8,
