@@ -34,8 +34,12 @@ function defaultOps() {
     competitors: [],
     // 결론 적용 실험 기록 — 경쟁채널 비교·자체 성과분석에서 나온 결론을 실제 에피소드/연출에 적용하고 효과 추적
     experiments: [],
-    // 제작여건 모니터링(수동 입력) — 이번 주 가용 제작 편수 + 메모
-    production: { weeklyCapacity: 0, note: '' },
+    // 제작여건 모니터링(수동 입력) — 이번 주 가용 제작 편수 + 메모 + 제작재고 경고 기준일(2026-12-04)
+    production: { weeklyCapacity: 0, note: '', readyAlertDays: 14 },
+    // 콘텐츠 전략 탭 — 며칠 공백 뒤 재방문 시 놓친 점검사항 알림(2026-12-04)
+    strategyCheck: { lastVisited: '', alertDays: 3 },
+    // 시청자 대응(2026-12-04) — 유튜브는 아직 댓글 API 연동이 없어 수동 입력 → 답장 초안 생성만 제공
+    viewerQueue: [],
   }
 }
 
@@ -63,6 +67,11 @@ export function loadOps() {
   if (!ops.production || typeof ops.production !== 'object') ops.production = defaultOps().production
   if (typeof ops.production.weeklyCapacity !== 'number') ops.production.weeklyCapacity = Number(ops.production.weeklyCapacity) || 0
   if (typeof ops.production.note !== 'string') ops.production.note = ''
+  if (typeof ops.production.readyAlertDays !== 'number' || ops.production.readyAlertDays <= 0) ops.production.readyAlertDays = Number(ops.production.readyAlertDays) || 14
+  if (!ops.strategyCheck || typeof ops.strategyCheck !== 'object') ops.strategyCheck = defaultOps().strategyCheck
+  if (typeof ops.strategyCheck.lastVisited !== 'string') ops.strategyCheck.lastVisited = ''
+  if (typeof ops.strategyCheck.alertDays !== 'number' || ops.strategyCheck.alertDays <= 0) ops.strategyCheck.alertDays = Number(ops.strategyCheck.alertDays) || 3
+  if (!Array.isArray(ops.viewerQueue)) ops.viewerQueue = []
   for (const p of ops.posts) {
     // planDate = 최초 계획일(한 번 정해지면 안 바뀜). 옛 항목은 현재 date 를 최초 계획으로 간주, 날짜 없으면 ''(UI에서 처음 날짜 입력 시 고정)
     if (typeof p.planDate !== 'string') p.planDate = p.date || ''

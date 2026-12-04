@@ -236,7 +236,8 @@
   <div class="card" id="prodBlock"></div>
   <h2>일정 캘린더 <span class="muted">(예정일 기준 · 유형별 색 · 점선은 원래 계획일)</span></h2>
   <div class="card" id="calBlock"></div>
-  <h2>콘텐츠 파이프라인 현황</h2>
+  <h2>콘텐츠 파이프라인 현황 <button class="btn pri" id="postAdd" style="margin-left:8px">+ 콘텐츠 추가</button></h2>
+  <p class="muted" style="margin:-4px 0 8px">목록은 스튜디오의 SF_E*/IG_R* 에피소드가 자동으로 채우고, 🔄 새로고침 시 실제 채널에 올라간 영상 중 목록에 없던 것도 자동 등록됩니다. 그 외(외부 제작·리포스트 등)는 위 버튼으로 직접 추가하세요. 각 행 끝 ✕는 운영실 목록에서만 제외(에피소드 자체는 안 지워짐).</p>
   <div class="kpis" id="pkpis"></div>
   <div class="card scroll" style="margin-top:10px"><table id="posts"></table></div>
   <h2>최근 상태 변경 <span class="muted">(상태 select를 바꿀 때 자동 기록 · 최근 10건)</span></h2>
@@ -252,6 +253,8 @@
     <div class="card"><div class="muted" style="margin-bottom:6px">최근 영상 조회수</div><div id="recentVids"></div></div>
     <div class="card"><div class="muted" style="margin-bottom:6px">최근 댓글</div><div id="recentCmts"></div></div>
   </div>
+  <h2>💬 시청자 대응 <span class="muted">— 유튜브는 아직 댓글 API 연동이 없어 영상에서 본 댓글을 직접 붙여넣으면 서여리 말투로 답장 초안을 만들어줍니다(실제 게시는 복사해서 직접)</span></h2>
+  <div class="card" id="vqBlock"></div>
   <h2>지표 입력(수동)</h2>
   <p class="muted">"게시" 상태인 콘텐츠만 표시됩니다. 유튜브 스튜디오 → 분석 탭에서 확인해 입력하세요.</p>
   <div class="kpis" id="ikpis"></div>
@@ -270,6 +273,7 @@
 
 <!-- 🎬 콘텐츠 전략 -->
 <section data-tab="strategy"><div class="wrap">
+  <div id="stAlertBlock"></div>
   <h2>숏폼·롱폼 믹스</h2>
   <div class="kpis" id="mixkpi"></div>
   <p class="muted">쇼츠는 90일 롤링 조회수로 YPP 가입에 직접 반영(주력) · 롱폼은 연 시청시간 누적 + 세계관 확장(병행) — 둘 다 채워지면 어느 쪽이든 먼저 문턱을 넘는 쪽으로 가입.</p>
@@ -392,6 +396,7 @@ function showTab(t) {
   document.querySelectorAll('section[data-tab]').forEach(s => s.classList.toggle('on', s.dataset.tab === t))
   local.set('tab', t)
   if (t === 'insight') drawCharts()
+  if (t === 'strategy' && S) checkStrategyGap()
 }
 
 function renderAll() { renderSetup(); renderGoal(); renderInsight(); renderStrategy() }
@@ -458,7 +463,7 @@ $('liveRefresh').onclick = async () => {
   const b = $('liveRefresh'); b.disabled = true; b.textContent = '채널에서 가져오는 중…'
   try { if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; await save() }
     const r = await fetch('/api/yt-sync', { method: 'POST' }).then((x) => x.json()).catch(() => ({}))
-    await load(r.ok ? `🔄 채널 동기화 완료 — 구독자 ${r.subs ?? '?'} · 영상 ${r.videos}${r.unmatched?.length ? ' · 운영실에 없는 영상: ' + r.unmatched.join(', ') : ''}` : '🔄 새로고침 완료(채널 동기화 실패: ' + (r.error || r.skipped || '응답 없음') + ')') } catch (e) { status('새로고침 실패: ' + e.message, true) }
+    await load(r.ok ? `🔄 채널 동기화 완료 — 구독자 ${r.subs ?? '?'} · 영상 ${r.videos}${r.autoAdded ? ' · 목록에 새로 등록된 영상 ' + r.autoAdded + '건: ' + r.unmatched.join(', ') : ''}` : '🔄 새로고침 완료(채널 동기화 실패: ' + (r.error || r.skipped || '응답 없음') + ')') } catch (e) { status('새로고침 실패: ' + e.message, true) }
   finally { b.disabled = false; b.textContent = '🔄 새로고침' }
 }
 // 2026-11-05: ops.json 변경 자동 반영 polling(5초 간격, 내용 비교). YouTube Data API 연동(구독자·조회수 등 실 지표)은 아직 없음 — 그건 별도 TODO.
@@ -488,10 +493,12 @@ function renderProduction() {
   $('prodBlock').innerHTML = '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">' +
     '<div class="field" style="margin-bottom:0"><label>이번 주 가용 제작 편수</label><input type="number" min="0" id="prCap" value="' + esc(pr.weeklyCapacity || 0) + '"></div>' +
     '<div class="field" style="margin-bottom:0;flex:1;min-width:220px"><label>메모(크레딧·일정 등)</label><input type="text" id="prNote" value="' + esc(pr.note) + '" placeholder="예: 이번 주 무료 크레딧 소진 예상 목요일"></div>' +
+    '<div class="field" style="margin-bottom:0"><label>제작재고 경고 기준(일)</label><input type="number" min="1" id="prReadyDays" value="' + esc(pr.readyAlertDays || 14) + '"></div>' +
     '</div><p class="muted" style="margin:10px 0 0">현재 제작중·완성(게시 대기) <b>' + pending + '</b>건 · 이번 주 가용 <b>' + (pr.weeklyCapacity || 0) + '</b>편' +
     (pr.weeklyCapacity ? (pending > pr.weeklyCapacity ? ' — <span style="color:var(--warn)">가용 편수보다 대기가 많아요</span>' : ' — 여유 있음') : '') + '</p>'
   $('prCap').onchange = e => { pr.weeklyCapacity = Math.max(0, +e.target.value || 0); touch(); renderProduction() }
   $('prNote').onchange = e => { pr.note = e.target.value; touch() }
+  $('prReadyDays').onchange = e => { pr.readyAlertDays = Math.max(1, +e.target.value || 14); touch(); renderReady() }
 }
 
 // ── 일정 캘린더 (월 보기) ──
@@ -543,9 +550,10 @@ function renderHistory() {
 function renderReady() {
   const el = $('readyBlock')
   if (!R.length) { el.innerHTML = ''; return }
-  el.innerHTML = '<div class="readywrap"><h3>🚨 제작 재고 — 최종 파일 완성됐는데 아직 "게시" 전인 콘텐츠 ' + R.length + '건</h3>' +
+  const alertDays = (S.production && S.production.readyAlertDays) || 14
+  el.innerHTML = '<div class="readywrap"><h3>🚨 제작 재고 — 최종 파일 완성됐는데 아직 "게시" 전인 콘텐츠 ' + R.length + '건 <span class="muted" style="font-size:12px;font-weight:normal">(경고 기준 ' + alertDays + '일 — 제작 여건 카드에서 조정 가능)</span></h3>' +
     R.map(x => {
-      const ageCls = x.ageDays >= 14 ? 'old' : ''
+      const ageCls = x.ageDays >= alertDays ? 'old' : ''
       const ig = x.otherPlatform ? '<span class="ig">✓ ' + esc(x.otherPlatform.platform) + ' 게시됨(' + new Date(x.otherPlatform.publishedAt).toISOString().slice(0,10) + ')</span>' : ''
       return '<div class="readyrow"><span class="age ' + ageCls + '">' + x.ageDays + '일째 대기</span>' +
         '<span class="code">' + esc(x.code) + '</span><span class="ttl">' + esc(x.title || '(제목 없음)') + '</span>' + ig + '</div>'
@@ -578,6 +586,18 @@ function renderPostsTable() {
     const db = tr.querySelector('[data-del]'); if (db) db.onclick = () => { if (confirm('"' + (p.title || p.code) + '" 을(를) 운영실 목록에서만 제외할까요? (에피소드 자체는 안 지워짐)')) { S.posts = S.posts.filter(x => x !== p); touch(); renderAll() } }
   })
 }
+// 수동 콘텐츠 추가(2026-12-04) — 스튜디오 파이프라인(SF_E*/IG_R*) 밖에서 만든 콘텐츠나 외부 업로드를 직접 등록
+$('postAdd').onclick = () => {
+  const title = prompt('제목을 입력하세요 (예: 외부 제작 영상, 숏츠 리포스트 등)')
+  if (title == null || !title.trim()) return
+  S.posts.push({
+    id: 'man_' + Date.now().toString(36), code: '', title: title.trim(), cutCount: '',
+    type: TYPES[0], status: '기획', date: '', planDate: '', statusHistory: [], link: '',
+    views: '', watchHours: '', shortsViews: '', subsGained: '', likes: '', comments: '', ctr: '',
+    actionGuide: {}, source: 'manual',
+  })
+  touch(); renderAll()
+}
 
 // ── 📈 성과 현황 ──
 const n = v => (v === '' || v == null || isNaN(+v)) ? 0 : +v
@@ -588,6 +608,7 @@ function renderInsight() {
   renderLiveKpis(posted, sum)
   renderRecentVids(posted)
   renderRecentCmts()
+  renderViewerQueue()
   $('ikpis').innerHTML = kpi(posted.length, '게시된 콘텐츠', '"게시" 상태로 표시된 영상 수') + kpi(sum('views').toLocaleString(), '총 조회수', '게시된 영상 전체 조회수 합') + kpi(sum('watchHours').toLocaleString(), '총 시청시간(h)', 'YPP 시청시간 조건(연 4,000h)에 쓰이는 값') + kpi(sum('subsGained').toLocaleString(), '유입 구독자(합계)', '영상을 보고 구독한 사람 수')
   // 유형별 집계 (TYPES 별 소계)
   const cols = [['views','조회수'],['watchHours','시청시간(h)'],['shortsViews','쇼츠조회수'],['subsGained','구독전환']]
@@ -803,6 +824,43 @@ function renderRecentCmts() {
   $('recentCmts').innerHTML = '<div class="cmtempty"><p class="muted" style="margin:0 0 4px">💬 아직 연결된 댓글이 없어요</p>' +
     '<p class="muted" style="margin:0">YouTube Data API 연동 후, 최근 댓글 + <span style="opacity:.7">답글</span> 버튼이 여기 표시될 예정입니다.</p></div>'
 }
+// ── 💬 시청자 대응(2026-12-04) — 댓글 API 연동 전까지 수동 입력 → 답장 초안 ──
+function renderViewerQueue() {
+  const q = (S.viewerQueue || []).slice().reverse()
+  const wait = q.filter(x => x.status === '대기')
+  const skip = q.filter(x => x.status === '무대응').length
+  let h = '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)">' +
+    '<input type="text" id="vqAuthor" placeholder="댓글 작성자" style="width:130px">' +
+    '<input type="text" id="vqText" placeholder="유튜브에서 본 댓글 내용을 그대로 붙여넣기" style="flex:1;min-width:220px">' +
+    '<input type="text" id="vqCode" placeholder="관련 영상 코드(선택)" style="width:150px">' +
+    '<button class="btn pri" id="vqAddBtn">+ 답장 초안 만들기</button></div>'
+  h += '<div style="display:flex;gap:8px;margin-bottom:8px"><span class="pill' + (wait.length ? ' acc' : '') + '">대기 ' + wait.length + '</span>' + (skip ? '<span class="pill" title="악플·링크·연락 유도">안전선 무대응 ' + skip + '</span>' : '') + '</div>'
+  if (!wait.length) h += '<p class="muted" style="margin:0">대기 중인 답장 초안이 없어요.</p>'
+  h += wait.map(x => '<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)">' +
+    '<div class="muted" style="margin-bottom:4px">@' + esc(x.author) + (x.postCode ? ' · ' + esc(x.postCode) : '') + ' · ' + esc(x.by) + '</div>' +
+    '<div style="margin-bottom:6px">└ ' + esc(x.comment) + '</div>' +
+    '<textarea id="vq_' + x.id + '" rows="2" style="width:100%">' + esc(x.text) + '</textarea>' +
+    '<div class="muted" style="font-size:12px;margin:4px 0">API로 직접 게시할 수 없어요 — 승인 후 복사해서 유튜브에서 직접 답글로 붙여넣어 주세요.</div>' +
+    '<div style="display:flex;gap:6px"><button class="btn pri" data-vqa="' + x.id + '">승인(직접 게시용)</button><button class="btn" data-vqr="' + x.id + '">반려</button><button class="btn" data-vqc="' + x.id + '">복사</button></div></div>').join('')
+  $('vqBlock').innerHTML = h
+  $('vqAddBtn').onclick = () => {
+    const author = $('vqAuthor').value.trim(), text = $('vqText').value.trim(), postCode = $('vqCode').value.trim()
+    if (!text) { alert('댓글 내용을 입력하세요'); return }
+    const b = $('vqAddBtn'); b.disabled = true; const prev = b.textContent; b.textContent = '만드는 중…'
+    fetch('/api/yt-viewer-queue', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ author, text, postCode }) })
+      .then(r => r.json()).then(j => { if (j.error) alert(j.error) })
+      .catch(() => alert('초안 생성 실패'))
+      .finally(async () => { b.disabled = false; b.textContent = prev; await load() })
+  }
+  document.querySelectorAll('[data-vqa]').forEach(b => b.onclick = () => vqDo(b.dataset.vqa, 'approve'))
+  document.querySelectorAll('[data-vqr]').forEach(b => b.onclick = () => vqDo(b.dataset.vqr, 'reject'))
+  document.querySelectorAll('[data-vqc]').forEach(b => b.onclick = () => { navigator.clipboard.writeText($('vq_' + b.dataset.vqc).value); b.textContent = '복사됨' })
+}
+function vqDo(id, action) {
+  const t = $('vq_' + id).value
+  fetch('/api/yt-viewer-queue/' + id + '/' + action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: t }) })
+    .then(r => r.json()).then(j => { if (j.error) alert(j.error) }).finally(load)
+}
 function openDailyModal() {
   $('dmSub').textContent = '서여리 채널 전체 · 아직 게시된 영상이 없거나 API 미연동 상태입니다'
   const stat = (v, l) => '<div class="ms"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>'
@@ -879,7 +937,33 @@ function drawCharts() {
 }
 window.addEventListener('resize', () => { if (S) drawCharts() })
 
-// ── 🎬 콘텐츠 전략 ──
+// ── 🎬 콘텐츠 전략 — 며칠 공백 뒤 재방문 시 놓친 점검사항 알림(2026-12-04) ──
+// 탭을 열 때마다(=실제 "확인했다"는 신호) 직전 방문일과 비교해 공백을 보여주고, 검토사항 로그·적용 실험
+// 기록처럼 날짜가 있는 항목 중 가장 최근 기록이 기준일보다 오래됐으면 구체적으로 짚어준다.
+function checkStrategyGap() {
+  if (!S.strategyCheck) S.strategyCheck = { lastVisited: '', alertDays: 3 }
+  const sc = S.strategyCheck
+  const prevVisit = sc.lastVisited
+  const gap = prevVisit ? diffD(prevVisit, today) : null
+  renderStrategyAlert(gap)
+  if (prevVisit !== today) { sc.lastVisited = today; touch() }
+}
+function renderStrategyAlert(gap) {
+  const sc = S.strategyCheck
+  const latest = (arr) => (arr || []).reduce((m, x) => (x.date && x.date > m) ? x.date : m, '')
+  const lastRL = latest(S.reviewLog), lastEx = latest(S.experiments)
+  const stale = []
+  if (lastRL) { const d = diffD(lastRL, today); if (d >= sc.alertDays) stale.push('검토사항 로그 ' + d + '일째 업데이트 없음') }
+  if (lastEx) { const d = diffD(lastEx, today); if (d >= sc.alertDays) stale.push('적용 실험 기록 ' + d + '일째 업데이트 없음') }
+  const warn = (gap != null && gap >= sc.alertDays) || stale.length > 0
+  let html = '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px' + (warn ? ';border-color:var(--warn)' : '') + '"><div>'
+  html += gap == null ? '<span class="muted">이 페이지 방문 기록이 이제 시작돼요.</span>'
+    : (warn ? '⚠️ <b>' + gap + '일 만에</b> 콘텐츠 전략 페이지 재방문 — 아래 구간을 확인해보세요' : '<span class="muted">마지막 방문 ' + gap + '일 전 — 양호</span>')
+  if (stale.length) html += '<div class="muted" style="margin-top:4px;color:var(--warn)">' + esc(stale.join(' · ')) + '</div>'
+  html += '</div><div style="display:flex;align-items:center;gap:6px"><span class="muted">알림 기준(일)</span><input type="number" id="stAlertDays" min="1" value="' + esc(sc.alertDays) + '" style="width:60px"></div></div>'
+  $('stAlertBlock').innerHTML = html
+  $('stAlertDays').onchange = e => { sc.alertDays = Math.max(1, +e.target.value || 3); touch(); renderStrategyAlert(gap) }
+}
 function renderStrategy() {
   const kpi = (v, l) => '<div class="card kpi"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>'
   $('mixkpi').innerHTML = TYPES.map(t => kpi(S.posts.filter(p => p.type === t).length, t)).join('')
@@ -1052,5 +1136,5 @@ $('openYt').onclick = () => {
 $('openYtSetup').onclick = () => $('openYt').onclick()
 $('openStudio').onclick = () => openB({ target: 'url', url: 'https://studio.youtube.com/' })
 
-;(async () => { showTab(local.get('tab', 'goal')); try { await load() } catch (e) { status('불러오기 실패: ' + e.message, true) }; startLivePolling() })()
+;(async () => { showTab(local.get('tab', 'goal')); try { await load() } catch (e) { status('불러오기 실패: ' + e.message, true) }; if (local.get('tab', 'goal') === 'strategy') checkStrategyGap(); startLivePolling() })()
 </script><script src="/collect-panel.js"></script></body></html>

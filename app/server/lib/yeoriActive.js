@@ -159,6 +159,28 @@ export async function decide(id, action, editedText) {
   return q
 }
 
+// ── 수동 입력 댓글 → 답장 초안(2026-12-04) ──
+// Meta 앱의 instagram_business_manage_comments 권한 반영이 안 돼(hidden:4, 2026-12-04 실측) 역할 없는
+// 일반 팔로워 댓글이 API로 전혀 안 보임 — pullComments()가 10/7 이후 새 reply 초안을 못 만들고 있었음.
+// 성준님이 인스타 앱에서 직접 본 댓글을 붙여넣으면 같은 말투·안전선으로 답장 초안을 만들어주는 경로.
+// commentId가 없어 실제 게시(POST /{comment-id}/replies)는 불가 — decide()에서 kind가 'reply'가 아니므로
+// 자동으로 '승인(직접 게시)' 경로를 타 복사해서 수동으로 붙여넣는 흐름이 된다.
+export async function addManualComment({ author, text, postLink }) {
+  const comment = String(text || '').trim()
+  if (!comment) { const e = new Error('댓글 내용을 입력하세요'); e.statusCode = 400; throw e }
+  const uname = String(author || '').trim() || '알 수 없음'
+  if (RISKY.test(comment)) {
+    const d = { key: `manual:${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, kind: 'manualReply', trigger: `댓글(수동입력) @${uname}`, comment, postLink: postLink || '', text: '', status: '무대응', by: '안전선' }
+    commitDrafts([d]); return d
+  }
+  const en = isEnglish(comment)
+  const tpl = en ? 'Thank you so much for watching! It really means a lot to me.' : '와… 봐 주셔서 고마워요. 근데 있잖아요, 이런 댓글 하나에 하루가 괜찮아져요.'
+  const g = await llm(`${voiceBrief()}\n참고: "여리 스튜디오(Yeori Studio)"는 실제 공간이 아니라 서여리가 AI로 콘텐츠를 만드는 채널 브랜드다. 모르는 사실은 지어내지 말 것.\n댓글(@${uname}, 수동 입력 — API에 안 보이는 일반 팔로워 댓글): "${comment}"\n${en ? 'Reply in natural English, 1-2 sentences.' : '서여리의 답장(존댓말, 1~2문장):'}`)
+  const d = { key: `manual:${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`, kind: 'manualReply', trigger: `댓글(수동입력) @${uname}`, comment, postLink: postLink || '', text: g || tpl, by: g ? 'LLM(Haiku)' : '템플릿' }
+  commitDrafts([d])
+  return d
+}
+
 export async function runAll() {
   const triggers = await runTriggers().catch(e => ({ error: e.message }))
   const comments = await pullComments().catch(e => ({ error: e.message }))

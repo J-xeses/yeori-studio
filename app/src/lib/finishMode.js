@@ -1,3 +1,5 @@
+import { contentRatio } from './videoPolicy'
+
 // ── 최종 조립 방식 ────────────────────────────────────────────────
 // 'assemble' — assemble_making_film(ffmpeg concat)로 컷을 이어붙여 바로 완성.
 //              인스타 릴스·틱톡처럼 빠른 전개가 핵심이고 정밀 연출이 소모적인 콘텐츠.
@@ -23,4 +25,20 @@ export function resolveFinishMode(episode = {}) {
     return episode.finishMode
   }
   return (episode.contentType || '').toUpperCase() === 'LF' ? 'cutter' : 'assemble'
+}
+
+// 2026-12-04(2차 템플릿 작업 Phase 3 — "템플릿을 에피소드에 배포"): 이 에피소드엔 4개
+// pipeline-templates/{assemble,cutter}-{16x9,9x16}.json 중 어떤 게 맞는지, finishMode(위)×
+// contentRatio(videoPolicy.js, 이미 16:9/9:16 둘 중 하나만 반환)를 그대로 합쳐 자동으로 정한다 —
+// episode.finishMode/aspectRatio 명시 오버라이드가 있으면 그 값이 그대로 반영됨. 새 필드 없음.
+export function resolveTemplateId(episode = {}) {
+  const ratio = contentRatio(episode) === '16:9' ? '16x9' : '9x16'
+  return `${resolveFinishMode(episode)}-${ratio}`
+}
+
+export const TEMPLATE_LABELS = {
+  'assemble-16x9': '빠른조립형 · 16:9',
+  'assemble-9x16': '빠른조립형 · 9:16',
+  'cutter-16x9': '본조립형 · 16:9',
+  'cutter-9x16': '본조립형 · 9:16',
 }

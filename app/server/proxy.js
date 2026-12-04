@@ -162,6 +162,16 @@ app.get('/mobile/dev-status', (_req, res) => {
   catch (err) { res.status(500).json({ ok: false, error: err.message }) }
 })
 app.get('/api/youtube-ops', (_req, res) => { const ops = loadYtOps(); res.json({ ops, photos: listYtProfilePhotos(), banners: listYtBannerPhotos(), ready: scanYtReadySignals(ops) }) })
+// 유튜브 시청자 대응(2026-12-04) — 댓글 API 연동 전까지 수동 입력 → 답장 초안 생성
+app.post('/api/yt-viewer-queue', async (req, res) => {
+  try { const { addManualComment } = await import('./lib/ytViewerQueue.js'); res.json(await addManualComment(req.body || {})) }
+  catch (err) { res.status(err.statusCode || 500).json({ error: err.message }) }
+})
+app.post('/api/yt-viewer-queue/:id/:action', async (req, res) => {
+  if (!['approve', 'reject'].includes(req.params.action)) return res.status(400).json({ error: 'approve|reject' })
+  try { const { decideManual } = await import('./lib/ytViewerQueue.js'); res.json(await decideManual(req.params.id, req.params.action, req.body?.text)) }
+  catch (err) { res.status(err.statusCode || 500).json({ error: err.message }) }
+})
 app.put('/api/youtube-ops', (req, res) => {
   try { const out = saveYtOps(req.body); res.json({ ok: true, rev: out.rev, savedAt: out.savedAt }) }
   catch (e) { res.status(e.statusCode || 500).json({ ok: false, error: e.message, rev: e.current?.rev }) }
@@ -4253,6 +4263,11 @@ app.get('/api/yeori-queue', async (_req, res) => {
 })
 app.post('/api/yeori-queue/run', async (_req, res) => {
   try { const { runAll } = await import('./lib/yeoriActive.js'); res.json(await runAll()) } catch (err) { res.status(500).json({ error: err.message }) }
+})
+// Meta 댓글 읽기 권한 반영 지연으로 숨겨진 일반 팔로워 댓글을 수동으로 붙여넣어 답장 초안 생성(2026-12-04)
+app.post('/api/yeori-queue/manual', async (req, res) => {
+  try { const { addManualComment } = await import('./lib/yeoriActive.js'); res.json(await addManualComment(req.body || {})) }
+  catch (err) { res.status(err.statusCode || 500).json({ error: err.message }) }
 })
 app.post('/api/yeori-queue/:id/:action', async (req, res) => {
   if (!['approve', 'reject'].includes(req.params.action)) return res.status(400).json({ error: 'approve|reject' })

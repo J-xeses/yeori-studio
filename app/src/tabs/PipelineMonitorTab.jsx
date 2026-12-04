@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext'
 import { getGPointSummary } from '../lib/gpoints'
 import { resolveEpisodeCode } from '../lib/episodeCode'
 import { PIPELINE_NODES, PORT_KINDS, LAYOUT, buildEdges, autoLayout, applyPortOrder } from '../lib/pipelineNodes'
+import { resolveTemplateId, TEMPLATE_LABELS } from '../lib/finishMode'
 import { NodeIcon } from '../lib/pipelineIcons'
 import s from './PipelineMonitorTab.module.css'
 
@@ -310,6 +311,12 @@ function Workbench({ templateMode = false }) {
   const cutsTotal = templateMode ? 0 : cuts.length
   const epCode = resolveEpisodeCode(episode)
   const gSummary = (!templateMode && cutsTotal > 0) ? getGPointSummary(epCode, cutsTotal) : { g1: 0, g2: 0, g3: 0, g4: 0, g5: 0, total: 0 }
+  // 2026-12-04(Phase 3 — "템플릿을 에피소드에 배포"): 이 에피소드가 finishMode×ratio로 어느
+  // 템플릿에 해당하는지만 읽기전용으로 보여준다. 캔버스는 여전히 전역 pipeline-layout.json을
+  // 그대로 읽고 저장(layoutBase, 아래)한다 — "표준" 파일의 편집 대상을 바꾸는 건 아니다(4개
+  // 템플릿이 지금은 그 표준과 구조가 동일하므로 안전). 다음 단계(Phase 4)에서 에피소드별 실제
+  // 분기가 생기면 그때 layoutBase 전환을 다시 검토.
+  const appliedTemplateId = (!templateMode && epCode) ? resolveTemplateId(episode) : null
 
   const [flowReady, setFlowReady] = useState(null) // { chrome, flowTab, busy }
   const [activeJob, setActiveJob] = useState(null) // { active, jobId, state, steps, error }
@@ -775,7 +782,15 @@ function Workbench({ templateMode = false }) {
   return (
     <div className={s.page}>
       <div className={s.header}>
-        <div className={s.eyebrow}>PIPELINE WORKBENCH · {templateMode ? '템플릿 세팅' : (epCode || '—')}</div>
+        <div className={s.eyebrow}>
+          PIPELINE WORKBENCH · {templateMode ? '템플릿 세팅' : (epCode || '—')}
+          {appliedTemplateId && (
+            <span
+              className={s.badge}
+              title="finishMode×비율로 자동 산출 — episode.finishMode·episode.aspectRatio를 명시하면 그 값이 반영됩니다. 지금은 표시만, 캔버스는 여전히 표준(전역) 배치를 그대로 씁니다."
+            > · 적용 템플릿: {TEMPLATE_LABELS[appliedTemplateId] || appliedTemplateId}</span>
+          )}
+        </div>
         {templateMode && (
           // 2026-12-03 신설 — 콘텐츠 유형별 템플릿(빠른조립형/본조립형 × 16:9/9:16) 전환기.
           // ''(표준)을 고르면 지금까지와 똑같이 전역 pipeline-layout.json을 그대로 편집한다.

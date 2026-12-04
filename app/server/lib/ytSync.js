@@ -58,7 +58,7 @@ export async function syncYoutube({ log = () => {} } = {}) {
   // 네트워크를 다 끝낸 뒤 불러오기→반영→저장을 한 번에(rev 충돌 방지 — igInsights 와 같은 방식)
   const ops = loadOps()
   const now = new Date().toISOString()
-  let linked = 0, updated = 0
+  let linked = 0, updated = 0, autoAdded = 0
   const unmatched = []
   for (const v of infos) {
     let post = ops.posts.find((p) => vidOf(p.link) === v.id)
@@ -68,7 +68,20 @@ export async function syncYoutube({ log = () => {} } = {}) {
         .sort((a, b) => key(b.title).length - key(a.title).length)[0]
       if (post) { post.link = `https://youtu.be/${v.id}`; linked++ }
     }
-    if (!post) { unmatched.push(v.title); continue }
+    if (!post) {
+      // 운영실 목록(studio-state.json 기반 SF_E*/IG_R* 자동동기화)에 없는 실제 업로드 —
+      // 예전엔 unmatched 로만 남기고 버렸는데, 그러면 "진짜 올라간 영상이 반영 안 됨" 문제가 그대로였음(2026-12-04).
+      // 코드 없는 콘텐츠로 새 항목을 만들어 목록에 바로 반영한다(사람이 나중에 코드/유형 보정 가능).
+      post = {
+        id: 'yt_' + v.id, code: '', title: v.title, cutCount: '',
+        type: shorts.has(v.id) ? '숏폼(유튜브 전용)' : '롱폼',
+        status: '기획', date: '', planDate: '', statusHistory: [], link: `https://youtu.be/${v.id}`,
+        views: '', watchHours: '', shortsViews: '', subsGained: '', likes: '', comments: '', ctr: '',
+        actionGuide: {}, source: 'yt-sync',
+      }
+      ops.posts.push(post)
+      unmatched.push(v.title); autoAdded++
+    }
     if (post.status !== '게시') { post.status = '게시'; post.statusHistory = [...(post.statusHistory || []), { status: '게시', at: now, by: 'yt-sync' }] }
     if (v.date && !post.date) post.date = v.date
     if (v.views != null) post.views = v.views
@@ -80,6 +93,6 @@ export async function syncYoutube({ log = () => {} } = {}) {
   if (subs != null) ops.ypp = { ...ops.ypp, subs, shortsViews90d, uploads90d: infos.filter((v) => !v.date || v.date >= since).length, lastUpdated: now.slice(0, 10) }
   ops.channelSync = { at: now, subs, videos: infos.length, unmatched }
   saveOps(ops)
-  log(`유튜브 동기화: 구독자 ${subs ?? '?'} · 영상 ${infos.length} · 연결 ${linked} · 갱신 ${updated}${unmatched.length ? ' · 운영실에 없는 영상 ' + unmatched.length : ''}`)
-  return { ok: true, subs, videos: infos.length, linked, updated, unmatched }
+  log(`유튜브 동기화: 구독자 ${subs ?? '?'} · 영상 ${infos.length} · 연결 ${linked} · 갱신 ${updated}${autoAdded ? ' · 목록에 새로 등록 ' + autoAdded : ''}`)
+  return { ok: true, subs, videos: infos.length, linked, updated, unmatched, autoAdded }
 }
