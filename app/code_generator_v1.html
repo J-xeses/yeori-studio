@@ -2117,7 +2117,9 @@ async function cabSetIdentityImage(field, code, path) {
   catch (e) { showToast('⚠️ 서버 저장 실패 — 새로고침하면 사라질 수 있어요'); }
 }
 // 재방문해도 유지되도록 서버에 저장된 identityImages 를 한 번만 불러와 merge(클라 쪽에서 이미 바뀐 값은 덮지 않음)
-cab.identityImagesLoaded = false;
+// (12/4) cab는 이 아래 한참 뒤에서야 선언돼서, 여기서 top-level로 cab.xxx = false를 바로 실행하면
+// "Cannot access 'cab' before initialization"로 스크립트 전체가 죽는다 — cab.xxx는 애초에 undefined도
+// falsy라 아래 if(cab.xxxLoaded)return 가드가 그대로 동작하므로 이 초기화 줄 자체가 불필요해서 삭제.
 async function cabLoadIdentityImages() {
   if (cab.identityImagesLoaded) return;
   cab.identityImagesLoaded = true;
@@ -2131,7 +2133,7 @@ async function cabLoadIdentityImages() {
   } catch (e) { /* 서버 꺼짐 — 세션 내 입력만으로 동작 */ }
 }
 // base_boards/ 폴더 자동 스캔 — BASE_CHAR_0X_로 시작하는 파일이 있으면 아무 입력 없이 바로 사진으로 뜬다(12/4)
-cab.baseBoardFilesLoaded = false;
+// (같은 이유로 top-level cab.xxx = false 줄 삭제 — 위 cabLoadIdentityImages 주석 참고)
 async function cabLoadBaseBoards() {
   if (cab.baseBoardFilesLoaded) return;
   cab.baseBoardFilesLoaded = true;

@@ -1,0 +1,137 @@
+{
+  "positions": {
+    "trendRadar": {
+      "x": -16,
+      "y": 49
+    },
+    "script": {
+      "x": 415,
+      "y": 48
+    },
+    "bgm": {
+      "x": 2107,
+      "y": 829
+    },
+    "caption": {
+      "x": 2528,
+      "y": -19
+    },
+    "image": {
+      "x": 844,
+      "y": 47
+    },
+    "tts": {
+      "x": 1265,
+      "y": 481
+    },
+    "video": {
+      "x": 1688,
+      "y": -63
+    },
+    "compose": {
+      "x": 2104,
+      "y": 47
+    },
+    "preview": {
+      "x": 2947,
+      "y": -59
+    },
+    "finalize": {
+      "x": 3362,
+      "y": 46
+    },
+    "makingAssemble": {
+      "x": 2943,
+      "y": 763
+    },
+    "checkup": {
+      "x": 3785,
+      "y": 46
+    },
+    "agentApp": {
+      "x": 2529,
+      "y": -665
+    },
+    "pipelineLeader": {
+      "x": 2946,
+      "y": -663
+    }
+  },
+  "portOrder": {
+    "script": {
+      "outputs": [
+        "IP",
+        "VP",
+        "scriptTxt",
+        "cpText",
+        "enJaText",
+        "bgmMood",
+        "narration",
+        "dialogue"
+      ]
+    },
+    "video": {
+      "inputs": [
+        "VP",
+        "startFrame",
+        "dialogueAudio"
+      ]
+    },
+    "image": {
+      "inputs": [
+        "IP",
+        "charRef"
+      ],
+      "outputs": [
+        "selectedImage",
+        "candidates"
+      ]
+    },
+    "tts": {
+      "outputs": [
+        "dialogueMp3",
+        "narrationMp3"
+      ]
+    },
+    "agentApp": {
+      "inputs": [
+        "candidates",
+        "cutVideo"
+      ],
+      "outputs": [
+        "leaderLog",
+        "reviewLog"
+      ]
+    },
+    "finalize": {
+      "inputs": [
+        "narrationMp3",
+        "previewFile",
+        "caption",
+        "cutVideo",
+        "bgm"
+      ]
+    },
+    "preview": {
+      "inputs": [
+        "narrationMp3",
+        "caption",
+        "cutVideo"
+      ]
+    },
+    "caption": {
+      "outputs": [
+        "styleDecided",
+        "cutVideo"
+      ]
+    },
+    "checkup": {
+      "inputs": [
+        "rawOutput",
+        "finalOutput",
+        "bgmPreview"
+      ]
+    }
+  },
+  "savedAt": "2026-12-03T10:45:19.151Z"
+}

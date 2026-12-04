@@ -151,6 +151,11 @@ app.get('/youtube-ops', (_req, res) => res.sendFile(path.join(__dirname, 'pages'
 // 2026-10-11, 성준님 8시간 외출 경험 계기. 로컬은 PIN 없이, 원격은 Vercel api/mobile/[[...path]].js
 // 가 MOBILE_ACCESS_CODE 로 게이트한 뒤 Cloudflare 터널 경유로 이 라우트들에 그대로 중계.
 app.get('/mobile', (_req, res) => res.sendFile(path.join(__dirname, 'pages', 'mobile.html')))
+
+// ── 코디젠 (/codigen) — code_generator_v1.html을 http로도 열 수 있게(2026-12-04, Claude in Chrome은
+// file://를 자동화할 수 없어서 추가). 기존 file:// 더블클릭 방식은 그대로 유지되며, 이 경로로 열면
+// localStorage 임시상태(오리진 다름)는 file://와 공유되지 않음 — 서버 저장 데이터는 영향 없음.
+app.get('/codigen', (_req, res) => res.sendFile(path.join(ROOT, 'code_generator_v1.html')))
 // "개발" 탭 — STATUS.md 최근 항목만 읽기전용으로 (2026-10-11)
 app.get('/mobile/dev-status', (_req, res) => {
   try { res.json({ ok: true, entries: recentStatusEntries(12), lastModified: statusFileMtime() }) }
