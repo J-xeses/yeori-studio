@@ -1,11 +1,11 @@
 {
-  "activeTab": "monitor",
+  "activeTab": "script",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
     "remainingChars": 88634
   },
-  "activeEpisodeId": "ep_1796050406224",
+  "activeEpisodeId": "ep_1796358822929",
   "openTabIds": [
     "ep_1787406807164",
     "ep_1786261078428",
@@ -36,7 +36,8 @@
     "ep_1795346971939",
     "ep_1795599907795",
     "ep_1795883416772",
-    "ep_1796050406224"
+    "ep_1796050406224",
+    "ep_1796358822929"
   ],
   "episodes": {
     "ep_1786261078428": {
@@ -15841,247 +15842,285 @@
         }
       ],
       "scriptRaw": "",
-      "createdAt": "2026-11-30T14:53:26.224Z"
+      "createdAt": "2026-11-30T14:53:26.224Z",
+      "tabState": {
+        "videoTabState": {
+          "videoClips": {
+            "cut-2": [
+              {
+                "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R13/04_making/raw/cut_02_clip_1.mp4?t=1796099661686",
+                "name": "cut_02_clip_1.mp4",
+                "duration": 6.037333,
+                "trimStart": 0,
+                "trimEnd": 6.037333,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_02_clip_1.mp4",
+                "keepAudio": true,
+                "createdAt": 1796099661703
+              }
+            ],
+            "cut-1": [
+              {
+                "url": "blob:http://localhost:5173/438b697f-20ce-419a-80f2-d909e9ab1309",
+                "name": "Woman_reacting_to_phone_notifica…_3486bab6_720p.mp4",
+                "duration": 5.97,
+                "trimStart": 0,
+                "trimEnd": 5.97,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1796103714251,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_01_clip_2.mp4"
+              }
+            ],
+            "cut-3": [
+              {
+                "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R13/04_making/raw/cut_03_clip_1.mp4?t=1796106652424",
+                "name": "cut_03_clip_1.mp4",
+                "duration": 8.042667,
+                "trimStart": 0,
+                "trimEnd": 8.042667,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_03_clip_1.mp4",
+                "keepAudio": true,
+                "createdAt": 1796106652439
+              }
+            ],
+            "cut-4": [
+              {
+                "url": "blob:http://localhost:5173/84c1a7f6-cfd4-4335-825f-1cd85a5a814f",
+                "name": "Woman_stepping_outside_smiling_11079fdb_1080p.mp4",
+                "duration": 3.92,
+                "trimStart": 0,
+                "trimEnd": 3.92,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1796089465710,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_04_clip_1.mp4"
+              }
+            ]
+          },
+          "g4Approved": {
+            "cut-4": true,
+            "cut-3": true,
+            "cut-2": true,
+            "cut-1": true
+          },
+          "selectedCutId": "cut-4",
+          "subtitles": {}
+        },
+        "ttsTabState": {
+          "audioUrls": {},
+          "audioTexts": {},
+          "g3Confirmed": {},
+          "focusCutId": null
+        },
+        "voiceInsertState": {
+          "tracks": {},
+          "segFix": {}
+        },
+        "studioTabState": {
+          "imageRatio": {}
+        },
+        "thumbnail": {
+          "text": "",
+          "fontSize": 48,
+          "color": "#ffffff",
+          "shadowColor": "#000000",
+          "bold": true,
+          "textY": 70,
+          "ratio": "9:16",
+          "bgImageUrl": "",
+          "posterLayers": []
+        },
+        "publishing": {
+          "youtube": {
+            "title": "일상공감 🧸 잠옷 입고 약속 5분 전? 3초 겨울 외출룩 변신",
+            "description": "일상공감 100% — 약속 5분 전에도 아직 집에서 잠옷 입고 있는 거, 저만 그런 거 아니죠? 😅\n이런 순간의 감정표현이 너무 솔직해서 영상으로 담아봤어요.\n핫팩 하나 챙겨 쥐고 문 열고 나가는 그 느낌, 겨울마다 반복되는 일상공감 그 자체예요.\n추운 날 외출 준비하는 현실적인 감정표현, 공감되면 좋아요 꾹 눌러주세요 🧡\n\n#일상공감 #겨울외출룩 #감정표현 #겨울패션 #변신영상 #쇼츠",
+            "tags": "일상공감, 감정표현, 겨울외출룩, 잠옷변신, 약속5분전, 겨울패션, 핫팩, 변신영상, 겨울코디, 일상브이로그, 공감영상, 쇼츠, 겨울일상, 패션쇼츠, 현실공감",
+            "titleEn": "Relatable Winter Glow-Up 🧸→🧥 Ready in 3 Seconds When You're Late",
+            "descriptionEn": "That feeling when you're still in your pajamas 5 minutes before meeting your friend — totally relatable, right? 😅\nThis video captures those honest, everyday emotions we all share but rarely talk about.\nGrabbing a hand warmer on the way out the door? Peak winter energy, and honestly the most relatable moment of the season.\nIf these little everyday emotions hit close to home, drop a like and share with someone who gets it 🧡\n\n#winterfashion #relatable #getreadywithme #winteroutfit #transformation",
+            "tagsEn": "relatable, everyday emotions, winter outfit, get ready with me, pajamas to outfit, winter fashion, hand warmer, transformation, winter vibes, running late, fashion shorts, cozy winter, GRWM, relatable moments, winter glow up",
+            "titleJa": "あるある冬支度 🧸→🧥 約束5分前にパジャマ姿…3秒で完成！",
+            "descriptionJa": "約束の5分前にまだソファでゴロゴロしてる——これ、あるあるですよね？😅\nそんなリアルな日常のあるある感情を、思いっきり映像にしてみました。\nカイロをポケットに突っ込んでドアを開ける瞬間、冬になるたびに繰り返す日常のあるある、みんなも絶対経験してると思う 🔥\nこういうリアルな感情表現に共感してくれたら、高評価&コメントで教えてください 🧡\n\n#あるある #冬コーデ #変身動画 #日常vlog #ショート動画",
+            "tagsJa": "あるある, 日常の感情, 冬コーデ, パジャマから外出, 約束5分前, カイロ, 変身動画, 冬ファッション, 冬支度, 日常vlog, 共感動画, ショート動画, 冬の朝, おしゃれ変身, リアル日常"
+          },
+          "instagram": {
+            "title": "약속 5분 전 현실 🧸→🧥 3초 겨울 변신",
+            "description": "약속 5분 전인데 아직 소파에 있는 거… 이거 일상공감 맞죠? 😂\n핫팩 하나 챙기면 용기가 생기는 그 감정표현, 겨울만 되면 더 진해지는 것 같아요 🔥\n추운 날 외출하는 순간의 일상공감, 여러분도 느끼고 있나요?\n\n공감되면 친구 태그해줘요 👇",
+            "tags": "#일상공감 #감정표현 #겨울외출룩 #잠옷변신 #약속5분전 #겨울패션 #핫팩필수 #변신영상 #겨울코디 #현실공감 #겨울일상 #패션릴스 #릴스 #일상브이로그 #겨울준비",
+            "titleEn": "5 mins late & still in pajamas 😭 → Winter ready in 3 sec ✨",
+            "descriptionEn": "Tell me this is relatable — couch, pajamas, 5 minutes to go 😂\nThere's something about grabbing a hand warmer that just wakes you up for real. Those little everyday emotions hit different in winter ❄️🔥\nTag a friend who needs to see this level of relatable energy 👇",
+            "tagsEn": "#relatable #everydayemotions #winteroutfit #pajamastooutfit #getreadywithme #winterfashion #handwarmer #wintervibes #runninglate #transformationvideo #winterlook #reels #fashionreels #cozywinter #relatablecontent",
+            "titleJa": "約束5分前でまだパジャマ 😭 → 冬コーデに3秒変身 ✨",
+            "descriptionJa": "これ絶対あるある……ソファでゴロゴロしながらスマホ確認、ってやつ 😂\nカイロを手に取った瞬間だけ、ちょっとやる気が出る——あの感情表現、わかりますか？❄️🔥\n冬の日常あるある、共感したら友達をタグしてね 👇",
+            "tagsJa": "#あるある #日常の感情 #冬コーデ #パジャマから外出 #約束5分前 #カイロ #変身動画 #冬ファッション #冬支度 #共感動画 #リール #おしゃれ変身 #冬の朝 #日常vlog #冬あるある"
+          },
+          "tiktok": {
+            "title": "약속 5분 전 아직 잠옷 🫠 → 3초 변신 완료 🧥",
+            "description": "이게 바로 겨울 아침 일상공감 아닌가요 😂 핫팩 챙기는 그 감정표현까지 완벽 재현했어요 🔥 여러분도 이런 적 있죠?",
+            "tags": "#일상공감 #감정표현 #겨울변신 #약속5분전 #잠옷에서외출룩 #핫팩 #겨울패션 #변신 #현실공감 #겨울일상 #틱톡패션 #공감영상",
+            "titleEn": "Still in pajamas 5 mins before leaving 🫠 → 3-sec winter glow-up 🧥❄️",
+            "descriptionEn": "The most relatable winter moment ever 😂 Grabbing that hand warmer = finally feeling those get-up-and-go emotions kicking in 🔥 Who else does this??",
+            "tagsEn": "#relatable #everydayemotions #winteroutfit #pajamastooutfit #getreadywithme #handwarmer #winterfashion #runninglate #transformation #wintervibes #relatablecontent #fashiontiktok",
+            "titleJa": "約束5分前もパジャマです 🫠 → 3秒で冬コーデ完成 🧥❄️",
+            "descriptionJa": "これ冬の日常あるある No.1 じゃないですか？😂 カイロ持った瞬間だけやる気MAXになる感情表現、共感しかない 🔥 みんなも同じよね？",
+            "tagsJa": "#あるある #日常の感情 #冬コーデ #変身動画 #パジャマから外出 #カイロ #冬ファッション #約束遅刻 #冬あるある #共感動画 #TikTokファッション #日常vlog"
+          }
+        }
+      }
+    },
+    "ep_1796358822929": {
+      "id": "ep_1796358822929",
+      "episode": {
+        "number": 1008,
+        "title": "머리부터? 꼬리부터?",
+        "location": "거리",
+        "mood": [
+          "유머",
+          "K문화"
+        ],
+        "cutCount": 4,
+        "contentType": "IG_R",
+        "topicCode": "LIF",
+        "scnCode": "REL",
+        "instaNum": "IG_R14",
+        "character": "서여리 - 20대 초반 한국 여성, 긴 웨이비 다크 브라운 헤어, 자연스러운 피부결, 골드 목걸이, K-모델 포스, 차분하지만 가끔은 엉뚱한 반전매력, AI 크리에이터",
+        "code": "IG_R14",
+        "finishMode": "cutter"
+      },
+      "cuts": [
+        {
+          "id": "cut-1",
+          "no": 1,
+          "scene": "",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "narration": "",
+          "imagePrompt": "",
+          "duration": 5,
+          "cutType": "YEORI",
+          "cutMark": "NORMAL"
+        },
+        {
+          "id": "cut-2",
+          "no": 2,
+          "scene": "",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "narration": "",
+          "imagePrompt": "",
+          "duration": 5,
+          "cutType": "YEORI",
+          "cutMark": "NORMAL"
+        },
+        {
+          "id": "cut-3",
+          "no": 3,
+          "scene": "",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "narration": "",
+          "imagePrompt": "",
+          "duration": 5,
+          "cutType": "YEORI",
+          "cutMark": "NORMAL"
+        },
+        {
+          "id": "cut-4",
+          "no": 4,
+          "scene": "",
+          "action": "",
+          "character": "서여리",
+          "dialogue": "",
+          "narration": "",
+          "imagePrompt": "",
+          "duration": 5,
+          "cutType": "YEORI",
+          "cutMark": "NORMAL"
+        }
+      ],
+      "scriptRaw": "",
+      "createdAt": "2026-12-04T04:33:42.929Z"
     }
   },
   "episode": {
-    "number": 1007,
-    "title": "잠옷에서 겨울 외출룩으로",
-    "location": "집 (방)",
+    "number": 1008,
+    "title": "머리부터? 꼬리부터?",
+    "location": "거리",
     "mood": [
-      "감성",
+      "유머",
       "K문화"
     ],
     "cutCount": 4,
     "contentType": "IG_R",
     "topicCode": "LIF",
     "scnCode": "REL",
-    "instaNum": "IG_R13",
+    "instaNum": "IG_R14",
     "character": "서여리 - 20대 초반 한국 여성, 긴 웨이비 다크 브라운 헤어, 자연스러운 피부결, 골드 목걸이, K-모델 포스, 차분하지만 가끔은 엉뚱한 반전매력, AI 크리에이터",
-    "code": "IG_R13",
-    "finishMode": "cutter",
-    "masterCode": "[IG_R13] :: [PL:IG_RL] :: [SP:IN.HM.LR_ENT.LT_DY] :: [CH:YR_VD] :: [SH:SH_WS+SH_MS] :: [F군:미설정]",
-    "epHeaderRaw": "",
-    "scriptTailRaw": "[엔딩 카드] (마지막 1~2초, 오버레이)\n⚠️ 2주 차 기록표 게이트 결과(엔딩 A/B 중 반응이 좋은 쪽)로 최종 확정 — 이 초안은 두 안을 모두 작성.\nA안\nEN: \"Send this to the friend who's always late 💬\"\nJP: いつも遅れる友達に送ってね💬\n(KR 참고역): 항상 늦는 친구에게 보내주세요\nB안\nEN: \"Pajamas or winter outfit — which one are you right now?\"\nJP: パジャマ?冬のお出かけ服?今のあなたは?\n(KR 참고역): 잠옷이에요, 겨울 외출 룩이에요? 지금 당신은 어느 쪽인가요?\n\n[캡션]\nEN: From pajamas to winter outfit in 3 seconds ❄️ Five minutes before meeting a friend, and the hand\n  warmer goes in the pocket first. Send this to the friend who's always late!\nKR: 약속 5분 전, 아직 잠옷이에요. 3초 만에 겨울 외출 준비 끝! 늘 늦는 친구에게 보내주세요.\nJP: 約束の5分前、まだパジャマ。3秒で冬のお出かけスタイルに変身❄️ いつも遅れる友達に送ってね。\n\n[해시태그]\n#KoreanWinter #KoreanFashion #OOTD #AICreator #韓国ファッション #韓国冬\n\n[고정 댓글]\n다음 편: 겨울 길거리 간식 / Next: Korean winter street snacks / 次回:韓国の冬の屋台おやつ\n\n[체크]\n- 2026-12-01: 겨울 외출 룩을 \"크림색 롱 패딩 코트+베이지 니트 목도리\"에서 \"아이보리 크롭 숏패딩\n  재킷+그레이 레깅스+아이보리 퍼 방한 부츠\"로 재설정 — 성준님 제공 레퍼런스 이미지(겨울 외출복\n  패션/e-00 폴더) 반영, 12월 초중반은 완전한 겨울 날씨가 아니라 롱코트보다 가볍고 스타일리시한\n  룩이 어울린다는 피드백에 따름\n- 2026-12-01: CUT2에 SCENE_A:/SCENE_B: 필드 신설(성준님 지시 — \"Scene A, Scene B 입력은 대본에서\n  직접 연결이 되어야 한다\") — 체인지 생성기(RetentionHookTab.jsx ChangeComboPanel)가 이 컷을\n  \"대상 컷\"으로 고르면 Scene A/B 입력란과 CA_BANK 룩 코드(lookSpace=OT, lookSeason=WI)가 자동으로\n  채워진다. scriptParserV3.js/ScriptGenTab.jsx 양쪽에 SCENE_A/SCENE_B 필드 파싱 추가, proxy.js\n  룩 등록 엔드포인트에 descEn/env/envEn/lighting/lightingEn 저장 추가 — 생성 테스트는 성준님이\n  직접 진행 예정\n- AI 라벨 부착 확인(게시 시)\n- 전환 전·후 얼굴·헤어·체형 일관성 최우선(룰셋 ①) — 전환 VFX로 얼굴이 왜곡되면 해당 컷 재생성\n- CUT2는 체인지 생성기(리텐션 훅 탭) 사용 권장 — 위 SCENE_A/SCENE_B 필드를 \"불러오기\" 버튼으로\n  바로 채울 것(트리거·VFX는 여전히 화면에서 직접 선택, [[project_change_combo_generator]] 설계:\n  IP는 항상 \"전\" 모습, VP가 트리거→VFX→리빌 전체 서사)\n- 핫팩은 일반 핫팩 정도로만 묘사, 브랜드·포장 글자 노출 금지(브리프 준비사항). \"한국 겨울철 핫팩\n  사용이 보편적\"이라는 전제는 일반적으로 알려진 사실이나, 브리프가 별도로 명시한 확인 항목이므로\n  게시 전 성준님 확인 권장\n- 엔딩 카드 A/B는 2주 차 기록표 게이트 결과로 최종 확정 — 이 초안은 두 안 모두 포함, 임의로 하나를\n  확정하지 않음\n- CUT2·CUT4는 음성 나레이션/대사 없이 온스크린 텍스트만(\"3초만 기다려요!\", \"준비 끝!\") — 04_making\n  자막 단계에서 수동 삽입\n- 이 포맷(변신 전환)은 4주 중 1편만 시험 — 평균 시청·시청 비율(40% 이상 목표, R06 42.2% 기준)을\n  판정 지표로 기록\n- MD(감정) 코드는 추정 표기(MD_PNC 등) — 기존 taxonomy와 대조 확인 권장\n- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서\n  수동 2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수(이 편부터 JP 전면 적용,\n  [[project_ig_script_template_jp_universal_2026_11_25]] 기준 — 해당 메모가 \"IG_R13 이후\"를\n  적용 범위로 명시)\n- 트렌드 그대로 따라하기 금지 — R07 선례처럼 시청 비율이 낮아질 위험, 서여리의 일상 해프닝 위에\n  얹은 구성을 유지할 것"
+    "code": "IG_R14",
+    "finishMode": "cutter"
   },
   "cuts": [
     {
       "id": "cut-1",
       "no": 1,
-      "cutTitle": "소파에서 알림 확인",
-      "lipsync": false,
-      "scene": "거실 소파에 맨발·잠옷 차림으로 앉아 있는 서여리, 옆에 놓인 폰 알림 화면(흐리게 처리)이 보임.",
-      "action": "0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~6초 놀라 일어나려는 동작, 나레이션",
+      "scene": "",
+      "action": "",
       "character": "서여리",
       "dialogue": "",
-      "narration": "약속 5분 전… 아직 집이에요.",
-      "subtitle": "약속 5분 전… 아직 집이에요.",
-      "subtitleEn": "Five minutes before I meet my friend… still at home.",
-      "subtitleJa": "約束の5分前…まだ家にいます。",
-      "imagePrompt": "WIDE SHOT — a young Korean woman in her early 20s, long wavy dark brown hair falling naturally, \nnatural-finish makeup, skin looking soft and real rather than airbrushed, sitting barefoot on a cozy\nliving-room sofa wearing soft pajama loungewear (a simple oversized top and shorts), a smartphone\nresting face-up on the cushion beside her with its screen softly out of focus, warm daytime light\ncoming through a window, a relaxed homey living room with a throw blanket and a small side table, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos visible\nanywhere in frame, no other people in the background, only the one woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "Visual: The woman, barefoot in her pajamas, sits relaxed on the sofa. She notices the phone beside her\nlight up, picks it up and glances at the blurred screen, then sits up straight with a startled, hurried\nlook and begins to rise from the sofa. Her lips stay gently closed and relaxed throughout.\n\nAudio: [0-2s] only faint living-room ambience. [2-3s] a short phone notification chime. [3-6s] a second woman who is completely different from the woman on screen, present only as an\noff-screen narrator with a calm warm studio-recorded voice, says one sentence in Korean: \"약속 5분 전… 아직 집이에요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
-      "voiceSource": "video",
-      "duration": 6,
-      "shotType": "FULLBODY",
+      "narration": "",
+      "imagePrompt": "",
+      "duration": 5,
       "cutType": "YEORI",
-      "cutMark": "NORMAL",
-      "beat": "훅",
-      "masterCode": {
-        "sp": "IN.HM.LR.LT_DY",
-        "pl": "YR_VD",
-        "ch": "서여리",
-        "sh": "SH_WS",
-        "ca": "CA_ST",
-        "md": "MD_PNC(추정 — 당황, 서두름)",
-        "ac": "0~2초 소파에 맨발·잠옷 차림으로 앉아 쉬다가 옆에 둔 폰이 울리는 걸 봄 → 2~6초 놀라며 일어나려는",
-        "lookId": "",
-        "du": 6,
-        "audio": {
-          "bgm": "경쾌한 로파이 (0초부터, 잔잔하게)",
-          "voice": "여리 — 담담하지만 약간 다급한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)",
-          "sfx": "폰 알림음(짧게)",
-          "ambience": "거실의 조용한 소음"
-        },
-        "kr": {
-          "sp": "거실 소파, 낮 자연광",
-          "ch": "서여리 — 잠옷 차림, 맨발(집 안 규칙)",
-          "sh": "와이드샷",
-          "ca": "고정",
-          "ac": "0~2초 소파에 앉아 쉬다가 폰 알림을 봄 → 2~6초 놀라 일어나려는 동작, 나레이션",
-          "md": "당황, 서두름"
-        }
-      },
-      "captionBurnedIntoBase": false
+      "cutMark": "NORMAL"
     },
     {
       "id": "cut-2",
       "no": 2,
-      "cutTitle": "3초 변신 (체인지 생성기 트리거+VFX)",
-      "lipsync": false,
-      "scene": "현관 쪽으로 다급히 다가서는 서여리. 체인지 생성기(트리거+VFX)로 2~3초 안에 잠옷에서 겨울 외출",
-      "action": "0~2초 현관으로 다급히 다가섬(잠옷) → 2~6초 트리거+VFX로 겨울 외출 룩 리빌",
+      "scene": "",
+      "action": "",
       "character": "서여리",
       "dialogue": "",
       "narration": "",
-      "subtitle": "3초만 기다려요!",
-      "subtitleEn": "Give me three seconds!",
-      "subtitleJa": "3秒だけ待って!",
-      "imagePrompt": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
-      "videoPrompt": "First 0-2.1s: She initiates a quick head turn whip with motion blur, kinetic motion-blur ribbons unwinding sweeping across the frame — this is the transition moment, beat drop at 1.8s. / Next 2.2-6s: The effect clears to reveal her in a cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots, standing in a home entryway with a shoe rack and jacket hooks, settling into a graceful confident pose, looking directly at camera. NO dialogue. NO speaking. NO lip movement. MOUTH STAYS CLOSED. SILENT FILM.",
-      "duration": 6,
-      "shotType": "FULLBODY",
+      "imagePrompt": "",
+      "duration": 5,
       "cutType": "YEORI",
-      "cutMark": "NORMAL",
-      "beat": "",
-      "sceneA": {
-        "poseKo": "현관 쪽으로 다급히 다가서는 잠옷 차림(맨발)",
-        "poseEn": "stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear",
-        "envEn": "a home entryway with a shoe rack and jacket hooks",
-        "lightingEn": "warm daytime indoor light"
-      },
-      "sceneB": {
-        "outfit": "아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠",
-        "env": "집 현관",
-        "lighting": "낮 실내조명(따뜻한 톤)",
-        "outfitEn": "a cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots",
-        "envEn": "a home entryway with a shoe rack and jacket hooks",
-        "lightingEn": "warm daytime indoor light",
-        "lookSpace": "OT",
-        "lookSeason": "WI"
-      },
-      "masterCode": {
-        "sp": "IN.HM.ENT.LT_DY",
-        "pl": "YR_VD",
-        "ch": "서여리",
-        "sh": "SH_MS",
-        "ca": "CA_ST",
-        "md": "MD_PNC(추정 — 다급함) → 전환 완료 후 산뜻함",
-        "ac": "0~2초 현관 쪽으로 다급히 다가서는 잠옷 차림(전 모습) → 2~6초 체인지 생성기 트리거+VFX로 겨울",
-        "lookId": "",
-        "du": 6,
-        "audio": {
-          "bgm": "전환 사운드 큐(체인지 생성기 프리셋에 따름), 리빌 순간 강조",
-          "voice": "없음(이 컷은 음성 나레이션/대사 없이 온스크린 텍스트만 — 자막은 04_making 단계에서 수동 삽입)",
-          "sfx": "전환 VFX 큐(체인지 생성기 프리셋 기본값)",
-          "ambience": "거의 없음(전환 효과음에 묻힘)"
-        },
-        "kr": {
-          "sp": "집 현관, 낮",
-          "ch": "서여리 — 전(잠옷) → 후(겨울 외출 룩) 전환",
-          "sh": "미디엄샷",
-          "ca": "고정",
-          "ac": "0~2초 현관으로 다급히 다가섬(잠옷) → 2~6초 트리거+VFX로 겨울 외출 룩 리빌",
-          "md": "다급함 → 산뜻함"
-        }
-      },
-      "captionBurnedIntoBase": false,
-      "overrides": {
-        "imagePrompt": {
-          "value": "MEDIUM CLOSE-UP SHOT — same Korean woman, same face, natural skin texture, never exaggerated, stepping quickly toward a home entryway, barefoot, still wearing soft pajama loungewear, standing in a home entryway with a shoe rack and jacket hooks, photorealistic 8K cinematic, natural Korean beauty, effortlessly photogenic not posing just existing beautifully, avoid: acne, pimples, blemishes, skin blotches, rough or bumpy skin, uneven skin tone, redness, oily shine, lighting: warm daytime indoor light, never legible text or UI, vertical 9:16",
-          "at": "2026-12-01T04:17:49.240Z",
-          "reason": "스튜디오 화면에서 직접 수정"
-        },
-        "videoPrompt": {
-          "value": "First 0-2.1s: She initiates a quick head turn whip with motion blur, kinetic motion-blur ribbons unwinding sweeping across the frame — this is the transition moment, beat drop at 1.8s. / Next 2.2-6s: The effect clears to reveal her in a cropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings, and chunky cream faux-fur winter boots, standing in a home entryway with a shoe rack and jacket hooks, settling into a graceful confident pose, looking directly at camera. NO dialogue. NO speaking. NO lip movement. MOUTH STAYS CLOSED. SILENT FILM.",
-          "at": "2026-12-01T04:17:49.240Z",
-          "reason": "스튜디오 화면에서 직접 수정"
-        }
-      }
+      "cutMark": "NORMAL"
     },
     {
       "id": "cut-3",
       "no": 3,
-      "cutTitle": "핫팩 챙기기",
-      "lipsync": false,
-      "scene": "현관, 겨울 외출 룩으로 전환 완료. 주머니에서 핫팩을 꺼내 손에 쥠.",
-      "action": "0~3초 주머니를 더듬음 → 3~8초 핫팩을 꺼내 양손으로 쥐며 나레이션",
+      "scene": "",
+      "action": "",
       "character": "서여리",
       "dialogue": "",
-      "narration": "겨울엔 핫팩부터 챙겨요.",
-      "subtitle": "겨울엔 핫팩부터 챙겨요.",
-      "subtitleEn": "In winter, the hand warmer comes first.",
-      "subtitleJa": "冬はまず、ホッカイロを準備します。",
-      "imagePrompt": "MEDIUM CLOSE-UP — the same young Korean woman, same face, same wavy dark brown hair, now wearing a\ncropped ivory-cream puffer jacket with a soft faux-fur trimmed collar, grey fitted leggings visible at\nthe hem, standing in a home entryway, reaching into\nher jacket pocket and pulling out a plain disposable hand warmer pack, its wrapper a plain unbranded\nwhite/silver with no visible text or logo, holding it gently in both hands, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text, brand names or\nlogos on the hand warmer or packaging, no other people in the background, only the one woman in frame, \navoid: acne, pimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "Visual: The woman, now in her cropped ivory-cream puffer jacket, reaches into her jacket pocket and\npulls out a small hand warmer pack with a plain, unmarked wrapper. She holds it in both hands and gives it a\ngentle shake, looking down at it with a warm, satisfied expression. Her lips stay gently closed and\nrelaxed throughout.\n\nAudio: [0-3s] only a soft rustle of the pocket and wrapper, no narration. [3-8s] a second woman who is completely different from the woman on screen, present only as an\noff-screen narrator with a calm warm studio-recorded voice, says\none sentence in Korean: \"겨울엔 핫팩부터 챙겨요.\" The woman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
-      "voiceSource": "video",
-      "duration": 8,
-      "shotType": "CLOSEUP",
+      "narration": "",
+      "imagePrompt": "",
+      "duration": 5,
       "cutType": "YEORI",
-      "cutMark": "NORMAL",
-      "beat": "",
-      "masterCode": {
-        "sp": "IN.HM.ENT.LT_DY",
-        "pl": "YR_VD",
-        "ch": "서여리",
-        "sh": "SH_MCU",
-        "ca": "CA_ST",
-        "md": "MD_CNT(만족, 준비완료)",
-        "ac": "0~3초 겨울 외출 룩으로 완전히 갈아입은 모습으로 서서 주머니를 더듬음 → 3~8초 핫팩을 꺼내",
-        "lookId": "",
-        "du": 8,
-        "audio": {
-          "bgm": "로파이 (이어서)",
-          "voice": "여리 — 담담하고 다정한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)",
-          "sfx": "핫팩 포장 가볍게 구겨지는 소리",
-          "ambience": "현관의 조용한 소음"
-        },
-        "kr": {
-          "sp": "집 현관, 낮",
-          "ch": "서여리 — 겨울 외출 룩(아이보리 크롭 숏패딩 재킷, 그레이 레깅스, 아이보리 퍼 방한 부츠)",
-          "sh": "미디엄 클로즈업",
-          "ca": "고정",
-          "ac": "0~3초 주머니를 더듬음 → 3~8초 핫팩을 꺼내 양손으로 쥐며 나레이션",
-          "md": "만족, 준비완료"
-        }
-      },
-      "captionBurnedIntoBase": false
+      "cutMark": "NORMAL"
     },
     {
       "id": "cut-4",
       "no": 4,
-      "cutTitle": "문을 열고 나서다, 엔딩카드",
-      "lipsync": false,
-      "scene": "문을 열고 나서는 서여리, 입김. 정적 1~2초(BGM 정지) 후 엔딩 카드.",
-      "action": "0~2초 문을 열고 나서며 입김을 내쉼 → 2~4초 정적, 살짝 웃으며 카메라를 봄",
+      "scene": "",
+      "action": "",
       "character": "서여리",
       "dialogue": "",
       "narration": "",
-      "subtitle": "준비 끝!",
-      "subtitleEn": "Ready!",
-      "subtitleJa": "準備完了!",
-      "imagePrompt": "MEDIUM SHOT — the same young Korean woman, same face, same cropped ivory-cream puffer jacket, grey\nopening a front door and stepping just\noutside into cool daylight, visible breath in the cold air, a soft contented smile looking toward the\ncamera, \n1:8 head-to-body ratio, supermodel body proportions, model-like slim waist, K-model proportions, small face, long legs, slender figure, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, no legible text or logos, no other\npeople in the background, only the one woman in frame, avoid: acne, pimples, blemishes, skin blotches, \nredness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "Visual: The woman opens outwards the front door and steps outside into the cold daylight, a visible puff of\nbreath leaving her mouth. She pauses for a beat, then turns slightly toward the camera with a soft, \nsatisfied smile. Her lips stay gently closed throughout; no speaking.\n\nAudio: [0-2s] the door opening, a light gust of wind. [2-4s] near silence as the background music\ndrops out for about one to two seconds, only the faint sound of cold outdoor air. No spoken narration\nin this cut.\n\nOn-screen text only (no voice): \"준비 끝!\" — added as a burned-in caption in post; the ending card\noverlay follows immediately after this cut in the final edit. Barefoot or socks only, no shoes worn (indoor home setting).",
-      "duration": 4,
-      "shotType": "FULLBODY",
+      "imagePrompt": "",
+      "duration": 5,
       "cutType": "YEORI",
-      "cutMark": "NORMAL",
-      "beat": "결말",
-      "masterCode": {
-        "sp": "OUT.HM.ENT.LT_DY",
-        "pl": "YR_VD",
-        "ch": "서여리",
-        "sh": "SH_MS",
-        "ca": "CA_ST",
-        "md": "MD_WRM(따뜻함, 만족)",
-        "ac": "0~2초 현관문을 열고 밖으로 나서며 입김을 내쉼 → 2~4초 정적(BGM 1~2초 정지), 살짝 웃으며 카메라",
-        "lookId": "",
-        "du": 4,
-        "audio": {
-          "bgm": "로파이 → 2~4초 지점 1~2초간 정지(여운) → 엔딩카드에서 페이드아웃",
-          "voice": "없음(음성 나레이션/대사 없음, 온스크린 텍스트만)",
-          "sfx": "문 여는 소리, 바람 소리(약하게)",
-          "ambience": "바깥의 겨울 공기(조용함)"
-        },
-        "kr": {
-          "sp": "집 현관문 밖, 낮",
-          "ch": "서여리 — 겨울 외출 룩 (CUT3과 동일)",
-          "sh": "미디엄샷",
-          "ca": "고정",
-          "ac": "0~2초 문을 열고 나서며 입김을 내쉼 → 2~4초 정적, 살짝 웃으며 카메라를 봄",
-          "md": "따뜻함, 만족"
-        }
-      },
-      "captionBurnedIntoBase": false
+      "cutMark": "NORMAL"
     }
   ],
   "scriptRaw": "",
@@ -16146,43 +16185,25 @@
     "shadowColor": "#000000",
     "bold": true,
     "textY": 70,
-    "ratio": "9:16",
+    "ratio": "16:9",
     "bgImageUrl": "",
     "posterLayers": []
   },
   "publishing": {
     "youtube": {
-      "title": "일상공감 🧸 잠옷 입고 약속 5분 전? 3초 겨울 외출룩 변신",
-      "description": "일상공감 100% — 약속 5분 전에도 아직 집에서 잠옷 입고 있는 거, 저만 그런 거 아니죠? 😅\n이런 순간의 감정표현이 너무 솔직해서 영상으로 담아봤어요.\n핫팩 하나 챙겨 쥐고 문 열고 나가는 그 느낌, 겨울마다 반복되는 일상공감 그 자체예요.\n추운 날 외출 준비하는 현실적인 감정표현, 공감되면 좋아요 꾹 눌러주세요 🧡\n\n#일상공감 #겨울외출룩 #감정표현 #겨울패션 #변신영상 #쇼츠",
-      "tags": "일상공감, 감정표현, 겨울외출룩, 잠옷변신, 약속5분전, 겨울패션, 핫팩, 변신영상, 겨울코디, 일상브이로그, 공감영상, 쇼츠, 겨울일상, 패션쇼츠, 현실공감",
-      "titleEn": "Relatable Winter Glow-Up 🧸→🧥 Ready in 3 Seconds When You're Late",
-      "descriptionEn": "That feeling when you're still in your pajamas 5 minutes before meeting your friend — totally relatable, right? 😅\nThis video captures those honest, everyday emotions we all share but rarely talk about.\nGrabbing a hand warmer on the way out the door? Peak winter energy, and honestly the most relatable moment of the season.\nIf these little everyday emotions hit close to home, drop a like and share with someone who gets it 🧡\n\n#winterfashion #relatable #getreadywithme #winteroutfit #transformation",
-      "tagsEn": "relatable, everyday emotions, winter outfit, get ready with me, pajamas to outfit, winter fashion, hand warmer, transformation, winter vibes, running late, fashion shorts, cozy winter, GRWM, relatable moments, winter glow up",
-      "titleJa": "あるある冬支度 🧸→🧥 約束5分前にパジャマ姿…3秒で完成！",
-      "descriptionJa": "約束の5分前にまだソファでゴロゴロしてる——これ、あるあるですよね？😅\nそんなリアルな日常のあるある感情を、思いっきり映像にしてみました。\nカイロをポケットに突っ込んでドアを開ける瞬間、冬になるたびに繰り返す日常のあるある、みんなも絶対経験してると思う 🔥\nこういうリアルな感情表現に共感してくれたら、高評価&コメントで教えてください 🧡\n\n#あるある #冬コーデ #変身動画 #日常vlog #ショート動画",
-      "tagsJa": "あるある, 日常の感情, 冬コーデ, パジャマから外出, 約束5分前, カイロ, 変身動画, 冬ファッション, 冬支度, 日常vlog, 共感動画, ショート動画, 冬の朝, おしゃれ変身, リアル日常"
+      "title": "",
+      "description": "",
+      "tags": ""
     },
     "instagram": {
-      "title": "약속 5분 전 현실 🧸→🧥 3초 겨울 변신",
-      "description": "약속 5분 전인데 아직 소파에 있는 거… 이거 일상공감 맞죠? 😂\n핫팩 하나 챙기면 용기가 생기는 그 감정표현, 겨울만 되면 더 진해지는 것 같아요 🔥\n추운 날 외출하는 순간의 일상공감, 여러분도 느끼고 있나요?\n\n공감되면 친구 태그해줘요 👇",
-      "tags": "#일상공감 #감정표현 #겨울외출룩 #잠옷변신 #약속5분전 #겨울패션 #핫팩필수 #변신영상 #겨울코디 #현실공감 #겨울일상 #패션릴스 #릴스 #일상브이로그 #겨울준비",
-      "titleEn": "5 mins late & still in pajamas 😭 → Winter ready in 3 sec ✨",
-      "descriptionEn": "Tell me this is relatable — couch, pajamas, 5 minutes to go 😂\nThere's something about grabbing a hand warmer that just wakes you up for real. Those little everyday emotions hit different in winter ❄️🔥\nTag a friend who needs to see this level of relatable energy 👇",
-      "tagsEn": "#relatable #everydayemotions #winteroutfit #pajamastooutfit #getreadywithme #winterfashion #handwarmer #wintervibes #runninglate #transformationvideo #winterlook #reels #fashionreels #cozywinter #relatablecontent",
-      "titleJa": "約束5分前でまだパジャマ 😭 → 冬コーデに3秒変身 ✨",
-      "descriptionJa": "これ絶対あるある……ソファでゴロゴロしながらスマホ確認、ってやつ 😂\nカイロを手に取った瞬間だけ、ちょっとやる気が出る——あの感情表現、わかりますか？❄️🔥\n冬の日常あるある、共感したら友達をタグしてね 👇",
-      "tagsJa": "#あるある #日常の感情 #冬コーデ #パジャマから外出 #約束5分前 #カイロ #変身動画 #冬ファッション #冬支度 #共感動画 #リール #おしゃれ変身 #冬の朝 #日常vlog #冬あるある"
+      "title": "",
+      "description": "",
+      "tags": ""
     },
     "tiktok": {
-      "title": "약속 5분 전 아직 잠옷 🫠 → 3초 변신 완료 🧥",
-      "description": "이게 바로 겨울 아침 일상공감 아닌가요 😂 핫팩 챙기는 그 감정표현까지 완벽 재현했어요 🔥 여러분도 이런 적 있죠?",
-      "tags": "#일상공감 #감정표현 #겨울변신 #약속5분전 #잠옷에서외출룩 #핫팩 #겨울패션 #변신 #현실공감 #겨울일상 #틱톡패션 #공감영상",
-      "titleEn": "Still in pajamas 5 mins before leaving 🫠 → 3-sec winter glow-up 🧥❄️",
-      "descriptionEn": "The most relatable winter moment ever 😂 Grabbing that hand warmer = finally feeling those get-up-and-go emotions kicking in 🔥 Who else does this??",
-      "tagsEn": "#relatable #everydayemotions #winteroutfit #pajamastooutfit #getreadywithme #handwarmer #winterfashion #runninglate #transformation #wintervibes #relatablecontent #fashiontiktok",
-      "titleJa": "約束5分前もパジャマです 🫠 → 3秒で冬コーデ完成 🧥❄️",
-      "descriptionJa": "これ冬の日常あるある No.1 じゃないですか？😂 カイロ持った瞬間だけやる気MAXになる感情表現、共感しかない 🔥 みんなも同じよね？",
-      "tagsJa": "#あるある #日常の感情 #冬コーデ #変身動画 #パジャマから外出 #カイロ #冬ファッション #約束遅刻 #冬あるある #共感動画 #TikTokファッション #日常vlog"
+      "title": "",
+      "description": "",
+      "tags": ""
     }
   },
   "channelKeywords": [
@@ -16223,75 +16244,11 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-04T03:34:09.677Z",
+  "savedAt": "2026-12-04T04:33:09.959Z",
   "videoTabState": {
-    "videoClips": {
-      "cut-2": [
-        {
-          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R13/04_making/raw/cut_02_clip_1.mp4?t=1796099661686",
-          "name": "cut_02_clip_1.mp4",
-          "duration": 6.037333,
-          "trimStart": 0,
-          "trimEnd": 6.037333,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_02_clip_1.mp4",
-          "keepAudio": true,
-          "createdAt": 1796099661703
-        }
-      ],
-      "cut-1": [
-        {
-          "url": "blob:http://localhost:5173/438b697f-20ce-419a-80f2-d909e9ab1309",
-          "name": "Woman_reacting_to_phone_notifica…_3486bab6_720p.mp4",
-          "duration": 5.97,
-          "trimStart": 0,
-          "trimEnd": 5.97,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1796103714251,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_01_clip_2.mp4"
-        }
-      ],
-      "cut-3": [
-        {
-          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R13/04_making/raw/cut_03_clip_1.mp4?t=1796106652424",
-          "name": "cut_03_clip_1.mp4",
-          "duration": 8.042667,
-          "trimStart": 0,
-          "trimEnd": 8.042667,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_03_clip_1.mp4",
-          "keepAudio": true,
-          "createdAt": 1796106652439
-        }
-      ],
-      "cut-4": [
-        {
-          "url": "blob:http://localhost:5173/84c1a7f6-cfd4-4335-825f-1cd85a5a814f",
-          "name": "Woman_stepping_outside_smiling_11079fdb_1080p.mp4",
-          "duration": 3.92,
-          "trimStart": 0,
-          "trimEnd": 3.92,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1796089465710,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R13\\04_making\\raw\\cut_04_clip_1.mp4"
-        }
-      ]
-    },
-    "g4Approved": {
-      "cut-4": true,
-      "cut-3": true,
-      "cut-2": true,
-      "cut-1": true
-    },
-    "selectedCutId": "cut-4",
+    "videoClips": {},
+    "g4Approved": {},
+    "selectedCutId": null,
     "subtitles": {}
   },
   "ttsTabState": {

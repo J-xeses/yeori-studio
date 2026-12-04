@@ -312,10 +312,11 @@ function Workbench({ templateMode = false }) {
   const epCode = resolveEpisodeCode(episode)
   const gSummary = (!templateMode && cutsTotal > 0) ? getGPointSummary(epCode, cutsTotal) : { g1: 0, g2: 0, g3: 0, g4: 0, g5: 0, total: 0 }
   // 2026-12-04(Phase 3 — "템플릿을 에피소드에 배포"): 이 에피소드가 finishMode×ratio로 어느
-  // 템플릿에 해당하는지만 읽기전용으로 보여준다. 캔버스는 여전히 전역 pipeline-layout.json을
-  // 그대로 읽고 저장(layoutBase, 아래)한다 — "표준" 파일의 편집 대상을 바꾸는 건 아니다(4개
-  // 템플릿이 지금은 그 표준과 구조가 동일하므로 안전). 다음 단계(Phase 4)에서 에피소드별 실제
-  // 분기가 생기면 그때 layoutBase 전환을 다시 검토.
+  // 템플릿에 해당하는지 산출 — 헤더 배지 표시뿐 아니라 아래 layoutBase가 실제로 이 값을 보고
+  // 전역 pipeline-layout.json 대신 그 템플릿 파일을 불러오고 저장한다(실제 배포, 2026-12-04
+  // 2차 — 성준님 "실제 배포까지 진행하면 좋겠다"). 이 덕분에 disabledNodes(예: 본조립형의
+  // makingAssemble)가 일반 모니터에서도 처음으로 정확히 반영된다 — 지금까지는 전역 파일엔
+  // disabledNodes 자체가 없어 모든 에피소드에서 makingAssemble이 항상 "활성"으로 보였었다.
   const appliedTemplateId = (!templateMode && epCode) ? resolveTemplateId(episode) : null
 
   const [flowReady, setFlowReady] = useState(null) // { chrome, flowTab, busy }
@@ -375,7 +376,9 @@ function Workbench({ templateMode = false }) {
     if (!templateMode) return
     fetch(`${API}/api/pipeline-templates`).then(r => r.json()).then(d => { if (d?.ok) setTemplates(d.templates) }).catch(() => {})
   }, [templateMode])
-  const layoutBase = templateMode && templateId ? `/api/pipeline-templates/${templateId}` : '/api/pipeline-layout'
+  const layoutBase = templateMode
+    ? (templateId ? `/api/pipeline-templates/${templateId}` : '/api/pipeline-layout')
+    : (appliedTemplateId ? `/api/pipeline-templates/${appliedTemplateId}` : '/api/pipeline-layout')
   const [portResetArmed, setPortResetArmed] = useState(false)
   const [vars, setVars] = useState({})
   const { getNodes, fitView, screenToFlowPosition } = useReactFlow()
