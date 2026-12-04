@@ -172,6 +172,15 @@ app.post('/api/yt-viewer-queue/:id/:action', async (req, res) => {
   try { const { decideManual } = await import('./lib/ytViewerQueue.js'); res.json(await decideManual(req.params.id, req.params.action, req.body?.text)) }
   catch (err) { res.status(err.statusCode || 500).json({ error: err.message }) }
 })
+// 유튜브 댓글 자동 감지(API 키 기반 읽기 전용) — 수동 POST /api/yt-comments/run + 기동 4분 뒤·6시간마다
+app.post('/api/yt-comments/run', async (_req, res) => {
+  try { const { pullYtComments } = await import('./lib/ytComments.js'); res.json(await pullYtComments()) }
+  catch (err) { res.status(500).json({ error: err.message }) }
+})
+{
+  const runYtC = async () => { try { const { pullYtComments } = await import('./lib/ytComments.js'); console.log('[yt-comments]', JSON.stringify(await pullYtComments())) } catch (e) { console.warn('[yt-comments] 실패:', e.message) } }
+  setTimeout(runYtC, 4 * 60 * 1000); setInterval(runYtC, 6 * 3600 * 1000)
+}
 app.put('/api/youtube-ops', (req, res) => {
   try { const out = saveYtOps(req.body); res.json({ ok: true, rev: out.rev, savedAt: out.savedAt }) }
   catch (e) { res.status(e.statusCode || 500).json({ ok: false, error: e.message, rev: e.current?.rev }) }
