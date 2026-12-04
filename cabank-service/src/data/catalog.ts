@@ -16,6 +16,13 @@ export type Character = {
   summary: string
   cover: string // 갤러리 카드용 대표 이미지
   styles: CharacterStyle[]
+  demo?: DemoScene[] // 실시간 조합생성 데모 — 검증된 실제 생성 결과만 등록
+}
+
+export type DemoScene = {
+  code: string
+  label: string
+  image: string
 }
 
 export const CATALOG: Character[] = [
@@ -35,6 +42,11 @@ export const CATALOG: Character[] = [
       { code: 'BASE_CHAR_06', label: '럭셔리 글램', image: '/catalog/east_asian_female/BASE_CHAR_06_luxury_glam.jpg' },
       { code: 'BASE_CHAR_07', label: '스포티 액티브', image: '/catalog/east_asian_female/BASE_CHAR_07_sporty_active.jpg' },
       { code: 'BASE_CHAR_08', label: '빈티지 레트로', image: '/catalog/east_asian_female/BASE_CHAR_08_vintage_retro.jpg' },
+    ],
+    demo: [
+      { code: 'cafe', label: '카페', image: '/catalog/east_asian_female/demo/scene_cafe.png' },
+      { code: 'street', label: '거리', image: '/catalog/east_asian_female/demo/scene_street.png' },
+      { code: 'office', label: '오피스', image: '/catalog/east_asian_female/demo/scene_office.png' },
     ],
   },
   {
