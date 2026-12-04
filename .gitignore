@@ -67,3 +67,4 @@ studio-secrets.json
 downloads/state/yeori-llm-usage.json
 downloads/state/yeori-comments-last.json
 downloads/state/.status-mirror.json
+.env*
