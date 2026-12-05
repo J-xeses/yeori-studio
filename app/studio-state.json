@@ -1,5 +1,5 @@
 {
-  "activeTab": "video",
+  "activeTab": "monitor",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -16524,7 +16524,7 @@
   "videoTabState": {
     "videoClips": {},
     "g4Approved": {},
-    "selectedCutId": "cut-3",
+    "selectedCutId": "cut-2",
     "subtitles": {}
   },
   "ttsTabState": {
