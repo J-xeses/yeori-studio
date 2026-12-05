@@ -77,6 +77,26 @@ function saveSources(s) { writeJson(SOURCES, s) }
 export function loadInbox() { return readJson(INBOX, []) }
 function saveInbox(list) { writeJson(INBOX, list) }
 
+// 썸네일 로컬 캐시(2026-12-05, 성준님 신고: 수집함·레퍼런스 보드 썸네일이 시간 지나면 깨짐) —
+// 특히 인스타 CDN 주소는 서명(oh=/oe=)에 만료시각이 박혀 있어 며칠 뒤 403 (실측: 14개 중 13개).
+// 담는 즉시 로컬로 내려받아 두면 원본 주소가 죽어도 계속 보인다. 실패하면 원래 주소로 폴백(기존과 동일 동작).
+const THUMBS_DIR = path.join(DIR, 'thumbs')
+async function cacheThumb(url, id) {
+  if (!url || /^\/downloads\//.test(url)) return url
+  try {
+    const r = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow' })
+    if (!r.ok) return ''
+    const type = (r.headers.get('content-type') || '').split(';')[0]
+    const ext = { 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }[type] || 'jpg'
+    const buf = Buffer.from(await r.arrayBuffer())
+    if (!buf.length) return ''
+    fs.mkdirSync(THUMBS_DIR, { recursive: true })
+    const file = `${id}.${ext}`
+    fs.writeFileSync(path.join(THUMBS_DIR, file), buf)
+    return `/downloads/_shared/collect/thumbs/${file}`
+  } catch { return '' }
+}
+
 // 같은 자료를 두 번 안 담도록 주소를 한 모양으로 맞춘다
 export function normUrl(u) {
   try {
@@ -94,7 +114,7 @@ export function normUrl(u) {
 const platformOf = (u) => /pinterest\./.test(u) ? 'pinterest' : /youtube\.com|youtu\.be/.test(u) ? 'youtube' : /instagram\.com/.test(u) ? 'instagram' : 'web'
 
 // 담기 — 북마클릿·RSS·재생목록 공통 입구. 새로 들어온 개수를 돌려준다.
-export function ingest({ items = [], list = '', listUrl = '' } = {}) {
+export async function ingest({ items = [], list = '', listUrl = '' } = {}) {
   if (listUrl && !listAllowed(listUrl, list)) {
     const s = loadSources()
     return { added: 0, total: items.length, rejected: `대상 목록이 아닙니다 — 핀터레스트: ${(s.pinterest[0]?.boards || []).join(', ')} / 유튜브: ${(s.youtubeAllow || []).join(', ')}` }
@@ -112,14 +132,16 @@ export function ingest({ items = [], list = '', listUrl = '' } = {}) {
     const prev = known.get(url) || (ik && known.get('img:' + ik))
     if (prev && prev.url !== url && /\/pin\/\d+\//.test(url) && !/\/pin\/\d+\//.test(prev.url)) prev.url = url   // 나중에 숫자형 링크를 알게 되면 교체
     if (prev) {   // 이미 있으면 비어 있던 칸만 채운다(RSS 가 나중에 제목을 알려주는 경우 등)
-      for (const k of ['title', 'text', 'thumb']) if (!prev[k] && it[k]) prev[k] = String(it[k]).slice(0, k === 'text' ? 1500 : 300)
+      for (const k of ['title', 'text']) if (!prev[k] && it[k]) prev[k] = String(it[k]).slice(0, k === 'text' ? 1500 : 300)
+      if (!prev.thumb && it.thumb) prev.thumb = (await cacheThumb(it.thumb, prev.id)) || it.thumb
       if (!prev.list && list) prev.list = list
       continue
     }
+    const id = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
+    const thumb = it.thumb ? (await cacheThumb(it.thumb, id)) || it.thumb : ''
     const row = {
-      id: `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
-      platform: it.platform || platformOf(url), url,
-      title: String(it.title || '').trim().slice(0, 300), text: String(it.text || '').trim().slice(0, 1500), thumb: it.thumb || '',
+      id, platform: it.platform || platformOf(url), url,
+      title: String(it.title || '').trim().slice(0, 300), text: String(it.text || '').trim().slice(0, 1500), thumb,
       list: it.list || list || '', listUrl, addedAt: new Date().toISOString(), status: 'new', ...(ik ? { imgKey: ik } : {}),
     }
     inbox.unshift(row); known.set(url, row); if (ik) known.set('img:' + ik, row); added++
@@ -162,7 +184,7 @@ async function refreshPinterest(src, log) {
     try {
       const items = rssItems(await getText(`https://www.pinterest.com/${user}/${encodeURIComponent(b.slug)}.rss`))
       const rows = items.map((i) => ({ url: (i.img && byImg.get(imgKey(i.img))) || byDate.get(i.date) || i.link, title: i.title, text: i.text, thumb: i.img.replace('/236x/', '/564x/'), list: b.name, date: i.date }))
-      n += ingest({ items: rows, list: b.name }).added
+      n += (await ingest({ items: rows, list: b.name })).added
     } catch (e) { log(`  보드 ${b.name}: ${/404/.test(e.message) ? '공개 RSS 없음(비밀 보드면 📥 담기로)' : e.message}`) }
   }
   log(`  핀터레스트 ${user}: 대상 보드 ${boards.length}개, 새 항목 ${n}`)
@@ -196,7 +218,7 @@ async function playlistVideos(listId) {
 async function refreshYoutube(pl, log) {
   const { title: t, rows } = await playlistVideos(pl.list)
   const title = t || pl.name || ''
-  const r = ingest({ items: rows, list: title, listUrl: `https://www.youtube.com/playlist?list=${pl.list}` })
+  const r = await ingest({ items: rows, list: title, listUrl: `https://www.youtube.com/playlist?list=${pl.list}` })
   log(`  유튜브 재생목록 ${title}: ${rows.length}개 중 새 항목 ${r.added}`)
   return r.added
 }
@@ -227,7 +249,7 @@ async function enrichText(e) {
       const meta = (k) => (h.match(new RegExp(`<meta[^>]*(?:property|name)="${k}"[^>]*content="([^"]*)"`)) || [])[1] || ''
       if (!e.text) e.text = meta('og:description')
       if (!e.title) e.title = meta('og:title')
-      if (!e.thumb) e.thumb = meta('og:image')   // 영상 핀은 RSS 에 썸네일이 없는 경우가 많음(11/6 실측)
+      if (!e.thumb) { const t = meta('og:image'); if (t) e.thumb = (await cacheThumb(t, e.id)) || t }   // 영상 핀은 RSS 에 썸네일이 없는 경우가 많음(11/6 실측)
       e.source = meta('og:see_also') || e.source || ''
     }
   } catch { /* 본문 보충은 실패해도 정리는 계속 */ }
@@ -235,12 +257,24 @@ async function enrichText(e) {
 
 // 썸네일을 직접 받아 base64 로 넘긴다(인스타 CDN 처럼 Anthropic 쪽에서 URL 로 못 받는 이미지가 하나라도 있으면
 // 배치 전체가 실패하므로 URL 방식은 안 씀). 실패하면 그 항목은 글만으로 정리.
+// thumb 가 cacheThumb() 로 이미 로컬에 내려받힌 /downloads/... 경로면 fetch 없이 파일을 바로 읽는다.
 async function imageBlock(url) {
   try {
-    const r = await fetch(url, { headers: { 'user-agent': UA } }); if (!r.ok) return null
-    const type = (r.headers.get('content-type') || '').split(';')[0]
-    if (!/^image\/(jpeg|png|webp|gif)$/.test(type)) return null
-    const buf = Buffer.from(await r.arrayBuffer()); if (buf.length > 3.5e6) return null
+    let buf, type
+    if (/^\/downloads\//.test(url)) {
+      const full = path.join(mp.DOWNLOADS, url.replace(/^\/downloads\//, ''))
+      if (!fs.existsSync(full)) return null
+      const ext = path.extname(full).slice(1).toLowerCase()
+      type = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif' }[ext]
+      if (!type) return null
+      buf = fs.readFileSync(full)
+    } else {
+      const r = await fetch(url, { headers: { 'user-agent': UA } }); if (!r.ok) return null
+      type = (r.headers.get('content-type') || '').split(';')[0]
+      if (!/^image\/(jpeg|png|webp|gif)$/.test(type)) return null
+      buf = Buffer.from(await r.arrayBuffer())
+    }
+    if (buf.length > 3.5e6) return null
     return { type: 'image', source: { type: 'base64', media_type: type, data: buf.toString('base64') } }
   } catch { return null }
 }

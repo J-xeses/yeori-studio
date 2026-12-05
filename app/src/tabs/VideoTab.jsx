@@ -2570,11 +2570,16 @@ export default function VideoTab() {
                 : <div className={vertical ? s.cutSideThumbEmptyFill : s.cutSideThumbEmpty}>🎬</div>
             }}
             previewText={c => {
-              const clips = videoClips[c.id] || []
+              // 세그2처럼 아직 안 채운 빈 슬롯(null)이 섞인 sparse 배열이라 .length만 쓰면
+              // 실제보다 많게 보였다(2026-12-05, 사용자 지적: "영상 개수가 실제와 다른 수치").
+              // 실제 채워진 클립만 세고, 1개뿐이면 개수 표시 자체가 무의미하니 숫자를 안 보여준다.
+              const clips = (videoClips[c.id] || []).filter(Boolean)
               const estCount = estimateClipCount(c.duration || 5)
-              const statusText = clips.length > 0
+              const statusText = clips.length > 1
                 ? `영상 ${clips.length}개`
-                : (estCount > 1 ? `영상 없음 · 예상 ${estCount}개 필요` : '영상 없음')
+                : clips.length === 1
+                  ? '영상 있음'
+                  : (estCount > 1 ? `영상 없음 · 예상 ${estCount}개 필요` : '영상 없음')
               const qa = String(c.dialogue || '').trim() ? qaSummary(c.no) : null
               return statusText + (qa ? ` · ${QA_ICON[qa.verdict]}` : '') + (g4Approved[c.id] ? ' · ✅' : '')
             }}
@@ -2694,7 +2699,8 @@ export default function VideoTab() {
           )}
           <div style={{display:'flex',flexWrap:'wrap',gap:6,marginTop:10,paddingTop:10,borderTop:'1px solid var(--border)'}}>
             {cuts.map(cut => {
-              const clipCount = (videoClips[cut.id] || []).length
+              // 사이드 컷목록과 같은 빈 슬롯(null) 문제 — 실제 클립만 세고 여러 개일 때만 표시.
+              const clipCount = (videoClips[cut.id] || []).filter(Boolean).length
               const promptPreview = (cut.videoPrompt || cut.scene || '').slice(0, 28)
               return (
                 <div key={cut.id}
@@ -2720,7 +2726,7 @@ export default function VideoTab() {
                     background:'var(--surface1)', cursor: matchSelectedId ? 'pointer' : 'default',
                     fontSize:10.5,
                   }}>
-                  <div style={{fontWeight:700,color:'var(--text1)'}}>CUT {cut.no} {clipCount > 0 ? `(${clipCount}개)` : ''}</div>
+                  <div style={{fontWeight:700,color:'var(--text1)'}}>CUT {cut.no} {clipCount > 1 ? `(${clipCount}개)` : ''}</div>
                   <div style={{color:'var(--text-3)',marginTop:2,lineHeight:1.3}}>{promptPreview || '(프롬프트 없음)'}</div>
                 </div>
               )
@@ -3000,7 +3006,7 @@ export default function VideoTab() {
                       연결되도록"). */}
                   {selCut.cutMark === 'SIGNATURE' && <span title="시그니처 컷" style={{ fontSize: 11, fontWeight: 700, color: '#f0c040', marginLeft: 4 }}>✨SIG</span>}
                   {' '}<span className={s.cutCardTitleDesc}>— {selCut.scene || '씬 미입력'}</span></span>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', rowGap: 4, justifyContent: 'flex-end' }}>
                   {/* 2026-10-14: videoMode는 명시 지정(cut.videoMode)·타입 확정(GRAPHIC/CAPCUT/BROLL)일
                       때만 "확정값"(videoModeConfirmed:true)이고, 그 외엔 "대사 유무+정책"만 보고 찍은
                       추측이다. 추측을 드롭다운에 확정값처럼 보여주면 실제와 안 맞아 혼선만 준다는
@@ -3048,26 +3054,46 @@ export default function VideoTab() {
                     ) : null
                   })()}
                   {clips.length > 0 && (() => {
-                    const target = selCut.duration || 5
-                    const totalUsed = clips.reduce((sum, clip) => {
+                    // 설정 = 대본 DU 기반 계획 길이(scriptParserV3.js 파싱 시 duration으로
+                    // 들어오고, 옆 입력칸에서 사람이 고칠 수도 있음). 현재 = 실제로 제작해
+                    // 올린 클립들의 합. 둘이 다르면 "제작이 모자라다"가 아니라 "대본이 실제와
+                    // 어긋났다"는 신호로 본다(2026-12-05, 성준님 재정의). "확인"은 그 차이를
+                    // 보고 의도적으로 유지하기로 했다는 표시 — 그 시점의 현재값을
+                    // durationAckAt에 남겨, 이후 클립이 더 바뀌어 현재값이 달라지면 다시
+                    // 경고한다. 대본에 반영하려면(=값을 맞추려면) 옆 설정 입력칸을 직접 고치면
+                    // 되고, 그러면 아래 입력창 onChange가 durationAckAt을 지운다.
+                    const settingSec = selCut.duration || 5
+                    const currentSec = clips.reduce((sum, clip) => {
                       if (!clip) return sum
                       const used = clip.useFullDuration ? clip.duration : (clip.trimEnd - clip.trimStart)
                       return sum + (used || 0)
                     }, 0)
-                    const isOk = Math.abs(totalUsed - target) <= 1
+                    const mismatch = Math.abs(currentSec - settingSec) > 1
+                    const acked = mismatch && selCut.durationAckAt != null && Math.abs(currentSec - selCut.durationAckAt) <= 1
                     return (
-                      <span className={`${s.clipTotalLen} ${isOk ? s.clipTotalLenOk : s.clipTotalLenWarn}`}>
-                        합계 {totalUsed.toFixed(1)}s / 목표 {target}s
+                      <span className={`${s.clipTotalLen} ${!mismatch ? s.clipTotalLenOk : (acked ? '' : s.clipTotalLenWarn)}`}
+                        style={acked ? { color: 'var(--text-3)' } : undefined}>
+                        설정 {settingSec}s / 현재 {currentSec.toFixed(1)}s
+                        {mismatch && !acked && (
+                          <button type="button" onClick={e => {
+                            e.stopPropagation()
+                            dispatch({ type: 'UPDATE_CUT', id: selCut.id, p: { durationAckAt: currentSec } })
+                          }} title="대본(설정)과 다르지만 의도된 차이로 확인 — 실제 길이가 또 바뀌면 다시 경고합니다"
+                            style={{ marginLeft: 4, fontSize: 10, padding: '0 4px', borderRadius: 3, border: '1px solid var(--border)', background: 'var(--bg-input)', cursor: 'pointer' }}>
+                            ✓확인
+                          </button>
+                        )}
+                        {mismatch && acked && <span title="불일치를 확인하고 설정값을 그대로 유지하기로 함"> · 점검됨</span>}
                       </span>
                     )
                   })()}
                   <div className={s.cutCardDurEdit} onClick={e => e.stopPropagation()}>
-                    <label>목표</label>
+                    <label>설정</label>
                     <input type="number" min="1" max="120" step="0.5"
                       value={selCut.duration || 5}
                       onChange={e => {
                         const newDur = parseFloat(e.target.value) || 5
-                        dispatch({ type: 'UPDATE_CUT', id: selCut.id, p: { duration: newDur } })
+                        dispatch({ type: 'UPDATE_CUT', id: selCut.id, p: { duration: newDur, durationAckAt: undefined } })
                       }} />
                     <span>s</span>
                   </div>

@@ -3210,7 +3210,7 @@
   "IG_R14": {
     "cut_1": {
       "g1": true,
-      "updatedAt": "2026-12-05T04:14:50.561Z",
+      "updatedAt": "2026-12-05T09:43:25.221Z",
       "g2Checklist": {
         "0": {
           "filename": "cut_01_a.jpg",
@@ -3252,11 +3252,13 @@
         }
       },
       "g2": true,
-      "selectedImage": "cut_01_b.jpg"
+      "selectedImage": "cut_01_b.jpg",
+      "g4": true,
+      "g5": true
     },
     "cut_2": {
       "g1": true,
-      "updatedAt": "2026-12-05T09:21:29.017Z",
+      "updatedAt": "2026-12-05T09:43:25.223Z",
       "g2Checklist": {
         "0": {
           "filename": "cut_02_a.jpg",
@@ -3299,11 +3301,12 @@
       },
       "g2": true,
       "selectedImage": "cut_02_b.jpg",
-      "g4": true
+      "g4": true,
+      "g5": true
     },
     "cut_3": {
       "g1": true,
-      "updatedAt": "2026-12-05T09:21:00.141Z",
+      "updatedAt": "2026-12-05T09:43:25.223Z",
       "g2Checklist": {
         "0": {
           "filename": "cut_03_a.jpg",
@@ -3346,11 +3349,12 @@
       },
       "g2": true,
       "selectedImage": "cut_03_a.jpg",
-      "g4": true
+      "g4": true,
+      "g5": true
     },
     "cut_4": {
       "g1": true,
-      "updatedAt": "2026-12-05T09:20:47.437Z",
+      "updatedAt": "2026-12-05T09:43:25.224Z",
       "g2Checklist": {
         "0": {
           "filename": "cut_04_d.jpg",
@@ -3393,7 +3397,8 @@
       },
       "g2": true,
       "selectedImage": "cut_04_b.jpg",
-      "g4": true
+      "g4": true,
+      "g5": true
     }
   }
 }

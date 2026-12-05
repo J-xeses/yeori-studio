@@ -16043,7 +16043,8 @@
               "ac": "0~4초 노점 앞에 나란히 서서 입김을 내쉼 → 4~8초 노점을 보며 나레이션",
               "md": "기대, 편안함"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         },
         {
           "id": "cut-2",
@@ -16259,7 +16260,8 @@
           "ac": "0~4초 노점 앞에 나란히 서서 입김을 내쉼 → 4~8초 노점을 보며 나레이션",
           "md": "기대, 편안함"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     },
     {
       "id": "cut-2",
@@ -16467,25 +16469,43 @@
     "shadowColor": "#000000",
     "bold": true,
     "textY": 70,
-    "ratio": "16:9",
+    "ratio": "9:16",
     "bgImageUrl": "",
     "posterLayers": []
   },
   "publishing": {
     "youtube": {
-      "title": "",
-      "description": "",
-      "tags": ""
+      "title": "일상공감 | 붕어빵 머리부터? 꼬리부터? 겨울 간식 찐 논쟁",
+      "description": "일상공감 100% — 겨울만 되면 꼭 한 번씩 터지는 그 질문, 여러분은 어느 쪽인가요?\n붕어빵 하나를 두고도 이렇게 다른 감정표현이 나올 수 있다는 게 신기하죠.\n노점 앞 3천 원짜리 행복, 나눠 먹는 호떡과 편의점 호빵까지.\n소소한 겨울 간식에서 느끼는 따뜻한 감정표현, 당신의 일상공감을 댓글로 남겨주세요 🐟🔥",
+      "tags": "붕어빵, 겨울간식, 머리부터꼬리부터, 일상공감, 감정표현, 호떡, 호빵, 겨울일상, 노점간식, 쇼츠, 겨울브이로그, 간식논쟁, 공감영상, 일상브이로그, 겨울감성",
+      "titleEn": "Everyday Feels | Head First or Tail First? The Great Bungeo-ppang Debate",
+      "descriptionEn": "Everyday feels, every winter — which side are you on? 🐟\nThere's something about a warm street snack on a cold day that sparks the most relatable conversations.\nWhether you bite the head off first or go for the tail, that little moment of pure emotion is something we all share.\nFrom street stalls to convenience store hotteok — winter snacks just hit different. Drop your answer in the comments and let's settle this once and for all! ❄️🔥",
+      "tagsEn": "bungeo-ppang, Korean street food, winter snacks, head or tail, everyday feels, relatable moments, Korean food, street stall, hotteok, shorts, winter vibes, food debate, cozy winter, daily life, emotional moments",
+      "titleJa": "あるある日常 | たい焼き、頭から？しっぽから？冬の定番論争",
+      "descriptionJa": "あるある日常、冬になると必ず一度は話題になるアレです 🐟\nたい焼き一つで、こんなにも気持ちの表し方が違うなんて面白いですよね。\n屋台のあたたかいにおい、シェアするホットク、コンビニの肉まん——冬のおやつって、なんでこんなに心まであったかくなるんでしょう。\nあなたはどっち派？コメントで教えてください！そういう些細なやりとりも、大事な気持ちの表し方だと思うんです ❄️🔥",
+      "tagsJa": "たい焼き, 冬のおやつ, 頭からしっぽから, あるある日常, 気持ちの表し方, 屋台グルメ, ホットク, 韓国グルメ, 冬の日常, ショート動画, 共感動画, あるある, 冬グルメ, 日常vlog, ほっこり"
     },
     "instagram": {
-      "title": "",
-      "description": "",
-      "tags": ""
+      "title": "머리부터? 꼬리부터? 🐟",
+      "description": "겨울엔 3천 원짜리 행복이 최고예요 ❄️\n붕어빵 하나에도 이렇게 감정표현이 달라지다니 — 나는 늘 머리파인데 여러분은요?\n이런 소소한 순간이 진짜 일상공감 아닐까요.\n호떡, 호빵, 붕어빵… 오늘 뭐 드셨어요? 🍢\n몸도 마음도 따뜻해지는 겨울 간식 이야기, 댓글로 같이 나눠요 🧡",
+      "tags": "#붕어빵 #겨울간식 #일상공감 #감정표현 #머리부터꼬리부터 #호떡 #호빵 #겨울일상 #노점 #간식논쟁 #공감 #겨울감성 #일상브이로그 #릴스 #소확행",
+      "titleEn": "Head or tail? 🐟 The debate is real.",
+      "descriptionEn": "Cold weather, warm snacks, and the most relatable argument ever ❄️\nThere's something about sharing street food that brings out the most honest, unfiltered emotions in people — and honestly? That's the everyday feel I live for.\nHotteok, fish-shaped pastries, convenience store buns… winter snack season is officially here 🍢\nWhich side are you on? Drop a 🐟 for head-first or a 🔥 for tail-first!",
+      "tagsEn": "#bungeopang #koreanstreetfood #wintersnacks #everydayfeels #relatable #headortail #hotteok #koreanfood #wintervibes #fooddebate #cozyseason #dailylife #reels #feelgood #snacktime",
+      "titleJa": "頭から？しっぽから？🐟 あなたはどっち派",
+      "descriptionJa": "冬になると必ず出てくる、あの論争 ❄️\nたい焼きひとつで、こんなにも気持ちの表し方が変わるって、なんかいいなって思いません？\n屋台の前で並んで、ふと交わす会話——そういう瞬間こそが、本当のあるある日常な気がします 🍢\nホットク派もいれば肉まん派もいる、冬のおやつシーズン全開です！コメントで教えてね 🧡",
+      "tagsJa": "#たい焼き #冬のおやつ #あるある日常 #気持ちの表し方 #頭からしっぽから #ホットク #韓国グルメ #屋台 #冬の日常 #共感 #ほっこり #冬グルメ #リール #日常vlog #あるある"
     },
     "tiktok": {
-      "title": "",
-      "description": "",
-      "tags": ""
+      "title": "붕어빵 머리 vs 꼬리 🐟 당신은?",
+      "description": "이거 완전 일상공감 콘텐츠 아님? 😂 겨울마다 꼭 나오는 그 논쟁!\n붕어빵 한 입에도 사람마다 감정표현이 다 달라요 ㅋㅋㅋ\n머리파 🙋 꼬리파 🙋 댓글로 대결해요!",
+      "tags": "#붕어빵 #겨울간식 #일상공감 #감정표현 #머리부터꼬리부터 #공감영상 #틱톡겨울 #호떡 #간식논쟁 #겨울감성 #소확행 #fyp #trending",
+      "titleEn": "Head first or tail first? 🐟 You HAVE to pick one",
+      "descriptionEn": "This is the most relatable winter debate and you know it 😂 Everyday feels hitting hard with this one.\nOne little fish pastry and suddenly everyone has strong emotions about it — which team are you on?!\nComment HEAD 🐟 or TAIL 🔥 let's gooo",
+      "tagsEn": "#bungeopang #koreanstreetfood #wintersnacks #everydayfeels #relatable #headortail #fooddebate #koreanfood #wintervibes #fyp #trending #cozy #snacktime",
+      "titleJa": "たい焼き、頭 vs しっぽ🐟 絶対どっちか選んで",
+      "descriptionJa": "これ、あるある日常すぎてもう笑えるやつ😂 たい焼き一個でこんなに気持ちの表し方が変わるとは…\n頭派🐟 vs しっぽ派🔥 コメントで教えて！どっちが多いか気になる！",
+      "tagsJa": "#たい焼き #冬のおやつ #あるある日常 #気持ちの表し方 #頭からしっぽから #共感 #屋台グルメ #韓国グルメ #冬の日常 #ほっこり #fyp #バズれ #おやつ論争"
     }
   },
   "channelKeywords": [
@@ -16526,7 +16546,7 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-05T09:12:03.030Z",
+  "savedAt": "2026-12-05T09:48:32.867Z",
   "videoTabState": {
     "videoClips": {
       "cut-1": [
@@ -16542,6 +16562,18 @@
           "keepAudio": true,
           "createdAt": 1796449961073,
           "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\04_making\\raw\\cut_01_clip_new1796461958404.mp4"
+        },
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_01.mp4?t=1796463564950",
+          "name": "cut_01.mp4",
+          "duration": 7.94,
+          "trimStart": 0,
+          "trimEnd": 7.94,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_01.mp4",
+          "keepAudio": true,
+          "createdAt": 1796463564000
         }
       ],
       "cut-2": [
@@ -16560,6 +16592,18 @@
         },
         {
           "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_02.mp4?t=1796462481725",
+          "name": "cut_02.mp4",
+          "duration": 7.94,
+          "trimStart": 0,
+          "trimEnd": 7.94,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_02.mp4",
+          "keepAudio": true,
+          "createdAt": 1796462481000
+        },
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_02.mp4?t=1796463565216",
           "name": "cut_02.mp4",
           "duration": 7.94,
           "trimStart": 0,
@@ -16599,6 +16643,18 @@
         },
         {
           "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_03.mp4?t=1796462481996",
+          "name": "cut_03.mp4",
+          "duration": 7.94,
+          "trimStart": 0,
+          "trimEnd": 7.94,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_03.mp4",
+          "keepAudio": true,
+          "createdAt": 1796462455000
+        },
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_03.mp4?t=1796463565471",
           "name": "cut_03.mp4",
           "duration": 7.94,
           "trimStart": 0,
@@ -16659,15 +16715,28 @@
           "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_04.mp4",
           "keepAudio": true,
           "createdAt": 1796462436000
+        },
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_04.mp4?t=1796463565726",
+          "name": "cut_04.mp4",
+          "duration": 7.94,
+          "trimStart": 0,
+          "trimEnd": 7.94,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_04.mp4",
+          "keepAudio": true,
+          "createdAt": 1796462436000
         }
       ]
     },
     "g4Approved": {
       "cut-4": true,
       "cut-3": true,
-      "cut-2": true
+      "cut-2": true,
+      "cut-1": true
     },
-    "selectedCutId": "cut-4",
+    "selectedCutId": "cut-1",
     "subtitles": {}
   },
   "ttsTabState": {
