@@ -1,5 +1,5 @@
 {
-  "activeTab": "video",
+  "activeTab": "publishing",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -16044,7 +16044,14 @@
               "md": "기대, 편안함"
             }
           },
-          "captionBurnedIntoBase": false
+          "captionBurnedIntoBase": false,
+          "overrides": {
+            "duration": {
+              "value": 8,
+              "at": "2026-12-05T09:50:48.606Z",
+              "reason": "스튜디오 화면에서 직접 수정"
+            }
+          }
         },
         {
           "id": "cut-2",
@@ -16261,7 +16268,14 @@
           "md": "기대, 편안함"
         }
       },
-      "captionBurnedIntoBase": false
+      "captionBurnedIntoBase": false,
+      "overrides": {
+        "duration": {
+          "value": 8,
+          "at": "2026-12-05T09:50:48.606Z",
+          "reason": "스튜디오 화면에서 직접 수정"
+        }
+      }
     },
     {
       "id": "cut-2",
