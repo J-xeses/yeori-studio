@@ -3,7 +3,7 @@
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
-    "remainingChars": 88628
+    "remainingChars": 88587
   },
   "activeEpisodeId": "ep_1796358822929",
   "openTabIds": [
@@ -16520,11 +16520,11 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-05T03:04:11.784Z",
+  "savedAt": "2026-12-05T05:14:31.248Z",
   "videoTabState": {
     "videoClips": {},
     "g4Approved": {},
-    "selectedCutId": "cut-1",
+    "selectedCutId": "cut-3",
     "subtitles": {}
   },
   "ttsTabState": {

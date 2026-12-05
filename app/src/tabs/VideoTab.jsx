@@ -1732,7 +1732,12 @@ export default function VideoTab() {
       const res = await fetch('http://localhost:3001/api/run-video', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ep, ratio: aspectRatio, prompts }),
+        // cut: 이게 없으면 서버가 video-automation.js에 --cut 인자를 아예 안 넘기고,
+        // 그 스크립트는 --cut이 없으면 "전부 처리"로 기본 동작한다(2026-12-05, 성준님 실측:
+        // 컷1 버튼만 눌러도 컷 전체가 자동 진행됨). prompts.cuts를 이미 이 컷 하나로 좁혀
+        // 보내고 있었지만 그건 스크립트가 읽는 필터가 아니었음 — --cut=N을 명시해야 실제로
+        // 이 컷 하나만 처리된다.
+        body: JSON.stringify({ ep, cut: cut.no, ratio: aspectRatio, prompts }),
       })
       const reader = res.body.getReader()
       const decoder = new TextDecoder()

@@ -190,15 +190,15 @@ export default function StudioTab() {
   // 메시지(imgGenMsg)로만 안내.
   const [imgGenBusy, setImgGenBusy] = useState({})   // cut.id → true
   const [imgGenMsg, setImgGenMsg] = useState({})     // cut.id → 진행/결과 메시지
-  const generateImageForCut = async (cut, { charIdsOverride } = {}) => {
+  const generateImageForCut = async (cut, { charIdsOverride, variantsPerCut = 1 } = {}) => {
     if (!cut.imagePrompt?.trim()) { setImgGenMsg(p => ({ ...p, [cut.id]: '❌ 프롬프트가 없습니다' })); return }
     setImgGenBusy(p => ({ ...p, [cut.id]: true }))
-    setImgGenMsg(p => ({ ...p, [cut.id]: charIdsOverride?.length ? `요청 중… (캐릭터 재지정: ${charIdsOverride.join(', ')})` : '요청 중…' }))
+    setImgGenMsg(p => ({ ...p, [cut.id]: charIdsOverride?.length ? `요청 중… (캐릭터 재지정: ${charIdsOverride.join(', ')})` : variantsPerCut > 1 ? `요청 중… (${variantsPerCut}장)` : '요청 중…' }))
     try {
       const r = await fetch('http://localhost:3001/api/genline/generate', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          episodeId: state.activeEpisodeId, cutNos: [cut.no], kind: 'image', keepExisting: true,
+          episodeId: state.activeEpisodeId, cutNos: [cut.no], kind: 'image', keepExisting: true, variantsPerCut,
           ...(charIdsOverride?.length ? { charIdsOverride } : {}),
         }),
       })
@@ -1157,12 +1157,12 @@ export default function StudioTab() {
               )}
               {cut.imagePrompt && (
                 <button
-                  onClick={() => generateImageForCut(cut)}
+                  onClick={() => generateImageForCut(cut, { variantsPerCut: 2 })}
                   disabled={imgGenBusy[cut.id]}
                   className={s.autoGenBtn}
-                  title="Gemini API(Nano Banana, 캐릭터 얼굴 레퍼런스 자동 첨부)로 이미지 생성 — 결제 활성화된 GEMINI API 키 필요"
+                  title="Gemini API(Nano Banana, 캐릭터 얼굴 레퍼런스 자동 첨부)로 이미지 2장 생성(비교용) — 결제 활성화된 GEMINI API 키 필요"
                 >
-                  {imgGenBusy[cut.id] ? '⏳ 생성 중…' : '🤖 이미지 생성'}
+                  {imgGenBusy[cut.id] ? '⏳ 생성 중…' : '🤖 이미지 생성 (2장)'}
                 </button>
               )}
               {imgGenMsg[cut.id] && (

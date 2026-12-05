@@ -962,7 +962,7 @@
             "text": "나는",
             "start": 4.22,
             "end": 4.44,
-            "logprob": -0.13,
+            "logprob": -0.11,
             "speaker": null
           },
           {
@@ -979,15 +979,129 @@
             "severity": "warn",
             "word": "여리",
             "message": "대본 어절이 들린 결과에 없음: \"여리\""
-          },
-          {
-            "severity": "error",
-            "message": "목소리가 한지아 기준과 다름(유사도 0.55 < 0.6)"
           }
         ],
-        "checkedAt": "2026-12-05T04:35:37.735Z",
-        "voiceSim": 0.548,
-        "voiceMismatch": true
+        "checkedAt": "2026-12-05T05:16:46.018Z"
+      }
+    },
+    "3": {
+      "cut_03_clip_1.mp4": {
+        "verdict": "fail",
+        "ratio": 0,
+        "heard": "붕어빵, 호떡, 편의점 호빵까지. 겨울 간식은 종류가 많아요.",
+        "expected": "",
+        "words": [
+          {
+            "text": "붕어빵,",
+            "start": 0.2,
+            "end": 0.78,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "호떡,",
+            "start": 0.98,
+            "end": 1.4,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "편의점",
+            "start": 1.9,
+            "end": 2.24,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "호빵까지.",
+            "start": 2.32,
+            "end": 2.98,
+            "logprob": -0.01,
+            "speaker": null
+          },
+          {
+            "text": "겨울",
+            "start": 5.22,
+            "end": 5.42,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "간식은",
+            "start": 5.58,
+            "end": 6.06,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "종류가",
+            "start": 6.22,
+            "end": 6.5,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "많아요.",
+            "start": 6.7,
+            "end": 7.08,
+            "logprob": 0,
+            "speaker": null
+          }
+        ],
+        "flags": [
+          {
+            "kind": "adlib",
+            "severity": "fail",
+            "message": "대사가 없는 컷인데 말소리가 들립니다: \"붕어빵, 호떡, 편의점 호빵까지. 겨울 간식은 종류가 많아요.\""
+          }
+        ],
+        "checkedAt": "2026-12-05T04:38:09.538Z"
+      }
+    },
+    "4": {
+      "cut_04_clip_1.mp4": {
+        "verdict": "fail",
+        "ratio": 0,
+        "heard": "몸도 마음도 따뜻해지는 간식이에요.",
+        "expected": "",
+        "words": [
+          {
+            "text": "몸도",
+            "start": 4.82,
+            "end": 5.22,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "마음도",
+            "start": 5.36,
+            "end": 5.82,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "따뜻해지는",
+            "start": 5.98,
+            "end": 6.64,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "간식이에요.",
+            "start": 6.82,
+            "end": 7.44,
+            "logprob": 0,
+            "speaker": null
+          }
+        ],
+        "flags": [
+          {
+            "kind": "adlib",
+            "severity": "fail",
+            "message": "대사가 없는 컷인데 말소리가 들립니다: \"몸도 마음도 따뜻해지는 간식이에요.\""
+          }
+        ],
+        "checkedAt": "2026-12-05T04:40:32.578Z"
       }
     }
   }

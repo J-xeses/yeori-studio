@@ -2767,13 +2767,16 @@ function newGenlineJob(kind, epNum, cutNos) {
   return job
 }
 
-// POST /api/genline/generate — { episodeId, cutNos:[..], kind:'image', model?, promptOverride?, keepExisting?, charIdsOverride? }
+// POST /api/genline/generate — { episodeId, cutNos:[..], kind:'image', model?, promptOverride?, keepExisting?, charIdsOverride?, variantsPerCut? }
 // charIdsOverride: ["yeori","jia"] 등 — CH 필드 자동 해석(resolveChToCharacterIds) 결과가 틀렸을 때
 // (매칭 실패 → primary로 조용히 폴백되는 경우 등) 이 컷 한정으로 캐릭터를 직접 지정해서 재생성.
 // cutNos.length===1 일 때만 적용(promptOverride와 동일 제약) — characters.json은 안 건드림.
+// variantsPerCut: cutNos.length===1일 때만 적용 — 같은 컷을 한 번의 클릭/잡으로 여러 장(기본 1)
+// 생성(2026-12-05, 성준님 요청: 스튜디오 탭 "이미지 생성" 버튼 기본 2장). keepExisting:true라
+// 매 변형이 a,b,c... 로 계속 쌓인다.
 // 인증 없음(file:// Field Gate 전용, /api/genline-* 와 같은 패턴). 잡 생성 후 { jobId } 반환.
 app.post('/api/genline/generate', async (req, res) => {
-  const { episodeId, cutNos, kind = 'image', model, promptOverride = '', keepExisting = true, charIdsOverride } = req.body || {}
+  const { episodeId, cutNos, kind = 'image', model, promptOverride = '', keepExisting = true, charIdsOverride, variantsPerCut } = req.body || {}
   if (!episodeId || !Array.isArray(cutNos) || !cutNos.length) return res.status(400).json({ ok: false, error: 'episodeId, cutNos[] 필요' })
   if (kind !== 'image') return res.status(400).json({ ok: false, error: '현재 kind=image 만 지원 (영상은 외부 도구 — v0.3)' })
   try {
@@ -2788,22 +2791,28 @@ app.post('/api/genline/generate', async (req, res) => {
     const validCharOverride = cutNos.length === 1 && Array.isArray(charIdsOverride) && charIdsOverride.length
       ? charIdsOverride.filter(id => typeof id === 'string' && id.trim()).map(id => id.trim())
       : null
+    const requestedVariants = Number.isInteger(variantsPerCut) && variantsPerCut > 0 ? variantsPerCut : 1
+    // 단일 컷 지정일 때만 "여러 장"이 의미가 있다 — 배치(여러 컷) 요청에 variantsPerCut을 같이
+    // 보내는 건 지원하지 않음(한 컷당 몇 장인지 모호해짐, promptOverride/charIdsOverride와 동일 제약).
+    const genTargets = (cutNos.length === 1 && requestedVariants > 1)
+      ? Array.from({ length: requestedVariants }, () => cuts[0])
+      : cuts
 
-    const job = newGenlineJob('image', ep.episode?.number, cuts.map(c => c.no))
+    const job = newGenlineJob('image', ep.episode?.number, genTargets.map(c => c.no))
     res.json({ ok: true, jobId: job.id, total: job.total })
 
     // 백그라운드 순차 실행 (Google rate-limit 방지 간격)
     ;(async () => {
       const GAP = 18_000
-      for (let i = 0; i < cuts.length; i++) {
+      for (let i = 0; i < genTargets.length; i++) {
         try {
-          const r = await genImageForCut(ep, cuts[i], { apiKey, modelKey, promptOverride: cutNos.length === 1 ? promptOverride : '', keepExisting, charIdsOverride: validCharOverride })
+          const r = await genImageForCut(ep, genTargets[i], { apiKey, modelKey, promptOverride: cutNos.length === 1 ? promptOverride : '', keepExisting, charIdsOverride: validCharOverride })
           job.results.push(r)
         } catch (e) {
-          job.results.push({ cutNo: cuts[i].no, status: 'error', error: e.message })
+          job.results.push({ cutNo: genTargets[i].no, status: 'error', error: e.message })
         }
         job.done++
-        if (i < cuts.length - 1) await new Promise(r => setTimeout(r, GAP))
+        if (i < genTargets.length - 1) await new Promise(r => setTimeout(r, GAP))
       }
       job.running = false
       // 결정 원장에 한 줄
