@@ -1339,8 +1339,8 @@ export default function StudioTab() {
           : sc.total < PASS_THRESHOLD ? `△ 기준 미달(${sc.total}/${PASS_THRESHOLD}) — 기록만 저장`
           : '✓ 채점 저장 + 컨펌'
         return (
-          <div className={s.checklistOverlay} onClick={() => setChecklistTarget(null)}>
-            <div className={s.checklistModal} onClick={e => e.stopPropagation()}>
+          <div className={s.checklistOverlayRight} onClick={() => setChecklistTarget(null)}>
+            <div className={`${s.checklistModal} ${s.checklistModalRight}`} onClick={e => e.stopPropagation()}>
               <div className={s.checklistTitle}>CUT {checklistCut?.no} · {letter} 채점</div>
               <div className={s.checklistSub}>
                 {sc.scoredCount}/{CHECKLIST_ITEMS.length}개 채점됨
@@ -1400,22 +1400,29 @@ export default function StudioTab() {
                     }
                     setGPoints(episodeCode, checklistCut.no, { g2Checklist: merged })
                     setGData(loadGPoints())
-                    // 2026-10-21 4차 보완 버그수정: 기존엔 "지금 선택된 이미지를 채점했을 때만"
-                    // 컨펌됐다 — A(91점)를 먼저 채점해 선택→컨펌된 뒤 B(96점)를 채점하면, B가 더
-                    // 높은 점수로 기준을 통과해도 selectedImage가 그대로 A에 머물러 "점수 높은 쪽이
-                    // 자동 선택 안 됨" 버그로 보고됨. 이제 막 채점한 이미지가 기준을 통과하면,
-                    // 현재 선택된 이미지보다 점수가 높거나(또는 현재 선택본이 기준 미달/미채점)일 때
-                    // 자동으로 선택을 이 이미지로 옮긴 뒤 컨펌한다 — 사용자가 수동으로 고른 선택을
-                    // 덮어쓰지 않도록, 더 낮은 점수로는 자동 전환하지 않는다.
+                    // 2026-10-21 4차 보완: "지금 선택된 이미지를 채점했을 때만" 컨펌되던 버그 수정.
+                    // 2026-12-05 5차 보완(성준님 실측): 그 수정도 "현재 selectedImage"를 기준으로
+                    // 비교했는데, 이미지 썸네일을 그냥 한 번 클릭하기만 해도(비교/채점창을 열려고)
+                    // selectedImage가 점수와 무관하게 그 썸네일로 즉시 바뀌는 별도 동작이 있어서
+                    // (위 onClick, "클릭=보기용 선택"), A(97점) 채점 후 B 썸네일을 눌러 채점창을 열고
+                    // B(92점)를 채점해 완료를 누르면 "현재 선택본"이 이미 B로 바뀌어 있어 B가 더
+                    // 낮은 점수인데도 그대로 선택 확정되는 문제가 재발 보고됨. "현재 선택본"이 아니라
+                    // 이 컷에서 이미 채점을 마친 모든 이미지 중 기준을 통과한 것들을 전부 다시 비교해
+                    // 가장 높은 점수를 받은 이미지를 선택으로 확정한다 — 채점 순서나 직전 클릭과
+                    // 무관하게 항상 최고점 이미지가 선택되도록.
                     if (!sc.hardBlocked && sc.total >= PASS_THRESHOLD) {
-                      const curIdx = selectedImage[cutId] ?? 0
-                      const curCl = checklist[cutId]?.[curIdx]
-                      const curSc = curCl ? computeChecklistScore(curCl.scores) : null
-                      const curPasses = curSc && !curSc.hardBlocked && curSc.allScored && curSc.total >= PASS_THRESHOLD
-                      if (curIdx === idx || !curPasses || sc.total > curSc.total) {
-                        if (curIdx !== idx) setSelectedImage(prev => ({ ...prev, [cutId]: idx }))
-                        setConfirmed(p => ({ ...p, [cutId]: true }))
+                      const cutImgCount = (images[cutId] || []).length
+                      let bestIdx = idx, bestTotal = sc.total
+                      for (let i = 0; i < cutImgCount; i++) {
+                        if (i === idx) continue
+                        const otherCl = checklist[cutId]?.[i]
+                        if (!otherCl) continue
+                        const otherSc = computeChecklistScore(otherCl.scores)
+                        if (otherSc.hardBlocked || !otherSc.allScored || otherSc.total < PASS_THRESHOLD) continue
+                        if (otherSc.total > bestTotal) { bestIdx = i; bestTotal = otherSc.total }
                       }
+                      if ((selectedImage[cutId] ?? 0) !== bestIdx) setSelectedImage(prev => ({ ...prev, [cutId]: bestIdx }))
+                      setConfirmed(p => ({ ...p, [cutId]: true }))
                     }
                     setChecklistTarget(null)
                   }}>

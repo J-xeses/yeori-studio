@@ -3210,19 +3210,187 @@
   "IG_R14": {
     "cut_1": {
       "g1": true,
-      "updatedAt": "2026-12-04T12:31:18.756Z"
+      "updatedAt": "2026-12-05T04:14:50.561Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_01_a.jpg",
+          "scores": {
+            "face": 1,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 1,
+            "mood": 1,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 81,
+          "note": "",
+          "scoredAt": "2026-12-05T03:55:45.200Z"
+        },
+        "1": {
+          "filename": "cut_01_b.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 1,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 97,
+          "note": "",
+          "scoredAt": "2026-12-05T03:55:45.200Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_01_b.jpg"
     },
     "cut_2": {
       "g1": true,
-      "updatedAt": "2026-12-04T12:31:18.757Z"
+      "updatedAt": "2026-12-05T04:14:50.562Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_02_a.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 1,
+            "propContinuity": 2,
+            "trend": 1
+          },
+          "total": 93,
+          "note": "",
+          "scoredAt": "2026-12-05T03:57:09.584Z"
+        },
+        "1": {
+          "filename": "cut_02_b.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "propContinuity": 1,
+            "shot": 2,
+            "camera": 2,
+            "trend": 2,
+            "background": 2
+          },
+          "total": 97,
+          "note": "",
+          "scoredAt": "2026-12-05T03:57:09.584Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_02_b.jpg"
     },
     "cut_3": {
       "g1": true,
-      "updatedAt": "2026-12-04T12:31:18.758Z"
+      "updatedAt": "2026-12-05T04:14:50.562Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_03_a.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 100,
+          "note": "",
+          "scoredAt": "2026-12-05T04:10:47.765Z"
+        },
+        "1": {
+          "filename": "cut_03_c.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "propContinuity": 1,
+            "mood": 2,
+            "action": 1,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "trend": 2
+          },
+          "total": 91,
+          "note": "",
+          "scoredAt": "2026-12-05T04:10:47.765Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_03_a.jpg"
     },
     "cut_4": {
       "g1": true,
-      "updatedAt": "2026-12-04T12:31:18.758Z"
+      "updatedAt": "2026-12-05T04:14:50.563Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_04_d.jpg",
+          "scores": {
+            "face": 1,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "propContinuity": 2,
+            "background": 1,
+            "trend": 2,
+            "camera": 1
+          },
+          "total": 84,
+          "note": "",
+          "scoredAt": "2026-12-05T04:14:19.888Z"
+        },
+        "1": {
+          "filename": "cut_04_b.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 1,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 1,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 91,
+          "note": "",
+          "scoredAt": "2026-12-05T04:14:19.889Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_04_b.jpg"
     }
   }
 }

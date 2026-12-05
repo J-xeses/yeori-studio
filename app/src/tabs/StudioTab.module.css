@@ -178,6 +178,17 @@
 }
 .checklistDone:disabled { opacity: .4; cursor: not-allowed; background: var(--surface3); color: var(--text-3); }
 
+/* 채점 팝업 전용 위치 보정 (2026-12-05, 성준님 요청): 가운데 띄우면 이미지 비교 화면을
+   가려서 채점하며 사진을 보기 불편했음 — 화면 어둡게 가리지 않고(배경 투명), 프롬프트
+   영역이 있는 오른쪽에 고정 배치해 왼쪽 이미지 비교 화면이 항상 그대로 보이게 한다.
+   검토함(.checklistOverlay/.checklistModal 그대로 사용)·진단정보 팝업은 기존 중앙 방식 유지. */
+.checklistOverlayRight { position: fixed; inset: 0; background: transparent; z-index: 500; }
+.checklistModalRight {
+  position: fixed; top: 76px; right: 20px; margin: 0;
+  max-height: calc(100vh - 110px); overflow-y: auto;
+  box-shadow: 0 10px 32px rgba(0,0,0,.5);
+}
+
 .promptSection { padding: 10px 12px; flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .promptHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-shrink: 0; }
 .promptLabel { font-size: 11.5px; color: var(--accent-light); font-weight: 600; }
