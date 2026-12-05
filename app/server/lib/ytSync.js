@@ -1,10 +1,32 @@
-// 유튜브 운영실 자동 동기화(2026-11-11) — 공개 채널 페이지만 읽는다(로그인·API 키·LLM 없음).
+// 유튜브 운영실 자동 동기화(2026-11-11) — 공개 채널 페이지만 읽는다(로그인·LLM 없음).
 // 문제: 유튜브 스튜디오에서 직접 올리면 운영실(ops.json)에 아무것도 돌아오지 않아, 이미 공개된 쇼츠가
 // '기획'으로 남고 구독자·조회수가 마지막 수동 입력(11/5)에서 멈춰 있었음.
 // 하는 일: @핸들/shorts·videos 목록 → 영상별 watch 페이지에서 조회수·게시일 → 운영실 게시물과 연결
 // (이미 있는 링크의 영상 ID 우선, 없으면 제목 포함 여부) → '게시'·링크·날짜·조회수 채움 + 구독자 수.
 // 프록시가 기동 3분 뒤 + 3시간마다 호출, 운영실 🔄 버튼(POST /api/yt-sync)으로도 즉시.
+// 좋아요·댓글수(2026-12-05): ytComments.js 가 이미 쓰는 YouTube Data API 키(OAuth 불필요, videos.statistics)로
+// 추가 조회 — 그동안 조회수만 긁고 좋아요/댓글칸은 계속 수동으로 비워뒀던 걸 메움.
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { loadOps, saveOps } from './youtubeOps.js'
+
+const SECRETS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'studio-secrets.json')
+const apiKey = () => { try { return JSON.parse(fs.readFileSync(SECRETS, 'utf-8')).apiKeys?.youtube?.apiKey } catch { return null } }
+
+// videos.list(part=statistics) — 키만으로 되는 공개 지표(좋아요·댓글수). 최대 50개씩 배치.
+async function videoStats(ids, key) {
+  const out = {}
+  for (let i = 0; i < ids.length; i += 50) {
+    const batch = ids.slice(i, i + 50)
+    try {
+      const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?id=${batch.join(',')}&part=statistics&key=${key}`)
+      const j = await r.json()
+      for (const item of j.items || []) out[item.id] = { likes: item.statistics?.likeCount, comments: item.statistics?.commentCount }
+    } catch { /* 다음 주기 */ }
+  }
+  return out
+}
 
 const UA = { 'accept-language': 'ko-KR,ko;q=0.9', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36' }
 const key = (s) => String(s || '').replace(/[^0-9A-Za-z가-힣]/g, '')
@@ -55,6 +77,8 @@ export async function syncYoutube({ log = () => {} } = {}) {
   for (const p of ops0.posts) { const v = vidOf(p.link); if (v && !ids.includes(v)) ids.push(v) }
   const infos = []
   for (const id of ids) { try { const i = await videoInfo(id); if (i.ok === 'OK') infos.push(i) } catch { /* 다음 주기 */ } }
+  const ytKey = apiKey()
+  const stats = ytKey ? await videoStats(infos.map((v) => v.id), ytKey) : {}
   // 네트워크를 다 끝낸 뒤 불러오기→반영→저장을 한 번에(rev 충돌 방지 — igInsights 와 같은 방식)
   const ops = loadOps()
   const now = new Date().toISOString()
@@ -85,6 +109,9 @@ export async function syncYoutube({ log = () => {} } = {}) {
     if (post.status !== '게시') { post.status = '게시'; post.statusHistory = [...(post.statusHistory || []), { status: '게시', at: now, by: 'yt-sync' }] }
     if (v.date && !post.date) post.date = v.date
     if (v.views != null) post.views = v.views
+    const st = stats[v.id]
+    if (st?.likes != null) post.likes = +st.likes
+    if (st?.comments != null) post.comments = +st.comments
     updated++
   }
   // YPP 쇼츠 조회수(90일 롤링) — 최근 90일 안에 올라간 쇼츠 조회수 합(공개 페이지 기준 근사치)

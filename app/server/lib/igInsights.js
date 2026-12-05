@@ -5,8 +5,23 @@
 // LLM 호출 없음(토큰 0). 프록시가 기동 시 + 3시간마다(2026-11-02, 기존 6시간) 호출, 인스타 업로드 직후에도 즉시 호출됨(igPublish.js).
 import fs from 'node:fs'
 import path from 'node:path'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { loadOps, saveOps } from './instaOps.js'
+
+// 영상 길이(duration, 2026-12-05) — 11/1~2에 ffprobe로 한 번 수동 백필한 뒤 자동화가 안 돼서,
+// 그 뒤 올라온 릴스는 전부 duration 공란 → "초반 이탈 체크"(완주율=평균시청/길이) 계산이 안 됐던 문제.
+// Graph API의 media_url(원본 영상 CDN 링크)에 ffprobe를 바로 돌려 구함 — 스튜디오 밖(폰 앱)에서
+// 올린 릴스도 로컬 파일 없이 동일하게 처리 가능.
+const FFPROBE = (process.env.FFMPEG_PATH || 'ffmpeg').replace(/ffmpeg(\.exe)?$/i, 'ffprobe$1')
+function probeDurationFromUrl(url) {
+  if (!url) return null
+  try {
+    const out = execFileSync(FFPROBE, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', url], { encoding: 'utf-8', windowsHide: true, timeout: 15000 })
+    const sec = Number(out.trim())
+    return Number.isFinite(sec) ? +sec.toFixed(1) : null
+  } catch { return null }   // CDN 링크 만료 등 — 다음 동기화 주기에 재시도
+}
 
 const SECRETS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'studio-secrets.json')
 const G = 'https://graph.instagram.com'
@@ -71,7 +86,7 @@ export async function syncInsights({ log = () => {} } = {}) {
   if (!sec.apiKeys?.instagram?.token) return { ok: false, skipped: '인스타 토큰 없음(studio-secrets.json apiKeys.instagram.token)' }
   const token = await maybeRefresh(sec)
   const me = await gget(`${G}/me?fields=user_id,username,followers_count,follows_count,media_count&access_token=${token}`)
-  const media = (await gget(`${G}/me/media?fields=id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count&limit=50&access_token=${token}`)).data || []
+  const media = (await gget(`${G}/me/media?fields=id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count,media_url&limit=50&access_token=${token}`)).data || []
   // 지표를 먼저 다 받아 두고, 불러오기→반영→저장은 await 없이 한 번에 — 도중에 다른 저장(여리 초안함 등)과 rev 충돌 방지(9/27 I1 실패)
   const insById = {}
   for (const m of media) insById[m.id] = await mediaInsights(m.id, m.media_product_type === 'REELS' ? 'REELS' : m.media_type, token)
@@ -90,10 +105,13 @@ export async function syncInsights({ log = () => {} } = {}) {
     if (!post.link) { post.link = m.permalink; linked++ }
     if (post.status !== '게시') post.status = '게시'
     const ins = insById[m.id]
+    const isVideo = m.media_type === 'VIDEO' || m.media_product_type === 'REELS'
+    const needDuration = isVideo && post.metrics?.duration == null
     const metrics = {
       reach: ins.reach ?? null, views: ins.views ?? null, likes: ins.likes ?? m.like_count ?? null, comments: ins.comments ?? m.comments_count ?? null,
       shares: ins.shares ?? null, saves: ins.saved ?? null, visits: ins.profile_visits ?? null, follows: ins.follows ?? null,
       avgWatch: ins.ig_reels_avg_watch_time != null ? +(ins.ig_reels_avg_watch_time / 1000).toFixed(1) : null,
+      duration: needDuration ? probeDurationFromUrl(m.media_url) : null,   // CDN URL 만료 등으로 실패하면 null → 다음 주기 재시도
     }
     post.metrics = { ...(post.metrics || {}), ...Object.fromEntries(Object.entries(metrics).filter(([, v]) => v != null)) }
     const ageH = Math.round((Date.now() - Date.parse(m.timestamp)) / 36e5)

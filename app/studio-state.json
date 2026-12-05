@@ -16089,7 +16089,8 @@
               "ac": "0~4초 지아가 붕어빵을 가르며 \"머리부터\" 주장 → 4~8초 여리가 \"꼬리부터\" 주장, 장난스러운",
               "md": "장난스러운 실랑이"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         },
         {
           "id": "cut-3",
@@ -16136,7 +16137,8 @@
               "ac": "0~4초 호떡을 종이컵에 나눠 담아 함께 먹음 → 4~8초 편의점 앞 호빵 찜기를 가리키며 나레이션",
               "md": "만족, 화해"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         },
         {
           "id": "cut-4",
@@ -16183,7 +16185,8 @@
               "ac": "0~3초 나란히 걸으며 간식 먹음 → 3~5초 정적 → 5~8초 서로를 보며 웃으며 나레이션",
               "md": "따뜻함, 여운"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         }
       ],
       "scriptRaw": "",
@@ -16302,7 +16305,8 @@
           "ac": "0~4초 지아가 붕어빵을 가르며 \"머리부터\" 주장 → 4~8초 여리가 \"꼬리부터\" 주장, 장난스러운",
           "md": "장난스러운 실랑이"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     },
     {
       "id": "cut-3",
@@ -16349,7 +16353,8 @@
           "ac": "0~4초 호떡을 종이컵에 나눠 담아 함께 먹음 → 4~8초 편의점 앞 호빵 찜기를 가리키며 나레이션",
           "md": "만족, 화해"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     },
     {
       "id": "cut-4",
@@ -16396,7 +16401,8 @@
           "ac": "0~3초 나란히 걸으며 간식 먹음 → 3~5초 정적 → 5~8초 서로를 보며 웃으며 나레이션",
           "md": "따뜻함, 여운"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     }
   ],
   "scriptRaw": "",
@@ -16520,11 +16526,148 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-05T05:14:31.248Z",
+  "savedAt": "2026-12-05T09:12:03.030Z",
   "videoTabState": {
-    "videoClips": {},
-    "g4Approved": {},
-    "selectedCutId": "cut-2",
+    "videoClips": {
+      "cut-1": [
+        {
+          "url": "blob:http://localhost:5173/18c9997d-e8b3-4b9b-b8b3-88690e92e15a",
+          "name": "Two_women_at_food_cart_f228b291_1080p.mp4",
+          "duration": 7.93,
+          "trimStart": 0,
+          "trimEnd": 7.93,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1796449961073,
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\04_making\\raw\\cut_01_clip_new1796461958404.mp4"
+        }
+      ],
+      "cut-2": [
+        {
+          "url": "blob:http://localhost:5173/9ed9c68f-be03-4d8f-8279-6f8eaa472a28",
+          "name": "Women_debating_eating_fish_bun_e7192489_1080p.mp4",
+          "duration": 7.93,
+          "trimStart": 0,
+          "trimEnd": 7.93,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1796449955288,
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\04_making\\raw\\cut_02_clip_new1796462209253.mp4"
+        },
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_02.mp4?t=1796462481725",
+          "name": "cut_02.mp4",
+          "duration": 7.94,
+          "trimStart": 0,
+          "trimEnd": 7.94,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_02.mp4",
+          "keepAudio": true,
+          "createdAt": 1796462481000
+        }
+      ],
+      "cut-3": [
+        {
+          "url": "blob:http://localhost:5173/568e7790-77a4-4654-bb2f-1d1281680d11",
+          "name": "Two_women_sharing_winter_snacks_c98a951c_1080p.mp4",
+          "duration": 7.93,
+          "trimStart": 0,
+          "trimEnd": 7.93,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1796450097018,
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\04_making\\raw\\cut_03_clip_new1796462283719.mp4"
+        },
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_03.mp4?t=1796462455410",
+          "name": "cut_03.mp4",
+          "duration": 7.94,
+          "trimStart": 0,
+          "trimEnd": 7.94,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_03.mp4",
+          "keepAudio": true,
+          "createdAt": 1796462455000
+        },
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_03.mp4?t=1796462481996",
+          "name": "cut_03.mp4",
+          "duration": 7.94,
+          "trimStart": 0,
+          "trimEnd": 7.94,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_03.mp4",
+          "keepAudio": true,
+          "createdAt": 1796462455000
+        }
+      ],
+      "cut-4": [
+        {
+          "url": "blob:http://localhost:5173/2d1ff749-19fb-4d2e-ba47-1ef0c0a0b226",
+          "name": "Two_women_walking_on_street_dcefb895_1080p.mp4",
+          "duration": 7.93,
+          "trimStart": 0,
+          "trimEnd": 7.93,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1796450100393,
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\04_making\\raw\\cut_04_clip_new1796462369955.mp4"
+        },
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_04.mp4?t=1796462437265",
+          "name": "cut_04.mp4",
+          "duration": 7.94,
+          "trimStart": 0,
+          "trimEnd": 7.94,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_04.mp4",
+          "keepAudio": true,
+          "createdAt": 1796462436000
+        },
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_04.mp4?t=1796462455672",
+          "name": "cut_04.mp4",
+          "duration": 7.94,
+          "trimStart": 0,
+          "trimEnd": 7.94,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_04.mp4",
+          "keepAudio": true,
+          "createdAt": 1796462436000
+        },
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R14/05_video/cut_04.mp4?t=1796462482250",
+          "name": "cut_04.mp4",
+          "duration": 7.94,
+          "trimStart": 0,
+          "trimEnd": 7.94,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R14\\05_video\\cut_04.mp4",
+          "keepAudio": true,
+          "createdAt": 1796462436000
+        }
+      ]
+    },
+    "g4Approved": {
+      "cut-4": true,
+      "cut-3": true,
+      "cut-2": true
+    },
+    "selectedCutId": "cut-4",
     "subtitles": {}
   },
   "ttsTabState": {
