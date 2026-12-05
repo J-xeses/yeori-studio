@@ -1768,20 +1768,35 @@ export default function VideoTab() {
               const ratio = tempVideo.videoWidth && tempVideo.videoHeight
                 ? (tempVideo.videoWidth >= tempVideo.videoHeight ? '16:9' : '9:16')
                 : undefined
+              let newClipsForCut = []
               setVideoClips(p => {
                 const existing = Array.isArray(p[cut.id]) ? p[cut.id] : []
-                if (existing.some(c => c && c.url === url)) return p
-                return {
-                  ...p,
-                  [cut.id]: [...existing, {
-                    url,
-                    name: `AI 생성 (cut_${String(cut.no).padStart(2, '0')}.mp4)`,
-                    duration: dur, trimStart: 0, trimEnd: dur, useFullDuration: true, ratio, createdAt: Date.now(),
-                  }],
-                }
+                // AI 생성은 매번 05_video/cut_NN.mp4(활성 슬롯) 전체를 새 테이크로 교체하는
+                // 것이라(2026-12-05, video-automation.js 쪽 변경), 재생성할 때마다 계속
+                // 쌓아두면 "🎞 클립 합성"이 서로 다른 테이크를 한 컷 안에서 이어붙이는 사고로
+                // 번진다 — 이전 AI 생성 항목은 빼고 이번 결과 하나로 교체한다. 로컬
+                // 업로드/세그먼트 클립(aiGenerated 없음)은 그대로 둔다.
+                const withoutPrevAi = existing.filter(c => !c?.aiGenerated)
+                newClipsForCut = [...withoutPrevAi, {
+                  url, aiGenerated: true,
+                  name: `AI 생성 (cut_${String(cut.no).padStart(2, '0')}.mp4)`,
+                  duration: dur, trimStart: 0, trimEnd: dur, useFullDuration: true, ratio, createdAt: Date.now(),
+                }]
+                return { ...p, [cut.id]: newClipsForCut }
               })
               setVideoGenStatus(p => ({ ...p, [cut.id]: 'done' }))
-              setVideoGenLog(p => ({ ...p, [cut.id]: '✅ 생성 완료' }))
+              setVideoGenLog(p => ({ ...p, [cut.id]: '✅ 생성 완료 — 자막·나레이션 미리듣기 준비 중…' }))
+              // 2026-12-05(성준님 요청: "업로드까지 되고 자막과 음성을 미리 확인하도록 세팅까지
+              // 완료") — 05_video/cut_NN.mp4가 이제 매 생성마다 실제로 갱신되므로(위 테이크
+              // 교체), 생성 직후 나레이션+자막 미리듣기를 바로 만들어 "🔊 미리듣기" 버튼을
+              // 누르기 전에 이미 준비돼 있게 한다. 사람이 누르는 "🔊 미리듣기 생성" 버튼과
+              // 완전히 같은 호출(runFfmpegForCut)이라 별도 경로가 아니다.
+              try {
+                const segsForPreview = computeCaptionSegments(cut, newClipsForCut, subtitles, isReel)
+                await runFfmpegForCut(cut, false, segsForPreview)
+              } catch (e) {
+                setVideoGenLog(p => ({ ...p, [cut.id]: `✅ 생성 완료 (미리듣기 자동생성 실패: ${e.message})` }))
+              }
             } else if (ev.type === 'cut_error' && ev.cutNo === cut.no) {
               setVideoGenStatus(p => ({ ...p, [cut.id]: 'error' }))
               setVideoGenLog(p => ({ ...p, [cut.id]: '❌ 생성 실패' }))

@@ -1205,19 +1205,20 @@ function runFfmpeg(ffmpegPath, args) {
 
 // ── STS 후처리: demucs 음원 분리 → ElevenLabs STS → FFmpeg 3트랙 합성 ──
 
-async function runStsPostProcess(cut, ep, padded, videoPath) {
+async function runStsPostProcess(cut, ep, padded, videoPath, slot) {
   const ffmpeg     = 'C:\\ffmpeg\\bin\\ffmpeg.exe'
   const audioDir   = mp.audioDir(ep)
   const voicePath  = path.join(audioDir, `cut_${padded}_voice.mp3`)
   const bgPath     = path.join(audioDir, `cut_${padded}_background.mp3`)
   const yeoriVoice = path.join(audioDir, `cut_${padded}_yeori_voice.mp3`)
-  const finalPath  = path.join(path.dirname(videoPath), `cut_${padded}_final.mp4`)
+  // slot이 있으면(테이크별 보관, 2026-12-05) 파일명에 같이 넣어 테이크끼리 덮어쓰지 않게 한다.
+  const finalPath  = path.join(path.dirname(videoPath), slot ? `cut_${padded}_${slot}_final.mp4` : `cut_${padded}_final.mp4`)
   const apiKey     = process.env.ELEVENLABS_API_KEY
   const voiceId    = process.env.ELEVENLABS_VOICE_ID || 'RmYuvmCbqOMBJxDLW4k8'
 
   if (!apiKey) {
     log('warn', '[STS] ELEVENLABS_API_KEY 없음 — 후처리 건너뜀')
-    return
+    return null
   }
 
   ensureDir(audioDir)
@@ -1289,6 +1290,7 @@ async function runStsPostProcess(cut, ep, padded, videoPath) {
     finalPath,
   ])
   log('ok', `[STS] 립싱크 합성 완료: ${path.basename(finalPath)}`)
+  return finalPath
 }
 
 // ── 컷 1개 처리 ──────────────────────────────────────────────────────
@@ -1307,6 +1309,22 @@ function getSelectedImageFilename(episodeCode, cutNo) {
   } catch {
     return null
   }
+}
+
+// ── 테이크(후보) 보관 — 02_images의 cut_NN_a/b/c.jpg 후보 슬롯과 같은 패턴(2026-12-05,
+// 성준님 요청: "이미지처럼 후보 여러 개"). 05_video/ep{N}/_takes/ 에 cut_NN_<slot>.mp4로
+// 쌓고, 활성본(05_video/ep{N}/cut_NN.mp4)은 매 생성 때 가장 최신 테이크로 교체한다 —
+// 교체 전 기존 활성본도 먼저 테이크로 보관해 유실이 없다.
+const TAKE_SLOT_LETTERS = 'abcdefghijklmnopqrstuvwxyz'
+function nextTakeSlot(dir, padded) {
+  let existing = []
+  try { existing = fs.readdirSync(dir) } catch { /* noop */ }
+  const used = new Set()
+  for (const f of existing) {
+    const m = f.match(new RegExp(`^cut_${padded}_([a-z])(?:_final)?\\.mp4$`, 'i'))
+    if (m) used.add(m[1].toLowerCase())
+  }
+  return [...TAKE_SLOT_LETTERS].find(s => !used.has(s)) || Date.now().toString(36)
 }
 
 async function processCut(page, cut, episode, ratio, episodeCode) {
@@ -1330,11 +1348,21 @@ async function processCut(page, cut, episode, ratio, episodeCode) {
   }
   const imgPath = path.join(CONFIG.flowDir, `ep${ep}`, imgFilename)
   const outPath = path.join(CONFIG.videoDir, `ep${ep}`, `cut_${padded}.mp4`)
+  const takesDir = path.join(CONFIG.videoDir, `ep${ep}`, '_takes')
+  ensureDir(takesDir)
 
-  if (fs.existsSync(outPath)) {
+  // --cut=N으로 특정 컷 하나를 지목한 요청(영상 탭 "컷별 영상생성" 버튼)은 항상 재생성
+  // 의도로 본다 — 이미지 후보 a/b/c처럼 매번 실제로 새 테이크를 만들고 싶다는 2026-12-05
+  // 성준님 요청. 에피소드 전체를 훑는 벌크 실행(--cut 없음)은 수동 업로드본을 실수로
+  // 덮어쓰지 않도록 기존처럼 "이미 있으면 스킵"을 유지한다.
+  const forceRegen = args.cut != null
+  if (!forceRegen && fs.existsSync(outPath)) {
     log('ok', `CUT ${cut.no} 이미 존재 → 스킵`)
     return { status: 'skip', outPath }
   }
+
+  const slot = nextTakeSlot(takesDir, padded)
+  const takeOutPath = path.join(takesDir, `cut_${padded}_${slot}.mp4`)
 
   // ① '+' 버튼 → 미디어 패널 → input[type=file]에 스타트 프레임 이미지 주입
   // → 업로드 직후 방금 생긴 썸네일이 아직 활성 상태일 때 바로 "프롬프트에 추가"까지
@@ -1384,20 +1412,35 @@ async function processCut(page, cut, episode, ratio, episodeCode) {
   log('step', `CUT ${cut.no}: 영상 생성 요청`)
   await clickGenerate(page)
 
-  // ⑩ 완료 대기 → downloads/video/ep{N}/cut_NN.mp4 저장
-  const savedPath = await waitAndSaveVideo(page, outPath)
+  // ⑩ 완료 대기 → _takes/cut_NN_<slot>.mp4로 새 테이크 저장(활성본은 아직 안 건드림)
+  const savedTakePath = await waitAndSaveVideo(page, takeOutPath)
 
   // ⑪ STS 후처리: Veo 음성 추출 → ElevenLabs STS → FFmpeg 합성
   //    대사가 있는 컷만 실행 (나레이션만 있는 컷은 기존 FFmpeg 합성 사용)
+  let resultPath = savedTakePath
   if (cut.dialogue?.trim()) {
     try {
-      await runStsPostProcess(cut, ep, padded, savedPath)
+      const dubbedPath = await runStsPostProcess(cut, ep, padded, savedTakePath, slot)
+      if (dubbedPath) resultPath = dubbedPath
     } catch (err) {
-      log('warn', `[STS] CUT ${cut.no} 후처리 실패 (영상은 저장됨): ${err.message}`)
+      log('warn', `[STS] CUT ${cut.no} 후처리 실패 (테이크는 저장됨): ${err.message}`)
     }
   }
 
-  return { status: 'ok', outPath: savedPath }
+  // ⑫ 활성본 교체 — 기존 cut_NN.mp4가 있으면 먼저 테이크로 보관한 뒤(유실 방지),
+  // 이번에 만든 테이크(또는 STS 더빙본)를 새 활성본으로 올린다. 덮어쓰면 mtime이 갱신돼
+  // pickCutSource가 기존 _subtitle/_overlay/_final 파생본을 자동으로 무효화한다
+  // (mediaPaths.js 규칙 재사용, proxy.js /api/replace-cut-audio-segment와 같은 패턴).
+  if (fs.existsSync(outPath)) {
+    const prevSlot = nextTakeSlot(takesDir, padded)
+    const archivedPrev = path.join(takesDir, `cut_${padded}_${prevSlot}.mp4`)
+    fs.copyFileSync(outPath, archivedPrev)
+    log('info', `CUT ${cut.no}: 이전 활성본을 테이크로 보관 → _takes/${path.basename(archivedPrev)}`)
+  }
+  fs.copyFileSync(resultPath, outPath)
+  log('ok', `CUT ${cut.no}: 새 테이크 활성화 (보관: _takes/${path.basename(resultPath)})`)
+
+  return { status: 'ok', outPath }
 }
 
 // ── 헤더 / 서머리 / 리포트 ──────────────────────────────────────────
@@ -1448,6 +1491,13 @@ async function main() {
     progress = { episode, completed: [], failed: [] }
     saveProgress(episode, progress)
     log('info', '진행 상태 초기화 완료')
+  }
+
+  // --cut=N으로 특정 컷 하나를 지목한 요청은 항상 재생성 의도이므로, 이전에 completed로
+  // 기록돼 있어도 pending에서 빠지지 않게 미리 걷어낸다(2026-12-05) — processCut의
+  // forceRegen과 짝. --cut 없는 에피소드 전체 재개 흐름은 completed를 그대로 둔다.
+  if (args.cut != null) {
+    progress.completed = progress.completed.filter(n => String(n) !== String(args.cut))
   }
 
   // 이미 완료된 컷 제외
