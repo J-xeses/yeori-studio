@@ -348,6 +348,35 @@
 카탈로그엔 안 넣음. 캐릭터 일관성·VP 프롬프트 설계([[reference_script_parser_v3]],
 `clipPrompt.js`)할 때 배경지식으로 참고할 가치는 있음.
 
+- **월드 콜라주 연속 비행(가짜 끊김없는 롱테이크)** — 2026-12-06, Pinterest(@Edits Arman's,
+  Google Flow 활용법 소개 콘텐츠)에서 발견. 지리적으로 떨어진 세계 랜드마크(에펠탑·피사의 사탑·
+  콜로세움 등)를 한 장의 가상 스카이라인 레퍼런스 이미지로 합성 → 그 위에 손으로 카메라 경로(화살표)를
+  그려 플래닝만 함(Flow엔 입력 안 함) → 경로를 지형지물 순서대로 서술하는 프롬프트로 Flow에 넣어
+  "하나의 끊김없는 FPV 드론 연속 샷"처럼 보이게 만드는 기법. 위 "명화 속으로 파고드는 카메라
+  플라이스루"와 같은 축("정지 이미지 한 장 + 경로 서술 프롬프트로 가짜 연속 롱테이크")이지만, 저쪽은
+  "한 공간 속으로 파고들기"이고 이쪽은 "여러 개별 장소를 하나로 이어붙이기"라는 차이.
+
+  **프롬프트 공식(재사용용)**: ①샷 선언("A single continuous [카메라종류] shot... [해상도]")
+  ②클린 지시(레퍼런스에 화살표/주석을 그렸다면 "no red lines, text, or graphics" 필수) ③시작점을
+  이미지 내 좌표로 고정 ④경유지를 경로 순서 그대로 나열(공간 추론을 모델에 맡기지 않음) ⑤랜드마크
+  전환마다 다른 동사(curves/swoops up/swoops down 등) ⑥정점(클라이맥스) 명시 ⑦종료점+시간대 재확인
+  ⑧고정 스타일 태그(Photorealistic / warm golden sunlight / seamless camera motion / 8k /
+  cinematic lighting).
+
+  **원문 프롬프트**: `A single continuous 4K FPV drone camera shot moving along a specific flight
+  path through a surreal world cityscape during golden hour. Clean video with no red lines, text,
+  or graphics. The camera starts low over the river at the foreground bottom center, flies towards
+  the Leaning Tower of Pisa on the left, then curves smoothly around it and moves forward over the
+  river towards the right, passing above the cute golden character building, and towards the
+  Colosseum. It then flies past the Colosseum and swoops up sharply, ascending high over the peak
+  of the Eiffel Tower in the center. From the top of the Eiffel Tower, the drone swoops smoothly
+  down towards the left over the distant city buildings, and finishes near the horizon on the far
+  left where the sun sets. Photorealistic, warm golden sunlight, seamless camera motion, 8k
+  resolution, cinematic lighting.`
+
+  **적용 영감**: CA_BANK 가상 도시 세트나 서여리 세계관에서 여러 장소를 하나로 이어붙인 "불가능한
+  여정" 컷에 쓸 수 있음. **상태**: 테스트 대기.
+
 ## ② 구조적 반전 재료
 - **루프 구조** — 끝이 처음과 같아 보이지만 디테일 하나가 달라져 있어 "다시 봄" 유도
 - **숨은 메타 리빌** — 직업 에피소드 CUT6 안으로 짚었던 "사실 난 이미 직업이 있지, AI 인플루언서야" 식 정체성 반전
