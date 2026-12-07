@@ -703,9 +703,37 @@ export function flowKit(page) {
       await page.keyboard.press('Escape'); await sleep(600)
     },
     async setImageRatio(r) {
-      const icon = IMAGE_RATIO_ICONS[r]
-      if (!icon) throw new Error(`이미지 비율 미지원: ${r}`)
-      await this.openImagePopup(); await click(icon, 'startsWith', 'button')
+      await this.openImagePopup()
+      // 2026-12-07: Flow 개편으로 비율도 모델처럼 pill→드롭다운 메뉴 방식이 됐고, 아이콘 리게처 이름
+      // (crop_9_16 등)이 없어지고 "9:16 Stories" 같은 사람이 읽는 라벨로 바뀌었다. pill 자체 텍스트도
+      // "9:16arrow_drop_down"처럼 비율 숫자를 포함하므로, 메뉴항목만 매치하려면 라벨 뒤 공백까지
+      // 포함해 startsWith 매칭해야 pill 재클릭(메뉴가 다시 닫힘)을 피할 수 있다.
+      const pillLabel = async () => {
+        const t = await page.evaluate(() => {
+          for (const e of document.querySelectorAll('button')) {
+            const rect = e.getBoundingClientRect()
+            const txt = (e.textContent || '').replace(/\s+/g, ' ').trim()
+            if (rect.width > 0 && rect.height > 0 && txt.includes('arrow_drop_down') && !txt.includes('🍌')) return txt
+          }
+          return null
+        })
+        return t ? t.replace('arrow_drop_down', '').trim() : null
+      }
+      if ((await pillLabel()) === r) return
+      const pill = await page.evaluate(() => {
+        for (const e of document.querySelectorAll('button')) {
+          const rect = e.getBoundingClientRect()
+          const txt = (e.textContent || '').replace(/\s+/g, ' ').trim()
+          if (rect.width > 0 && rect.height > 0 && txt.includes('arrow_drop_down') && !txt.includes('🍌')) {
+            return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+          }
+        }
+        return null
+      })
+      if (!pill) throw new Error('이미지 비율 드롭다운을 찾지 못했습니다')
+      await clickAt(pill)
+      await click(`${r} `, 'startsWith', 'button')
+      if ((await pillLabel()) !== r) throw new Error(`이미지 비율 선택 실패(현재: ${await pillLabel()})`)
     },
     async setImageCount(n = 1) { await this.openImagePopup(); await click(`x${n}`, 'exact', 'button') },
     // Flow가 모델명에 소수점 버전을 붙이는 경우가 있다(2026-10-08 실측: 요청은 "Nano Banana 2"인데
@@ -724,9 +752,12 @@ export function flowKit(page) {
     async setImageModel(name) {
       if (!this.imageModels.includes(name)) throw new Error(`알 수 없는 이미지 모델: ${name}`)
       await this.openImagePopup()
-      const label = async () => { const p = await rectOf('arrow_drop_down', 'includes', 'button'); return p ? norm(p.t).replace('arrow_drop_down', '').replace(/🍌/g, '').trim() : null }
+      // 2026-12-07: Flow 화면이 바뀌어 비율 pill도 이제 "arrow_drop_down" 아이콘을 쓴다(비율 pill이
+      // 모델 pill보다 DOM 순서상 앞) — 'arrow_drop_down'만 보고 찾으면 비율("9:16")을 모델로 오인해
+      // "이미지 모델 선택 실패(현재: 9:16)"로 매번 실패했음. 모델 pill에만 있는 🍌 이모지로 특정.
+      const label = async () => { const p = await rectOf('🍌', 'includes', 'button'); return p ? norm(p.t).replace('arrow_drop_down', '').replace(/🍌/g, '').trim() : null }
       if (this.matchesModelLabel(await label(), name)) return
-      const dd = await rectOf('arrow_drop_down', 'includes', 'button')
+      const dd = await rectOf('🍌', 'includes', 'button')
       if (!dd) throw new Error('이미지 모델 드롭다운을 찾지 못했습니다')
       await clickAt(dd)
       const item = await page.evaluate((name, koName) => {
