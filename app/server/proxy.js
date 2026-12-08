@@ -4821,19 +4821,47 @@ function s2cFitFilter(fit, w = S2C_W, h = S2C_H) {
   return `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h}`
 }
 
-// 이미지용 vf: fit + 모션(zoom/fade). zoom은 2배 업스케일 후 zoompan.
-function s2cImageVf(fit, motion, dur, fps = 30, w = S2C_W, h = S2C_H) {
+// 줌/흔들림 zoompan 체인만 — 입력이 이미(또는 바로 다음 단계에서) w x h 프레임이라고 가정하고
+// 2배 업스케일 후 zoompan으로 되돌린다. motion이 줌 계열이 아니면 null(적용 안 함).
+// opts.anchorX/anchorY(0~1, 기본 0.5=중앙): 줌이 당겨지는 중심점을 화면 중앙이 아닌 곳으로
+// 치우치게 함(예: 스틸컷 함축 포인트 쪽). opts.shake(boolean): 아날로그 핸드헬드 미세 흔들림을
+// 얹음 — 서로 다른 주파수 사인파 2개를 합성해 똑딱거리지 않는 유기적 떨림을 만듦(±3~5px 수준).
+// 2026-12-08: "스틸컷 미세동작(시네마그래프) 연출기법" 레이어A(카메라) 구현 — JR_P01에서 처음 사용.
+// 이미지(s2cImageVf)·영상(source-to-cut video 경로) 양쪽이 공유 — "국소모션(레이어B) 합성을
+// 먼저 끝낸 영상 전체"에도 똑같이 카메라 흔들림/줌을 입힐 수 있어야 하기 때문(두 레이어를 따로
+// 흔들어 맞추는 것보다, 합성 다 끝난 영상에 마지막에 한 번만 입히는 쪽이 훨씬 간단·안전함).
+function zoomPanChain(w, h, dur, fps, motion, opts = {}) {
   const m = motion || 'none'
+  if (m !== 'zoom-in' && m !== 'zoom-out' && m !== 'zoom-in-fade') return null
   const frames = Math.max(2, Math.round(dur * fps))
-  let vf
-  if (m === 'zoom-in' || m === 'zoom-out' || m === 'zoom-in-fade') {
-    const zin = m.startsWith('zoom-in')
-    const z0 = zin ? 1.0 : 1.12, z1 = zin ? 1.12 : 1.0
-    vf = `scale=${w * 2}:${h * 2}:force_original_aspect_ratio=increase,crop=${w * 2}:${h * 2},`
-      + `zoompan=z='${z0}+(${z1 - z0})*on/${frames}':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=${w}x${h}:fps=${fps},format=yuv420p`
-  } else {
-    vf = `${s2cFitFilter(fit, w, h)},format=yuv420p`
+  const ax = opts.anchorX == null || opts.anchorX === '' ? 0.5 : Math.min(1, Math.max(0, parseFloat(opts.anchorX)))
+  const ay = opts.anchorY == null || opts.anchorY === '' ? 0.5 : Math.min(1, Math.max(0, parseFloat(opts.anchorY)))
+  const shake = !!opts.shake
+  const zin = m.startsWith('zoom-in')
+  // 흔들림을 쓸 땐 첫 프레임(zoom=1.0 정확히)에 크롭 여유가 0이 되어 흔들림 오프셋이 자리가
+  // 없으므로, 시작 줌을 살짝 올려(1.02) 항상 최소 여유를 확보 — 체감상 차이 없는 수준.
+  const z0 = zin ? (shake ? 1.02 : 1.0) : 1.12
+  const z1 = zin ? 1.08 : (shake ? 1.02 : 1.0)
+  let xExpr = `(iw*${ax.toFixed(4)})-(iw/zoom/2)`
+  let yExpr = `(ih*${ay.toFixed(4)})-(ih/zoom/2)`
+  if (shake) {
+    // 단일 사인파는 똑딱거리는 기계적 느낌이 남 — 서로 다른 주파수 2개를 합성해 유기적으로.
+    // on = 출력 프레임 번호, fps로 나누면 초 단위 시간이 됨.
+    xExpr += `+(3*sin(2*PI*0.7*on/${fps})+2*sin(2*PI*1.9*on/${fps}+1.3))`
+    yExpr += `+(2.5*sin(2*PI*0.5*on/${fps}+0.6)+1.5*sin(2*PI*2.3*on/${fps}))`
   }
+  // clip()으로 방어: 앵커/흔들림 조합이 어떤 값이어도 크롭 창이 캔버스 밖으로 안 나가게 고정.
+  xExpr = `clip(${xExpr},0,iw-iw/zoom)`
+  yExpr = `clip(${yExpr},0,ih-ih/zoom)`
+  return `scale=${w * 2}:${h * 2}:force_original_aspect_ratio=increase,crop=${w * 2}:${h * 2},`
+    + `zoompan=z='${z0}+(${z1 - z0})*on/${frames}':d=1:x='${xExpr}':y='${yExpr}':s=${w}x${h}:fps=${fps},format=yuv420p`
+}
+
+// 이미지용 vf: fit + 모션(zoom/fade).
+function s2cImageVf(fit, motion, dur, fps = 30, w = S2C_W, h = S2C_H, opts = {}) {
+  const m = motion || 'none'
+  const chain = zoomPanChain(w, h, dur, fps, m, opts)
+  let vf = chain || `${s2cFitFilter(fit, w, h)},format=yuv420p`
   if (m === 'fade' || m === 'zoom-in-fade') {
     vf += `,fade=t=in:st=0:d=${Math.min(0.5, dur / 4).toFixed(2)}`
   }
@@ -4985,7 +5013,7 @@ function recordCutSubtitle(epNum, cutNo, effect) {
 }
 
 app.post('/api/source-to-cut', async (req, res) => {
-  const { epNum, cutNo, srcPath, duration, trimStart, trimMode, motion, fit } = req.body || {}
+  const { epNum, cutNo, srcPath, duration, trimStart, trimMode, motion, fit, anchorX, anchorY, shake } = req.body || {}
   if (epNum == null || cutNo == null) return res.status(400).json({ error: 'epNum, cutNo 필요' })
   try {
     const src = resolveS2CPath(srcPath)
@@ -5009,20 +5037,25 @@ app.post('/api/source-to-cut', async (req, res) => {
       let ss = 0
       if (trimStart != null && trimStart !== '') ss = Math.max(0, parseFloat(trimStart) || 0)
       else if (trimMode === 'end' && rawDur && rawDur > dur) ss = rawDur - dur
+      // 영상 소스에도 카메라 레이어(흔들림/줌) 적용 가능 — "스틸컷 미세동작" 파이프라인에서
+      // 국소모션(레이어B) 합성을 먼저 끝낸 영상을 여기 넣고, 마지막으로 이 카메라 체인을
+      // 한 번만 입히는 용도(2026-12-08). motion 없으면 기존 동작과 동일(fit만 적용).
+      const camChain = zoomPanChain(CW, CH, dur, 30, motion, { anchorX, anchorY, shake })
+      const vfVideo = camChain ? `${s2cFitFilter(fitMode, CW, CH)},${camChain}` : `${s2cFitFilter(fitMode, CW, CH)},format=yuv420p`
       const args = ['-y']
       if (ss > 0) args.push('-ss', String(ss))
       args.push('-i', src, '-t', String(dur),
-        '-vf', `${s2cFitFilter(fitMode, CW, CH)},format=yuv420p`,
+        '-vf', vfVideo,
         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-r', '30', '-g', '60',
         '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-shortest', outPath)
       await runFfmpeg(args)
-      meta = { kind: 'video', rawDuration: rawDur, trimStart: ss }
+      meta = { kind: 'video', rawDuration: rawDur, trimStart: ss, motion: motion || 'none' }
     } else {
       await runFfmpeg(['-y', '-loop', '1', '-i', src, '-t', String(dur),
-        '-vf', s2cImageVf(fitMode, motion, dur, 30, CW, CH),
+        '-vf', s2cImageVf(fitMode, motion, dur, 30, CW, CH, { anchorX, anchorY, shake }),
         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-r', '30', '-g', '30',
         '-movflags', '+faststart', outPath])
-      meta = { kind: 'image', motion: motion || 'none' }
+      meta = { kind: 'image', motion: motion || 'none', anchorX: anchorX ?? null, anchorY: anchorY ?? null, shake: !!shake }
     }
     // 영상 소스거나(실사 모션) 이미지에 모션을 얹었으면 baked. 모션 없는 정지 이미지만
     // baked:false — 그건 커터가 켄번스를 얹어도 되는 "원래 켄번스 대상"이다.

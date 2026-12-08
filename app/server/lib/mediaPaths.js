@@ -35,26 +35,38 @@ function numberToCodeMap() {
   return _stateCache.map
 }
 
-// ── 코드 → 플랫폼/시리즈 파싱 ────────────────────────────────────────
-// 브랜드 래퍼 — 지금은 서여리 단일. 두 번째 브랜드가 생기면 여기에 폴더 추가 +
-// (그때) studio-state.json/gpoints 상태 계층도 브랜드로 나눠야 함. 현재 상태는 전역.
+// ── 코드 → 브랜드/플랫폼/시리즈 파싱 ──────────────────────────────────
+// 기본 브랜드(서여리) — 코드가 안 맞거나 브랜드 불명일 때 _etc 폴백에 쓰임.
+// 2026-12-08: 멀티브랜드 1차 확장(일본 레트로 채널 JR_ 코드 추가) — 기존 BRAND 상수는 그대로 두고
+// (instaOps.js/youtubeOps.js가 여전히 seoyeori 계정 루트로 직접 참조하므로 건드리지 않음),
+// parseCode()가 content 접두사로 브랜드를 같이 돌려주도록 확장. 세 번째 브랜드가 생기면
+// CONTENT_BRAND/CONTENT_PLATFORM에 줄만 추가하면 됨.
 export const BRAND = 'seoyeori'
 
-// 코드 형식: {SF|LF|IG|TK}_{E|T|P|R|S|H}{2자리+ 숫자}[_{슬러그}]
+// content 접두사 → 브랜드 폴더명. 모르는 접두사는 CODE_RE 자체가 안 맞아 null(→ _etc)이 됨.
+const CONTENT_BRAND = { SF: 'seoyeori', LF: 'seoyeori', IG: 'seoyeori', TK: 'seoyeori', JR: 'japan_retro' }
+
+// 코드 형식: {SF|LF|IG|TK|JR}_{E|T|P|R|S|H}{2자리+ 숫자}[_{슬러그}]
 //   SF_E01 → seoyeori/YU/SF_E/SF_E01     LF_T01 → seoyeori/YU/LF_T/LF_T01
 //   IG_R02 → seoyeori/IG/IG_R/IG_R02
 //   IG_H01 → seoyeori/IG/IG_H/IG_H01  (H=훅, 2026-10-21 신설 — 이미지/숏폼/연출기법 불문 "간지"
 //     역할 콘텐츠. 대본·기획 없이 즉흥 제작될 수 있어서 01_script~07_output 7단계 구조를 안 따름 —
 //     이 파서는 범용이라 별도 코드 수정 없이 이미 통과하지만, G-게이트/파이프라인 리더는 이 series를
 //     스캔 대상으로 건드리지 않음(자동 스캔 안 하는 구조라 안전))
-// 안 맞는 코드(ep3, TEST_OVERLAY, IG_RL_E02 …)는 전부 seoyeori/_etc/{code}/.
-const PLATFORM = { SF: 'YU', LF: 'YU', IG: 'IG', TK: 'TK' }
-const CODE_RE = /^(SF|LF|IG|TK)_([A-Z])(\d{2,})(?:_[A-Z0-9]+)?$/
+//   JR_P01 → japan_retro/JR/JR_P/JR_P01  (일본 레트로 채널, 2026-12-08 신설 — 플랫폼 구분 없이
+//     JR 폴더 하나, 축1-A/축1-B 등 서브트랙 구분은 series(JR_P)·슬러그로 처리)
+// 안 맞는 코드(ep3, TEST_OVERLAY, IG_RL_E02 …)나 브랜드 미등록 접두사는 전부 seoyeori/_etc/{code}/.
+const PLATFORM = { SF: 'YU', LF: 'YU', IG: 'IG', TK: 'TK', JR: 'JR' }
+const CODE_RE = /^([A-Z]{2,3})_([A-Z])(\d{2,})(?:_[A-Z0-9]+)?$/
 
 export function parseCode(code) {
   const m = String(code ?? '').trim().toUpperCase().match(CODE_RE)
   if (!m) return null
-  return { content: m[1], kind: m[2], platform: PLATFORM[m[1]], series: `${m[1]}_${m[2]}` }
+  const content = m[1]
+  const brand = CONTENT_BRAND[content]
+  const platform = PLATFORM[content]
+  if (!brand || !platform) return null   // 모르는 접두사 — _etc 폴백
+  return { content, kind: m[2], platform, series: `${content}_${m[2]}`, brand }
 }
 
 // epRef: 숫자(1) · "1" · "ep1" · 코드("LF_T01") → 실제 코드 문자열
@@ -70,11 +82,12 @@ export const epKey = resolveCode   // 하위호환 별칭
 // 브랜드 콘텐츠 루트
 export function brandDir(sub = '') { return path.join(DOWNLOADS, BRAND, sub) }
 
-// 인스턴스 폴더 (downloads/seoyeori/{platform}/{series}/{code}/  또는  seoyeori/_etc/{code}/)
+// 인스턴스 폴더 (downloads/{brand}/{platform}/{series}/{code}/  또는  seoyeori/_etc/{code}/)
+// p.brand는 parseCode()가 content 접두사로 돌려준 값 — 브랜드 불명(파싱 실패)일 때만 기본 BRAND로 폴백.
 export function instanceDir(epRef) {
   const code = resolveCode(epRef)
   const p = parseCode(code)
-  return p ? path.join(DOWNLOADS, BRAND, p.platform, p.series, code)
+  return p ? path.join(DOWNLOADS, p.brand, p.platform, p.series, code)
            : path.join(DOWNLOADS, BRAND, '_etc', code)
 }
 export const episodeDir = instanceDir
