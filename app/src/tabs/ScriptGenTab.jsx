@@ -22,7 +22,10 @@ const CONTENT_TYPES = [
   { value: 'IG_P', label: 'IG_P — Instagram 피드' },
   { value: 'IG_S', label: 'IG_S — Instagram 스토리' },
   { value: 'IG_H', label: 'IG_H — Instagram 훅 컷' },
+  { value: 'IG_M', label: 'IG_M — Instagram 마케팅 부계정(sj-marketing)' },
   { value: 'TK',   label: 'TK — TikTok' },
+  { value: 'JR_P', label: 'JR_P — 일본 레트로 파일럿(내러티브)' },
+  { value: 'JR_R', label: 'JR_R — 일본 레트로 릴스' },
 ]
 
 // 2026-10-08: 라벨만 있고 실제 생성에 전혀 반영이 안 되던 걸 발견(성준님 지적) — "기획 단계에서

@@ -9999,7 +9999,7 @@ app.post('/api/episodes/:episodeId/delete', (req, res) => {
 // 다시 유형별로 매기면 그 버그가 그대로 재발한다.
 app.post('/api/episodes', (req, res) => {
   const { contentType, title, storyBrief, cuts: cutsIn } = req.body || {}
-  const VALID_TYPES = ['SF', 'LF', 'IG_R', 'IG_P', 'TK']
+  const VALID_TYPES = ['SF', 'LF', 'IG_R', 'IG_P', 'IG_S', 'IG_H', 'IG_M', 'TK', 'JR_P', 'JR_R']
   if (!VALID_TYPES.includes(contentType)) {
     return res.status(400).json({ error: `contentType은 ${VALID_TYPES.join('/')} 중 하나여야 합니다` })
   }

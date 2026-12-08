@@ -19,7 +19,9 @@ const CONTENT_TYPE_LABELS = {
   LF: 'LF — YouTube 롱폼', SF: 'SF — YouTube 숏폼',
   IG_R: 'IG_R — Instagram 릴스', IG_P: 'IG_P — Instagram 피드',
   IG_S: 'IG_S — Instagram 스토리', IG_H: 'IG_H — Instagram 훅 컷',
+  IG_M: 'IG_M — Instagram 마케팅 부계정(sj-marketing)',
   TK: 'TK — TikTok',
+  JR_P: 'JR_P — 일본 레트로 파일럿(내러티브)', JR_R: 'JR_R — 일본 레트로 릴스',
 }
 const TOPIC_LABELS = {
   PSY: 'PSY — 심리', SOC: 'SOC — 사회', LIF: 'LIF — 라이프스타일',

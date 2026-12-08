@@ -45,6 +45,10 @@ export const BRAND = 'seoyeori'
 
 // content 접두사 → 브랜드 폴더명. 모르는 접두사는 CODE_RE 자체가 안 맞아 null(→ _etc)이 됨.
 const CONTENT_BRAND = { SF: 'seoyeori', LF: 'seoyeori', IG: 'seoyeori', TK: 'seoyeori', JR: 'japan_retro' }
+// series(content_kind) 단위 브랜드 예외 — "IG" 접두사를 공유해도 시리즈에 따라 브랜드가 갈리는 경우.
+// IG_M(마케팅 부계정, 2026-12-08 신설): CONTENT_BRAND만으로는 IG_R/IG_P 등과 똑같이 seoyeori가
+// 되어버려 여기 먼저 확인한다. 세 번째 이런 예외가 생기면 이 맵에 줄만 추가하면 됨.
+const SERIES_BRAND = { IG_M: 'sj-marketing' }
 
 // 코드 형식: {SF|LF|IG|TK|JR}_{E|T|P|R|S|H}{2자리+ 숫자}[_{슬러그}]
 //   SF_E01 → seoyeori/YU/SF_E/SF_E01     LF_T01 → seoyeori/YU/LF_T/LF_T01
@@ -63,10 +67,12 @@ export function parseCode(code) {
   const m = String(code ?? '').trim().toUpperCase().match(CODE_RE)
   if (!m) return null
   const content = m[1]
-  const brand = CONTENT_BRAND[content]
+  const kind = m[2]
+  const series = `${content}_${kind}`
+  const brand = SERIES_BRAND[series] || CONTENT_BRAND[content]
   const platform = PLATFORM[content]
   if (!brand || !platform) return null   // 모르는 접두사 — _etc 폴백
-  return { content, kind: m[2], platform, series: `${content}_${m[2]}`, brand }
+  return { content, kind, platform, series, brand }
 }
 
 // epRef: 숫자(1) · "1" · "ep1" · 코드("LF_T01") → 실제 코드 문자열

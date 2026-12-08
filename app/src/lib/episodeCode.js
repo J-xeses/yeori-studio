@@ -7,7 +7,9 @@
 //   H(훅, 2026-10-21 신설)는 server/lib/mediaPaths.js 파서 자체는 범용이라 수정이 필요 없었지만,
 //   이 검증 정규식은 kind를 [ETPRS]로 못박아둬서 IG_H가 "형식이 올바르지 않습니다"로 막혔음(2026-10-23 발견).
 //   JR(일본 레트로 채널, 2026-12-08 신설)도 같은 이유로 content 접두사 리스트에 추가 필요했음.
-export const EPISODE_CODE_RE = /^(SF|LF|IG|TK|JR)_([ETPRSH])(\d{2,})(?:_([A-Z0-9]+))?$/
+// M(IG_M, 2026-12-08 신설 — sj-marketing 브랜드, "IG" 접두사는 공유하지만 브랜드가 다름:
+// server/lib/mediaPaths.js SERIES_BRAND 참고)도 kind 문자에 추가.
+export const EPISODE_CODE_RE = /^(SF|LF|IG|TK|JR)_([ETPRSHM])(\d{2,})(?:_([A-Z0-9]+))?$/
 // 구 형식(IG_R_E02, X_E01…)도 당분간 허용 — 이미 만들어진 에피소드 호환용
 const EPISODE_CODE_RE_LEGACY = /^([A-Z0-9_]+)_E(\d{2,})(?:_([A-Z0-9]+))?$/
 

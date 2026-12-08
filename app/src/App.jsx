@@ -55,8 +55,9 @@ function getEpStatus(ep) {
 
 const SIDEBAR_EP_GROUPS = [
     { id: 'youtube',   label: '📺 YouTube',   types: ['LF', 'SF'],            barColor: '#a78bfa' },
-    { id: 'instagram', label: '📷 Instagram', types: ['IG_R', 'IG_P', 'IG_S', 'IG_H'], barColor: '#ec4899' },
+    { id: 'instagram', label: '📷 Instagram', types: ['IG_R', 'IG_P', 'IG_S', 'IG_H', 'IG_M'], barColor: '#ec4899' },
     { id: 'tiktok',    label: '🎵 TikTok',    types: ['TK'],                  barColor: '#3b82f6' },
+    { id: 'japanretro', label: '🎞️ 일본 레트로', types: ['JR_P', 'JR_R'],    barColor: '#f59e0b' },
 ]
 // 에피소드 목록 사이드바의 G1 진행률 바 색상 — 플랫폼별 구분(2026-10-15, 성준님 요청:
 // "YouTube, Instagram, TikTok 별로 승인표시 바 색상을 좀 구분"). 완료(epAllDone)는 플랫폼과
@@ -72,7 +73,10 @@ const CONTENT_TYPE_OPTIONS = [
     { value: 'IG_P', label: 'IG_P — Instagram 피드' },
     { value: 'IG_S', label: 'IG_S — Instagram 스토리' },
     { value: 'IG_H', label: 'IG_H — 훅 컷(간지, 대본 없이 즉흥 제작)' },
+    { value: 'IG_M', label: 'IG_M — Instagram 마케팅 부계정(sj-marketing)' },
     { value: 'TK',   label: 'TK — TikTok' },
+    { value: 'JR_P', label: 'JR_P — 일본 레트로 파일럿(내러티브)' },
+    { value: 'JR_R', label: 'JR_R — 일본 레트로 릴스' },
 ]
 
 // G1 이후(G2~G5) 단계별 "다음 탭으로" 버튼 설정 — 순서대로 검사해서 아직 다 안 끝난
