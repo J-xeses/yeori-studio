@@ -1,9 +1,9 @@
 {
-  "activeTab": "studio",
+  "activeTab": "video",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
-    "remainingChars": 88587
+    "remainingChars": 90000
   },
   "activeEpisodeId": "ep_1796621126076",
   "openTabIds": [
@@ -17429,7 +17429,7 @@
   "videoTabState": {
     "videoClips": {},
     "g4Approved": {},
-    "selectedCutId": null,
+    "selectedCutId": "cut-4",
     "subtitles": {}
   },
   "ttsTabState": {
