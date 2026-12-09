@@ -1,5 +1,5 @@
 {
-  "nextIdx": 2,
+  "nextIdx": 5,
   "runs": [
     {
       "at": "2026-11-04T04:46:44.793Z",
@@ -72,7 +72,19 @@
       "added": 2,
       "searches": 6,
       "errors": []
+    },
+    {
+      "at": "2026-12-09T08:20:35.859Z",
+      "handles": [
+        "imma.gram",
+        "fit_aitana",
+        "noonoouri"
+      ],
+      "found": 0,
+      "added": 0,
+      "searches": 6,
+      "errors": []
     }
   ],
-  "lastRun": "2026-12-02T08:16:20.614Z"
+  "lastRun": "2026-12-09T08:20:35.859Z"
 }
