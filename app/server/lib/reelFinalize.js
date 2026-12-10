@@ -643,9 +643,19 @@ export function sfxEffective(s, durSec) {
 }
 
 export async function finalizeReel(p) {
-  const { epNum, cuts, bgmFile, onLog, order } = p
+  const { epNum, cuts, bgmFile, onLog, order, force } = p
   const log = (m) => { try { onLog && onLog(m) } catch { /* noop */ } }
   const code = mp.resolveCode(epNum)
+  // 2026-12-10(성준님 지적 — "몽타주처럼 컷순서=화면순서가 아닌 편집을 표준 조립이 덮어씀"):
+  // 이 함수는 항상 cut.no 오름차순(또는 order) 그대로 05_video/cut_NN.mp4 를 이어붙인다 —
+  // 컷을 구간분할·교차편집한 몽타주형 최종본은 이 가정과 안 맞아서, 체크업 "재생성"이나
+  // G5 승인이 그 결과물을 조용히 "순서대로 이어붙인 평범한 버전"으로 덮어쓸 수 있다(IG_H02
+  // 실측). _manualFinal.locked 오버라이드가 있으면 force:true 없인 여기서 막는다 — 몽타주
+  // 조립은 그 바깥(bespoke EDL 스크립트)에서 만든 07_output/{code}_final.mp4 가 유일한 정본.
+  const manualLock = loadOverrides(code)._manualFinal
+  if (manualLock?.locked && !force) {
+    throw new Error(`${code}는 수동 편집 잠금 상태입니다 — ${manualLock.reason || '표준 조립이 기존 결과물을 덮어씁니다'}. 정말 표준 조립으로 덮어쓰려면 force:true로 명시 호출하세요.`)
+  }
   // 영상 탭에서 정한 자막 스타일(오버라이드 _style: fontPx=1920 세로 기준 px, y=블록 중심 비율) — 미리보기와 최종본 일치(2026-09-25)
   const capStyle = loadOverrides(code)._style || {}
   // 2026-11-16 §⑬-5(성준님 확정): 기본 자막 스타일은 "직관적인 기본 텍스트"(drawtext, 영상
