@@ -1,0 +1,417 @@
+================================================================
+마스터 코드
+[IG_R15] :: [PL:IG_RL] :: [SP:IN.HM.TZ_AF.LT_WM] :: [CH:YR_VD+HJ_VD] :: [SH:SH_ECU+SH_MCU] :: [F군:미설정]
+================================================================
+에피소드명: 얼죽아 — 한겨울에도 아이스 아메리카노 ("지아는 다 알아" 시즌1 EP1)
+채널: 서여리 인스타그램 릴스 (IG_R15) · 게시 12/14(월)
+총 길이: 32초 (8+4+4+8+8)
+원본 기획: 「서여리 인스타그램 전략 재설계(v2)」 + 2026-12-08~10 대화(소재 교체·지아 등장 변주
+  확정분) 재구성. "지아는 다 알아" 시즌1 EP1, 지아 등장 방식=A(전화, 기본·기준선).
+콘셉트: 한겨울에도 아이스 아메리카노를 포기 못 하는 서여리. 집 안에서도 외투까지 걸치고 아이스
+  아메리카노를 마시는 모습 → 지아의 전화로 "어떻게 알았어?"의 반전 → '얼죽아' 문화 포인트 한 줄 →
+  정적 여운. 사건(겨울인데 아이스) → 반전(지아가 전화로 맞힘) → 문화 설명 → 여운의 4막.
+실험: 시즌1 8편 중 기준선(변주 A, 전화만) 1편 — 이후 EP2~EP7의 지아 등장 변주(B~F)와 시청 비율을
+  비교할 기준 데이터로 쓴다(전략문서 6장 검증 계획). 판정 기준: 오프닝 1초 이탈 45% 이하, 시청
+  비율 40% 이상(기준선: 11/19 72.5%/1초 이탈, 11/17 45% 시청 비율).
+사실확인(2026-12-10 완료): '얼죽아'='얼어 죽어도 아이스 아메리카노'. 널리 쓰이는 밈 표현으로
+  신뢰도 높음 — 그대로 사용.
+언어 설계: 2026-11-25 확정 EN/JP opt-out 기본 원칙 그대로 적용 — 모든 컷 한국어 나레이션/대사 +
+  일본어 자막(작은 글씨, 2단) + 영어 한 줄(캡션·카드 참고용). OSD는 EN+JP 표기(하우스 기본 패턴).
+  ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서
+  수동으로 한국어 위 / 일본어 아래 2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수.
+  나레이션(NR) 처리: Visual:/Audio: 두 블록 명시 분리 구조(CUT1, CUT4, CUT5).
+  ⚠️ 분할화면(M2) 컷 구조: 지아의 전화 반전은 [CUT 2](지아 쪽)와 [CUT 3](여리 쪽)으로 나눠
+  각각 독립 생성한다 — scriptParserV3.js가 컷마다 IP/VP를 하나씩만 인식하기 때문에(IP-A/IP-B 같은
+  변형 헤더는 파싱되지 않음, 2026-12-08 JR_P01 사례로 확인된 파서 제약과 동일 원인) 한 컷에 두
+  인물의 생성 프롬프트를 같이 넣지 않는다. [CUT 2]·[CUT 3]은 재생 시 순서대로 이어지는 게 아니라
+  04_making에서 좌/우 50:50 분할화면으로 합성한다(자동 PIP 노드는 쓰지 않음 — PIP는 인셋박스 합성이라
+  이 50:50 분할과 다른 효과이므로 혼용 금지, 수동 합성).
+  엔딩 카드: 이 시리즈는 2주 차 A/B 게이트 대상이 아니라 매 편 공통 질문형 카드로 고정(전략문서
+  2장 포맷) — 단일안.
+================================================================
+EP.HEADER
+CHAR  : YEORI.BASE + JIA (characters.json jia)
+EP    : IG_R15
+TITLE : 얼죽아 — 한겨울에도 아이스 아메리카노
+LOOK.A: 서여리 — 집 안 니트 원피스 위에 아이보리 크롭 숏패딩 재킷을 걸친 모습(집인데도 외투를
+  입었다는 점이 '얼죽아' 개그 포인트), 포근한 실내용 양말, 머리는 자연스럽게 내림 — ⚠️ 겨울 외출
+  룩과 달리 "실내+외투"를 섞은 조합이라 레퍼런스 이미지 없음, 임시 지정이니 생성 전 확정 필요
+LOOK.B: 지아 — 집에서 편하게 있는 캐주얼 홈웨어(크림색 니트 가디건), 한 손에 폰을 들고 있는 모습
+  (분할화면 클립이라 상반신 클로즈업 위주) — ⚠️ 레퍼런스 이미지 없음, 임시 지정이니 확정 필요
+BG.A  : 서여리 — 집 안 거실 창가, 창밖으로 눈 내리는 겨울 낮 풍경이 흐리게 보임
+BG.B  : 지아 — 자신의 집 안 어딘가(배경 디테일 불필요, 상반신 클로즈업 위주라 배경 비중 작음)
+LIGHT : LT_WM (창문으로 들어오는 포근한 낮 자연광)
+BGM   : 잔잔한 어쿠스틱/로파이, CUT5 초반 2초 정지(여운) 후 엔딩카드
+================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 1] ─ YEORI | 훅 — 얼음 ECU 리빌, 집인데도 외투 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+OSD(첫 3초 온스크린 텍스트): EN "Even at home, in winter, iced coffee never stops" / JP
+  「家の中でも、冬でも、アイスコーヒーは止まらない」
+SC: 아이스 아메리카노 잔 속 얼음 ECU에서 돌리아웃, 외투를 걸친 채 창가에 앉은 서여리 얼굴이 드러남.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 12월인데도, 아이스 아메리카노죠.
+EN: Even in December, it's still iced coffee.
+JP: 12月でも、アイスアメリカーノです。
+SH: SH_ECU
+CA: CA_PL
+MD: MD_REL(추정 — 추워도 당연하다는 듯 편안함)
+AC: 0~3초 얼음이 담긴 아이스 아메리카노 잔 ECU에서 천천히 돌리아웃 → 3~8초 니트 원피스 위에
+  숏패딩 재킷을 걸친 채 창가에 앉아 컵을 감싸 쥐고 마시는 모습, 창밖 눈 내리는 풍경, 나레이션
+DU: 8
+CP: 12월인데도, 아이스 아메리카노죠.
+CT: YEORI
+BEAT: 훅
+오디오:
+  BGM: 잔잔한 어쿠스틱/로파이 (0초부터, 낮게)
+  음성: 여리 — 담담하고 당연하다는 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 얼음이 잔에 부딪히는 소리
+  앰비언스: 조용한 집 안, 창밖 바람 소리 희미하게
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 거실 창가, 겨울 낮 자연광
+CH(캐릭터):   서여리 — 니트 원피스+숏패딩 재킷(집 안인데도 외투), 실내용 양말
+SH(샷):       익스트림 클로즈업 → 돌리아웃
+CA(카메라):   슬로우 풀아웃(리빌)
+AC(동작):     0~3초 얼음 ECU → 3~8초 외투 걸친 채 창가에서 아이스 아메리카노를 마심
+MD(감정):     편안함, 당연하다는 듯함
+DL(대사):     없음
+NR(나레이션): 12월인데도, 아이스 아메리카노죠.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+EXTREME CLOSEUP SHOT — ice cubes clinking inside a tall iced americano cup, condensation on the
+glass, soft winter daylight glow,
+the shot slowly pulls out to reveal a young Korean woman in her early 20s sitting by a living-room
+window, soft snowfall faintly visible through the window behind her,
+The woman: long straight dark brown hair with a center part and no bangs, natural-finish makeup, warm
+ivory skin with faint cheek freckles, wearing a cream knit dress layered under a cropped ivory-cream
+puffer jacket even though she is indoors, holding the iced coffee cup with both hands,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-3s] Extreme close-up on the ice cubes inside the iced coffee cup, condensation glistening,
+the camera slowly pulling back. [3-8s] The pull-back settles on a medium close-up of the woman sitting
+by the window, cradling the cup with both hands and taking a slow sip, calm and content, soft snowfall
+visible through the window behind her. Her lips stay gently closed except when the narration line is
+spoken off-screen.
+
+Audio: [0-3s] only the soft clink of ice and a faint ambient hush. [3-8s] a woman who is completely
+different from the woman on screen, present only as an off-screen narrator with a calm warm
+studio-recorded voice, says one sentence in Korean: "12월인데도, 아이스 아메리카노죠." The on-screen
+woman's lips never move.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 2] ─ JIA | 반전A — 지아의 추궁 (분할화면 왼쪽, 04_making에서 CUT3과 합성) | 4
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 지아가 폰을 들고 장난스럽게 추궁. 이 컷은 단독 재생되지 않고 CUT3과 좌/우 분할화면으로 합성됨.
+SP: IN.HM.TZ_AF.LT_WM
+PL: HJ_VD
+CH: 지아
+DL: 지아 "너 또 얼음 넣었지?"
+NR: 없음
+EN: You put ice in it again, didn't you?
+JP: またアイス入れたでしょ?
+SH: SH_MCU
+CA: CA_ST
+MD: MD_JOY(추정 — 장난스러운 자신감)
+AC: 0~4초 폰을 들고 장난스러운 확신에 찬 표정으로 "너 또 얼음 넣었지?"
+DU: 4
+CP: 너 또 얼음 넣었지?
+CT: YEORI
+BEAT: 반전
+오디오:
+  BGM: 어쿠스틱 (이어서, 살짝 긴장감)
+  음성: 지아 — 장난스럽고 확신에 찬 톤(반말)
+  효과음: 없음
+  앰비언스: 지아의 집 안 잔잔한 소음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     지아의 집 안(배경 디테일 불필요)
+CH(캐릭터):   지아 — LOOK.B 참조
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     폰을 들고 장난스럽게 "너 또 얼음 넣었지?" 추궁
+MD(감정):     장난스러운 자신감
+DL(대사):     지아 "너 또 얼음 넣었지?"
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM CLOSEUP SHOT — a young Korean woman in her early 20s sitting somewhere in her own home,
+holding her phone to her ear with a playful, confident smile,
+The woman: oval face shape, large dark brown almond eyes with dramatic curled lashes and subtle
+winged black eyeliner, short wavy black bob with wispy curtain bangs, full lips in deep mauve-brown,
+fair warm skin tone with a small mole near the nose, wearing a cream knit cardigan,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: The woman holds the phone to her ear with a playful, knowing smile, eyebrows raised slightly,
+leaning in slightly as she speaks.
+
+Audio: She says in Korean (반말), playful and sure of herself: "너 또 얼음 넣었지?" Her lips move only
+during this line.
+
+No on-screen subtitle text or captions — Korean dialogue + Japanese two-line subtitles and the English
+line are added in post. This clip is generated independently for split-screen compositing with CUT3 in
+04_making — do not include a second person in frame.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 3] ─ YEORI | 반전B — 여리의 당황, 크래시줌 (분할화면 오른쪽, 04_making에서 CUT2와 합성) | 4
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 여리가 전화를 듣다 0.5초 스냅 줌으로 당황하며 반문. 이 컷은 단독 재생되지 않고 CUT2와 좌/우
+  분할화면으로 합성됨.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 여리 "...어떻게 알았어?"
+NR: 없음
+EN: ...how did you know?
+JP: …どうしてわかったの?
+SH: SH_MCU
+CA: CA_ZI(추정 — 코드북에 크래시줌 전용 코드가 없어 가장 가까운 값으로 대체, 실제로는 0.5초
+  스냅 줌으로 더 빠르게 처리)
+MD: MD_SUR(놀람)
+AC: 0~1초 폰을 들고 듣는 표정(평온) → 1~1.5초 0.5초 스냅 줌으로 당황 → 1.5~4초 "...어떻게 알았어?"
+DU: 4
+CP: ...어떻게 알았어?
+CT: YEORI
+BEAT: 반전
+오디오:
+  BGM: 어쿠스틱 (이어서, 살짝 긴장감)
+  음성: 여리 — 당황해 말이 느려지는 톤(반말)
+  효과음: 없음
+  앰비언스: 집 안 잔잔한 소음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 거실 창가 (CUT1과 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄 클로즈업
+CA(카메라):   0.5초 스냅 줌(반전 강조)
+AC(동작):     폰을 듣다 스냅 줌과 함께 당황하며 "...어떻게 알았어?"
+MD(감정):     놀람
+DL(대사):     여리 "...어떻게 알았어?"
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM CLOSEUP SHOT — the same young Korean woman as in CUT1, same face, same outfit, sitting by
+the same living-room window, holding her phone to her ear with a surprised expression, eyes slightly
+wide,
+The woman (long straight dark brown hair, cream knit dress, ivory puffer jacket — the same woman as
+in CUT1): surprised, slightly flustered expression,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-1s] The woman holds the phone to her ear, listening quietly, calm expression, lips closed.
+[1-1.5s] A fast half-second snap zoom-in on her face as her expression shifts to surprise. [1.5-4s] She
+holds the surprised expression and speaks.
+
+Audio: [0-1s] faint phone-call ambience only, her lips stay closed. [1.5-4s] she says in Korean (반말),
+surprised and slightly flustered: "...어떻게 알았어?" Her lips move only during this line.
+
+No on-screen subtitle text or captions — Korean dialogue + Japanese two-line subtitles and the English
+line are added in post. This clip is generated independently for split-screen compositing with CUT2 in
+04_making — do not include a second person in frame.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 4] ─ YEORI | 설명 — '얼죽아' 문화 한 줄 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 통화를 마무리하며 웃고, 컵을 든 채 정면으로 '얼죽아'를 설명.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 한국 사람들은 겨울에도 아이스 아메리카노를 마셔요. 줄여서 '얼죽아' — 얼어 죽어도 아이스
+  아메리카노라는 뜻이에요.
+EN: Koreans drink iced coffee even in winter — we call it "eoljuka," which basically means "I'd
+  rather freeze than give up iced coffee."
+JP: 韓国人は冬でもアイスコーヒーを飲みます。「オルジュカ」―凍え死んでもアイスコーヒー、という意味です。
+SH: SH_MCU
+CA: CA_ST
+MD: MD_JOY(밝은 미소로 설명)
+AC: 0~3초 전화를 끊으며 웃음 → 3~8초 컵을 살짝 들어 보이며 정면을 보고 나레이션
+DU: 8
+CP: 한국 사람들은 겨울에도 아이스 아메리카노를 마셔요. 줄여서 '얼죽아'예요.
+CT: YEORI
+BEAT: 설명
+오디오:
+  BGM: 어쿠스틱 (이어서, 가볍게)
+  음성: 여리 — 밝고 친근한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 없음
+  앰비언스: 조용한 집 안
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 거실 창가 (CUT1과 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     0~3초 전화 끊으며 웃음 → 3~8초 컵 들어 보이며 설명
+MD(감정):     밝음, 친근함
+DL(대사):     없음
+NR(나레이션): 한국 사람들은 겨울에도 아이스 아메리카노를 마셔요. 줄여서 '얼죽아'예요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit,
+sitting by the same living-room window, smiling brightly while holding up her iced coffee cup slightly
+toward the camera,
+The woman (long straight dark brown hair, cream knit dress, ivory puffer jacket — the same woman as
+in the previous cuts): warm open smile, relaxed posture,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-3s] The woman lowers her phone with a soft laugh, setting it down. [3-8s] She holds up her
+iced coffee cup slightly toward the camera, smiling warmly and speaking directly to camera. Her lips
+move naturally in sync with her line during 3-8s only.
+
+Audio: [0-3s] a soft laugh, no dialogue. [3-8s] the same woman on screen says in Korean, warm and
+friendly: "한국 사람들은 겨울에도 아이스 아메리카노를 마셔요. 줄여서 '얼죽아'예요." Her lips move in
+sync with this line.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 5] ─ YEORI | 결말 — 정적, 여운, 엔딩카드 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 창밖을 보며 정적(BGM 2초 정지) 후 다시 미소, 엔딩카드.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 그래도 이 맛은, 포기할 수 없죠.
+EN: Still, I just can't give this up.
+JP: それでも、この味だけは諦められません。
+SH: SH_MCU
+CA: CA_ST
+MD: MD_REL(편안한 여운)
+AC: 0~2초 컵을 든 채 창밖 눈을 바라보며 정적(BGM 정지) → 2~8초 다시 작게 웃으며 나레이션, 마지막
+  2초는 그대로 정지 샷 유지(엔딩카드 오버레이용)
+DU: 8
+CP: 그래도 이 맛은, 포기할 수 없죠.
+CT: YEORI
+BEAT: 결말
+오디오:
+  BGM: 어쿠스틱 → 0~2초 완전 정지(여운) → 2초부터 낮게 흐르다 엔딩카드에서 페이드아웃
+  음성: 여리 — 잔잔하고 다정한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 없음
+  앰비언스: 조용한 집 안(정적 구간엔 거의 무음)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 거실 창가 (CUT1·4와 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     0~2초 창밖 보며 정적 → 2~8초 웃으며 나레이션, 마지막 2초 정지 샷
+MD(감정):     편안한 여운
+DL(대사):     없음
+NR(나레이션): 그래도 이 맛은, 포기할 수 없죠.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+MEDIUM CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit,
+sitting by the same living-room window, gazing softly out at the falling snow while holding her iced
+coffee cup, a small content smile forming,
+The woman (long straight dark brown hair, cream knit dress, ivory puffer jacket — the same woman as
+in the previous cuts): calm, warm, slightly wistful smile,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-2s] The woman sits still, gazing out at the falling snow, holding her cup, no movement, no
+music. [2-8s] A small warm smile forms as she looks back toward the camera and speaks, settling into a
+still hold for the final two seconds for the ending-card overlay. Her lips move only while speaking.
+
+Audio: [0-2s] near silence, the background music drops out completely. [2-8s] the same woman on screen
+says in Korean, soft and affectionate: "그래도 이 맛은, 포기할 수 없죠." Her lips move in sync with
+this line, then settle into a quiet smile for the final hold.
+
+No on-screen subtitle text or captions.
+================================================================
+
+
+[엔딩 카드] (마지막 2~3초, 오버레이 — 시즌1 공통 포맷, 단일안)
+EN: "Team iced, or team hot? 👇"
+KR: 당신은 얼죽아? 아니면 뜨아 파?
+JP: あなたは「オルジュカ」派?それとも温かい派?
+
+[캡션]
+KR: 12월인데도 아이스 아메리카노. 한국 사람들은 겨울에도 아이스커피를 마셔요 — 줄여서 '얼죽아',
+  얼어 죽어도 아이스 아메리카노라는 뜻이에요. 당신은 얼죽아? 아니면 뜨아 파?
+EN: Iced coffee, even in December. Koreans drink iced coffee all winter long — we call it "eoljuka,"
+  short for "I'd rather freeze than skip iced coffee." Team iced, or team hot?
+JP: 12月でもアイスコーヒー。韓国人は冬でもアイスコーヒーを飲みます—「オルジュカ」、凍え死んでも
+  アイスコーヒーという意味。あなたはどっち派?
+
+[해시태그]
+#Eoljuka #얼죽아 #아이스아메리카노 #KoreanWinter #IcedCoffee #AICreator #韓国あるある #アイスコーヒー
+
+[고정 댓글]
+이번 EP2(12/18 금): 바닥 난방 '온돌' 이야기, 지아가 이번엔 어떻게 알까요? / Next up EP2 (Fri 12/18):
+  Korea's heated floors, "ondol" — how will she know this time? / 次回EP2(12/18金):床暖房「オンドル」、
+  今度はどうやってわかるの?
+
+[체크]
+- "지아는 다 알아" 시즌1 EP1, 지아 등장 방식=A(전화, 기본·기준선) — EP2부터 B~F로 변주, 4주 뒤
+  방식별 시청 비율 비교 예정(기록표에 '지아 등장 방식' 열 추가)
+- 사실확인 완료(2026-12-10): '얼죽아' 표현 신뢰도 높음, 그대로 사용 가능
+- LOOK.A/LOOK.B 모두 이 편 전용 임시 지정(레퍼런스 이미지 없음) — 영상 생성 전 성준님 확인 필요.
+  특히 LOOK.A("실내+외투")는 겨울 외출 룩과 혼동되지 않도록 생성 결과 확인할 것
+- 분할화면(M2) 구조: [CUT 2](지아)·[CUT 3](여리)은 각각 4초 독립 생성, 재생 순서가 아니라
+  04_making에서 좌/우 50:50 분할화면으로 합성 — 자동 PIP 노드는 쓰지 않음(PIP는 인셋박스 합성이라
+  다른 효과). 한 컷에 두 인물을 동시에 넣지 않는 이유는 [[feedback_no_names_in_generation_prompts]]
+  기준과 동일(2026-12-08 JR_P01에서 확인된 "한 컷엔 하나의 IP/VP만 파싱" 제약과도 맞음)
+- CUT3의 CA_ZI(gentle zoom in)는 코드북에 크래시줌 전용 코드가 없어 대체 표기, 실제로는 0.5초
+  스냅 줌으로 VP에 직접 서술함(기존 taxonomy와 대조 확인 권장, R13/R14의 MD_PLF 추정 표기와 동일 패턴)
+- 지아 실제 얼굴 등장 — characters.json jia 레퍼런스 이미지(jia-face.jpg/jia-closeup.jpg) 생성 시
+  반드시 참조, 보이스는 jia.voiceId(5n5gqmaQi9Ewevrz7bOS) 참조
+- AI 라벨 부착 확인(게시 시)
+- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 수동 2단 레이아웃,
+  일본어 문구는 게시 전 원어민 확인 필수
+- 엔딩 카드는 시즌1 공통 포맷(질문형 단일안)이라 이 편부터 A/B 게이트 테스트 대상 아님
+- MD_PLF류 추정 표기는 기존 taxonomy에 없어 임시 표기(R13/R14와 동일 패턴) — 대조 확인 권장
