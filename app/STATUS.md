@@ -1704,3 +1704,15 @@ TTSTab stale-closure 클립 소실(미수정), SRT 폴백 크로스에피소드 
 - task-observer observation-log가 11/19 이후 12일째 session-start 기록이 없음(11/4에도 15일 공백을 스스로 감지한 전례 있음, 같은 패턴 재발 가능성) — 별도 점검 필요
 
 **남은 일(이 구간 기준)**: 트렌드레이더 틱톡/키워드탭 커밋, 캐러셀 P02~04 포맷 교정, 체인지 조합생성기 서버 재시작 후 실사용 검증, task-observer session-start 트리거 재점검, Wan-Move 대안 경로 판단.
+
+### 2026-12-10 (수동 기록 — MCP "claude.ai yeori-studio" 미인증으로 update_status_md 호출 불가, 직접 파일 편집)
+## IG_H02 몽타주 편집+BGM 완성 — 파이프라인 모니터링 사각지대 발견·보정, 업로드 전 압축 점검, 옵저버·노션 상태 점검
+
+- IG_H02 "뉴욕 프리덤" 컷별 편집+BGM 자동화 완성: 컷6~9 구간분할·교차편집 몽타주(+컷2/3/4 플래시 재삽입), 컷3/9 숏 슬로우모션(2~3초로 제한), ElevenLabs Music v2(강렬버전) BGM 볼륨 자동화, 컷10 2초 시선고정~컷11 흑백 엔딩(필름그레인+대비 강화, BGM 완전무음 전환과 동기화). 표준 reelFinalize의 "cut.no순=화면순" 가정과 안 맞아 바깥에서 bespoke ffmpeg EDL로 직접 조립(07_output/IG_H02_final.mp4).
+- 이 과정에서 pipelineHealth.js의 compose/checkup 노드가 bespoke 제작물을 전혀 인식 못 하던 사각지대 발견(state: null) → 05_video/cut_NN.mp4(교차편집 컷은 등장분 전부 concat) + reel-overrides _bgm.gainSegments + finalize.json 문구 보정으로 모니터링에 반영. 잔여 ~2.5초 길이 불일치(컷2/3/4 플래시 재사용분 미집계)는 사용자 승인 하에 보류.
+- finalizeReel()이 체크업 "재생성"이나 G5 승인 시 이 몽타주 최종본을 표준 cut.no순 concat으로 조용히 덮어쓸 수 있는 실제 위험을 코드 추적으로 확인 → reel-overrides `_manualFinal.locked` 구조적 가드를 reelFinalize.js에 설치(force:true 없인 거부). 앞으로 bespoke 최종본을 쓰는 에피소드마다 재사용 가능한 안전장치로 기록.
+- 업로드 전 용량 점검: 흑백 엔딩 그레인 필터가 h264 압축효율을 비정상적으로 떨어뜨려 44.9초/130MB/23Mbps → CRF23 재인코딩으로 54.5MB/9.7Mbps(그레인 구간 프레임 직접 비교로 화질 체감차 없음 확인), 정본 교체 완료.
+- task-observer 점검: observation-log 3건 open(0022/0023/0025)·1건 actioned, last-review-date=never — 전체 리뷰가 한 번도 안 돌았음(이번엔 실행 안 하고 다음 세션 제안으로 미룸).
+- Notion 점검: 마스터 허브 "현재 상태" 블록은 git-sync가 정상 자동 갱신 중. IG_H02가 G2 2/11·G3~G5 0/11로 보이는 건 정상 — IG_H는 "즉흥 훅" 코드로 설계부터 G-게이트·에피소드 파이프라인 DB 스캔 대상이 아님(IG_H01 설계 메모 기준, 대본·기획 없이 즉흥 제작 허용). STATUS.md 최신 절만 12/1 이후 9일 공백이어서 이번 절로 백필.
+
+**남은 일**: yeori-studio MCP 커넥터 재인증(지금 세션엔 미인증 상태 — 재인증 전까진 update_status_md 직접 호출 불가, 직접 파일편집+git-sync 경로로 대체), task-observer 첫 전체 리뷰 실행 여부 결정.
