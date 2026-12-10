@@ -1,5 +1,5 @@
 {
-  "activeTab": "studio",
+  "activeTab": "script",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -17543,7 +17543,184 @@
   "projectName": "새 프로젝트",
   "savedAt": "2026-12-10T08:17:42.349Z",
   "videoTabState": {
-    "videoClips": {},
+    "videoClips": {
+      "cut-1": [
+        {
+          "url": "blob:http://localhost:5173/616a4c15-879d-491a-8dd6-b82a20e173ae",
+          "name": "Woman_crossing_Manhattan_드디어 성공(시작 종료방식).mp4",
+          "duration": 4.03,
+          "trimStart": 0,
+          "trimEnd": 4.03,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795229791495,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_01_clip_1.mp4"
+        }
+      ],
+      "cut-2": [
+        {
+          "url": "blob:http://localhost:5173/86d077aa-bfb1-43e1-ac57-e71d539315bd",
+          "name": "Woman_standing_with_unreadable_e…_cfc1fe0d_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795241774663,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_02_clip_1.mp4"
+        }
+      ],
+      "cut-3": [
+        {
+          "url": "blob:http://localhost:5173/4984a6c4-7b49-4d9e-9ec5-b08f36f1f533",
+          "name": "Woman_walking_on_Manhattan_street_05699ee3_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795241788417,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_03_clip_1.mp4"
+        }
+      ],
+      "cut-4": [
+        {
+          "url": "blob:http://localhost:5173/b3c82af5-4fe7-49a1-abaa-9ed40e675007",
+          "name": "Woman_standing_in_storefront_window_e5a734b6_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795306632975,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_04_clip_1.mp4"
+        }
+      ],
+      "cut-5": [
+        {
+          "url": "blob:http://localhost:5173/c6e1615c-0520-4d4c-975b-24bffd4612a7",
+          "name": "Train_crosses_steel_bridge_e92c13f0_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795306638641,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_05_clip_1.mp4"
+        }
+      ],
+      "cut-6": [
+        {
+          "url": "blob:http://localhost:5173/e347f02d-16c6-48d8-8399-f04ebc62e364",
+          "name": "Woman_counting_money_through_window_70d74450_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795306901840,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_06_clip_1.mp4"
+        }
+      ],
+      "cut-7": [
+        {
+          "url": "blob:http://localhost:5173/d98e5cd9-4200-4307-b3ab-028efe1df65b",
+          "name": "Woman_standing_on_subway_platform_f4339cf2_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795306743219,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_07_clip_1.mp4"
+        }
+      ],
+      "cut-8": [
+        {
+          "url": "blob:http://localhost:5173/05f4723f-258e-427f-9201-58aee2eef5ed",
+          "name": "Woman_looking_in_game_hall_bf703e99_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795306752965,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_08_clip_1.mp4"
+        }
+      ],
+      "cut-9": [
+        {
+          "url": "blob:http://localhost:5173/178c3487-5b31-4243-b8f5-54b9c9977805",
+          "name": "Pedestrian_walking_Manhattan_sid…_6bda74ec_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795306781142,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_09_clip_1.mp4"
+        }
+      ],
+      "cut-10": [
+        {
+          "url": "blob:http://localhost:5173/2b5ff7c4-8f43-4e3d-b848-c8c47d06ad17",
+          "name": "Woman_looking_at_camera_5736d05a_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795306800886,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_10_clip_1.mp4"
+        }
+      ],
+      "cut-11": [
+        {
+          "url": "blob:http://localhost:5173/d81d55a1-1c3e-44b7-9a07-bb1251ad87ba",
+          "name": "Two_women_passing_at_crosswalk_16f518a2_1080p.mp4",
+          "duration": 3.92,
+          "trimStart": 0,
+          "trimEnd": 3.92,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1795306830975,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_H\\IG_H02\\04_making\\raw\\cut_11_clip_1.mp4"
+        }
+      ]
+    },
     "g4Approved": {},
     "selectedCutId": "cut-1",
     "subtitles": {}
