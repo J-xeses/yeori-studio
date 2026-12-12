@@ -7,9 +7,10 @@
 총 길이: 32초 (8+4+4+8+8)
 원본 기획: 「서여리 인스타그램 전략 재설계(v2)」 + 2026-12-08~10 대화(소재 교체·지아 등장 변주
   확정분) 재구성. "지아는 다 알아" 시즌1 EP1, 지아 등장 방식=A(전화, 기본·기준선).
-콘셉트: 한겨울에도 아이스 아메리카노를 포기 못 하는 서여리. 집 안에서도 외투까지 걸치고 아이스
-  아메리카노를 마시는 모습 → 지아의 전화로 "어떻게 알았어?"의 반전 → '얼죽아' 문화 포인트 한 줄 →
-  정적 여운. 사건(겨울인데 아이스) → 반전(지아가 전화로 맞힘) → 문화 설명 → 여운의 4막.
+콘셉트: 한겨울에도 아이스 아메리카노를 포기 못 하는 서여리. 집 안에서도 fleece 집업+조거팬츠로
+  완전 보온 룩을 껴입고 아이스 아메리카노를 마시는 모습 → 지아의 전화로 "어떻게 알았어?"의 반전 →
+  '얼죽아' 문화 포인트 한 줄 → 정적 여운. 사건(겨울인데 아이스) → 반전(지아가 전화로 맞힘) → 문화
+  설명 → 여운의 4막.
 실험: 시즌1 8편 중 기준선(변주 A, 전화만) 1편 — 이후 EP2~EP7의 지아 등장 변주(B~F)와 시청 비율을
   비교할 기준 데이터로 쓴다(전략문서 6장 검증 계획). 판정 기준: 오프닝 1초 이탈 45% 이하, 시청
   비율 40% 이상(기준선: 11/19 72.5%/1초 이탈, 11/17 45% 시청 비율).
@@ -33,11 +34,17 @@ EP.HEADER
 CHAR  : YEORI.BASE + JIA (characters.json jia)
 EP    : IG_R15
 TITLE : 얼죽아 — 한겨울에도 아이스 아메리카노
-LOOK.A: 서여리 — 집 안 니트 원피스 위에 아이보리 크롭 숏패딩 재킷을 걸친 모습(집인데도 외투를
-  입었다는 점이 '얼죽아' 개그 포인트), 포근한 실내용 양말, 머리는 자연스럽게 내림 — ⚠️ 겨울 외출
-  룩과 달리 "실내+외투"를 섞은 조합이라 레퍼런스 이미지 없음, 임시 지정이니 생성 전 확정 필요
-LOOK.B: 지아 — 집에서 편하게 있는 캐주얼 홈웨어(크림색 니트 가디건), 한 손에 폰을 들고 있는 모습
-  (분할화면 클립이라 상반신 클로즈업 위주) — ⚠️ 레퍼런스 이미지 없음, 임시 지정이니 확정 필요
+LOOK.A: 서여리 — 크림/아이보리색 복슬복슬 fleece 집업 풀오버(목 지퍼 반쯤 내림) + 곤색 조거
+  스웨트팬츠 + 크림색 복슬 슬리퍼, 머리는 느슨한 사이드 땋기+얼굴 옆 잔머리(센터 파트 유지,
+  앞머리 새로 생기는 것 아님) — 집인데도 완전 보온 룩으로 껴입었다는 점이 '얼죽아' 개그 포인트
+  유지. 2026-12-12 성준님 레퍼런스 확정(characters.json yeori.looks.home01,
+  downloads/flow/character/yeori-body-home01.jpg) — ⚠️ placeholder 해소 완료, 그대로 생성 진행 가능
+LOOK.B: 지아 — 차콜그레이 오버사이즈 티셔츠(흰색 필기체 "princessbaby" 프린트, 한쪽 어깨 살짝
+  내려 입음, 안에 검정 얇은 끈 캐미솔 비침) + 블랙&화이트 체크 파자마 숏팬츠, 폰을 들고 있는 모습
+  (분할화면 클립이라 상반신 클로즈업 위주) — 의상만 레퍼런스 차용, 헤어는 지아 고유의 short wavy
+  bob+wispy curtain bangs 그대로 유지(레퍼런스 인물의 긴 생머리는 반영 안 함, negativePrompt
+  충돌 방지). 2026-12-12 성준님 레퍼런스 확정(characters.json jia.looks.home01,
+  downloads/flow/character/jia-body-home01.jpg) — ⚠️ placeholder 해소 완료, 그대로 생성 진행 가능
 BG.A  : 서여리 — 집 안 거실 창가, 창밖으로 눈 내리는 겨울 낮 풍경이 흐리게 보임
 BG.B  : 지아 — 자신의 집 안 어딘가(배경 디테일 불필요, 상반신 클로즈업 위주라 배경 비중 작음)
 LIGHT : LT_WM (창문으로 들어오는 포근한 낮 자연광)
@@ -50,7 +57,8 @@ BGM   : 잔잔한 어쿠스틱/로파이, CUT5 초반 2초 정지(여운) 후 �
 ━━━━━━━━━━━━━━━━━━━━━━━━
 OSD(첫 3초 온스크린 텍스트): EN "Even at home, in winter, iced coffee never stops" / JP
   「家の中でも、冬でも、アイスコーヒーは止まらない」
-SC: 아이스 아메리카노 잔 속 얼음 ECU에서 돌리아웃, 외투를 걸친 채 창가에 앉은 서여리 얼굴이 드러남.
+SC: 아이스 아메리카노 잔 속 얼음 ECU에서 돌리아웃, 보온 fleece 룩을 입은 채 창가에 앉은 서여리
+  얼굴이 드러남.
 SP: IN.HM.TZ_AF.LT_WM
 PL: YR_VD
 CH: 서여리
@@ -61,8 +69,8 @@ JP: 12月でも、アイスアメリカーノです。
 SH: SH_ECU
 CA: CA_PL
 MD: MD_REL(추정 — 추워도 당연하다는 듯 편안함)
-AC: 0~3초 얼음이 담긴 아이스 아메리카노 잔 ECU에서 천천히 돌리아웃 → 3~8초 니트 원피스 위에
-  숏패딩 재킷을 걸친 채 창가에 앉아 컵을 감싸 쥐고 마시는 모습, 창밖 눈 내리는 풍경, 나레이션
+AC: 0~3초 얼음이 담긴 아이스 아메리카노 잔 ECU에서 천천히 돌리아웃 → 3~8초 크림 fleece 집업+곤색
+  조거팬츠 차림으로 창가에 앉아 컵을 감싸 쥐고 마시는 모습, 창밖 눈 내리는 풍경, 나레이션
 DU: 8
 CP: 12월인데도, 아이스 아메리카노죠.
 CT: YEORI
@@ -77,7 +85,8 @@ BEAT: 훅
 KR (한글 컨펌본)
 ━━━━━━━━━━━━━━━━━━━━━━━━
 SP(장소):     집 안 거실 창가, 겨울 낮 자연광
-CH(캐릭터):   서여리 — 니트 원피스+숏패딩 재킷(집 안인데도 외투), 실내용 양말
+CH(캐릭터):   서여리 — LOOK.A 참조(크림 fleece 집업+곤색 조거팬츠+복슬 슬리퍼, 집 안인데도
+  완전 보온 룩)
 SH(샷):       익스트림 클로즈업 → 돌리아웃
 CA(카메라):   슬로우 풀아웃(리빌)
 AC(동작):     0~3초 얼음 ECU → 3~8초 외투 걸친 채 창가에서 아이스 아메리카노를 마심
@@ -92,9 +101,11 @@ EXTREME CLOSEUP SHOT — ice cubes clinking inside a tall iced americano cup, co
 glass, soft winter daylight glow,
 the shot slowly pulls out to reveal a young Korean woman in her early 20s sitting by a living-room
 window, soft snowfall faintly visible through the window behind her,
-The woman: long straight dark brown hair with a center part and no bangs, natural-finish makeup, warm
-ivory skin with faint cheek freckles, wearing a cream knit dress layered under a cropped ivory-cream
-puffer jacket even though she is indoors, holding the iced coffee cup with both hands,
+The woman: long straight dark brown hair with a center part, gathered into a loose side braid with a
+few soft face-framing strands left loose near the part (not bangs), natural-finish makeup, warm ivory
+skin with faint cheek freckles, wearing a cream/ivory fuzzy fleece quarter-zip pullover (zipper partway
+down) and dark navy jogger sweatpants even though she is indoors, holding the iced coffee cup with
+both hands,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
 brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
 pimples, blemishes, skin blotches, redness, oily shine
@@ -160,7 +171,9 @@ MEDIUM CLOSEUP SHOT — a young Korean woman in her early 20s sitting somewhere 
 holding her phone to her ear with a playful, confident smile,
 The woman: oval face shape, large dark brown almond eyes with dramatic curled lashes and subtle
 winged black eyeliner, short wavy black bob with wispy curtain bangs, full lips in deep mauve-brown,
-fair warm skin tone with a small mole near the nose, wearing a cream knit cardigan,
+fair warm skin tone with a small mole near the nose, wearing an oversized charcoal-grey loose-fit
+T-shirt with white cursive "princessbaby" lettering across the chest, worn off one shoulder over a
+thin black spaghetti-strap camisole,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
 brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
 pimples, blemishes, skin blotches, redness, oily shine
@@ -224,8 +237,9 @@ IP (이미지 프롬프트)
 MEDIUM CLOSEUP SHOT — the same young Korean woman as in CUT1, same face, same outfit, sitting by
 the same living-room window, holding her phone to her ear with a surprised expression, eyes slightly
 wide,
-The woman (long straight dark brown hair, cream knit dress, ivory puffer jacket — the same woman as
-in CUT1): surprised, slightly flustered expression,
+The woman (long straight dark brown hair in a loose side braid, cream fuzzy fleece quarter-zip
+pullover, dark navy jogger sweatpants — the same woman as in CUT1): surprised, slightly flustered
+expression,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
 brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
 pimples, blemishes, skin blotches, redness, oily shine
@@ -290,8 +304,9 @@ IP (이미지 프롬프트)
 MEDIUM CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit,
 sitting by the same living-room window, smiling brightly while holding up her iced coffee cup slightly
 toward the camera,
-The woman (long straight dark brown hair, cream knit dress, ivory puffer jacket — the same woman as
-in the previous cuts): warm open smile, relaxed posture,
+The woman (long straight dark brown hair in a loose side braid, cream fuzzy fleece quarter-zip
+pullover, dark navy jogger sweatpants — the same woman as in the previous cuts): warm open smile,
+relaxed posture,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
 brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
 pimples, blemishes, skin blotches, redness, oily shine
@@ -354,8 +369,9 @@ IP (이미지 프롬프트)
 MEDIUM CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit,
 sitting by the same living-room window, gazing softly out at the falling snow while holding her iced
 coffee cup, a small content smile forming,
-The woman (long straight dark brown hair, cream knit dress, ivory puffer jacket — the same woman as
-in the previous cuts): calm, warm, slightly wistful smile,
+The woman (long straight dark brown hair in a loose side braid, cream fuzzy fleece quarter-zip
+pullover, dark navy jogger sweatpants — the same woman as in the previous cuts): calm, warm, slightly
+wistful smile,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
 brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
 pimples, blemishes, skin blotches, redness, oily shine
@@ -400,8 +416,14 @@ JP: 12月でもアイスコーヒー。韓国人は冬でもアイスコーヒ�
 - "지아는 다 알아" 시즌1 EP1, 지아 등장 방식=A(전화, 기본·기준선) — EP2부터 B~F로 변주, 4주 뒤
   방식별 시청 비율 비교 예정(기록표에 '지아 등장 방식' 열 추가)
 - 사실확인 완료(2026-12-10): '얼죽아' 표현 신뢰도 높음, 그대로 사용 가능
-- LOOK.A/LOOK.B 모두 이 편 전용 임시 지정(레퍼런스 이미지 없음) — 영상 생성 전 성준님 확인 필요.
-  특히 LOOK.A("실내+외투")는 겨울 외출 룩과 혼동되지 않도록 생성 결과 확인할 것
+- LOOK.A/LOOK.B 2026-12-12 성준님 레퍼런스 이미지로 확정 완료 — characters.json yeori.looks.home01
+  / jia.looks.home01 등록(파일: downloads/flow/character/yeori-body-home01.jpg,
+  jia-body-home01.jpg). 지아 쪽은 의상만 차용하고 헤어(short wavy bob+curtain bangs)는 레퍼런스와
+  다르게 그대로 유지 — 캐릭터 얼굴/헤어 일관성(negativePrompt) 우선, 의상 변경과 얼굴 변경은
+  별개라는 원칙 적용
+- 성준님 지시(2026-12-12): "평범한 의상 연출은 극히 예외적인 설정" — 앞으로 모든 편에서 기본값/
+  무난한 옷차림으로 때우지 말고 항상 패션 스타일을 신경써서 연출할 것(일반 원칙, 이 편에 국한되지
+  않음)
 - 분할화면(M2) 구조: [CUT 2](지아)·[CUT 3](여리)은 각각 4초 독립 생성, 재생 순서가 아니라
   04_making에서 좌/우 50:50 분할화면으로 합성 — 자동 PIP 노드는 쓰지 않음(PIP는 인셋박스 합성이라
   다른 효과). 한 컷에 두 인물을 동시에 넣지 않는 이유는 [[feedback_no_names_in_generation_prompts]]

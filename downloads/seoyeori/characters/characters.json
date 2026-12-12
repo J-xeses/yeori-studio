@@ -81,7 +81,13 @@
         "의료·금융 조언 금지"
       ]
     },
-    "looks": {},
+    "looks": {
+      "home01": {
+        "file": "downloads/flow/character/yeori-body-home01.jpg",
+        "desc": "cream/ivory fuzzy fleece quarter-zip pullover (teddy-fleece texture, zipper partway down) + dark navy jogger sweatpants + cream fluffy slipper sandals, hair worn in a loose side braid with soft face-framing fringe, seated relaxed posture (e.g. on an ottoman, legs crossed, looking at phone) — 성준님 지정 기준 룩(2026-12-12), 평범한/기본값 의상 금지 원칙에 따른 캐주얼 홈웨어 기준점",
+        "season": "fall-winter, indoor/home"
+      }
+    },
     "negativePrompt": "hazel-brown eyes drifting to dark brown or black, single eyelids converting to double eyelids, cheek moles/freckles disappearing, soft oval face sharpening into a V-line or angular jaw, center part shifting or hair gaining bangs, cupid's bow lip definition flattening, warm ivory skin cooling to pale porcelain, eyebrows thickening or over-arching.",
     "qcSignature": ["necklace", "hazel-brown"]
   },
@@ -107,6 +113,13 @@
     "descriptorSource": "claude-vision",
     "descriptorUpdatedAt": "2026-09-01T11:47:42.504Z",
     "notes": "서여리 절친 · 즉흥/리액션형 · 다크 마룬 립 시그니처 · 첫 등장 LF_T01",
+    "looks": {
+      "home01": {
+        "file": "downloads/flow/character/jia-body-home01.jpg",
+        "desc": "oversized charcoal-grey loose-fit T-shirt (white cursive 'princessbaby' print across chest) worn off one shoulder over a thin black spaghetti-strap camisole, paired with black-and-white plaid/check pajama shorts (side patch label), minimal jewelry (one ring), bare legs/feet — 의상만 레퍼런스 차용, 헤어는 지아 고유의 short wavy black bob with wispy curtain bangs 그대로 유지(레퍼런스 인물의 긴 생머리는 반영하지 않음, negativePrompt 충돌 방지) — 성준님 지정 기준 룩(2026-12-12), 평범한/기본값 의상 금지 원칙에 따른 캐주얼 홈웨어 기준점",
+        "season": "indoor/home, all seasons (loungewear)"
+      }
+    },
     "refBasename": "jia",
     "aliasesUpdatedAt": "2026-09-10",
     "aliasesNote": "HJ/HJ_VD 추가 — LF_T01 대본이 CH: YR_TX + HJ 로 표기 (YEORI 의 YR_* 와 대칭)",
