@@ -1,0 +1,411 @@
+================================================================
+마스터 코드
+[IG_R17] :: [PL:IG_RL] :: [SP:IN.HM.TZ_AF.LT_WM] :: [CH:YR_VD] :: [SH:SH_POV+SH_MCU] :: [F군:미설정]
+================================================================
+에피소드명: 동지 팥죽 — 내일이 1년 중 제일 긴 밤 ("지아는 다 알아" 시즌1 EP3)
+채널: 서여리 인스타그램 릴스 (IG_R17) · 게시 12/21(월, 동지 전날)
+총 길이: 32초 (6+6+8+6+6)
+원본 기획: 「서여리 인스타그램 전략 재설계(v2)」 + 2026-12-08~10 대화(소재 교체·지아 등장 변주
+  확정분) 재구성. "지아는 다 알아" 시즌1 EP3, 지아 등장 방식=D(문자 메시지 화면).
+콘셉트: 동지 전날 팥죽을 쑤어 새알심을 떠먹는 서여리 → 폰에 지아의 문자 알림이 뜸(후처리 그래픽
+  전용, 생성 아님) → 놀라 혼잣말로 "어떻게 알았어" → '동지' 문화 포인트 한 줄 → 정적 여운.
+실험: 이번 편은 지아의 얼굴도 목소리도 전혀 등장하지 않는 변주(D=문자 메시지) — 지아 관련 생성은
+  전혀 없고 전부 편집 단계의 그래픽 오버레이로만 처리됨(제작 난이도 비교 데이터, 전략문서 6장
+  검증 계획).
+사실확인(2026-12-10 완료): 2026년 동지는 12/22(화) 05:50, 음력 11월 14일로 '중동지' — 12/21(월)은
+  정확히 동지 전날이라 시즌 훅 그대로 유효. 중동지는 팥죽을 쑤는 해(애동지였다면 팥죽 대신
+  팥시루떡으로 소재 교체가 필요했을 것). 새알심을 나이만큼 먹는 풍습은 통설로 신뢰도 높음.
+언어 설계: 2026-11-25 확정 EN/JP opt-out 기본 원칙 적용 — 모든 컷 한국어 나레이션/대사 + 일본어
+  자막(작은 글씨, 2단) + 영어 한 줄(캡션·카드 참고용). ⚠️ EN/JP 라인은 scriptParserV3.js가
+  파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서 수동으로 한국어 위 / 일본어 아래
+  2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수.
+  나레이션(NR) 처리: Visual:/Audio: 두 블록 명시 분리 구조(CUT1, CUT4, CUT5).
+  지아 등장(D) 처리: [CUT 3]에서 폰 화면에 뜨는 문자 알림 텍스트("너 팥죽 끓이고 있지?")는
+  반드시 04_making 단계의 그래픽 오버레이로만 삽입 — IP/VP에는 폰 화면 글자를 생성하지 않고
+  "a phone screen lighting up with a notification, screen content left blank/generic"으로만
+  서술. 지아 이름·목소리 모두 이 컷에 등장하지 않음(순수 텍스트 알림이므로 지아 음성 자체가
+  불필요) — EP1(A, 전화)·EP2(B+C, 목소리+손)보다 한 단계 더 단순한 변주.
+  엔딩 카드: 이 시리즈는 2주 차 A/B 게이트 대상이 아니라 매 편 공통 질문형 카드로 고정(전략문서
+  2장 포맷) — 단일안.
+  의상: 2026-12-12 성준님 확정 레퍼런스 기준(characters.json yeori.looks.home01) 그대로 적용 —
+  "평범한 의상연출은 극히 예외적" 원칙에 따라 기본값 의상으로 때우지 않고 확정 레퍼런스를 그대로
+  재사용(식탁 앞 앉은 자세로도 자연스러운 룩).
+================================================================
+EP.HEADER
+CHAR  : YEORI.BASE (지아는 폰 문자 알림으로만 등장, 얼굴·목소리 없음)
+EP    : IG_R17
+TITLE : 동지 팥죽 — 내일이 1년 중 제일 긴 밤
+LOOK.A: 서여리 — characters.json yeori.looks.home01 그대로(크림/아이보리 복슬복슬 fleece 집업
+  풀오버+곤색 조거 스웨트팬츠+크림색 복슬 슬리퍼, 머리는 느슨한 사이드 땋기+얼굴 옆 잔머리),
+  식탁 앞에 앉은 자세 — 레퍼런스 확정분, placeholder 아님
+LOOK.B: 해당 없음 — 지아는 이 편에서 얼굴·목소리 모두 등장하지 않음(폰 문자 알림만, 후처리 그래픽)
+BG.A  : 집 안 주방 식탁, 팥죽 그릇을 앞에 둔 구도, 김이 올라오는 따뜻한 조명
+BG.B  : 해당 없음
+LIGHT : LT_WM (창문으로 들어오는 포근한 낮 자연광)
+BGM   : 잔잔한 로파이, CUT5 초반 2초 정지(여운) 후 엔딩카드
+================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 1] ─ YEORI | 훅 — 팥죽 새알심 POV 리빌 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+OSD(첫 3초 온스크린 텍스트): EN "Tomorrow is the longest night of the year" / JP
+  「明日は1年で一番長い夜」
+SC: 숟가락으로 팥죽 속 새알심을 떠올리는 1인칭 핸드헬드에서 서여리 얼굴로 리빌.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 내일이, 1년 중 제일 긴 밤이에요.
+EN: Tomorrow is the longest night of the year.
+JP: 明日は1年で一番長い夜です。
+SH: SH_POV
+CA: CA_HH
+MD: MD_REL
+AC: 0~3초 숟가락으로 팥죽 속 새알심을 떠올리는 1인칭 핸드헬드(자연스러운 흔들림) → 3~6초 그릇
+  너머로 고개를 들어 서여리 얼굴이 드러남, 김이 올라오는 팥죽 그릇, 나레이션
+DU: 6
+CP: 내일이, 1년 중 제일 긴 밤이에요.
+CT: YEORI
+BEAT: 훅
+오디오:
+  BGM: 잔잔한 로파이 (0초부터, 낮게)
+  음성: 여리 — 담담하고 포근한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 숟가락이 그릇에 부딪히는 소리
+  앰비언스: 조용한 집 안 주방, 보글거리는 소리 희미하게
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 주방 식탁, 겨울 낮 자연광
+CH(캐릭터):   서여리 — LOOK.A 참조(fleece 집업+조거팬츠)
+SH(샷):       1인칭 POV
+CA(카메라):   핸드헬드(자연스러운 흔들림)
+AC(동작):     숟가락으로 새알심을 떠올림 → 고개 들어 얼굴 리빌
+MD(감정):     편안함
+DL(대사):     없음
+NR(나레이션): 내일이, 1년 중 제일 긴 밤이에요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+FULLBODY SHOT — first-person point-of-view, a hand holding a spoon lifting a small rice ball out of a
+bowl of red bean porridge, steam rising, subtle natural handheld shake,
+the view lifts to reveal a young Korean woman in her early 20s sitting at a kitchen table behind the
+bowl, looking down at the porridge with a calm, content expression,
+The woman: long straight dark brown hair with a center part, gathered into a loose side braid with a
+few soft face-framing strands left loose near the part (not bangs), natural-finish makeup, warm ivory
+skin with faint cheek freckles, wearing a cream/ivory fuzzy fleece quarter-zip pullover,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home kitchen interior, no
+visible brand logos or text, no other people in the background, only the named woman in frame, avoid:
+acne, pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-3s] First-person POV, a hand holding a spoon lifts a small rice ball from the bowl of red
+bean porridge, steam rising, subtle natural handheld shake. [3-6s] The view tilts up to reveal the
+woman's face behind the bowl, calm and content, looking down at the porridge. Her lips stay gently
+closed except when the narration line is spoken off-screen.
+
+Audio: [0-3s] only the soft clink of the spoon against the bowl and a faint simmering sound. [3-6s] a
+woman who is completely different from the woman on screen, present only as an off-screen narrator
+with a calm warm studio-recorded voice, says one sentence in Korean: "내일이, 1년 중 제일 긴
+밤이에요." The on-screen woman's lips never move.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 2] ─ YEORI | 안정 — 새알심을 하나씩 건져 먹음 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 식탁에 앉아 새알심을 하나씩 건져 먹는 모습, 팥죽 그릇 매크로 인서트.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 없음
+EN: (자막 없음)
+JP: (자막 없음)
+SH: SH_MCU
+CA: CA_ST
+MD: MD_JOY
+AC: 0~3초 숟가락으로 새알심을 하나 건져 먹으며 만족스러운 표정 → 3~6초 그릇 속 새알심·김 매크로
+  인서트, 다시 한 숟갈 뜨는 손
+DU: 6
+CP: (자막 없음)
+CT: YEORI
+BEAT: 안정
+오디오:
+  BGM: 로파이 (이어서, 낮게)
+  음성: 없음
+  효과음: 숟가락이 그릇에 부딪히는 소리
+  앰비언스: 조용한 집 안 주방
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 주방 식탁 (CUT1과 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     새알심을 하나씩 건져 먹음, 그릇 매크로 인서트
+MD(감정):     만족, 소소한 즐거움
+DL(대사):     없음
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — the same young Korean woman as in CUT1, same face, same outfit, sitting at the kitchen
+table, lifting a spoonful of small rice balls from the red bean porridge bowl to her mouth with a
+small satisfied smile, steam rising from the bowl,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover — the same
+woman as in CUT1): content, quietly pleased expression,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home kitchen interior, no
+visible brand logos or text, no other people in the background, only the named woman in frame, avoid:
+acne, pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-3s] The woman lifts a spoonful of rice balls to her mouth and eats with a small satisfied
+smile. [3-6s] A macro insert of the steaming bowl, small rice balls floating, her hand dipping the
+spoon back in. No dialogue.
+
+Audio: only the faint lo-fi BGM, the soft clink of the spoon, and quiet kitchen ambience, no voice.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 3] ─ YEORI | 반전 — 폰 문자 알림(D), 크래시줌 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 폰이 밝아지며 알림이 뜸(화면 내용은 생성하지 않고 후처리 그래픽 전용) → 놀라는 표정에
+  크래시줌 → 혼잣말로 반문.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 여리 "와... 어떻게 알았어"
+NR: 없음
+EN: Whoa... how did you know
+JP: うわ…どうしてわかったの
+SH: SH_MCU
+CA: CA_ZI(추정 — 코드북에 크래시줌 전용 코드가 없어 가장 가까운 값으로 대체, 실제로는 0.5초
+  스냅 줌으로 더 빠르게 처리, IG_R15 CUT3과 동일 패턴)
+MD: MD_SUR
+AC: 0~2초 숟가락을 든 채 식탁 위 폰 화면이 밝아짐을 알아챔(화면 내용은 공란/제네릭 — 후처리로
+  문자 알림 그래픽 삽입 예정) → 2~2.5초 0.5초 스냅 줌으로 당황 → 2.5~8초 혼잣말로 "와...
+  어떻게 알았어"
+DU: 8
+CP: 와... 어떻게 알았어
+CT: YEORI
+BEAT: 반전
+오디오:
+  BGM: 로파이 (이어서, 살짝 긴장감)
+  음성: 여리 — 놀라며 혼잣말하는 톤(반말)
+  효과음: 폰 알림 진동음
+  앰비언스: 조용한 집 안 주방
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 주방 식탁 (CUT1·2와 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩 (지아는 폰 문자로만 등장, 얼굴·목소리 없음)
+SH(샷):       미디엄 클로즈업
+CA(카메라):   0.5초 스냅 줌(반전 강조)
+AC(동작):     폰 알림에 놀람 → 스냅 줌 → 혼잣말로 "와... 어떻게 알았어"
+MD(감정):     놀람
+DL(대사):     여리 "와... 어떻게 알았어"
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit, sitting
+at the kitchen table, glancing down at a phone lying on the table as its screen lights up with a
+notification (screen content left blank/generic, no legible text or UI rendered), her expression
+shifting to surprise,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover — the same
+woman as in the previous cuts): surprised, slightly stunned expression,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home kitchen interior, no
+visible brand logos, no legible on-screen phone text, no other people in the background, only the
+named woman in frame, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-2s] The woman glances down as her phone screen lights up with a notification on the table
+(screen content must stay blank/generic — no legible text, this is added in post). [2-2.5s] A fast
+half-second snap zoom-in on her face as her expression shifts to surprise. [2.5-8s] She holds the
+surprised expression, shakes her head slightly to herself, and speaks.
+
+Audio: [0-2s] a soft phone notification buzz, her lips stay closed. [2.5-8s] she says in Korean
+(반말), to herself, surprised: "와... 어떻게 알았어" Her lips move only during this line.
+
+No on-screen subtitle text or captions — Korean dialogue + Japanese two-line subtitles and the English
+line, plus the phone notification graphic itself, are added in post.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 4] ─ YEORI | 설명 — '동지' 문화 한 줄 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 숟가락을 든 채 정면으로 '동지'를 설명.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 동지는 1년 중 밤이 가장 긴 날이에요. 팥죽을 먹으면 나쁜 기운을 쫓는다고 해요.
+EN: Dongji is the longest night of the year — eating red bean porridge is said to ward off bad luck.
+JP: 冬至は1年で最も夜が長い日。小豆粥を食べると悪いものを追い払うと言われています。
+SH: SH_MCU
+CA: CA_ST
+MD: MD_JOY
+AC: 0~6초 숟가락을 든 채 정면을 보며 밝게 나레이션
+DU: 6
+CP: 동지는 1년 중 밤이 가장 긴 날이에요. 팥죽을 먹으면 나쁜 기운을 쫓는다고 해요.
+CT: YEORI
+BEAT: 설명
+오디오:
+  BGM: 로파이 (이어서, 가볍게)
+  음성: 여리 — 밝고 친근한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 없음
+  앰비언스: 조용한 집 안 주방
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 주방 식탁 (CUT1~3과 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     숟가락을 든 채 정면 설명
+MD(감정):     밝음, 친근함
+DL(대사):     없음
+NR(나레이션): 동지는 1년 중 밤이 가장 긴 날이에요. 팥죽을 먹으면 나쁜 기운을 쫓는다고 해요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit, sitting
+at the kitchen table, holding her spoon lightly, smiling brightly and speaking directly to camera,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover — the same
+woman as in the previous cuts): warm open smile, relaxed posture,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home kitchen interior, no
+visible brand logos or text, no other people in the background, only the named woman in frame, avoid:
+acne, pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: The woman holds her spoon lightly, smiling warmly and speaking directly to camera. Her lips
+move naturally in sync with her line throughout.
+
+Audio: the same woman on screen says in Korean, warm and friendly: "동지는 1년 중 밤이 가장 긴
+날이에요. 팥죽을 먹으면 나쁜 기운을 쫓는다고 해요." Her lips move in sync with this line.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 5] ─ YEORI | 결말 — 정적, 여운, 엔딩카드 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 숟가락을 내려놓고 폰을 보는 정적(BGM 2초 정지) 후 다시 작게 미소, 엔딩카드.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 올해도, 나이만큼 더 먹어야겠죠.
+EN: This year too, I guess I'll eat one for every year of my age.
+JP: 今年も、歳の数だけ食べなきゃですね。
+SH: SH_MCU
+CA: CA_ST
+MD: MD_REL
+AC: 0~2초 숟가락을 내려놓고 폰 화면을 보며 정적(BGM 정지) → 2~6초 다시 작게 웃으며 나레이션,
+  마지막 2초는 그대로 정지 샷 유지(엔딩카드 오버레이용)
+DU: 6
+CP: 올해도, 나이만큼 더 먹어야겠죠.
+CT: YEORI
+BEAT: 결말
+오디오:
+  BGM: 로파이 → 0~2초 완전 정지(여운) → 2초부터 낮게 흐르다 엔딩카드에서 페이드아웃
+  음성: 여리 — 잔잔하고 다정한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 없음
+  앰비언스: 조용한 집 안(정적 구간엔 거의 무음)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 주방 식탁 (CUT1·4와 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     0~2초 숟가락 내려놓고 폰 보며 정적 → 2~6초 웃으며 나레이션, 마지막 2초 정지 샷
+MD(감정):     편안한 여운
+DL(대사):     없음
+NR(나레이션): 올해도, 나이만큼 더 먹어야겠죠.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit, sitting
+at the kitchen table, spoon set down, glancing at her phone with a small content smile forming,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover — the same
+woman as in the previous cuts): calm, warm, slightly amused smile,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home kitchen interior, no
+visible brand logos or text, no other people in the background, only the named woman in frame, avoid:
+acne, pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-2s] The woman sets her spoon down, glancing at her phone, no movement, no music. [2-6s] A
+small warm smile forms as she looks back toward the camera and speaks, settling into a still hold for
+the final two seconds for the ending-card overlay. Her lips move only while speaking.
+
+Audio: [0-2s] near silence, the background music drops out completely. [2-6s] the same woman on
+screen says in Korean, soft and affectionate: "올해도, 나이만큼 더 먹어야겠죠." Her lips move in sync
+with this line, then settle into a quiet smile for the final hold.
+
+No on-screen subtitle text or captions.
+================================================================
+
+
+[엔딩 카드] (마지막 2~3초, 오버레이 — 시즌1 공통 포맷, 단일안)
+EN: "Do you eat rice balls for every year of your age? 👇"
+KR: 새알심, 나이 수만큼 먹어요 안 먹어요?
+JP: 団子、歳の数だけ食べますか?
+
+[캡션]
+KR: 내일이 1년 중 제일 긴 밤, 동지예요. 팥죽을 먹으면 나쁜 기운을 쫓는다고 해요. 새알심, 나이
+  수만큼 먹어요 안 먹어요?
+EN: Tomorrow is Dongji, the longest night of the year. Eating red bean porridge is said to ward off
+  bad luck. Do you eat rice balls for every year of your age?
+JP: 明日は1年で一番長い夜、冬至です。小豆粥を食べると悪いものを追い払うと言われています。団子、
+  歳の数だけ食べますか?
+
+[해시태그]
+#Dongji #동지 #동지팥죽 #KoreanWinter #RedBeanPorridge #AICreator #韓国あるある #冬至
+
+[고정 댓글]
+이번 EP4(12/25 금): 한국의 크리스마스 케이크 이야기, 지아가 이번엔 어떻게 알까요? / Next up EP4
+  (Fri 12/25): Korea's Christmas cake culture — how will she know this time? / 次回EP4(12/25金):
+  韓国のクリスマスケーキ、今度はどうやってわかるの?
+
+[체크]
+- "지아는 다 알아" 시즌1 EP3, 지아 등장 방식=D(폰 문자 메시지) — 지아의 얼굴·목소리 모두 생성
+  대상이 아니고 전부 04_making 그래픽 오버레이로만 처리(세 편 중 가장 단순한 변주)
+- 사실확인 완료(2026-12-10): 2026년 동지=12/22(화), 12/21(월)은 정확히 동지 전날, 중동지라
+  팥죽 소재 그대로 유효(애동지였으면 팥시루떡 교체 필요했음) — 재확인 불필요
+- LOOK.A는 2026-12-12 확정 레퍼런스(characters.json yeori.looks.home01) 그대로 재사용 —
+  placeholder 아님
+- [CUT 3] 폰 화면은 반드시 "공란/제네릭"으로만 생성하고 문자 알림 텍스트("너 팥죽 끓이고
+  있지?")는 04_making 단계 그래픽 오버레이 전용 — IP/VP에 글자를 생성하지 않음(이미 R15 캡션·
+  엔딩카드와 동일하게 scriptParserV3.js가 EN/JP를 파싱하지 않는 것과는 별개로, 이번엔 폰 화면
+  자체가 생성 대상에서 제외됨을 명시)
+- CUT3의 CA_ZI(gentle zoom in)는 코드북에 크래시줌 전용 코드가 없어 대체 표기, 실제로는 0.5초
+  스냅 줌으로 VP에 직접 서술함(IG_R15 CUT3과 동일 패턴, R13/R14의 MD_PLF 추정 표기와도 동일 패턴)
+- AI 라벨 부착 확인(게시 시)
+- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 수동 2단 레이아웃,
+  일본어 문구는 게시 전 원어민 확인 필수
+- 엔딩 카드는 시즌1 공통 포맷(질문형 단일안)이라 이 편부터 A/B 게이트 테스트 대상 아님

@@ -1,0 +1,423 @@
+================================================================
+마스터 코드
+[IG_R18] :: [PL:IG_RL] :: [SP:IN.HM.TZ_AF.LT_WM] :: [CH:YR_VD] :: [SH:SH_MCU+SH_MLS] :: [F군:미설정]
+================================================================
+에피소드명: 한국의 크리스마스 케이크 — 케이크 없이는 크리스마스 아니지 ("지아는 다 알아" 시즌1 EP4)
+채널: 서여리 인스타그램 릴스 (IG_R18) · 게시 12/25(금, 크리스마스)
+총 길이: 32초 (6+6+8+6+6)
+원본 기획: 「서여리 인스타그램 전략 재설계(v2)」 + 2026-12-08~10 대화(소재 교체·지아 등장 변주
+  확정분) 재구성. "지아는 다 알아" 시즌1 EP4, 지아 등장 방식=C(손·팔만 등장, 케이크 상자).
+콘셉트: 케이크 상자를 앞에 두고 포장을 만지작거리는 서여리 → 초인종이 울리고 문을 열면 지아의
+  손(얼굴 없음)이 케이크 상자를 내밂, 오빗으로 회전하며 케이크가 드러남 → 손글씨 쪽지(후처리
+  그래픽)만 살짝 보임, "어떻게 알았어?"의 반전 → '크리스마스 케이크' 문화 포인트 한 줄 → 정적 여운.
+실험: EP2(B+C, 목소리+손)와 달리 이번 편은 지아의 손이 서여리와 "같은 프레임"에 함께 들어감 —
+  얼굴이 없는 손이라 [[feedback_no_names_in_generation_prompts]]의 "두 인물 동시 프레임 회피"
+  원칙과 충돌하지 않음(얼굴 기반 캐릭터 일관성 문제가 생기지 않으므로 분할화면 합성 불필요,
+  전략문서 6장 검증 계획 비교 데이터).
+사실확인(2026-12-10 완료): 한국은 집에서 굽지 않고 빵집·카페에서 사는 게 보편적이며 매년 사전예약
+  경쟁이 치열함 — "줄 서서 산다"는 표현은 확인 안 돼 "예약 경쟁" 문구로 교정 완료.
+언어 설계: 2026-11-25 확정 EN/JP opt-out 기본 원칙 적용 — 모든 컷 한국어 나레이션/대사 + 일본어
+  자막(작은 글씨, 2단) + 영어 한 줄(캡션·카드 참고용). ⚠️ EN/JP 라인은 scriptParserV3.js가
+  파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서 수동으로 한국어 위 / 일본어 아래
+  2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수.
+  나레이션(NR) 처리: Visual:/Audio: 두 블록 명시 분리 구조(CUT1, CUT4, CUT5).
+  지아 등장(C) 처리: [CUT 3]에서 지아는 "an unidentified hand and forearm"으로만 서술, 이름·얼굴
+  묘사 금지([[feedback_no_names_in_generation_prompts]] 준수). 손글씨 쪽지 글자("메리크리스마스")는
+  반드시 04_making 그래픽 오버레이로만 삽입, IP/VP에는 쪽지를 "a small blank handwritten-style
+  note card, no legible text"로만 서술.
+  엔딩 카드: 이 시리즈는 2주 차 A/B 게이트 대상이 아니라 매 편 공통 질문형 카드로 고정(전략문서
+  2장 포맷) — 단일안.
+  의상: 2026-12-12 성준님 확정 레퍼런스 기준(characters.json yeori.looks.home01)을 기본으로 하되,
+  "평범한 의상연출은 극히 예외적" 원칙에 따라 크리스마스 편이라는 시즌감을 살리기 위해 크림색
+  굵은 케이블니트 가디건을 겉에 한 겹 추가 레이어링함(home01 레퍼런스에는 없는 추가 소품) —
+  ⚠️ 이 가디건은 레퍼런스 이미지 없이 임시 지정, 생성 전 성준님 확인 필요(연속 4개 에피소드
+  동일 룩 반복을 피하기 위한 시즌 포인트 제안).
+================================================================
+EP.HEADER
+CHAR  : YEORI.BASE (지아는 손·팔만 등장, 얼굴 없음)
+EP    : IG_R18
+TITLE : 한국의 크리스마스 케이크 — 케이크 없이는 크리스마스 아니지
+LOOK.A: 서여리 — characters.json yeori.looks.home01 기본(크림/아이보리 fleece 집업 풀오버+곤색
+  조거 스웨트팬츠+크림색 복슬 슬리퍼, 느슨한 사이드 땋기 머리)에 크림색 굵은 케이블니트 가디건을
+  겉에 한 겹 레이어링 — ⚠️ 가디건 추가분은 레퍼런스 이미지 없음, 생성 전 확정 필요(원래 home01
+  단독 착용으로 대체 가능)
+LOOK.B: 해당 없음 — 지아는 이 편에서 손·팔만 등장(얼굴 없음), 소매 색상은 중립 톤(검정 또는
+  다크네이비)으로 최소한만 묘사해 특정 의상으로 오인되지 않게 함
+BG.A  : 집 안 거실 테이블, 케이크 상자를 앞에 둔 구도 / 현관문 앞(CUT3)
+BG.B  : 해당 없음
+LIGHT : LT_WM (창문으로 들어오는 포근한 낮 자연광)
+BGM   : 잔잔한 어쿠스틱/캐롤풍 로파이, CUT5 초반 2초 정지(여운) 후 엔딩카드
+================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 1] ─ YEORI | 훅 — 휘핑 팬, 케이크 상자 옆 얼굴 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+OSD(첫 3초 온스크린 텍스트): EN "No Christmas without a cake" / JP
+  「ケーキなしではクリスマスじゃない」
+SC: 빠른 팬 동작으로 좌측에서 들어와 케이크 상자 옆 서여리 얼굴 미디엄 클로즈업에 안착.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 케이크 없이는, 크리스마스 아니죠.
+EN: No Christmas without a cake.
+JP: ケーキなしではクリスマスじゃないですね。
+SH: SH_MCU
+CA: CA_PN_L(추정 — 코드북 pan은 "느린 팬"이 기본값이라 빠른 휘핑 팬과는 속도가 다름, VP에서
+  속도를 직접 서술해 보정, IG_R15 CUT3 CA_ZI 대체 표기와 동일 패턴)
+MD: MD_JOY
+AC: 0~1초 빠른 팬으로 좌측에서 테이블 위 케이크 상자가 스쳐 지나감 → 1~6초 팬이 멈추며 상자 옆에
+  앉은 서여리 얼굴에 안착, 나레이션
+DU: 6
+CP: 케이크 없이는, 크리스마스 아니죠.
+CT: YEORI
+BEAT: 훅
+오디오:
+  BGM: 잔잔한 캐롤풍 로파이 (0초부터, 낮게)
+  음성: 여리 — 밝고 들뜬 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 없음
+  앰비언스: 조용한 집 안, 크리스마스 캐롤이 아주 작게
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 거실 테이블, 겨울 낮 자연광
+CH(캐릭터):   서여리 — LOOK.A 참조(fleece 집업+케이블니트 가디건)
+SH(샷):       미디엄 클로즈업
+CA(카메라):   빠른 팬(휘핑 팬) → 정착
+AC(동작):     좌측에서 팬 → 케이크 상자 옆 얼굴에 안착
+MD(감정):     밝음, 들뜸
+DL(대사):     없음
+NR(나레이션): 케이크 없이는, 크리스마스 아니죠.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — a fast whip-pan from the left settling on a medium close-up of a young Korean woman in
+her early 20s sitting at a living-room table next to a wrapped Christmas cake box, bright and
+delighted expression,
+The woman: long straight dark brown hair with a center part, gathered into a loose side braid with a
+few soft face-framing strands left loose near the part (not bangs), natural-finish makeup, warm ivory
+skin with faint cheek freckles, wearing a cream/ivory fuzzy fleece quarter-zip pullover layered under
+a chunky cream cable-knit cardigan,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior with subtle
+Christmas touches, no visible brand logos or text, no other people in the background, only the named
+woman in frame, avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-1s] A fast whip-pan sweeps across the table from the left, catching a quick blur of the
+wrapped cake box. [1-6s] The pan settles and holds steady on a medium close-up of the woman sitting
+beside the box, bright delighted expression. Her lips stay gently closed except when the narration
+line is spoken off-screen.
+
+Audio: [0-1s] a quick whoosh of camera motion. [1-6s] a woman who is completely different from the
+woman on screen, present only as an off-screen narrator with a calm warm studio-recorded voice, says
+one sentence in Korean: "케이크 없이는, 크리스마스 아니죠." The on-screen woman's lips never move.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 2] ─ YEORI | 안정 — 케이크 상자 열어보기 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 케이크 상자를 열어보고 포장 리본을 만지는 모습, 케이크 장식 매크로 인서트.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 없음
+EN: (자막 없음)
+JP: (자막 없음)
+SH: SH_MCU
+CA: CA_ST
+MD: MD_JOY
+AC: 0~3초 케이크 상자 리본을 만지작거리며 살짝 열어봄 → 3~6초 케이크 위 장식(크림·딸기 등)
+  매크로 인서트, 다시 뚜껑을 닫는 손
+DU: 6
+CP: (자막 없음)
+CT: YEORI
+BEAT: 안정
+오디오:
+  BGM: 로파이 (이어서, 낮게)
+  음성: 없음
+  효과음: 상자 뚜껑 여닫는 소리
+  앰비언스: 조용한 집 안
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 거실 테이블 (CUT1과 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     상자 리본 만지며 살짝 열어봄, 장식 매크로 인서트
+MD(감정):     설렘, 즐거움
+DL(대사):     없음
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — the same young Korean woman as in CUT1, same face, same outfit, sitting at the table,
+gently untying the ribbon on a wrapped Christmas cake box and lifting the lid slightly to peek inside,
+a small delighted smile,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover under a cable-
+knit cardigan — the same woman as in CUT1): pleased, quietly excited expression,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-3s] The woman gently unties the ribbon on the cake box and lifts the lid slightly to peek
+inside, smiling. [3-6s] A macro insert of the cake's decoration (cream, berries), then her hand
+closing the lid again gently. No dialogue.
+
+Audio: only the faint lo-fi BGM, the soft sound of the box lid, and quiet room ambience, no voice.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 3] ─ YEORI | 반전 — 초인종, 지아의 손(C)+케이크 오빗 리빌 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 초인종 소리(화면 밖) → 문을 열면 손(얼굴 없음)이 또 다른 케이크 상자를 내밂 → 90도 오빗으로
+  회전하며 케이크가 드러남 → 손글씨 쪽지(후처리 그래픽, 공란)만 살짝 보임 → 서여리가 작은
+  목소리로 혼잣말.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 여리 (혼잣말, 작은 목소리) "...어떻게 알았어"
+NR: 없음
+EN: ...how did you know
+JP: …どうしてわかったの
+SH: SH_MLS
+CA: CA_OB
+MD: MD_SUR
+AC: 0~2초 초인종 소리에 문을 열러 감 → 2~5초 문틈으로 손과 팔(얼굴 없음)이 포장된 케이크 상자를
+  내밂, 카메라가 90도 오빗으로 돌며 상자가 드러남, 상자 위에 작은 손글씨 쪽지(공란/제네릭, 후처리
+  그래픽 전용)가 살짝 보임 → 5~8초 상자를 받아 들고 작게 혼잣말로 "...어떻게 알았어"
+DU: 8
+CP: ...어떻게 알았어
+CT: YEORI
+BEAT: 반전
+오디오:
+  BGM: 로파이 (이어서, 살짝 들뜬 긴장감)
+  음성: 여리 — 놀라며 작게 혼잣말하는 톤(반말, 거의 속삭임)
+  효과음: 초인종 소리, 문 여는 소리
+  앰비언스: 조용한 집 안, 문 밖 바람 소리 희미하게
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     현관문 앞 (CUT1·2와 같은 집 안)
+CH(캐릭터):   서여리 — 동일 룩 (지아는 손·팔만, 얼굴 없음)
+SH(샷):       미디엄 롱샷
+CA(카메라):   90도 오빗 리빌
+AC(동작):     초인종 → 문 열기 → 손이 케이크 상자 내밂 → 오빗 리빌 → 혼잣말
+MD(감정):     놀람
+DL(대사):     여리 (혼잣말) "...어떻게 알았어"
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+FULLBODY SHOT — the same young Korean woman as in the previous cuts, same face, same outfit, standing
+at an open front door, an unidentified hand and forearm (dark neutral sleeve, no face or body visible)
+reaching in from outside the doorframe holding out a wrapped Christmas cake box with a small blank
+handwritten-style note card on top (no legible text), the camera orbiting slowly around the box as it
+comes into view, the woman's expression shifting to surprise,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover under a cable-
+knit cardigan — the same woman as in the previous cuts): surprised, touched expression,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home entryway interior, no
+visible brand logos, no legible text anywhere in frame, only the named woman's face in frame (one
+unidentified hand/forearm only, no other person's face or body), avoid: acne, pimples, blemishes,
+skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-2s] The woman hears a doorbell (off-screen) and walks to open the front door. [2-5s] A
+hand and forearm — only the hand/forearm visible, never a face or full body — reaches in from outside
+the doorframe, holding out a wrapped cake box with a small blank note card on top (no legible text,
+added in post); the camera slowly orbits about 90 degrees around the box as it comes into view. [5-8s]
+She takes the box, looks down at it, and speaks quietly to herself.
+
+Audio: [0-2s] a doorbell chime, then the door opening. [2-5s] only the soft rustle of the box
+changing hands, no dialogue. [5-8s] the on-screen woman says in Korean (반말), in a quiet, almost
+whispered aside, surprised and touched: "...어떻게 알았어" Her lips move only during this line; no
+other person's face or voice appears in this cut.
+
+No on-screen subtitle text or captions — Korean dialogue + Japanese two-line subtitles and the English
+line, plus the note-card graphic itself, are added in post.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 4] ─ YEORI | 설명 — '크리스마스 케이크' 문화 한 줄 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 케이크를 든 채 정면으로 설명.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 한국에서는 크리스마스에 꼭 케이크를 사요. 인기 있는 케이크는 예약 경쟁이 치열해요.
+EN: In Korea, buying a cake is a must on Christmas — the popular ones sell out fast through pre-orders.
+JP: 韓国ではクリスマスに必ずケーキを買います。人気のケーキは予約争奪戦になります。
+SH: SH_MCU
+CA: CA_ST
+MD: MD_JOY
+AC: 0~6초 케이크 상자를 두 손으로 살짝 들어 보이며 정면을 보고 밝게 나레이션
+DU: 6
+CP: 한국에서는 크리스마스에 꼭 케이크를 사요. 인기 있는 케이크는 예약 경쟁이 치열해요.
+CT: YEORI
+BEAT: 설명
+오디오:
+  BGM: 로파이 (이어서, 가볍게)
+  음성: 여리 — 밝고 친근한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 없음
+  앰비언스: 조용한 집 안
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 거실 테이블 (CUT1·2와 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     케이크 상자를 들어 보이며 정면 설명
+MD(감정):     밝음, 친근함
+DL(대사):     없음
+NR(나레이션): 한국에서는 크리스마스에 꼭 케이크를 사요. 인기 있는 케이크는 예약 경쟁이 치열해요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit, sitting
+back at the living-room table, holding the cake box up slightly with both hands, smiling brightly and
+speaking directly to camera,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover under a cable-
+knit cardigan — the same woman as in the previous cuts): warm open smile, relaxed posture,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: The woman holds the cake box up slightly with both hands, smiling warmly and speaking
+directly to camera. Her lips move naturally in sync with her line throughout.
+
+Audio: the same woman on screen says in Korean, warm and friendly: "한국에서는 크리스마스에 꼭
+케이크를 사요. 인기 있는 케이크는 예약 경쟁이 치열해요." Her lips move in sync with this line.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 5] ─ YEORI | 결말 — 정적, 여운, 엔딩카드 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 케이크를 들고 미소짓는 정적(BGM 2초 정지) 후 엔딩카드.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 올해도, 혼자가 아니라서 다행이에요.
+EN: I'm glad I'm not alone this year, either.
+JP: 今年も、一人じゃなくてよかったです。
+SH: SH_MCU
+CA: CA_ST
+MD: MD_REL
+AC: 0~2초 케이크를 품에 안은 채 가만히 미소짓는 정적(BGM 정지) → 2~6초 작게 나레이션, 마지막
+  2초는 그대로 정지 샷 유지(엔딩카드 오버레이용)
+DU: 6
+CP: 올해도, 혼자가 아니라서 다행이에요.
+CT: YEORI
+BEAT: 결말
+오디오:
+  BGM: 로파이 → 0~2초 완전 정지(여운) → 2초부터 낮게 흐르다 엔딩카드에서 페이드아웃
+  음성: 여리 — 잔잔하고 다정한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 없음
+  앰비언스: 조용한 집 안(정적 구간엔 거의 무음)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     집 안 거실 테이블 (CUT1·4와 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     0~2초 케이크 안고 정적 → 2~6초 웃으며 나레이션, 마지막 2초 정지 샷
+MD(감정):     편안한 여운
+DL(대사):     없음
+NR(나레이션): 올해도, 혼자가 아니라서 다행이에요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit, sitting
+at the table with the cake box held gently in her arms, a small warm smile forming,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover under a cable-
+knit cardigan — the same woman as in the previous cuts): calm, warm, quietly touched smile,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-2s] The woman sits still, cake box held gently in her arms, quiet smile, no movement, no
+music. [2-6s] A small warm smile forms as she looks toward the camera and speaks, settling into a
+still hold for the final two seconds for the ending-card overlay. Her lips move only while speaking.
+
+Audio: [0-2s] near silence, the background music drops out completely. [2-6s] the same woman on
+screen says in Korean, soft and affectionate: "올해도, 혼자가 아니라서 다행이에요." Her lips move in
+sync with this line, then settle into a quiet smile for the final hold.
+
+No on-screen subtitle text or captions.
+================================================================
+
+
+[엔딩 카드] (마지막 2~3초, 오버레이 — 시즌1 공통 포맷, 단일안)
+EN: "Do you have a Christmas cake this year? 👇"
+KR: 크리스마스 케이크 있어요?
+JP: クリスマスケーキ、ありますか?
+
+[캡션]
+KR: 케이크 없이는 크리스마스 아니죠. 한국에서는 크리스마스에 꼭 케이크를 사요 — 인기 있는
+  케이크는 예약 경쟁이 치열해요. 크리스마스 케이크 있어요?
+EN: No Christmas without a cake. In Korea, buying a cake is a must on Christmas — the popular ones
+  sell out fast through pre-orders. Do you have a Christmas cake this year?
+JP: ケーキなしではクリスマスじゃないですね。韓国ではクリスマスに必ずケーキを買います—人気の
+  ケーキは予約争奪戦になります。クリスマスケーキ、ありますか?
+
+[해시태그]
+#ChristmasCake #크리스마스케이크 #KoreanChristmas #크리스마스 #AICreator #韓国あるある
+  #クリスマスケーキ
+
+[고정 댓글]
+이번 EP5(12/28 월): 치킨에 따라오는 치킨무 이야기, 지아가 이번엔 어떻게 알까요? / Next up EP5
+  (Mon 12/28): the pickled radish that always comes with Korean fried chicken — how will she know
+  this time? / 次回EP5(12/28月):フライドチキンに必ずついてくる大根の漬物、今度はどうやって
+  わかるの?
+
+[체크]
+- "지아는 다 알아" 시즌1 EP4, 지아 등장 방식=C(손·팔만, 얼굴 없음) — EP2(B+C)와 달리 같은
+  프레임에 지아의 손이 함께 들어가지만 얼굴이 없어 캐릭터 일관성 문제·분할화면 합성 모두 불필요
+- 사실확인 완료(2026-12-10): "줄 서기"→"예약 경쟁" 교정 이미 반영됨, 치킨무 유래 건과는 무관
+  (EP5 소관)
+- ⚠️ LOOK.A의 케이블니트 가디건 레이어링은 이번 편 신규 제안(레퍼런스 이미지 없음) — "평범한
+  의상연출은 극히 예외적" 원칙에 따라 4편 연속 동일 룩 반복을 피하려는 시즌 포인트. 생성 전
+  성준님 확인 필요, 확인 전까지는 home01 단독 착용(가디건 없이)으로 대체 가능
+- [CUT 3] 지아의 손·팔은 반드시 "an unidentified hand and forearm"으로만 서술, 이름·얼굴 묘사
+  금지 — [[feedback_no_names_in_generation_prompts]] 준수. 손글씨 쪽지는 공란/제네릭으로만 생성,
+  문구는 04_making 그래픽 오버레이 전용
+- CUT1의 CA_PN_L(fast whip pan 대체 표기)·CUT3의 CA_OB(90도 오빗)는 코드북 값과 실제 속도·각도가
+  다를 수 있어 VP에 직접 서술로 보정함(IG_R15·IG_R17과 동일한 "추정 표기" 패턴)
+- AI 라벨 부착 확인(게시 시)
+- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 수동 2단 레이아웃,
+  일본어 문구는 게시 전 원어민 확인 필수
+- 엔딩 카드는 시즌1 공통 포맷(질문형 단일안)이라 이 편부터 A/B 게이트 테스트 대상 아님

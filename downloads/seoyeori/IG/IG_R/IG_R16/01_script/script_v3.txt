@@ -1,0 +1,416 @@
+================================================================
+마스터 코드
+[IG_R16] :: [PL:IG_RL] :: [SP:IN.HM.TZ_AF.LT_WM] :: [CH:YR_VD+HJ_VO(추정)] :: [SH:SH_CU+SH_MCU] :: [F군:미설정]
+================================================================
+에피소드명: 온돌 — 바닥이 제일 좋아 ("지아는 다 알아" 시즌1 EP2)
+채널: 서여리 인스타그램 릴스 (IG_R16) · 게시 12/18(금)
+총 길이: 32초 (6+6+8+6+6)
+원본 기획: 「서여리 인스타그램 전략 재설계(v2)」 + 2026-12-08~10 대화(소재 교체·지아 등장 변주
+  확정분) 재구성. "지아는 다 알아" 시즌1 EP2, 지아 등장 방식=B+C(문 너머 목소리 + 손만 — 담요).
+콘셉트: 바닥 난방을 유난히 좋아하는 서여리가 거실 바닥에 엎드려 있다가 깜빡 존다 → 문 밖에서
+  들리는 지아의 목소리(얼굴 없음)로 놀라 돌아봄 → 문틈으로 들어온 손(얼굴 없음)이 담요를 덮어줌,
+  "어떻게 알았어?"의 반전 → '온돌' 문화 포인트 한 줄 → 정적 여운.
+실험: EP1(변주A, 전화)과 달리 이번 편은 지아의 얼굴을 한 번도 보여주지 않는 변주(B=목소리만,
+  C=손만) — 두 인물을 분할화면으로 합성할 필요가 없어 전부 서여리 단독 클립으로만 구성됨(제작
+  난이도·안정성 비교용 데이터, 전략문서 6장 검증 계획).
+사실확인(2026-12-10 완료): 온돌(바닥 밑 온수관 난방)은 한국 주거의 기본 상식 — 신뢰도 높음,
+  그대로 사용 가능.
+언어 설계: 2026-11-25 확정 EN/JP opt-out 기본 원칙 적용 — 모든 컷 한국어 나레이션/대사 + 일본어
+  자막(작은 글씨, 2단) + 영어 한 줄(캡션·카드 참고용). ⚠️ EN/JP 라인은 scriptParserV3.js가
+  파싱하는 필드가 아님(참고용 텍스트) — 04_making 자막 단계에서 수동으로 한국어 위 / 일본어 아래
+  2단 레이아웃을 얹을 것. 일본어 문구는 게시 전 원어민 확인 필수.
+  나레이션(NR) 처리: Visual:/Audio: 두 블록 명시 분리 구조(CUT1, CUT4, CUT5).
+  지아 목소리(B)·손(C) 처리: 지아의 얼굴은 어느 컷에도 등장하지 않음 — [CUT 3]에서 지아의 음성은
+  VP Audio 블록에 "화면에 보이지 않는 여성의 목소리(지아 특유의 낮고 허스키한 빠른 말투,
+  characters.json jia.voicePrompt 참고)"로만 서술하고, 손은 "an unidentified hand entering the
+  frame"으로만 서술 — 둘 다 이름(지아)은 프롬프트에 쓰지 않음([[feedback_no_names_in_generation_prompts]]
+  준수). 이렇게 하면 지아 전용 클립 생성·분할화면 합성이 전혀 필요 없어 EP1보다 제작이 단순함.
+  엔딩 카드: 이 시리즈는 2주 차 A/B 게이트 대상이 아니라 매 편 공통 질문형 카드로 고정(전략문서
+  2장 포맷) — 단일안.
+  의상: 2026-12-12 성준님 확정 레퍼런스 기준(characters.json yeori.looks.home01) 그대로 적용 —
+  "평범한 의상연출은 극히 예외적" 원칙에 따라 기본값 의상으로 때우지 않고 확정 레퍼런스를 그대로
+  재사용, 담요(크림/아이보리 톤으로 룩과 톤온톤 매치)만 소품으로 추가.
+================================================================
+EP.HEADER
+CHAR  : YEORI.BASE (지아는 음성·손만 등장, 얼굴 없음)
+EP    : IG_R16
+TITLE : 온돌 — 바닥이 제일 좋아
+LOOK.A: 서여리 — characters.json yeori.looks.home01 그대로(크림/아이보리 복슬복슬 fleece 집업
+  풀오버+곤색 조거 스웨트팬츠+크림색 복슬 슬리퍼, 머리는 느슨한 사이드 땋기+얼굴 옆 잔머리),
+  바닥에 엎드려 있을 땐 슬리퍼는 벗어둔 상태 — 레퍼런스 확정분, placeholder 아님
+LOOK.B: 해당 없음 — 지아는 이 편에서 얼굴이 전혀 등장하지 않음(목소리+손만)
+BG.A  : 거실 바닥, 러그 위, 창가 자연광이 바닥까지 비치는 구도
+BG.B   : 해당 없음
+LIGHT : LT_WM (창문으로 들어오는 포근한 낮 자연광)
+BGM   : 잔잔한 로파이, CUT5 초반 2초 정지(여운) 후 엔딩카드
+================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 1] ─ YEORI | 훅 — 바닥에 엎드려 눈 감은 편안한 표정 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+OSD(첫 3초 온스크린 텍스트): EN "The floor is just the best" / JP 「床が一番好きです」
+SC: 거실 바닥에 엎드려 뺨을 바닥에 댄 채 눈을 감고 편안한 표정의 서여리 클로즈업.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 바닥이, 제일 좋아요.
+EN: The floor is just the best.
+JP: 床が一番好きです。
+SH: SH_CU
+CA: CA_ST
+MD: MD_REL
+AC: 0~6초 거실 바닥에 엎드려 뺨을 바닥에 댄 채 눈을 감고 편안한 표정으로 가만히 있음, 나레이션
+DU: 6
+CP: 바닥이, 제일 좋아요.
+CT: YEORI
+BEAT: 훅
+오디오:
+  BGM: 잔잔한 로파이 (0초부터, 낮게)
+  음성: 여리 — 나른하고 편안한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 없음
+  앰비언스: 조용한 집 안, 아주 약한 보일러 작동음(선택적)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     거실 바닥, 러그 위, 겨울 낮 자연광
+CH(캐릭터):   서여리 — LOOK.A 참조(fleece 집업+조거팬츠), 바닥에 엎드림
+SH(샷):       클로즈업
+CA(카메라):   고정
+AC(동작):     바닥에 엎드려 뺨을 댄 채 눈을 감고 편안한 표정
+MD(감정):     편안함
+DL(대사):     없음
+NR(나레이션): 바닥이, 제일 좋아요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — a young Korean woman in her early 20s lying face-down on a warm living-room floor
+rug, cheek pressed gently against the floor, eyes closed in quiet comfort, soft winter daylight
+falling across her face,
+The woman: long straight dark brown hair with a center part, gathered into a loose side braid with a
+few soft face-framing strands left loose near the part (not bangs), natural-finish makeup, warm ivory
+skin with faint cheek freckles, wearing a cream/ivory fuzzy fleece quarter-zip pullover,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: The woman lies still on the floor, cheek against the warm rug, eyes closed, a small peaceful
+smile. No camera movement. Her lips stay gently closed except when the narration line is spoken
+off-screen.
+
+Audio: a woman who is completely different from the woman on screen, present only as an off-screen
+narrator with a calm warm studio-recorded voice, says one sentence in Korean: "바닥이, 제일 좋아요."
+The on-screen woman's lips never move.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 2] ─ YEORI | 안정 — 뒹굴다 깜빡 졸음 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 바닥에서 뒹굴며 폰을 보다가 스르르 졸음, 맨발이 따뜻한 바닥에 닿아있는 모습.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 없음
+EN: (자막 없음)
+JP: (자막 없음)
+SH: SH_MS
+CA: CA_ST
+MD: MD_DRM
+AC: 0~3초 바닥에 엎드려 폰을 보며 가볍게 뒹굴거림 → 3~6초 스르르 눈이 감기며 깜빡 졸음, 맨발이
+  따뜻한 바닥에 편안하게 닿아있는 모습
+DU: 6
+CP: (자막 없음)
+CT: YEORI
+BEAT: 안정
+오디오:
+  BGM: 로파이 (이어서, 낮게)
+  음성: 없음
+  효과음: 없음
+  앰비언스: 조용한 집 안
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     거실 바닥 (CUT1과 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄샷
+CA(카메라):   고정
+AC(동작):     폰을 보며 뒹굴다 스르르 졸음, 맨발이 바닥에 닿아있음
+MD(감정):     나른함, 꿈결 같음
+DL(대사):     없음
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+FULLBODY SHOT — the same young Korean woman as in CUT1, same face, same outfit, lying on her front
+on the living-room floor, phone loosely held in one hand, bare feet resting comfortably against the
+warm floor,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover — the same
+woman as in CUT1): drowsy, drifting toward sleep, soft content expression,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-3s] The woman lies on her front, idly scrolling her phone, shifting comfortably on the
+floor. [3-6s] Her eyes slowly drift closed as she dozes off, phone resting loosely, bare feet still
+against the warm floor. No dialogue.
+
+Audio: only the faint lo-fi BGM and quiet room ambience, no voice.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 3] ─ YEORI | 반전 — 지아의 목소리(B)+손(C), 담요 | 8
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 문 밖에서 들리는 지아의 목소리(얼굴 없음)에 놀라 돌아보는 리액션 푸시인 → 문이 살짝 열리며
+  손(얼굴 없음)이 담요를 덮어줌 → 서여리가 당황하며 반문.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 여리 "...어떻게 알았어?"
+NR: 없음
+EN: ...how did you know?
+JP: …どうしてわかったの?
+SH: SH_MCU
+CA: CA_PS
+MD: MD_SUR
+AC: 0~2초 엎드려 졸다가 문 밖에서 들리는 목소리에 놀라 돌아보며 푸시인 → 2~5초 문이 살짝 열리며
+  담요를 든 손이 프레임 가장자리로 들어와 어깨를 덮어줌(손만 보임, 얼굴·몸 전체는 프레임 밖) →
+  5~8초 담요를 느끼며 당황한 듯 "...어떻게 알았어?"
+DU: 8
+CP: ...어떻게 알았어?
+CT: YEORI
+BEAT: 반전
+오디오:
+  BGM: 로파이 (이어서, 살짝 긴장감)
+  음성: 여리 — 당황해 말이 느려지는 톤(반말) / 지아(화면 밖, 목소리만) — 낮고 허스키한 빠른
+    말투(characters.json jia.voicePrompt 참고)
+  효과음: 문이 살짝 열리는 소리
+  앰비언스: 집 안 잔잔한 소음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     거실 바닥 (CUT1·2와 동일 공간), 문 쪽
+CH(캐릭터):   서여리 — 동일 룩 (지아는 목소리·손만, 얼굴 없음)
+SH(샷):       미디엄 클로즈업
+CA(카메라):   리액션 푸시인
+AC(동작):     목소리에 놀라 돌아봄 → 손이 담요를 덮어줌 → 당황하며 반문
+MD(감정):     놀람
+DL(대사):     여리 "...어떻게 알았어?"
+NR(나레이션): 없음
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — the same young Korean woman as in CUT1/CUT2, same face, same outfit, lying on the
+living-room floor, turning her head in surprise toward an open door, an unidentified hand entering
+the frame from the door's edge, gently draping a cream-colored blanket over her shoulder — only the
+hand is visible, no second person's face or body in frame,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover — the same
+woman as in CUT1/CUT2): surprised, slightly flustered expression,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, only the named woman's face in frame (one unidentified hand only, no other
+person's face or body), avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-2s] The woman dozes on the floor, then her eyes snap open and she turns her head toward an
+open door as the camera gently pushes in. [2-5s] A hand enters from the door's edge — only the hand
+is visible, never a face or full body — and drapes a cream blanket over her shoulder. [5-8s] She
+settles under the blanket, still looking toward the door with a flustered, surprised expression, and
+speaks.
+
+Audio: [0-2s] a second woman's voice — completely different from the on-screen woman's, lower-pitched
+and slightly husky, quick and casual, clearly coming from off-screen/another room, never a face shown
+— says in Korean: "또 바닥이지?" [2-5s] only the soft sound of the door and blanket, no dialogue.
+[5-8s] the on-screen woman says in Korean (반말), surprised and slightly flustered: "...어떻게
+알았어?" Her lips move only during this line; the off-screen woman's voice never has a visible mouth
+on screen at any point in this cut.
+
+No on-screen subtitle text or captions — Korean dialogue + Japanese two-line subtitles and the English
+line are added in post.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 4] ─ YEORI | 설명 — '온돌' 문화 한 줄 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 담요를 두른 채 정면으로 '온돌'을 설명.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 한국 집엔 바닥 밑에 난방이 있어요. '온돌'이라고 해요. 그래서 다들 바닥에 누워요.
+EN: Korean homes have heated floors called "ondol" — that's why everyone lies on the floor.
+JP: 韓国の家には床暖房「オンドル」があります。だからみんな床に寝転びます。
+SH: SH_MCU
+CA: CA_ST
+MD: MD_JOY
+AC: 0~6초 담요를 두른 채 바닥에 앉아 정면을 보며 밝게 나레이션
+DU: 6
+CP: 한국 집엔 바닥 밑에 난방이 있어요. '온돌'이라고 해요.
+CT: YEORI
+BEAT: 설명
+오디오:
+  BGM: 로파이 (이어서, 가볍게)
+  음성: 여리 — 밝고 친근한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 없음
+  앰비언스: 조용한 집 안
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     거실 바닥 (CUT1~3과 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩+담요
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     담요를 두르고 앉아 정면 설명
+MD(감정):     밝음, 친근함
+DL(대사):     없음
+NR(나레이션): 한국 집엔 바닥 밑에 난방이 있어요. '온돌'이라고 해요. 그래서 다들 바닥에 누워요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit, now
+sitting up on the floor with a cream blanket draped around her shoulders, smiling brightly and
+speaking directly to camera,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover, cream blanket
+around shoulders — the same woman as in the previous cuts): warm open smile, relaxed posture,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: The woman sits up on the floor, blanket around her shoulders, smiling warmly and speaking
+directly to camera. Her lips move naturally in sync with her line throughout.
+
+Audio: the same woman on screen says in Korean, warm and friendly: "한국 집엔 바닥 밑에 난방이
+있어요. '온돌'이라고 해요. 그래서 다들 바닥에 누워요." Her lips move in sync with this line.
+
+No on-screen subtitle text or captions.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+[CUT 5] ─ YEORI | 결말 — 정적, 여운, 엔딩카드 | 6
+━━━━━━━━━━━━━━━━━━━━━━━━
+SC: 담요를 두른 채 눈을 감는 정적(BGM 2초 정지) 후 다시 작게 미소, 엔딩카드.
+SP: IN.HM.TZ_AF.LT_WM
+PL: YR_VD
+CH: 서여리
+DL: 없음
+NR: 그래서 오늘도, 바닥이에요.
+EN: So today too, it's the floor.
+JP: だから今日も、床です。
+SH: SH_MCU
+CA: CA_ST
+MD: MD_REL
+AC: 0~2초 담요를 두른 채 눈을 감고 정적(BGM 정지) → 2~6초 다시 작게 웃으며 나레이션, 마지막 2초는
+  그대로 정지 샷 유지(엔딩카드 오버레이용)
+DU: 6
+CP: 그래서 오늘도, 바닥이에요.
+CT: YEORI
+BEAT: 결말
+오디오:
+  BGM: 로파이 → 0~2초 완전 정지(여운) → 2초부터 낮게 흐르다 엔딩카드에서 페이드아웃
+  음성: 여리 — 잔잔하고 다정한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  효과음: 없음
+  앰비언스: 조용한 집 안(정적 구간엔 거의 무음)
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+KR (한글 컨펌본)
+━━━━━━━━━━━━━━━━━━━━━━━━
+SP(장소):     거실 바닥 (CUT1·4와 동일 공간)
+CH(캐릭터):   서여리 — 동일 룩
+SH(샷):       미디엄 클로즈업
+CA(카메라):   고정
+AC(동작):     0~2초 눈 감고 정적 → 2~6초 웃으며 나레이션, 마지막 2초 정지 샷
+MD(감정):     편안한 여운
+DL(대사):     없음
+NR(나레이션): 그래서 오늘도, 바닥이에요.
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+IP (이미지 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit, sitting
+on the floor with the blanket around her shoulders, eyes closed in quiet contentment, a small warm
+smile forming,
+The woman (long straight dark brown hair in a loose side braid, cream fleece pullover, cream blanket
+around shoulders — the same woman as in the previous cuts): calm, warm, quietly content,
+photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible
+brand logos or text, no other people in the background, only the named woman in frame, avoid: acne,
+pimples, blemishes, skin blotches, redness, oily shine
+
+━━━━━━━━━━━━━━━━━━━━━━━━
+VP (영상 프롬프트)
+━━━━━━━━━━━━━━━━━━━━━━━━
+Visual: [0-2s] The woman sits still with eyes closed, blanket around her shoulders, no movement, no
+music. [2-6s] A small warm smile forms as she opens her eyes and speaks, settling into a still hold
+for the final two seconds for the ending-card overlay. Her lips move only while speaking.
+
+Audio: [0-2s] near silence, the background music drops out completely. [2-6s] the same woman on
+screen says in Korean, soft and affectionate: "그래서 오늘도, 바닥이에요." Her lips move in sync with
+this line, then settle into a quiet smile for the final hold.
+
+No on-screen subtitle text or captions.
+================================================================
+
+
+[엔딩 카드] (마지막 2~3초, 오버레이 — 시즌1 공통 포맷, 단일안)
+EN: "Does your home have heated floors? 👇"
+KR: 당신 집엔 바닥 난방 있어요?
+JP: あなたの家には床暖房がありますか?
+
+[캡션]
+KR: 바닥이 제일 좋아요. 한국 집엔 바닥 밑에 온수관이 흐르는 난방, '온돌'이 있어요 — 그래서 다들
+  바닥에 눕는 거예요. 당신 집엔 바닥 난방 있어요?
+EN: The floor is just the best. Korean homes have hot-water pipes under the floor called "ondol" —
+  that's why everyone ends up lying on the floor. Does your home have heated floors?
+JP: 床が一番好きです。韓国の家には床下に温水管が通る暖房「オンドル」があります—だからみんな床に
+  寝転ぶんです。あなたの家には床暖房がありますか?
+
+[해시태그]
+#Ondol #온돌 #바닥난방 #KoreanHome #HeatedFloor #AICreator #韓国あるある #床暖房
+
+[고정 댓글]
+이번 EP3(12/21 월): 동지 팥죽 이야기, 지아가 이번엔 어떻게 알까요? / Next up EP3 (Mon 12/21):
+  Dongji red bean porridge — how will she know this time? / 次回EP3(12/21月):冬至の小豆粥、
+  今度はどうやってわかるの?
+
+[체크]
+- "지아는 다 알아" 시즌1 EP2, 지아 등장 방식=B+C(목소리만+손만, 얼굴 없음) — EP1(A, 전화)과 달리
+  지아 전용 얼굴 클립이 전혀 없어 분할화면 합성 단계가 필요 없음(제작 난이도 비교 데이터)
+- 사실확인 완료(2026-12-10): '온돌' 설명 신뢰도 높음, 그대로 사용 가능
+- LOOK.A는 2026-12-12 확정 레퍼런스(characters.json yeori.looks.home01) 그대로 재사용 —
+  placeholder 아님, 담요만 소품 추가(톤온톤 매치 색상이므로 레퍼런스 이미지 불필요)
+- 마스터 코드의 [CH:YR_VD+HJ_VO(추정)] 중 HJ_VO는 코드북에 없는 임시 표기(목소리 전용 등장을
+  나타내기 위해 즉흥 부여, R13/R14의 MD_PLF류 추정 표기와 동일 패턴) — 실제 파이프라인 처리엔
+  영향 없음(지아용 PL/CH 파이프라인을 별도로 돌리지 않으므로)
+- [CUT 3] 손(C)은 반드시 "an unidentified hand"로만 서술, 지아 이름·얼굴 묘사 금지 —
+  [[feedback_no_names_in_generation_prompts]] 준수. 담요를 건네는 손의 각도·모양 왜곡 여부는
+  생성 결과에서 반드시 확인
+- [CUT 3] 지아 목소리(B)는 characters.json jia.voicePrompt(낮고 허스키, 빠른 말투)를 VP Audio에
+  직접 서술해 서여리 목소리와 구분되게 함 — IG_R15에서 미해결로 남긴 character 필드 하드코딩
+  버그([[project_ig_r15_script_and_character_field_bug_2026_12_10]])와 별개 사안: 이 편은 애초에
+  지아용 PL 파이프라인을 돌리지 않으므로 그 버그의 영향을 받지 않음
+- AI 라벨 부착 확인(게시 시)
+- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 수동 2단 레이아웃,
+  일본어 문구는 게시 전 원어민 확인 필수
+- 엔딩 카드는 시즌1 공통 포맷(질문형 단일안)이라 이 편부터 A/B 게이트 테스트 대상 아님
