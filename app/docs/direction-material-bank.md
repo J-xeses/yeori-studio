@@ -587,6 +587,44 @@
   POV(조종석/창문)로 설계하면 근경(캐릭터·조작패널)과 원경(무대 배경)을 자연스럽게 한 프레임에
   결합할 수 있음 — 무대화 단계의 줌인 샷뿐 아니라 접근 단계에도 적용 가능한 구도.
 
+  **깊이감·원근 표현 차이 + 원경 조밀 디테일(2026-12-14, 아직 테스트 대기)**: 성준님이 위 3개 레퍼런스를
+  보며 "아득한 깊이감(원근에 따른 표현차이)"과 "원경의 조밀한 상세표현"을 이 시리즈에도 재구현하고
+  싶다고 요청. 이는 일반적인 공기원근법(먼 것일수록 흐려지고 디테일이 사라지는 효과)과는 결이 다름 —
+  레퍼런스(특히 metronovon 탑)는 **원경도 디테일 밀도는 유지한 채, 색/대비/채도만 거리에 따라 달라지는**
+  쪽에 가까움(근경은 선명·고대비, 원경은 약한 안개·desaturation+쿨톤이되 구조물의 미세 디테일—창문·
+  배관·조명 하나하나—은 여전히 식별 가능).
+
+  **프롬프트 어휘 제안**:
+  - 깊이 레이어를 근경(foreground)/중경(midground)/원경(background) 3단으로 나눠 **각각 별도 문장**으로
+    묘사 — 한 문장에 뭉뚱그리면 NB가 레이어를 혼동하거나 원경을 뭉개버릴 위험이 큼.
+  - 원경 depth cue: "subtle atmospheric haze and desaturation with distance, cooler color
+    temperature in far planes" 류 문구.
+  - 단, 그 직후 반드시 디테일 밀도 유지 지시를 짝으로 넣을 것: "even at great distance, background
+    structures retain dense micro-detail — individual windows, pipes, lights, and architectural
+    seams remain visible" — 이게 없으면 공기원근법 문구만으로 원경이 흐릿한 실루엣으로 단순화될 위험.
+  - 추가 어휘 후보: "deep atmospheric perspective", "multi-plane depth", "matte painting precision
+    at every depth layer", "parallax-rich layered depth".
+
+  **How to apply**: 베이스 이미지 프롬프트를 쓸 때 근/중/원경 3단을 각각 문단으로 분리하고, 원경 문단에
+  "색/대비로 깊이감을 주되 디테일은 뭉개지 않는다"는 지시를 한 쌍으로 넣을 것 — 스케일 증명용 소형
+  오브젝트(항공기·인물)도 원경 디테일의 일부로 배치하면 깊이감과 스케일 증명을 동시에 노릴 수 있음.
+
+  **실측 테스트(2026-12-14)** — 같은 세션에, 성준님이 기존 사막 메가타워 테스트 산출물
+  (`flow_style_test_desert_megatower_1797238397848.jpg`)을 지적: "녹슨 느낌의 칙칙한 배관, 요철
+  많은 표면"으로 구식 공장 느낌이 강하다는 피드백. metronovon 레퍼런스 스크린샷(`스크린샷 2026-12-14
+  181107.jpg`, 매끈한 백색 외관+조밀한 창문격자)의 느낌을 살려 재시도 요청. 위 깊이감 기법 + "no exposed
+  rusty steel truss scaffolding, no visible exterior pipework, no corroded/grimy metal surfaces, no
+  industrial refinery aesthetic" 네거티브를 추가한 영문 프롬프트로 NB2.1(사고 수준 높음, 16:9, 2K)
+  재생성 → **3개 산출물 중 2개는 목표 달성**: 매끈한 단일 외관+조밀한 창문격자(외부 철골/배관 노출
+  없음), 탑 상부로 갈수록 색이 옅어지고 쿨톤으로 변하면서도 창문 디테일이 상당히 먼 거리까지 식별
+  가능(공기원근법+디테일 유지 동시 구현 확인). **단 1개는 여전히 베이스 부분에 노출된 X자 트러스+사다리
+  구조로 회귀** — 네거티브 프롬프트가 100% 일관되게 지켜지지는 않음(약 2/3 성공률). 부수적으로 Flow
+  입력창에 빈 줄 포함 멀티패러그래프를 타이핑하자 x1 설정에도 3건이 한꺼번에 제출된 현상 발견(NB2.1은
+  0크레딧이라 피해 없음, [[feedback_flow_prompt_box_blank_line_multisubmit_2026_12_14]] 참고).
+  **How to apply (갱신)**: "no exposed rusty steel truss/scaffolding" 류 네거티브는 효과가 있지만
+  보장되지 않으므로, 여러 장 생성 후 베이스 외관이 매끈한 것만 골라 쓸 것 — 한 장만 생성해 바로 확정
+  짓지 말고 최소 2~3장 비교할 것.
+
 ## ② 구조적 반전 재료
 - **루프 구조** — 끝이 처음과 같아 보이지만 디테일 하나가 달라져 있어 "다시 봄" 유도
 - **숨은 메타 리빌** — 직업 에피소드 CUT6 안으로 짚었던 "사실 난 이미 직업이 있지, AI 인플루언서야" 식 정체성 반전
