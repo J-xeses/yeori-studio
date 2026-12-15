@@ -17721,7 +17721,7 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-15T12:54:22.432Z",
+  "savedAt": "2026-12-15T14:03:07.840Z",
   "videoTabState": {
     "videoClips": {
       "cut-1": [
@@ -17739,12 +17739,78 @@
           "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_01_clip_1.mp4"
         }
       ],
-      "cut-2": [],
-      "cut-3": []
+      "cut-2": [
+        {
+          "url": "blob:http://localhost:5173/f5216f79-b27e-4b6d-a561-e346d3db98e5",
+          "name": "Woman_speaking_on_phone_6ef76aa0_1080p.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1797162482024,
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_02_clip_new1797343419219.mp4"
+        }
+      ],
+      "cut-3": [
+        {
+          "url": "blob:http://localhost:5173/8203812a-3431-4fba-8a1e-27885554ee89",
+          "name": "Woman_reacting_with_surprise_on_bda53e53_1080p.mp4",
+          "duration": 4.01,
+          "trimStart": 0,
+          "trimEnd": 4.01,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1797162525840,
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_03_clip_new1797343447318.mp4"
+        }
+      ],
+      "cut-4": [
+        {
+          "url": "blob:http://localhost:5173/58c8a08c-3ba6-4416-8dae-fefa591feaea",
+          "name": "Woman_holding_iced_coffee_cup_994db02d_1080p.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1797162537788,
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_04_clip_1.mp4"
+        }
+      ],
+      "cut-5": [
+        {
+          "url": "blob:http://localhost:5173/66a51d78-22bc-4de7-8869-16e8f21456b1",
+          "name": "Woman_speaking_and_smiling_f8415fb4_1080p.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1797223699008,
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_05_clip_1.mp4"
+        }
+      ]
     },
     "g4Approved": {},
-    "selectedCutId": "cut-2",
-    "subtitles": {}
+    "selectedCutId": "cut-1",
+    "subtitles": {
+      "cut-3": [
+        {
+          "start": 0,
+          "end": 4.01,
+          "text": "어떻게 알았어?"
+        }
+      ]
+    }
   },
   "ttsTabState": {
     "audioUrls": {},
