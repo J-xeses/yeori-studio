@@ -1,5 +1,5 @@
 {
-  "nextIdx": 5,
+  "nextIdx": 8,
   "runs": [
     {
       "at": "2026-11-04T04:46:44.793Z",
@@ -84,7 +84,19 @@
       "added": 0,
       "searches": 6,
       "errors": []
+    },
+    {
+      "at": "2026-12-16T08:52:47.206Z",
+      "handles": [
+        "shudu.gram",
+        "yoonee3326",
+        "i_iary2"
+      ],
+      "found": 0,
+      "added": 0,
+      "searches": 6,
+      "errors": []
     }
   ],
-  "lastRun": "2026-12-09T08:20:35.859Z"
+  "lastRun": "2026-12-16T08:52:47.206Z"
 }
