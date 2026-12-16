@@ -462,13 +462,20 @@ export function flowKit(page) {
 
     // ── 읽기 ────────────────────────────────────────────────────────
     async pill() { const p = await rectOf('', 'pill', 'button'); return p ? norm(p.t) : null },
-    async costLine() { return page.evaluate(() => (document.body.innerText.match(/생성 시[^\n]*크레딧[^\n]*/) || [''])[0].replace(/\s+/g, ' ').trim()) },
+    // 2026-12-17 실측: Veo 모델 팝업의 크레딧 문구가 "생성 시 N 크레딧"에서 "발전에는 N크레딧이 소모됩니다"로
+    // 바뀌어(문구 전체가 다름, 접두사 가정 깨짐) 기존 정규식이 못 잡았다 — 문구 전체를 가정하지 말고 숫자+크레딧이
+    // 있는 줄만 느슨하게 찾는다.
+    async costLine() { return page.evaluate(() => (document.body.innerText.match(/[^\n]*\d+\s*크레딧[^\n]*/) || [''])[0].replace(/\s+/g, ' ').trim()) },
     async credits() { const m = (await this.costLine()).match(/([0-9]+)\s*크레딧/); return m ? Number(m[1]) : null },
     async popupOpen() { return !!(await rectOf('crop_free', 'includes', 'button')) },
     async modelLabel() {
+      // 2026-12-14 실측(메모리 project_flow_driver_modellabel_ratio_bug_2026_12_14): 이미지 모드에서
+      // 비율 드롭다운도 "arrow_drop_down"을 포함하게 되면서, 아래 일반 검색이 비율 pill을 모델 pill보다
+      // 먼저 집어 "9:16" 같은 비율을 모델명으로 잘못 돌려주는 사고가 있었다 — 🍌 이모지로 모델 pill만
+      // 먼저 찾고, 없으면(영상 모드 등 🍌가 없는 화면) 기존 방식으로 폴백한다.
+      const banana = await rectOf('🍌', 'includes', 'button')
+      if (banana) return norm(banana.t).replace('arrow_drop_down', '').replace(/🍌/g, '').trim()
       const p = await rectOf('arrow_drop_down', 'includes', 'button')
-      // 이미지 모델(나노 바나나류)은 라벨 앞에 🍌 이모지가 붙어 나와(2026-12-01 실측) matchesModelLabel의
-      // startsWith(cand) 비교가 항상 실패했다 — 호출부마다 따로 지우던 걸 공용 함수에서 한 번에 처리.
       return p ? norm(p.t).replace('arrow_drop_down', '').replace(/🍌/g, '').trim() : null
     },
     async promptText() { return page.evaluate(promptBoxProbe, 'text') },
@@ -491,15 +498,40 @@ export function flowKit(page) {
     },
     async setRatio(r) { await this.openPopup(); await click(r === '9:16' ? 'crop_9_169:16' : 'crop_16_916:9') },
     async setCount(n = 1) { await this.openPopup(); await click(`x${n}`) },
+    // 2026-12-17 실측: 모델 메뉴 항목에 "volume_up" 아이콘 접두사가 붙던 구조가 없어지고(평범한 버튼
+    // 텍스트), 현재 이 프로젝트엔 "Omni 1.2 플래시"/"Veo 3.1 - 라이트" 2개만 보인다(Fast/Quality는 안 보임
+    // — 계정·프로젝트에 따라 다를 수 있음). 이미지 모델처럼 한글 라벨 매핑 + matchesModelLabel로 교체.
+    modelsKo: { 'Omni 1.2 Flash': 'Omni 1.2 플래시', 'Veo 3.1 - Lite': 'Veo 3.1 - 라이트' },
     async setModel(name) {
       if (!MODELS.includes(name)) throw new Error(`알 수 없는 모델: ${name}`)
       await this.openPopup()
-      if ((await this.modelLabel()) === name) return
+      const cur = await this.modelLabel()
+      if (cur === name || this.matchesModelLabel(cur, name)) return
       const dd = await rectOf('arrow_drop_down', 'includes', 'button')
       if (!dd) throw new Error('모델 드롭다운을 찾지 못했습니다')
       await clickAt(dd)
-      await click('volume_up' + name, 'exact', '[role="menuitem"]')
-      if ((await this.modelLabel()) !== name) throw new Error(`모델 선택 실패(현재: ${await this.modelLabel()})`)
+      await sleep(500)
+      const item = await page.evaluate((name, koName) => {
+        const matches = (label) => {
+          for (const cand of [name, koName].filter(Boolean)) {
+            if (label === cand) return true
+            const rest = label.slice(cand.length)
+            if (label.startsWith(cand) && /^[\d.]/.test(rest)) return true
+          }
+          return false
+        }
+        for (const e of document.querySelectorAll('button, [role="menuitem"], [role="option"], li')) {
+          const r = e.getBoundingClientRect()
+          const t = (e.textContent || '').replace(/\s+/g, ' ').replace('arrow_drop_down', '').replace('volume_up', '').trim()
+          if (r.width > 0 && r.height > 0 && r.height < 70 && matches(t)) return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+        }
+        return null
+      }, name, this.modelsKo?.[name] || null)
+      if (!item) throw new Error(`모델 메뉴에서 ${name} 를 찾지 못했습니다`)
+      await clickAt(item)
+      await sleep(500)
+      const now = await this.modelLabel()
+      if (!this.matchesModelLabel(now, name)) throw new Error(`모델 선택 실패(현재: ${now})`)
     },
     // 길이·해상도는 Omni 모델에서만 선택 가능
     async setDuration(sec) {
@@ -570,12 +602,15 @@ export function flowKit(page) {
         return null
       }, name)
       if (!hit) { await page.keyboard.press('Escape'); await sleep(700); return false }
-      await page.mouse.click(hit.x, hit.y)
-      // 선택이 먹었으면 "프레임 이미지 선택" 패널이 닫힌다. 업로드 처리가 덜 끝난 이미지는 목록엔 보여도 선택이 안 되므로,
-      // 패널이 그대로 열려 있으면 실패로 보고 호출자가 나중에 다시 시도한다.
+      await page.mouse.click(hit.x, hit.y); await sleep(800)
+      // 2026-12-17 실측: 검색결과를 고르기만 해선 패널이 안 닫힌다(예전엔 그걸로 끝이었던 듯) — attachReference()의
+      // findAddBtn과 같은 "프롬프트에 추가" 버튼을 한 번 더 눌러야 실제 슬롯에 들어간다. 업로드 처리가 덜 끝난
+      // 이미지는 버튼이 안 눌리거나 패널이 안 닫히므로, 버튼이 더 안 보일 때까지(=패널이 닫힐 때까지) 재시도한다.
       for (let i = 0; i < 8; i++) {
-        await sleep(500)
-        if (!(await page.evaluate(() => document.body.innerText.includes('프레임 이미지 선택')))) return true
+        const addBtn = await rectOf('프롬프트에 추가', 'includes', 'button')
+        if (!addBtn) return true
+        await clickAt(addBtn); await sleep(700)
+        if (!(await rectOf('프롬프트에 추가', 'includes', 'button'))) return true
       }
       await page.keyboard.press('Escape'); await sleep(700)
       return false
@@ -646,8 +681,9 @@ export function flowKit(page) {
     // (언어 무관)와 한글 모델명을 함께 받아들이도록 수정.
     // 프롬프트 창 오른쪽 요약 버튼 "🍌 나노 바나나 2.1 crop_9_16 x2" → 팝업: 이미지/동영상 · 비율 5종 · 모델 드롭다운(프로/2/2 라이트) · x1~x4.
     // 이미지 모드는 "생성 시 0 크레딧"(하루 한도 내 무료). 전송하면 프롬프트와 레퍼런스가 함께 비워지므로 매번 다시 붙여야 한다.
-    imageModels: ['Nano Banana Pro', 'Nano Banana 2', 'Nano Banana 2 Lite'],
-    imageModelsKo: { 'Nano Banana Pro': '나노 바나나 프로', 'Nano Banana 2': '나노 바나나 2', 'Nano Banana 2 Lite': '나노 바나나 2 라이트' },
+    // 2026-12-16 실측: "Nano Banana Pro"는 메뉴에서 사라졌고(구버전 전용), 현재 메뉴엔 2 라이트/2.1/3이 있다.
+    imageModels: ['Nano Banana Pro', 'Nano Banana 2', 'Nano Banana 2 Lite', 'Nano Banana 2.1', 'Nano Banana 3'],
+    imageModelsKo: { 'Nano Banana Pro': '나노 바나나 프로', 'Nano Banana 2': '나노 바나나 2', 'Nano Banana 2 Lite': '나노 바나나 2 라이트', 'Nano Banana 2.1': '나노 바나나 2.1', 'Nano Banana 3': '나노 바나나 3' },
     async imagePopupOpen() { return !!(await rectOf('x1', 'exact', 'button')) },
     async openImagePopup() {
       for (let i = 0; i < 3; i++) {
@@ -700,7 +736,11 @@ export function flowKit(page) {
       await click('videocam', 'startsWith', 'button[role="radio"]')
       await sleep(1000)
       if (await this.isImageMode()) throw new Error('동영상 모드 전환 실패')
-      await page.keyboard.press('Escape'); await sleep(600)
+      // 2026-12-17 실측: 전환 직후 Escape로 팝업을 닫으면(예전 코드) Flow가 모드 전환 자체를 취소한 것처럼
+      // 되돌아가 버린다 — 바닥 요약 pill이 계속 이미지 모델(🍌)로 보이고, 이후 openPopup()이 그 pill을
+      // 다시 눌러 팝업을 열면 "이미지" 탭이 선택된 채로 열려 isImageMode()가 다시 true로 돌아왔다(동영상
+      // 전환이 전부 무효화됨). Escape 없이 팝업을 열어둔 채로 두면(뒤 호출들이 openPopup()으로 이미 열린
+      // 팝업을 그대로 재사용) 전환이 그대로 유지된다 — 그래서 여기서는 닫지 않는다.
     },
     async setImageRatio(r) {
       await this.openImagePopup()
@@ -732,7 +772,21 @@ export function flowKit(page) {
       })
       if (!pill) throw new Error('이미지 비율 드롭다운을 찾지 못했습니다')
       await clickAt(pill)
-      await click(`${r} `, 'startsWith', 'button')
+      // 2026-12-16 실측: 한국어 화면에선 라벨에 공백이 없다("16:9와이드스크린") — 공백 기준 매칭(`${r} `)이
+      // 깨져서 "요소를 찾지 못했습니다"로 실패했다. pill도 메뉴가 열린 동안 같이 보이고 숫자가 겹칠 수
+      // 있으니(예: 현재 비율이 r로 시작) 공백 대신 pillLabel()과 같은 "arrow_drop_down 제외" 규칙으로
+      // 메뉴 항목만 집는다.
+      const item = await page.evaluate((r) => {
+        for (const e of document.querySelectorAll('button')) {
+          const rect = e.getBoundingClientRect()
+          const txt = (e.textContent || '').replace(/\s+/g, ' ').trim()
+          if (rect.width > 0 && rect.height > 0 && rect.height < 70 && txt.startsWith(r) && !txt.includes('arrow_drop_down')) return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+        }
+        return null
+      }, r)
+      if (!item) throw new Error(`이미지 비율 메뉴에서 ${r} 를 찾지 못했습니다`)
+      await clickAt(item)
+      await sleep(600)
       if ((await pillLabel()) !== r) throw new Error(`이미지 비율 선택 실패(현재: ${await pillLabel()})`)
     },
     async setImageCount(n = 1) { await this.openImagePopup(); await click(`x${n}`, 'exact', 'button') },
@@ -742,7 +796,7 @@ export function flowKit(page) {
     // 아니라 숫자/점으로 이어지면) 같은 모델로 인정한다.
     matchesModelLabel(label, name) {
       if (!label) return false
-      for (const cand of [name, this.imageModelsKo?.[name]].filter(Boolean)) {
+      for (const cand of [name, this.imageModelsKo?.[name], this.modelsKo?.[name]].filter(Boolean)) {
         if (label === cand) return true
         const rest = label.slice(cand.length)
         if (label.startsWith(cand) && /^[\d.]/.test(rest)) return true
@@ -872,11 +926,22 @@ export function flowKit(page) {
       const state = await page.evaluate(() => {
         const radios = Array.from(document.querySelectorAll('button[role="radio"]'))
         const checkedWithPrefix = (prefix) => radios.some(e => (e.textContent || '').trim().startsWith(prefix) && e.getAttribute('aria-checked') === 'true')
-        const RATIO_PREFIX = { '16:9': 'crop_16_9', '4:3': 'crop_landscape', '1:1': 'crop_square', '3:4': 'crop_portrait', '9:16': 'crop_9_16' }
-        const ratio = Object.entries(RATIO_PREFIX).find(([, pre]) => checkedWithPrefix(pre))?.[0] || null
         const countEl = radios.find(e => /^x\d$/.test((e.textContent || '').trim()) && e.getAttribute('aria-checked') === 'true')
         const count = countEl ? Number(countEl.textContent.trim().slice(1)) : null
         const imageMode = checkedWithPrefix('image')
+        // 2026-12-16 실측(메모리 project_flow_driver_modellabel_ratio_bug_2026_12_14): 비율 선택이
+        // role="radio" 아이콘 그룹(crop_16_9 등)에서 일반 드롭다운 버튼으로 바뀌어 저 아이콘들이 더 이상
+        // 없다 — modelLabel() 수정과 같은 규칙(🍌 없는 arrow_drop_down 버튼)으로 숫자비율 접두만 읽는다.
+        let ratio = null
+        for (const e of document.querySelectorAll('button')) {
+          const r = e.getBoundingClientRect()
+          const txt = (e.textContent || '').replace(/\s+/g, ' ').trim()
+          if (r.width > 0 && r.height > 0 && txt.includes('arrow_drop_down') && !txt.includes('🍌')) {
+            const m = txt.replace('arrow_drop_down', '').trim().match(/^(\d+:\d+)/)
+            ratio = m ? m[1] : null
+            break
+          }
+        }
         return { ratio, count, imageMode }
       })
       if (!state.imageMode) problems.push('이미지 모드가 아님')
