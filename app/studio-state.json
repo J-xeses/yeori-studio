@@ -17171,12 +17171,12 @@
           "character": "서여리",
           "dialogue": "지아 \"너 또 얼음 넣었지?\"",
           "narration": "",
-          "subtitle": "너 또 얼음 넣었지?",
-          "subtitleEn": "You put ice in it again, didn't you?",
-          "subtitleJa": "またアイス入れたでしょ?",
+          "subtitle": "너 또 얼음 넣었지? / ...어떻게 알았어?",
+          "subtitleEn": "You put ice in it again, didn't you? / ...how did you know?",
+          "subtitleJa": "またアイス入れたでしょ? / …どうしてわかったの?",
           "imagePrompt": "MEDIUM CLOSEUP SHOT — a young Korean woman in her early 20s sitting somewhere in her own home, \nholding her phone to her ear with a playful, confident smile, \nThe woman: oval face shape, large dark brown almond eyes with dramatic curled lashes and subtle\nwinged black eyeliner, short wavy black bob with wispy curtain bangs, full lips in deep mauve-brown, \nfair warm skin tone with a small mole near the nose, wearing an oversized charcoal-grey loose-fit\nT-shirt with white cursive \"princessbaby\" lettering across the chest, worn off one shoulder over a\nthin black spaghetti-strap camisole, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible\nbrand logos or text, no other people in the background, only the named woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
           "videoPrompt": "Visual: The woman holds the phone to her ear with a playful, knowing smile, eyebrows raised slightly, \nleaning in slightly as she speaks.\n\nAudio: She says in Korean (반말), playful and sure of herself: \"너 또 얼음 넣었지?\" Her lips move only\nduring this line.\n\nNo on-screen subtitle text or captions — Korean dialogue + Japanese two-line subtitles and the English\nline are added in post. This clip is generated independently for split-screen compositing with CUT3 in\n04_making — do not include a second person in frame. Barefoot or socks only, no shoes worn (indoor home setting).",
-          "duration": 4,
+          "duration": 8,
           "shotType": "CLOSEUP",
           "cutType": "YEORI",
           "cutMark": "NORMAL",
@@ -17205,7 +17205,23 @@
               "ac": "폰을 들고 장난스럽게 \"너 또 얼음 넣었지?\" 추궁",
               "md": "장난스러운 자신감"
             }
-          }
+          },
+          "pipSegments": {
+            "split_screen_exclude": {
+              "target": 3,
+              "note": "CUT2+CUT3 composited into one 4s split-screen in 05_video/cut_02.mp4 (2026-12-16) — exclude solo CUT3 from final concat"
+            }
+          },
+          "captionSegTiming": [
+            [
+              0,
+              3.9
+            ],
+            [
+              5.5,
+              7.9
+            ]
+          ]
         },
         {
           "id": "cut-3",
@@ -17425,12 +17441,12 @@
       "character": "서여리",
       "dialogue": "지아 \"너 또 얼음 넣었지?\"",
       "narration": "",
-      "subtitle": "너 또 얼음 넣었지?",
-      "subtitleEn": "You put ice in it again, didn't you?",
-      "subtitleJa": "またアイス入れたでしょ?",
+      "subtitle": "너 또 얼음 넣었지? / ...어떻게 알았어?",
+      "subtitleEn": "You put ice in it again, didn't you? / ...how did you know?",
+      "subtitleJa": "またアイス入れたでしょ? / …どうしてわかったの?",
       "imagePrompt": "MEDIUM CLOSEUP SHOT — a young Korean woman in her early 20s sitting somewhere in her own home, \nholding her phone to her ear with a playful, confident smile, \nThe woman: oval face shape, large dark brown almond eyes with dramatic curled lashes and subtle\nwinged black eyeliner, short wavy black bob with wispy curtain bangs, full lips in deep mauve-brown, \nfair warm skin tone with a small mole near the nose, wearing an oversized charcoal-grey loose-fit\nT-shirt with white cursive \"princessbaby\" lettering across the chest, worn off one shoulder over a\nthin black spaghetti-strap camisole, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible\nbrand logos or text, no other people in the background, only the named woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
       "videoPrompt": "Visual: The woman holds the phone to her ear with a playful, knowing smile, eyebrows raised slightly, \nleaning in slightly as she speaks.\n\nAudio: She says in Korean (반말), playful and sure of herself: \"너 또 얼음 넣었지?\" Her lips move only\nduring this line.\n\nNo on-screen subtitle text or captions — Korean dialogue + Japanese two-line subtitles and the English\nline are added in post. This clip is generated independently for split-screen compositing with CUT3 in\n04_making — do not include a second person in frame. Barefoot or socks only, no shoes worn (indoor home setting).",
-      "duration": 4,
+      "duration": 8,
       "shotType": "CLOSEUP",
       "cutType": "YEORI",
       "cutMark": "NORMAL",
@@ -17459,7 +17475,23 @@
           "ac": "폰을 들고 장난스럽게 \"너 또 얼음 넣었지?\" 추궁",
           "md": "장난스러운 자신감"
         }
-      }
+      },
+      "pipSegments": {
+        "split_screen_exclude": {
+          "target": 3,
+          "note": "CUT2+CUT3 composited into one 4s split-screen in 05_video/cut_02.mp4 (2026-12-16) — exclude solo CUT3 from final concat"
+        }
+      },
+      "captionSegTiming": [
+        [
+          0,
+          3.9
+        ],
+        [
+          5.5,
+          7.9
+        ]
+      ]
     },
     {
       "id": "cut-3",
