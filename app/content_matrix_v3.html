@@ -459,12 +459,12 @@
 
 <!-- 탭 네비게이션 -->
 <nav class="tab-nav">
+  <button class="tab-btn" data-tab="settings" onclick="switchTab('settings', this)">⚙️ 설정</button>
   <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard', this)">📊 대시보드</button>
   <button class="tab-btn" data-tab="candidate" onclick="switchTab('candidate', this)">📦 후보 풀</button>
   <button class="tab-btn" data-tab="matrix" onclick="switchTab('matrix', this)">✂️ 제작 매트릭스</button>
   <button class="tab-btn" data-tab="leader" onclick="switchTab('leader', this)">🤖 에이전트 리더</button>
   <button class="tab-btn" data-tab="studio" onclick="switchTab('studio', this)">🎬 스튜디오 연동</button>
-  <button class="tab-btn" data-tab="settings" onclick="switchTab('settings', this)">⚙️ 설정</button>
 </nav>
 
 <div class="layout">
@@ -474,6 +474,7 @@
     <div class="sidebar-section">
       <div class="sidebar-label">채널 · 에피소드 <span id="sidebar-sync-tag" style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text3)">· 스튜디오 연동</span></div>
       <div id="channel-list"></div>
+      <div class="sidebar-add" onclick="switchToVirtal()">🎬 Virtal 스튜디오 →</div>
       <div class="sidebar-add" onclick="openChannelModal()">+ 채널 추가</div>
     </div>
     <!-- switchToInsta/switchChannel 이 참조하는 레거시 앵커 (숨김) -->
@@ -1169,6 +1170,31 @@
           <div style="font-size:10px;color:var(--text3)">기존 팔로워 리마인드</div>
           <div style="font-size:10px;color:var(--text3);margin-top:4px">피드·릴스 예고 활용</div>
         </div>
+      </div>
+    </div>
+
+    <!-- Virtal 스튜디오 라인 뷰 (사이드바 "🎬 Virtal 스튜디오" 선택 시, 2026-12-19) -->
+    <div id="tab-virtal" style="display:none">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+        <div style="font-size:18px;font-weight:700;color:var(--text)">🎬 Virtal 스튜디오</div>
+        <div style="font-size:12px;color:var(--text3)">트렌드레이더 이슈후보 ↔ 실제 제작(포트 3100) 교차확인</div>
+      </div>
+      <div id="virtal-status-banner" style="font-size:11px;color:var(--text3);margin-bottom:12px"></div>
+      <div class="section-title">후보 ↔ 제작 현황</div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead>
+            <tr>
+              <th style="background:var(--surface2);padding:10px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);letter-spacing:0.8px;text-transform:uppercase;border-bottom:1px solid var(--border)">소재</th>
+              <th style="background:var(--surface2);padding:10px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);letter-spacing:0.8px;text-transform:uppercase;border-bottom:1px solid var(--border)">유형</th>
+              <th style="background:var(--surface2);padding:10px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);letter-spacing:0.8px;text-transform:uppercase;border-bottom:1px solid var(--border)">조회수/속도</th>
+              <th style="background:var(--surface2);padding:10px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);letter-spacing:0.8px;text-transform:uppercase;border-bottom:1px solid var(--border)">후보 상태</th>
+              <th style="background:var(--surface2);padding:10px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);letter-spacing:0.8px;text-transform:uppercase;border-bottom:1px solid var(--border)">참여점수</th>
+              <th style="background:var(--surface2);padding:10px 12px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);letter-spacing:0.8px;text-transform:uppercase;border-bottom:1px solid var(--border)">Virtal 제작단계</th>
+            </tr>
+          </thead>
+          <tbody id="virtal-tbody"></tbody>
+        </table>
       </div>
     </div>
     <div id="tab-studio" style="display:none">
@@ -2655,24 +2681,79 @@ let igData = { ch_yeori: { posts: [] }, ch_ai: { posts: [] } };
 let igFilter = 'all';
 let editingIgId = null;
 let isInstaMode = false; // 인스타 채널 선택 여부
+let isVirtalMode = false; // Virtal 스튜디오 선택 여부(2026-12-19)
 
 const IG_STAGE_LABEL = { ig1:'IG1 소재확정', ig2:'IG2 비주얼', ig3:'IG3 카피', ig4:'IG4 업로드', done:'완료' };
 
+// 오버레이 탭(사이드바에서 직접 전환하는 특수 뷰) 전부 숨기고 하나만 보여주는 공용 헬퍼
+const OVERLAY_TABS = ['dashboard','matrix','leader','studio','settings','insta','virtal'];
+function showOnlyOverlayTab(name) {
+  OVERLAY_TABS.forEach(t => {
+    const el = document.getElementById('tab-'+t);
+    if (el) el.style.display = (t === name) ? 'block' : 'none';
+  });
+}
+
 // 인스타 채널 전환
 function switchToInsta() {
-  isInstaMode = true;
+  isInstaMode = true; isVirtalMode = false;
   // 유튜브 채널 active 해제
   document.querySelectorAll('.channel-item').forEach(el => el.classList.remove('active'));
   document.getElementById('insta-sidebar-item')?.classList.add('active');
   // 에피소드 섹션 숨기기
   document.getElementById('ep-section').style.display = 'none';
-  // 메인 탭 전체 숨기고 인스타만 표시
-  ['dashboard','matrix','leader','studio','settings'].forEach(t => {
-    const el = document.getElementById('tab-'+t);
-    if(el) el.style.display = 'none';
-  });
-  document.getElementById('tab-insta').style.display = 'block';
+  showOnlyOverlayTab('insta');
   renderInsta();
+}
+
+// Virtal 스튜디오 전환(2026-12-19) — 트렌드레이더(3000)·Virtal 스튜디오(3100) 교차확인 뷰.
+// content_matrix_v3.html은 file://로 열려 YEORI_SERVER(proxy.js, 3001)에만 CORS 허용돼 있어서
+// (app.use(cors({origin:[...,'null']})) — proxy.js가 server-side로 3100·3000을 대신 조회해 넘겨주는
+// /api/external/virtal-line-status 하나만 호출한다(이 페이지가 직접 3100/3000을 fetch하지 않음).
+function switchToVirtal() {
+  isVirtalMode = true; isInstaMode = false;
+  document.querySelectorAll('.channel-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('ep-section').style.display = 'none';
+  showOnlyOverlayTab('virtal');
+  renderVirtal();
+}
+
+async function renderVirtal() {
+  const banner = document.getElementById('virtal-status-banner');
+  const tbody = document.getElementById('virtal-tbody');
+  banner.textContent = '불러오는 중…';
+  tbody.innerHTML = '';
+  let data;
+  try {
+    const r = await fetch(`${YEORI_SERVER}/api/external/virtal-line-status`);
+    data = await r.json();
+  } catch (e) {
+    banner.textContent = '⚠️ proxy.js(3001) 연결 실패 — 서버가 켜져 있는지 확인';
+    return;
+  }
+  const parts = [];
+  parts.push(data.radar.ok ? `트렌드레이더 ✓ (${data.items.length}건)` : `트렌드레이더 ⚠️ ${data.radar.error}(3000 꺼짐?)`);
+  parts.push(data.virtal.ok ? `Virtal 스튜디오 ✓ (제작중 ${data.virtal.projectCount}건)` : `Virtal 스튜디오 ⚠️ ${data.virtal.error}(3100 꺼짐?)`);
+  banner.textContent = parts.join(' · ') + ` · ${new Date(data.generatedAt).toLocaleTimeString('ko-KR')} 기준`;
+  if (!data.items.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="padding:16px;color:var(--text3)">표시할 후보가 없습니다</td></tr>';
+    return;
+  }
+  const STATUS_LABEL = { new:'신규', reviewing:'검토중', adopted:'채택', done:'제작완료' };
+  tbody.innerHTML = data.items.map(it => {
+    const prod = it.production
+      ? `${it.production.stage}${it.production.overlayMode ? ' · 오버레이' : ''}`
+      : '<span style="color:var(--text3)">미착수</span>';
+    return `
+    <tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:10px 12px" title="${it.verdict ? it.verdict.replace(/"/g,'&quot;') : ''}">${it.title}</td>
+      <td style="padding:10px 12px;color:var(--text3)">${it.category || '—'}</td>
+      <td style="padding:10px 12px;color:var(--text3)">${it.viewCount != null ? it.viewCount.toLocaleString() : '—'}${it.velocity != null ? ` / ${it.velocity.toLocaleString()}v` : ''}</td>
+      <td style="padding:10px 12px">${STATUS_LABEL[it.status] || it.status}</td>
+      <td style="padding:10px 12px">${it.participationScore != null ? it.participationScore : '—'}</td>
+      <td style="padding:10px 12px">${prod}</td>
+    </tr>`;
+  }).join('');
 }
 
 // 채널 전환

@@ -10941,6 +10941,68 @@ const leaderStatusHandler = async (req, res) => {
 mcpRouter.get('/leader-status', leaderStatusHandler)
 app.get('/mobile/leader-status', leaderStatusHandler)
 
+// ── GET /api/external/virtal-line-status — Virtal 스튜디오(포트 3100)+트렌드레이더(포트 3000)
+// 산출물을 서버사이드로 모아 content_matrix_v3.html "에이전트 리더" 탭에서 유형별로 교차확인할 수
+// 있게 정규화해서 돌려준다(2026-12-19, 성준님 "콘텐츠 유형별 기획·진행관리 자동화" 확장 1호 —
+// Virtal 라인부터. 블렌더 VFX 라인은 1~2주 심화테스트 후 별도 착수). 트렌드레이더 이슈 id와
+// Virtal 프로젝트 id가 같은 포맷(issue_<ts>_<rand>)을 공유해서 id로 바로 조인 가능(실측 확인).
+// 둘 다 로컬 전용 dev 서버라 꺼져 있을 수 있음 — 한쪽이 죽어도 나머지는 그대로 보여준다(fail-soft).
+async function fetchJsonWithTimeout(url, ms = 4000) {
+  const ctrl = new AbortController()
+  const t = setTimeout(() => ctrl.abort(), ms)
+  try {
+    const r = await fetch(url, { signal: ctrl.signal })
+    if (!r.ok) throw new Error(`HTTP ${r.status}`)
+    return { ok: true, data: await r.json() }
+  } catch (err) {
+    return { ok: false, error: err.message }
+  } finally {
+    clearTimeout(t)
+  }
+}
+function virtalStageLabel(p) {
+  if (p.scriptConfirmed) return '대본 확정'
+  if (p.script) return '대본 작성중'
+  if (p.prep) return '원본 준비중'
+  return '가져오기만'
+}
+app.get('/api/external/virtal-line-status', async (req, res) => {
+  const [virtal, radar] = await Promise.all([
+    fetchJsonWithTimeout('http://localhost:3100/api/projects'),
+    fetchJsonWithTimeout('http://localhost:3000/api/issues'),
+  ])
+  const projects = virtal.ok ? (virtal.data?.projects || []) : []
+  const projectById = new Map(projects.map(p => [p.id, p]))
+  const items = (radar.ok ? (radar.data?.items || []) : [])
+    .filter(it => it.status !== 'dropped')
+    .map(it => {
+      const p = projectById.get(it.id)
+      return {
+        id: it.id,
+        title: it.title,
+        category: it.extra?.category || null,
+        platform: it.extra?.platform || null,
+        channel: it.extra?.channel || null,
+        viewCount: it.extra?.viewCount ?? null,
+        velocity: it.extra?.velocity ?? null,
+        status: it.status,
+        verdict: it.analysis?.verdict || null,
+        modeRecommended: it.analysis?.mode_recommended || null,
+        rawFootage: it.analysis?.raw_footage ?? null,
+        participationScore: it.analysis?.participation?.score ?? null,
+        whyQuestion: it.analysis?.why_question || null,
+        production: p ? { stage: virtalStageLabel(p), updatedAt: p.updatedAt, overlayMode: !!p.overlayMode } : null,
+      }
+    })
+  res.json({
+    ok: true,
+    generatedAt: new Date().toISOString(),
+    virtal: { ok: virtal.ok, error: virtal.error, projectCount: projects.length },
+    radar: { ok: radar.ok, error: radar.error },
+    items,
+  })
+})
+
 // ── GET /api/mcp/active-episode — 모바일 상황실용: 활성 에피소드의 episodeId+코드 (2026-10-11) ──
 // gate-eligibility/leader-status 는 코드(episodeCode)만 돌려줘서, studio-approve-g4/mobile-hold 가
 // 요구하는 episodeId(studio-state.json 의 episodes 키)를 모바일 화면이 따로 알아낼 방법이 필요했음.
