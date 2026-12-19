@@ -205,10 +205,31 @@ async function checkCompose({ cuts, gp, dirs }) {
   // 다른 용도(수동 ffmpeg 분할화면 후 concat 제외 메모)로 pipSegments 필드를 재사용한 것 —
   // 2026-12-19 성준님 요청으로 IG_R15 배선점검 중 발견, 숫자 키만 세어 오탐 제거.
   const pipCuts = cuts.filter(c => c.pipSegments && Object.keys(c.pipSegments).some(k => /^\d+$/.test(k))).map(c => c.no)
+  // 2026-12-19(성준님 IG_R15 실측점검 — "컷2,3 합성 진행은 fail 표시만 뜨고 실제 합성절차는 여기에
+  // 안남아있다"): pipSegments의 `target` 필드(숫자 키든 비숫자 메모 키든 상관없이, proxy.js
+  // assembleMakingFilm/concat-video의 pipTargets 로직이 그대로 읽는 바로 그 필드)는 "이 컷(target)의
+  // 영상이 다른 컷 안에 수동/합성으로 흡수돼서 독립 파일로 안 남는다"는 선언 — 이걸 먼저 모아두면
+  // 아래 "G4 승인인데 영상 없음" fail이 뜰 때 "왜 없는지"를 바로 옆에 적어줄 수 있다. 정직한 fail
+  // 표시 자체는 유지하되(파일이 없다는 사실은 안 바뀜), 원인을 사람이 또 grep/studio-state.json
+  // 뒤지지 않게 매번 실측해서 보여줌.
+  const manualMergeCuts = []  // [{no, absorbs, note}] — no 컷이 absorbs 컷을 흡수
+  for (const c of cuts) {
+    for (const spec of Object.values(c.pipSegments || {})) {
+      if (spec?.target != null) manualMergeCuts.push({ no: c.no, absorbs: Number(spec.target), note: spec.note || null })
+    }
+  }
+  const excludedBy = new Map(manualMergeCuts.map(m => [m.absorbs, m]))
   for (const cut of cuts) {
     const base = path.join(dirs.video, `cut_${pad(cut.no)}.mp4`)
     const st = statOf(base)
-    if (!st) { if (gp[`cut_${cut.no}`]?.g4) issues.push({ cut: cut.no, level: 'fail', msg: 'G4 승인인데 컷 영상 없음' }); continue }
+    if (!st) {
+      if (gp[`cut_${cut.no}`]?.g4) {
+        const merge = excludedBy.get(cut.no)
+        if (merge) issues.push({ cut: cut.no, level: 'warn', msg: `G4 승인 당시와 달리 컷${merge.no} 수동합성에 흡수되어 독립 파일 없음(의도된 제외${merge.note ? ' — ' + merge.note : ''})` })
+        else issues.push({ cut: cut.no, level: 'fail', msg: 'G4 승인인데 컷 영상 없음' })
+      }
+      continue
+    }
     const p = await probeStreams(base)
     if (!p?.ok || p.video < 1 || p.duration <= 0.3) { issues.push({ cut: cut.no, level: 'fail', msg: `영상 손상(비디오 ${p?.video ?? 0}개 · ${(p?.duration || 0).toFixed(1)}초)` }); continue }
     sumDur += p.duration
@@ -222,7 +243,7 @@ async function checkCompose({ cuts, gp, dirs }) {
     verified++
   }
   const okText = `컷 영상 ${verified}/${cuts.length}개 재생 가능${silent.length ? ` · 무음 컷 ${nums(silent)}(대사 없음)` : ''}`
-  return finish({ issues, verified, total: cuts.length, okText, emptyText: '컷 영상 아직 없음', extra: { silentCuts: silent, sumDuration: Number(sumDur.toFixed(2)), pipCuts } })
+  return finish({ issues, verified, total: cuts.length, okText, emptyText: '컷 영상 아직 없음', extra: { silentCuts: silent, sumDuration: Number(sumDur.toFixed(2)), pipCuts, manualMergeCuts } })
 }
 
 // 나레이션 미리듣기(06_publishing/cut_NN_final·preview.mp4) — 11/9 사고가 터진 바로 그 파일.

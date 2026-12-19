@@ -1,11 +1,11 @@
 {
-  "activeTab": "monitor",
+  "activeTab": "script",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
     "remainingChars": 88976
   },
-  "activeEpisodeId": "ep_1797066294723",
+  "activeEpisodeId": "ep_1796621126076",
   "openTabIds": [
     "ep_1787406807164",
     "ep_1786261078428",
@@ -17363,271 +17363,622 @@
         }
       ],
       "scriptRaw": "",
-      "createdAt": "2026-12-12T09:04:54.723Z"
+      "createdAt": "2026-12-12T09:04:54.723Z",
+      "tabState": {
+        "videoTabState": {
+          "videoClips": {
+            "cut-1": [
+              {
+                "url": "blob:http://localhost:5173/e07b881a-5675-4796-a7b9-106500a4dcde",
+                "name": "Woman_drinking_iced_coffee_da052e66_1080p.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1797162475915,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_01_clip_1.mp4"
+              }
+            ],
+            "cut-2": [
+              {
+                "url": "blob:http://localhost:5173/f5216f79-b27e-4b6d-a561-e346d3db98e5",
+                "name": "Woman_speaking_on_phone_6ef76aa0_1080p.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1797162482024,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_02_clip_new1797343419219.mp4"
+              }
+            ],
+            "cut-3": [
+              {
+                "url": "blob:http://localhost:5173/8203812a-3431-4fba-8a1e-27885554ee89",
+                "name": "Woman_reacting_with_surprise_on_bda53e53_1080p.mp4",
+                "duration": 4.01,
+                "trimStart": 0,
+                "trimEnd": 4.01,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1797162525840,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_03_clip_new1797343447318.mp4"
+              }
+            ],
+            "cut-4": [
+              {
+                "url": "blob:http://localhost:5173/58c8a08c-3ba6-4416-8dae-fefa591feaea",
+                "name": "Woman_holding_iced_coffee_cup_994db02d_1080p.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1797162537788,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_04_clip_1.mp4"
+              }
+            ],
+            "cut-5": [
+              {
+                "url": "blob:http://localhost:5173/66a51d78-22bc-4de7-8869-16e8f21456b1",
+                "name": "Woman_speaking_and_smiling_f8415fb4_1080p.mp4",
+                "duration": 8,
+                "trimStart": 0,
+                "trimEnd": 8,
+                "useFullDuration": true,
+                "ratio": "9:16",
+                "staging": false,
+                "keepAudio": true,
+                "createdAt": 1797223699008,
+                "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_05_clip_1.mp4"
+              }
+            ]
+          },
+          "g4Approved": {},
+          "selectedCutId": "cut-1",
+          "subtitles": {
+            "cut-3": [
+              {
+                "start": 0,
+                "end": 4.01,
+                "text": "어떻게 알았어?"
+              }
+            ]
+          }
+        },
+        "ttsTabState": {
+          "audioUrls": {},
+          "audioTexts": {},
+          "g3Confirmed": {},
+          "focusCutId": null,
+          "voiceTabs": {
+            "cut-4": [
+              {
+                "id": "v1",
+                "label": "목소리 1",
+                "voiceId": "RmYuvmCbqOMBJxDLW4k8"
+              }
+            ],
+            "cut-5": [
+              {
+                "id": "v1",
+                "label": "목소리 1",
+                "voiceId": "RmYuvmCbqOMBJxDLW4k8"
+              }
+            ]
+          },
+          "tracks": {
+            "cut-4__v1": [
+              {
+                "id": "track_1797176353614_i0qc",
+                "type": "narration",
+                "text": "한국 사람들은 겨울에도 아이스 아메리카노를 마셔요. 줄여서 얼죽아 — 얼어 죽어도 아이스",
+                "speaker": null,
+                "url": null,
+                "voiceId": "",
+                "settings": {
+                  "speed": 0.85,
+                  "stability": 55,
+                  "similarity": 75
+                }
+              }
+            ],
+            "cut-5__v1": [
+              {
+                "id": "track_1797176361578_f7pj",
+                "type": "narration",
+                "text": "그래도 이 맛은, 포기할 수 없죠.",
+                "speaker": null,
+                "url": null,
+                "voiceId": "",
+                "settings": {
+                  "speed": 0.85,
+                  "stability": 55,
+                  "similarity": 75
+                }
+              }
+            ]
+          }
+        },
+        "voiceInsertState": {
+          "tracks": {},
+          "segFix": {}
+        },
+        "studioTabState": {
+          "imageRatio": {}
+        },
+        "thumbnail": {
+          "text": "",
+          "fontSize": 48,
+          "color": "#ffffff",
+          "shadowColor": "#000000",
+          "bold": true,
+          "textY": 70,
+          "ratio": "9:16",
+          "bgImageUrl": "",
+          "posterLayers": []
+        },
+        "publishing": {
+          "youtube": {
+            "title": "일상공감 🧊 한겨울에도 아이스 아메리카노 못 끊는 한국인들 | 얼죽아 브이로그",
+            "description": "겨울에도 아이스 아메리카노를 손에서 놓지 못하는 순간, 공감되지 않나요? 이런 작은 일상공감이 모여 하루가 더 따뜻해지는 것 같아요. '얼죽아'(얼어 죽어도 아이스)라는 말이 괜히 생긴 게 아니죠 😄 추운 날씨에도 차가운 커피를 고집하는 감정표현, 너무 한국인스럽지 않나요? 여러분도 이 일상공감 하나쯤은 가지고 있을 거예요. 얼죽아 동지라면 댓글로 인증해주세요 ☕❄️ 그 솔직한 감정표현, 여기서 마음껏 풀어봐요.",
+            "tags": "얼죽아, 아이스아메리카노, 일상공감, 감정표현, 한국일상, 겨울커피, 커피브이로그, 얼어죽어도아이스, 한국문화, 공감영상, 일상브이로그, 쇼츠, 겨울브이로그, 커피중독, 한국인특징"
+          },
+          "instagram": {
+            "title": "한겨울에도 아이스 아메리카노 ☕❄️ 얼죽아 공감",
+            "description": "12월인데도 얼음 꽉 채운 아이스 아메리카노 ☕❄️ 이거 진짜 일상공감 아닌가요? 추운 날 손이 꽁꽁 얼어도 차가운 커피를 포기 못 하는 그 감정표현, 너무 솔직하고 사랑스럽잖아요 🥹 '얼죽아' — 얼어 죽어도 아이스. 이 말이 존재한다는 것 자체가 최고의 일상공감 아닐까요. 여러분의 겨울 커피 루틴도 댓글로 알려주세요 💬 그 솔직한 감정표현, 우리끼리만 알아요 🤫",
+            "tags": "#얼죽아 #아이스아메리카노 #일상공감 #감정표현 #한국일상 #겨울커피 #커피스타그램 #공감 #한국문화 #얼어죽어도아이스 #일상 #커피중독 #릴스 #겨울일상 #한국인특징"
+          },
+          "tiktok": {
+            "title": "한겨울에도 아이스 아메리카노 🧊☕ 얼죽아 실화냐",
+            "description": "겨울에도 얼음 가득 아이스 아메리카노… 이거 진짜 일상공감이지 않아요? 😂❄️ '얼죽아' 문화, 외국인들한테 설명하면 항상 충격받음 ㅋㅋㅋ 이 솔직한 감정표현이 너무 한국인스럽고 귀엽지 않나요 🥺 얼죽아 동지들 모여라 👇 여러분의 일상공감 댓글로 풀어봐요!",
+            "tags": "#얼죽아 #아이스아메리카노 #일상공감 #감정표현 #한국일상 #겨울커피 #공감 #한국문화 #틱톡 #얼어죽어도아이스 #커피중독 #겨울일상 #한국인특징 #쇼츠 #커피"
+          }
+        }
+      }
     }
   },
   "episode": {
-    "number": 1010,
-    "title": "한겨울에도 아이스 아메리카노",
-    "location": "카페",
-    "mood": "감성",
-    "cutCount": 5,
-    "contentType": "IG_R",
-    "topicCode": "LIF",
+    "number": 1009,
+    "title": "일본 레트로 파일럿 - 레코드가게의 마지막 손님",
+    "location": "기타",
+    "mood": [
+      "감성",
+      "치명"
+    ],
+    "cutCount": 9,
+    "contentType": "JR_P",
+    "topicCode": "SOC",
     "scnCode": "REL",
-    "instaNum": "R15",
-    "character": "서여리 - 20대 초반 한국 여성, 긴 웨이비 다크 브라운 헤어, 자연스러운 피부결, 골드 목걸이, K-모델 포스, 차분하지만 가끔은 엉뚱한 반전매력, AI 크리에이터",
-    "code": "IG_R15",
+    "instaNum": "",
+    "character": "",
+    "code": "JR_P01",
     "finishMode": "cutter",
-    "masterCode": "[IG_R15] :: [PL:IG_RL] :: [SP:IN.HM.TZ_AF.LT_WM] :: [CH:YR_VD+HJ_VD] :: [SH:SH_ECU+SH_MCU] :: [F군:미설정]",
-    "epHeaderRaw": "",
-    "scriptTailRaw": "[엔딩 카드] (마지막 2~3초, 오버레이 — 시즌1 공통 포맷, 단일안)\nEN: \"Team iced, or team hot? 👇\"\nKR: 당신은 얼죽아? 아니면 뜨아 파?\nJP: あなたは「オルジュカ」派?それとも温かい派?\n\n[캡션]\nKR: 12월인데도 아이스 아메리카노. 한국 사람들은 겨울에도 아이스커피를 마셔요 — 줄여서 '얼죽아',\n  얼어 죽어도 아이스 아메리카노라는 뜻이에요. 당신은 얼죽아? 아니면 뜨아 파?\nEN: Iced coffee, even in December. Koreans drink iced coffee all winter long — we call it \"eoljuka,\"\n  short for \"I'd rather freeze than skip iced coffee.\" Team iced, or team hot?\nJP: 12月でもアイスコーヒー。韓国人は冬でもアイスコーヒーを飲みます—「オルジュカ」、凍え死んでも\n  アイスコーヒーという意味。あなたはどっち派?\n\n[해시태그]\n#Eoljuka #얼죽아 #아이스아메리카노 #KoreanWinter #IcedCoffee #AICreator #韓国あるある #アイスコーヒー\n\n[고정 댓글]\n이번 EP2(12/18 금): 바닥 난방 '온돌' 이야기, 지아가 이번엔 어떻게 알까요? / Next up EP2 (Fri 12/18):\n  Korea's heated floors, \"ondol\" — how will she know this time? / 次回EP2(12/18金):床暖房「オンドル」、\n  今度はどうやってわかるの?\n\n[체크]\n- \"지아는 다 알아\" 시즌1 EP1, 지아 등장 방식=A(전화, 기본·기준선) — EP2부터 B~F로 변주, 4주 뒤\n  방식별 시청 비율 비교 예정(기록표에 '지아 등장 방식' 열 추가)\n- 사실확인 완료(2026-12-10): '얼죽아' 표현 신뢰도 높음, 그대로 사용 가능\n- LOOK.A/LOOK.B 2026-12-12 성준님 레퍼런스 이미지로 확정 완료 — characters.json yeori.looks.home01\n  / jia.looks.home01 등록(파일: downloads/flow/character/yeori-body-home01.jpg,\n  jia-body-home01.jpg). 지아 쪽은 의상만 차용하고 헤어(short wavy bob+curtain bangs)는 레퍼런스와\n  다르게 그대로 유지 — 캐릭터 얼굴/헤어 일관성(negativePrompt) 우선, 의상 변경과 얼굴 변경은\n  별개라는 원칙 적용\n- 성준님 지시(2026-12-12): \"평범한 의상 연출은 극히 예외적인 설정\" — 앞으로 모든 편에서 기본값/\n  무난한 옷차림으로 때우지 말고 항상 패션 스타일을 신경써서 연출할 것(일반 원칙, 이 편에 국한되지\n  않음)\n- 분할화면(M2) 구조: [CUT 2](지아)·[CUT 3](여리)은 각각 4초 독립 생성, 재생 순서가 아니라\n  04_making에서 좌/우 50:50 분할화면으로 합성 — 자동 PIP 노드는 쓰지 않음(PIP는 인셋박스 합성이라\n  다른 효과). 한 컷에 두 인물을 동시에 넣지 않는 이유는 [[feedback_no_names_in_generation_prompts]]\n  기준과 동일(2026-12-08 JR_P01에서 확인된 \"한 컷엔 하나의 IP/VP만 파싱\" 제약과도 맞음)\n- CUT3의 CA_ZI(gentle zoom in)는 코드북에 크래시줌 전용 코드가 없어 대체 표기, 실제로는 0.5초\n  스냅 줌으로 VP에 직접 서술함(기존 taxonomy와 대조 확인 권장, R13/R14의 MD_PLF 추정 표기와 동일 패턴)\n- 지아 실제 얼굴 등장 — characters.json jia 레퍼런스 이미지(jia-face.jpg/jia-closeup.jpg) 생성 시\n  반드시 참조, 보이스는 jia.voiceId(5n5gqmaQi9Ewevrz7bOS) 참조\n- AI 라벨 부착 확인(게시 시)\n- ⚠️ EN/JP 라인은 scriptParserV3.js가 파싱하는 필드가 아님(참고용 텍스트) — 수동 2단 레이아웃,\n  일본어 문구는 게시 전 원어민 확인 필수\n- 엔딩 카드는 시즌1 공통 포맷(질문형 단일안)이라 이 편부터 A/B 게이트 테스트 대상 아님\n- MD_PLF류 추정 표기는 기존 taxonomy에 없어 임시 표기(R13/R14와 동일 패턴) — 대조 확인 권장"
+    "masterCode": "",
+    "epHeaderRaw": "EP     : JR_P01_RECORDSHOP\nTITLE  : 레코드가게의 마지막 손님 (가제)\n배경   : 헤이세이 버블 후반(1990년대 말), 폐업 직전의 골목 레코드숍, 해질녘~초저녁\n반복모티프: 시든 벚꽃잎 한 장 (채널 공통 시그니처 — 매 에피소드 등장)\n채널3대축 적용:\n  · 반복배경 — 자판기(이 트랙에선 환하게 불 켜진 채 홀로 돌아가는 기계의 대비로 등장)\n  · 시그니처컷 — CRT 노이즈 텍스처로 로고만 암전 직후 1초 노출(글자 없음, 설명 늦추기)\n  · 오디오시그널 — 턴테이블 바늘 소리로 엔딩 컷\n레퍼런스: 오사와 레코드숍 외관 / 다카야마 산마치 거리(셔터거리) / 자판기 거리\n대사: 전체 컷 공통 \"없음\" — 스토리텔링은 전적으로 화면/동작/편집으로 전달\n\n── 등장인물 (고유명 없음, 아래 전체 기술을 매 컷 IP에 반복) ──\nP1 (가게 주인, 노년 남성):\n  an elderly Japanese man in his late 60s, short graying hair neatly combed back,\n  deep smile lines around his eyes, round wire-frame glasses, a worn beige cardigan\n  over a faded plaid flannel shirt with sleeves slightly rolled, an old analog\n  wristwatch, slightly stooped posture, slow deliberate hand movements, calm\n  weathered face with quiet dignity\n\nP2 (젊은 여성 손님):\n  a young Japanese woman in her early-to-mid 20s, shoulder-length straight bob\n  with a soft inward curl at the ends, late-1990s bubble-era fashion — an\n  oversized cream wool cardigan over a simple dark turtleneck, straight-leg\n  trousers, a small structured shoulder bag with a thin strap, minimal natural\n  makeup, quiet composed expression, gentle unhurried movements\n\n── 장소 (고정, 매 컷 IP에 해당 블록 반복) ──\nLOC.EXT (가게 외부): a narrow Japanese shotengai back-alley at dusk, a small\n  record shop storefront with its metal shutter halfway down, faded concert\n  posters and a dusty record rack visible through the glass, a single bicycle\n  parked out front with a small wicker front basket holding one wilted cherry\n  blossom petal, one or two vintage vending machines glowing brightly along the\n  side wall while the rest of the alley sits in near-darkness, tangled overhead\n  utility wires, no people in frame\n\nLOC.INT (가게 내부): inside a small cramped record shop, floor-to-ceiling\n  wooden shelves lined with vinyl records, faded band and concert posters on\n  the walls, a vintage turntable on the front counter spinning a city-pop\n  record, warm dim incandescent lighting, an old wall clock ticking, fine dust\n  motes faintly visible drifting in the light\n\n── 영상 공통 톤 (매 컷 VP/IP에 적용) ──\n필름/색감: 1990s consumer camcorder / VHS-adjacent archival home-video look,\n  warm amber incandescent interior light mixed with cool dusk exterior light,\n  soft highlight bleeding, fine video grain, gentle vignette, muted natural\n  colors, no digital sharpness, no modern color grading\n카메라: mostly steady handheld with only a gentle natural float, slow casual\n  manual reframing, occasional soft focus hunt — NOT a stabilized gimbal shot,\n  NOT drone/crane movement\n오디오(전체): 시티팝 신스 루프 배경음(은은하게), 대사 전혀 없음, 환경음(벽시계\n  초침/발소리/문종/레코드 마찰음 등)은 컷별로 명시, 마지막 컷만 신스 페이드아웃\n  후 턴테이블 바늘 올라가는 소리로 컷\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 1]  BR_VD — 스틸컷(오프닝, 시네마그래프 처리) / 6초\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: LOC.EXT. 정지 구도 위에 미세 국소모션만 얹는 시네마그래프 — 정지화면이지만\n    \"사진이 숨을 쉬고 있다\"는 느낌. 인물 없음.\nSP: LOC.EXT\nPL: BR_VD\nCH: 없음\nDL: 없음\nNR: 없음\nSH: SH_WS (풀샷, 가게 전면+자판기+자전거 한 프레임)\nCA: CA_ST (고정 — 단, 포스트에서 미세 흔들림+줌인 레이어 추가)\nMD: MD_REL (정적, 함축적 여운)\nAC: 없음(국소모션은 아래 포스트 처리 참고)\nLOOK_ID: 없음\nDU: 6\n오디오:\n  BGM: 없음(무음에 가깝게, 희미한 거리 앰비언스만)\n  음성: 없음\n  효과음: 없음\n  앰비언스: 아주 희미한 자판기 냉각팬 소리, 먼 곳의 바람 소리\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     셔터 반쯤 내려간 레코드숍 전면 / 해질녘 / 옆벽 자판기만 환함\nCH(캐릭터):   없음 — 사람이 떠난 자리\nSH(샷):       풀샷 — 가게 전면+자전거+자판기 한 프레임\nCA(카메라):   고정(포스트: 핸드헬드 미세 흔들림+서서히 당겨지는 줌인 추가)\nAC(동작):     없음(정지) — 국소모션만: 자판기 불빛 깜빡임 / 바구니 속 벚꽃잎\n              가장자리 미세 떨림 / 유리창 반사 속 작은 그림자 / 꽃잎 조각 서행 하강\nMD(감정):     함축적, 정적, 여운 — \"사람이 떠난 자리에 기계만 홀로 빛난다\"\nDL(대사):     없음\nNR(나레이션): 없음\n포스트 처리: [[project_stillcut_cinemagraph_pipeline_build_2026_12_08]] 기법\n  적용 대상 — stillcut_motion.py(국소모션 4요소)→source-to-cut(카메라 흔들림/\n  줌인, zoom-in+shake=true, 줌 중심점은 자판기 쪽으로 앵커) 순서로 합성\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nWIDE SHOT —\na narrow Japanese shotengai back-alley at dusk, a small record shop storefront\nwith its metal shutter halfway down, faded concert posters and a dusty record\nrack visible through the glass, a single bicycle parked out front with a small\nwicker front basket holding one wilted cherry blossom petal, one or two\nvintage vending machines glowing brightly along the side wall while the rest\nof the alley sits in near-darkness, tangled overhead utility wires,\nno people in frame, quiet and still,\nlate dusk fading light, vertical 4:5,\n1990s consumer camcorder archival home-video look, warm amber vending-machine\nglow against cool dusk blue, fine video grain, gentle vignette,\nphotorealistic, cinematic\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nVP (영상 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\n(참고용 — 실제 제작은 AI 영상생성이 아니라 스틸컷 합성 파이프라인 사용, 아래는\n국소모션 소스 클립 설계 메모)\n\n① 자판기 불빛이 아주 약하게 깜빡인다(flicker) — 절대 완전히 꺼지지 않음\n② 바구니 속 시든 벚꽃잎 한 장의 가장자리가 바람에 미세하게 떨린다 — 위치/방향 불변\n③ 유리창 반사 속, 작고 흐릿한 그림자 하나가 먼 배경을 천천히 가로지르다 사라짐\n④ 공중의 꽃잎 조각 한두 개가 아주 느리게 하강 — 바닥 도달 전 루프 종료\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 2]  NPC_VD — 1막① 턴테이블 / 8초\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: LOC.INT. 낡은 턴테이블 위에서 시티팝 레코드가 돌고 있다. 클로즈업에서\n    서서히 풀백.\nSP: LOC.INT\nPL: NPC_VD\nCH: 없음(사물 클로즈업 — 레코드/턴테이블)\nDL: 없음\nNR: 없음\nSH: SH_CU → SH_MS (턴테이블 클로즈업에서 가게 전경으로 풀백)\nCA: CA_PS (부드러운 풀백)\nMD: MD_REL (고요한 일상)\nAC: AT_none (레코드 회전만)\nLOOK_ID: 없음\nDU: 8\n오디오:\n  BGM: 시티팝 신스 루프(여기서부터 시작, 은은하게)\n  음성: 없음\n  효과음: 턴테이블 바늘이 레코드 홈을 타는 미세한 마찰음\n  앰비언스: 벽시계 초침 소리\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     가게 내부 / 낡은 턴테이블 / 따뜻한 백열등\nCH(캐릭터):   없음 — 사물(레코드/턴테이블) 클로즈업\nSH(샷):       클로즈업 → 미디엄샷(풀백)\nCA(카메라):   부드러운 풀백\nAC(동작):     레코드판이 돌아가는 모습만, 카메라가 서서히 뒤로 빠지며 가게\n              전경 드러남\nMD(감정):     고요하고 따뜻한 일상의 시작\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nKeep the interior shop layout and composition exactly identical to the\nestablished establishing shot — same shelf positions, same counter\nposition, same camera framing — and reflect only the character staging\nand action within it.\n\nCLOSEUP SHOT —\ninside a small cramped record shop, floor-to-ceiling wooden shelves lined\nwith vinyl records, faded band and concert posters on the walls, a vintage\nturntable on the front counter spinning a city-pop record, warm dim\nincandescent lighting, an old wall clock ticking, fine dust motes faintly\nvisible drifting in the light,\nextreme close-up of a vinyl record spinning on an old turntable,\ntonearm needle resting in the groove, warm incandescent light reflecting\noff the record surface,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone, fine video grain, gentle vignette, photorealistic, cinematic\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nVP (영상 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nFirst 0-3s: extreme close-up on the spinning record, needle gently\nriding the groove, warm light glinting off vinyl surface.\n\nNext 3-6s: camera slowly pulls back, revealing the counter and\nshelves of records behind it, soft handheld float.\n\nFinal 6-8s: wide enough to see the quiet shop interior, record still\nspinning, warm dim light throughout.\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 3]  NPC_VD — 1막② 주인의 정리 / 6초\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: LOC.INT. 주인이 혼자 진열대의 레코드를 정리한다. 벽시계가 보인다.\nSP: LOC.INT\nPL: NPC_VD\nCH: an elderly Japanese man in his late 60s, short graying hair neatly combed back, deep smile lines around his eyes, round wire-frame glasses, a worn beige cardigan over a faded plaid flannel shirt with sleeves slightly rolled, an old analog wristwatch, slightly stooped posture, slow deliberate hand movements, calm weathered face with quiet dignity\nDL: 없음\nNR: 없음\nSH: SH_MS (미디엄샷, 진열대 앞)\nCA: CA_ST (고정, 약간의 자연스러운 핸드헬드 흔들림)\nMD: MD_REL (담담함, 익숙한 손놀림)\nAC: AT_organize (레코드를 하나씩 꺼내 순서대로 다시 꽂는 동작)\nLOOK_ID: 없음\nDU: 6\n오디오:\n  BGM: 시티팝 신스 루프 유지\n  음성: 없음\n  효과음: 레코드 케이스가 서로 스치는 소리\n  앰비언스: 벽시계 초침 소리, 창밖 아주 먼 거리 소음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     가게 내부 / 레코드 진열대 앞 / 벽시계 보임\nCH(캐릭터):   노년의 가게 주인 — 베이지 가디건+체크 남방, 무테안경\nSH(샷):       미디엄샷 — 진열대와 주인을 한 프레임에\nCA(카메라):   고정(자연스러운 핸드헬드 흔들림)\nAC(동작):     레코드를 하나씩 꺼내 확인하고 순서대로 다시 꽂는 익숙한 손놀림\nMD(감정):     담담하고 익숙한 일상 — 특별할 것 없는 하루\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nKeep the interior shop layout and composition exactly identical to the\nestablished establishing shot — same shelf positions, same counter\nposition, same camera framing — and reflect only the character staging\nand action within it.\n\nMEDIUM SHOT —\nan elderly Japanese man in his late 60s, short graying hair neatly combed\nback, deep smile lines around his eyes, round wire-frame glasses, a worn\nbeige cardigan over a faded plaid flannel shirt with sleeves slightly\nrolled, an old analog wristwatch, slightly stooped posture, slow deliberate\nhand movements, calm weathered face with quiet dignity, standing in front\nof tall record shelves,\ninside a small cramped record shop, floor-to-ceiling wooden shelves lined\nwith vinyl records, faded band and concert posters on the walls, a vintage\nturntable on the front counter spinning a city-pop record, warm dim\nincandescent lighting, an old wall clock ticking, fine dust motes faintly\nvisible drifting in the light,\none hand pulling a record partway out to check its sleeve, the other\nhand resting on the shelf, an old wall clock visible on the wall behind him,\ncalm focused expression, unhurried everyday gesture,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone, fine video grain, gentle vignette, photorealistic, cinematic\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nVP (영상 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nFirst 0-3s: he pulls a record partway out, checking its sleeve\nwith a practiced glance, calm unhurried movement.\n\nNext 3-5s: slides it back into place, reaches for the next one,\nwall clock visible behind him.\n\nFinal 5-7s: continues the quiet routine, shoulders slightly\nstooped, face calm and familiar with the task.\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 4]  NPC_VD — 2막① 손님 등장 / 8초\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: LOC.INT. 문 열리는 소리. 젊은 여성 손님이 들어와 말없이 진열대를 훑는다.\nSP: LOC.INT\nPL: NPC_VD\nCH: a young Japanese woman in her early-to-mid 20s, shoulder-length straight bob with a soft inward curl at the ends, late-1990s bubble-era fashion — an oversized cream wool cardigan over a simple dark turtleneck, straight-leg trousers, a small structured shoulder bag with a thin strap, minimal natural makeup, quiet composed expression, gentle unhurried movements (+ 배경에 P1 작게 보임, 고개만 살짝 들어 손님 쪽 확인)\nDL: 없음\nNR: 없음\nSH: SH_MS (문 쪽에서 들어오는 손님을 정면으로)\nCA: CA_ST\nMD: MD_REL (차분한 등장)\nAC: AT_enter (문을 열고 들어와 진열대 쪽으로 천천히 이동, 시선으로 훑기)\nLOOK_ID: 없음\nDU: 8\n오디오:\n  BGM: 시티팝 신스 루프 유지\n  음성: 없음\n  효과음: 가게 문의 작은 종소리(도어벨), 발소리\n  앰비언스: 벽시계 초침 소리\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     가게 내부 / 입구 쪽 / 진열대\nCH(캐릭터):   젊은 여성 손님 — 크림색 니트 가디건+터틀넥, 단발\nSH(샷):       미디엄샷 — 문에서 들어오는 전신\nCA(카메라):   고정\nAC(동작):     문을 열고 들어와 천천히 진열대 쪽으로 걸어가며 시선으로 훑어봄,\n              배경에서 주인이 고개만 살짝 들어 확인\nMD(감정):     차분하고 정중한 등장, 서두르지 않음\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nKeep the interior shop layout and composition exactly identical to the\nestablished establishing shot — same shelf positions, same counter\nposition, same camera framing — and reflect only the character staging\nand action within it.\n\nMEDIUM SHOT —\na young Japanese woman in her early-to-mid 20s, shoulder-length straight bob\nwith a soft inward curl at the ends, late-1990s bubble-era fashion — an\noversized cream wool cardigan over a simple dark turtleneck, straight-leg\ntrousers, a small structured shoulder bag with a thin strap, minimal natural\nmakeup, quiet composed expression, gentle unhurried movements, just stepping\nthrough the shop entrance,\ninside a small cramped record shop, floor-to-ceiling wooden shelves lined\nwith vinyl records, faded band and concert posters on the walls, a vintage\nturntable on the front counter spinning a city-pop record, warm dim\nincandescent lighting, an old wall clock ticking, fine dust motes faintly\nvisible drifting in the light, a small doorbell visible above the door,\nin the soft background an elderly Japanese man in his late 60s, short\ngraying hair neatly combed back, deep smile lines around his eyes, round\nwire-frame glasses, a worn beige cardigan over a faded plaid flannel shirt\nwith sleeves slightly rolled, an old analog wristwatch, slightly stooped\nposture, calm weathered face with quiet dignity, glancing up briefly from\nthe shelves,\nquiet composed expression, unhurried entrance,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone, fine video grain, gentle vignette, photorealistic, cinematic\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nVP (영상 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nFirst 0-3s: door opens, small doorbell sound, she steps inside\nquietly, composed expression.\n\nNext 3-6s: she walks slowly toward the record shelves, eyes\nscanning the spines unhurried, the shopkeeper glances up briefly.\n\nFinal 6-8s: she slows in front of a shelf, attention settling\non one section.\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 5]  NPC_VD — 2막② 레코드를 고르다 / 8초\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: LOC.INT. 손님이 레코드 한 장을 집어 들고, 주인에게 건넨다. 포장하는\n    손 클로즈업.\nSP: LOC.INT\nPL: NPC_VD\nCH: a young Japanese woman in her early-to-mid 20s, shoulder-length straight bob, oversized cream wool cardigan over a dark turtleneck + an elderly Japanese man in his late 60s, short graying hair, worn beige cardigan over a faded plaid flannel shirt (손 클로즈업 위주)\nDL: 없음\nNR: 없음\nSH: SH_MCU → SH_ECU (손님 상반신에서 손 익스트림 클로즈업으로)\nCA: CA_ST\nMD: MD_REL (조용한 교감, 미소)\nAC: AT_select_handoff (레코드를 뽑아 확인 후 카운터에 내려놓음 → 주인이 받아\n    포장하는 손)\nLOOK_ID: 없음\nDU: 8\n오디오:\n  BGM: 시티팝 신스 루프 유지\n  음성: 없음\n  효과음: 포장지 바스락거리는 소리\n  앰비언스: 조용한 가게 환경음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     가게 내부 / 카운터 앞\nCH(캐릭터):   젊은 여성 손님(약간의 미소) + 주인의 손(포장)\nSH(샷):       미디엄 클로즈업 → 익스트림 클로즈업(손)\nCA(카메라):   고정\nAC(동작):     레코드를 뽑아 확인 → 카운터에 내려놓음 → 주인이 받아 포장지로\n              감싸는 손\nMD(감정):     조용한 교감, 손님의 옅은 미소\nDL(대사):     없음\nNR(나레이션): 없음\n생성 노트: 두 인물이 한 프레임에 들어와야 해서 실내 구도 자체가 바뀜 —\n  C03~04/07처럼 \"구도 그대로 유지\" 문구는 넣지 않음. 대신 Flow에서 CUT3\n  결과물을 레퍼런스 이미지로 첨부해 인물/질감 일관성만 유지.\n  (2026-12-09 수정: 원래 \"transitioning to...\" 문구가 NB3에서 2~3패널짜리\n  장면전환 합성 이미지로 생성되는 부작용 발견 — 단일컷으로 먼저 생성해두고,\n  장면전환 연출 자체는 이후 영상 생성 단계에서 다시 확인하기로 결정. 아래\n  IP는 단일 프레임 지시로 재작성, VP의 0-2s/2-4s/4-7s 구간 묘사는 영상\n  생성 참고용으로 그대로 유지.)\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSINGLE STILL FRAME, not a sequence or multi-panel composite —\n\nMEDIUM SHOT —\na young Japanese woman in her early-to-mid 20s, shoulder-length straight bob\nwith a soft inward curl at the ends, late-1990s bubble-era fashion — an\noversized cream wool cardigan over a simple dark turtleneck, straight-leg\ntrousers, minimal natural makeup, quiet composed expression, just having set\na vinyl record down on the wooden counter, her hand still resting lightly\nnear it, a small quiet smile,\nacross the counter an elderly Japanese man in his late 60s, short graying\nhair neatly combed back, round wire-frame glasses, a worn beige cardigan\nover a faded plaid flannel shirt with sleeves slightly rolled, an old analog\nwristwatch, reaching one hand to take the record while his other hand rests\non the counter, calm attentive expression,\nboth figures visible together in one frame, warm incandescent light,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone, fine video grain, gentle vignette, photorealistic, cinematic\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nVP (영상 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nFirst 0-2s: she lifts a record, checking the sleeve, small quiet\nsmile forming.\n\nNext 2-4s: she sets it on the counter, gentle unhurried gesture.\n\nFinal 4-7s: extreme close-up — the shopkeeper's weathered hands\nwrap the record in plain paper, practiced and careful.\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 6]  BR_VD — 2막③ 벚꽃잎 클로즈업 전환 / 6초\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: LOC.INT. 카운터 위, 시든 벚꽃잎 한 장이 놓여있는 모습으로 클로즈업 전환.\nSP: LOC.INT\nPL: BR_VD\nCH: 없음\nDL: 없음\nNR: 없음\nSH: SH_ECU (익스트림 클로즈업, 꽃잎만)\nCA: CA_ST\nMD: MD_REL (잔잔한 여운)\nAC: 없음(정지에 가까운 클로즈업)\nLOOK_ID: 없음\nDU: 6\n오디오:\n  BGM: 시티팝 신스 루프, 살짝 볼륨 낮춤(장면 전환 느낌)\n  음성: 없음\n  효과음: 없음\n  앰비언스: 조용한 가게 환경음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     가게 카운터 위\nCH(캐릭터):   없음 — 오브젝트(시든 벚꽃잎) 클로즈업\nSH(샷):       익스트림 클로즈업\nCA(카메라):   고정\nAC(동작):     없음 — 꽃잎 가장자리만 아주 미세하게 흔들림(선택적 국소모션)\nMD(감정):     잔잔한 여운, 채널 공통 모티프 재등장\nDL(대사):     없음\nNR(나레이션): 없음\n생성 노트(2026-12-09): 꽃잎을 더 극적으로 보여주기 위해 그림자를 AI생성에\n  맡기지 않고 SVG로 직접 그려 합성하는 방식으로 결정 — 꽃잎의 실제 윤곽에\n  맞춘 과장된 길쭉한 그림자를 벡터로 그린 뒤 생성 이미지 위에 국소합성\n  ([[project_stillcut_cinemagraph_pipeline_build_2026_12_08]] 파이프라인에\n  얹는 추가 레이어로 처리 — 실제 꽃잎 생성 이미지가 나온 뒤 좌표/각도\n  확정 필요, 아직 미착수).\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nEXTREME CLOSEUP SHOT —\na single wilted cherry blossom petal resting on a wooden shop counter,\nbeside the paper-wrapped record, warm incandescent light,\nsoft shallow depth of field, everything else softly blurred,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone, fine video grain, gentle vignette, photorealistic, cinematic\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nVP (영상 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nFirst 0-5s: static extreme close-up of the wilted petal on the\ncounter, only the faintest edge tremor, warm light holding steady,\nthe wrapped record softly out of focus beside it.\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 7]  NPC_VD — 3막① 손님 퇴장 / 8초\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: LOC.INT→LOC.EXT 경계. 손님이 레코드를 안고 가게를 나선다. 주인이 홀로\n    남아 조명을 하나씩 끈다.\nSP: LOC.INT\nPL: NPC_VD\nCH: a young Japanese woman in her early-to-mid 20s, shoulder-length straight bob, oversized cream wool cardigan over a dark turtleneck (퇴장) + an elderly Japanese man in his late 60s, short graying hair, worn beige cardigan over a faded plaid flannel shirt (홀로 남음)\nDL: 없음\nNR: 없음\nSH: SH_MS (가게 입구와 내부를 함께)\nCA: CA_ST\nMD: MD_REL → MD_SAD (잔잔하게 가라앉는 톤)\nAC: AT_exit_lightsoff (손님 퇴장 → 주인이 조명 스위치를 하나씩 내림)\nLOOK_ID: 없음\nDU: 8\n오디오:\n  BGM: 시티팝 신스 루프, 서서히 볼륨 낮아지기 시작\n  음성: 없음\n  효과음: 도어벨 소리(퇴장), 조명 스위치 딸깍 소리\n  앰비언스: 조용해지는 가게 내부\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     가게 입구~내부\nCH(캐릭터):   젊은 여성 손님(퇴장) + 노년 주인(홀로 남음)\nSH(샷):       미디엄샷 — 입구와 내부를 한 프레임에\nCA(카메라):   고정\nAC(동작):     손님이 레코드를 안고 문을 나섬(도어벨) → 주인이 홀로 남아 조명을\n              하나씩 꺼나감\nMD(감정):     잔잔한 쓸쓸함, 하루가 저무는 느낌\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nKeep the interior shop layout and composition exactly identical to the\nestablished establishing shot — same shelf positions, same counter\nposition, same camera framing — and reflect only the character staging\nand action within it.\n\nMEDIUM SHOT —\ninside a small cramped record shop, floor-to-ceiling wooden shelves lined\nwith vinyl records, faded band and concert posters on the walls, warm dim\nincandescent lighting, an old wall clock ticking — a young Japanese woman\nin her early-to-mid 20s, shoulder-length straight bob, an oversized cream\nwool cardigan over a simple dark turtleneck, straight-leg trousers, seen\nfrom behind walking out the door with the wrapped record held to her chest,\ndoorbell visible above the frame, in the background an elderly Japanese man\nin his late 60s, short graying hair neatly combed back, a worn beige\ncardigan over a faded plaid flannel shirt, slightly stooped posture,\nreaching for a light switch,\nthe shop dimming section by section,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone fading to cooler dusk tone, fine video grain, gentle\nvignette, photorealistic, cinematic\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nVP (영상 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nFirst 0-3s: she walks out through the door, record held to her\nchest, doorbell sound, disappearing into the dusk outside.\n\nNext 3-6s: the shopkeeper turns back into the now-empty shop,\nreaching for the first light switch.\n\nFinal 6-8s: lights dim one section at a time, his figure growing\nsmaller in the dimming warm glow.\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 8]  BR_VD — 3막② 쇼윈도 밖 시점 / 6초\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: LOC.EXT. 시점이 가게 밖, 쇼윈도 쪽으로 전환. 셔터가 마지막으로 내려가는\n    중인 가게, 그 옆 자판기들만 환하게 남아 어두운 골목을 비춤.\nSP: LOC.EXT\nPL: BR_VD\nCH: 없음(주인 실루엣만 멀리, 셔터 너머로 아주 작게)\nDL: 없음\nNR: 없음\nSH: SH_WS (와이드, 가게 전체+자판기)\nCA: CA_ST\nMD: MD_SAD (여운)\nAC: AT_shutter (셔터가 서서히 완전히 내려감)\nLOOK_ID: 없음\nDU: 6\n오디오:\n  BGM: 시티팝 신스 루프 거의 페이드아웃 직전까지\n  음성: 없음\n  효과음: 셔터가 내려가는 금속성 소리\n  앰비언스: 어두워진 골목의 정적, 먼 자판기 냉각팬 소리\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     가게 밖 쇼윈도 시점 / 완전히 저문 골목\nCH(캐릭터):   없음(주인 실루엣만 셔터 너머로 아주 작게, 식별 불필요)\nSH(샷):       와이드샷 — 가게 전체와 자판기를 한 프레임에\nCA(카메라):   고정\nAC(동작):     셔터가 서서히 완전히 내려감\nMD(감정):     쓸쓸한 여운 — 기계(자판기)만 남아 빛나는 대비\nDL(대사):     없음\nNR(나레이션): 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nWIDE SHOT —\na narrow Japanese shotengai back-alley at dusk turning to night, a small\nrecord shop storefront, a single bicycle parked out front with a small\nwicker front basket holding one wilted cherry blossom petal, one or two\nvintage vending machines glowing brightly along the side wall, tangled\noverhead utility wires, the shutter now most of the way down, a small\ndim silhouette barely visible through the narrowing gap, the vending\nmachines the only bright light source left in the darkened alley,\nvertical 4:5, 1990s consumer camcorder archival home-video look, cool\ndusk-to-night tone with warm vending-machine glow as the only warmth,\nfine video grain, gentle vignette, photorealistic, cinematic\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nVP (영상 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nFirst 0-4s: the shutter slowly descends with a soft metallic sound,\nthe gap narrowing, interior light fading behind it.\n\nNext 4-7s: shutter reaches the ground, the alley now dark except\nfor the vending machines glowing steadily, camera holds still.\n\n\n━━━━━━━━━━━━━━━━━━━━━━━━\n[CUT 9]  BR_VD — 엔딩 / 암전+로고 / 4초\n━━━━━━━━━━━━━━━━━━━━━━━━\nSC: 완전한 암전. 1초의 정지 후, 글자 없이 CRT 노이즈 텍스처로만 채널 로고가\n    희미하게 스친다.\nSP: 없음(암전)\nPL: BR_VD\nCH: 없음\nDL: 없음\nNR: 없음\nSH: 없음\nCA: 없음\nMD: MD_REL (여운의 끝)\nAC: 없음\nLOOK_ID: 없음\nDU: 4\n오디오:\n  BGM: 완전히 페이드아웃\n  음성: 없음\n  효과음: 턴테이블 바늘이 레코드에서 들어올려지는 소리로 컷\n  앰비언스: 없음\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nKR (한글 컨펌본)\n━━━━━━━━━━━━━━━━━━━━━━━━\nSP(장소):     없음(암전)\nCH(캐릭터):   없음\nSH(샷):       없음\nCA(카메라):   없음\nAC(동작):     CRT 노이즈 텍스처로 로고 실루엣만 희미하게 스쳐 지나감(글자 없음)\nMD(감정):     여운의 마무리\nDL(대사):     없음\nNR(나레이션): 없음\n포스트 처리: 메이킹탭 그래픽카드 기능으로 로고 오버레이(CRT 노이즈 텍스처\n  필터), 트랙매트 불필요 — 단순 암전+오버레이\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nIP (이미지 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\n(해당 없음 — 포스트 그래픽 오버레이로 처리, 별도 생성 불필요)\n\n━━━━━━━━━━━━━━━━━━━━━━━━\nVP (영상 프롬프트)\n━━━━━━━━━━━━━━━━━━━━━━━━\nComplete black screen, 1 second hold, then a faint CRT-noise-textured\nchannel logo silhouette flickers briefly across the frame with no\ntext, before cutting to the sound of a turntable needle lifting off\na record.",
+    "scriptTailRaw": ""
   },
   "cuts": [
     {
       "id": "cut-1",
       "no": 1,
-      "cutTitle": "얼음 ECU 리빌, 집인데도 외투",
+      "cutTitle": "스틸컷(오프닝, 시네마그래프 처리)",
       "lipsync": false,
-      "scene": "아이스 아메리카노 잔 속 얼음 ECU에서 돌리아웃, 보온 fleece 룩을 입은 채 창가에 앉은 서여리",
-      "action": "0~3초 얼음 ECU → 3~8초 외투 걸친 채 창가에서 아이스 아메리카노를 마심",
+      "scene": "LOC.EXT. 정지 구도 위에 미세 국소모션만 얹는 시네마그래프 — 정지화면이지만",
+      "action": "없음(정지) — 국소모션만: 자판기 불빛 깜빡임 / 바구니 속 벚꽃잎",
       "character": "서여리",
       "dialogue": "",
-      "narration": "12월인데도, 아이스 아메리카노죠.",
-      "subtitle": "12월인데도, 아이스 아메리카노죠.",
-      "subtitleEn": "Even in December, it's still iced coffee.",
-      "subtitleJa": "12月でも、アイスアメリカーノです。",
-      "imagePrompt": "EXTREME CLOSEUP SHOT — ice cubes clinking inside a tall iced americano cup, condensation on the\nglass, soft winter daylight glow, \nthe shot slowly pulls out to reveal a young Korean woman in her early 20s sitting by a living-room\nwindow, soft snowfall faintly visible through the window behind her, \nThe woman: long straight dark brown hair with a center part, gathered into a loose side braid with a\nfew soft face-framing strands left loose near the part (not bangs), natural-finish makeup, warm ivory\nskin with faint cheek freckles, wearing a cream/ivory fuzzy fleece quarter-zip pullover (zipper partway\ndown) and dark navy jogger sweatpants even though she is indoors, holding the iced coffee cup with\nboth hands, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible\nbrand logos or text, no other people in the background, only the named woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "Visual: [0-3s] Extreme close-up on the ice cubes inside the iced coffee cup, condensation glistening, \nthe camera slowly pulling back. [3-8s] The pull-back settles on a medium close-up of the woman sitting\nby the window, cradling the cup with both hands and taking a slow sip, calm and content, soft snowfall\nvisible through the window behind her. Her lips stay gently closed except when the narration line is\nspoken off-screen.\n\nAudio: [0-3s] only the soft clink of ice and a faint ambient hush. [3-8s] a woman who is completely\ndifferent from the woman on screen, present only as an off-screen narrator with a calm warm\nstudio-recorded voice, says one sentence in Korean: \"12월인데도, 아이스 아메리카노죠.\" The on-screen\nwoman's lips never move.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting).",
-      "voiceSource": "video",
-      "duration": 8,
-      "shotType": "CLOSEUP",
-      "cutType": "YEORI",
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "WIDE SHOT —\na narrow Japanese shotengai back-alley at dusk, a small record shop storefront\nwith its metal shutter halfway down, faded concert posters and a dusty record\nrack visible through the glass, a single bicycle parked out front with a small\nwicker front basket holding one wilted cherry blossom petal, one or two\nvintage vending machines glowing brightly along the side wall while the rest\nof the alley sits in near-darkness, tangled overhead utility wires,\nno people in frame, quiet and still,\nlate dusk fading light, vertical 4:5,\n1990s consumer camcorder archival home-video look, warm amber vending-machine\nglow against cool dusk blue, fine video grain, gentle vignette,\nphotorealistic, cinematic",
+      "videoPrompt": "(참고용 — 실제 제작은 AI 영상생성이 아니라 스틸컷 합성 파이프라인 사용, 아래는\n국소모션 소스 클립 설계 메모)\n\n① 자판기 불빛이 아주 약하게 깜빡인다(flicker) — 절대 완전히 꺼지지 않음\n② 바구니 속 시든 벚꽃잎 한 장의 가장자리가 바람에 미세하게 떨린다 — 위치/방향 불변\n③ 유리창 반사 속, 작고 흐릿한 그림자 하나가 먼 배경을 천천히 가로지르다 사라짐\n④ 공중의 꽃잎 조각 한두 개가 아주 느리게 하강 — 바닥 도달 전 루프 종료",
+      "duration": 6,
+      "shotType": "FULLBODY",
+      "cutType": "BROLL",
       "cutMark": "NORMAL",
-      "beat": "훅",
+      "beat": "",
       "masterCode": {
-        "sp": "IN.HM.TZ_AF.LT_WM",
-        "pl": "YR_VD",
-        "ch": "서여리",
-        "sh": "SH_ECU",
-        "ca": "CA_PL",
-        "md": "MD_REL(추정 — 추워도 당연하다는 듯 편안함)",
-        "ac": "0~3초 얼음이 담긴 아이스 아메리카노 잔 ECU에서 천천히 돌리아웃 → 3~8초 크림 fleece 집업+곤색",
-        "lookId": "",
-        "du": 8,
+        "sp": "LOC.EXT",
+        "pl": "BR_VD",
+        "ch": "없음",
+        "sh": "SH_WS (풀샷, 가게 전면+자판기+자전거 한 프레임)",
+        "ca": "CA_ST (고정 — 단, 포스트에서 미세 흔들림+줌인 레이어 추가)",
+        "md": "MD_REL (정적, 함축적 여운)",
+        "ac": "없음(국소모션은 아래 포스트 처리 참고)",
+        "lookId": "없음",
+        "du": 6,
         "audio": {
-          "bgm": "잔잔한 어쿠스틱/로파이 (0초부터, 낮게)",
-          "voice": "여리 — 담담하고 당연하다는 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)",
-          "sfx": "얼음이 잔에 부딪히는 소리",
-          "ambience": "조용한 집 안, 창밖 바람 소리 희미하게"
+          "bgm": "없음(무음에 가깝게, 희미한 거리 앰비언스만)",
+          "voice": "없음",
+          "sfx": "없음",
+          "ambience": "아주 희미한 자판기 냉각팬 소리, 먼 곳의 바람 소리"
         },
         "kr": {
-          "sp": "집 안 거실 창가, 겨울 낮 자연광",
-          "ch": "서여리 — LOOK.A 참조(크림 fleece 집업+곤색 조거팬츠+복슬 슬리퍼, 집 안인데도",
-          "sh": "익스트림 클로즈업 → 돌리아웃",
-          "ca": "슬로우 풀아웃(리빌)",
-          "ac": "0~3초 얼음 ECU → 3~8초 외투 걸친 채 창가에서 아이스 아메리카노를 마심",
-          "md": "편안함, 당연하다는 듯함"
+          "sp": "셔터 반쯤 내려간 레코드숍 전면 / 해질녘 / 옆벽 자판기만 환함",
+          "ch": "없음 — 사람이 떠난 자리",
+          "sh": "풀샷 — 가게 전면+자전거+자판기 한 프레임",
+          "ca": "고정(포스트: 핸드헬드 미세 흔들림+서서히 당겨지는 줌인 추가)",
+          "ac": "없음(정지) — 국소모션만: 자판기 불빛 깜빡임 / 바구니 속 벚꽃잎",
+          "md": "함축적, 정적, 여운 — \"사람이 떠난 자리에 기계만 홀로 빛난다\""
         }
       }
     },
     {
       "id": "cut-2",
       "no": 2,
-      "cutTitle": "지아의 추궁 (분할화면 왼쪽, 04_making에서 CUT3과 합성)",
+      "cutTitle": "1막① 턴테이블",
       "lipsync": false,
-      "scene": "지아가 폰을 들고 장난스럽게 추궁. 이 컷은 단독 재생되지 않고 CUT3과 좌/우 분할화면으로 합성됨.",
-      "action": "폰을 들고 장난스럽게 \"너 또 얼음 넣었지?\" 추궁",
-      "character": "서여리",
-      "dialogue": "지아 \"너 또 얼음 넣었지?\"",
-      "narration": "",
-      "subtitle": "너 또 얼음 넣었지? / ...어떻게 알았어?",
-      "subtitleEn": "You put ice in it again, didn't you? / ...how did you know?",
-      "subtitleJa": "またアイス入れたでしょ? / …どうしてわかったの?",
-      "imagePrompt": "MEDIUM CLOSEUP SHOT — a young Korean woman in her early 20s sitting somewhere in her own home, \nholding her phone to her ear with a playful, confident smile, \nThe woman: oval face shape, large dark brown almond eyes with dramatic curled lashes and subtle\nwinged black eyeliner, short wavy black bob with wispy curtain bangs, full lips in deep mauve-brown, \nfair warm skin tone with a small mole near the nose, wearing an oversized charcoal-grey loose-fit\nT-shirt with white cursive \"princessbaby\" lettering across the chest, worn off one shoulder over a\nthin black spaghetti-strap camisole, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible\nbrand logos or text, no other people in the background, only the named woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "Visual: The woman holds the phone to her ear with a playful, knowing smile, eyebrows raised slightly, \nleaning in slightly as she speaks.\n\nAudio: She says in Korean (반말), playful and sure of herself: \"너 또 얼음 넣었지?\" Her lips move only\nduring this line.\n\nNo on-screen subtitle text or captions — Korean dialogue + Japanese two-line subtitles and the English\nline are added in post. This clip is generated independently for split-screen compositing with CUT3 in\n04_making — do not include a second person in frame. Barefoot or socks only, no shoes worn (indoor home setting).",
-      "duration": 8,
-      "shotType": "CLOSEUP",
-      "cutType": "YEORI",
-      "cutMark": "NORMAL",
-      "beat": "반전",
-      "masterCode": {
-        "sp": "IN.HM.TZ_AF.LT_WM",
-        "pl": "HJ_VD",
-        "ch": "지아",
-        "sh": "SH_MCU",
-        "ca": "CA_ST",
-        "md": "MD_JOY(추정 — 장난스러운 자신감)",
-        "ac": "0~4초 폰을 들고 장난스러운 확신에 찬 표정으로 \"너 또 얼음 넣었지?\"",
-        "lookId": "",
-        "du": 4,
-        "audio": {
-          "bgm": "어쿠스틱 (이어서, 살짝 긴장감)",
-          "voice": "지아 — 장난스럽고 확신에 찬 톤(반말)",
-          "sfx": "없음",
-          "ambience": "지아의 집 안 잔잔한 소음"
-        },
-        "kr": {
-          "sp": "지아의 집 안(배경 디테일 불필요)",
-          "ch": "지아 — LOOK.B 참조",
-          "sh": "미디엄 클로즈업",
-          "ca": "고정",
-          "ac": "폰을 들고 장난스럽게 \"너 또 얼음 넣었지?\" 추궁",
-          "md": "장난스러운 자신감"
-        }
-      },
-      "pipSegments": {
-        "split_screen_exclude": {
-          "target": 3,
-          "note": "CUT2+CUT3 composited into one 4s split-screen in 05_video/cut_02.mp4 (2026-12-16) — exclude solo CUT3 from final concat"
-        }
-      },
-      "captionSegTiming": [
-        [
-          0,
-          3.9
-        ],
-        [
-          5.5,
-          7.9
-        ]
-      ]
-    },
-    {
-      "id": "cut-3",
-      "no": 3,
-      "cutTitle": "여리의 당황, 크래시줌 (분할화면 오른쪽, 04_making에서 CUT2와 합성)",
-      "lipsync": false,
-      "scene": "여리가 전화를 듣다 0.5초 스냅 줌으로 당황하며 반문. 이 컷은 단독 재생되지 않고 CUT2와 좌/우",
-      "action": "폰을 듣다 스냅 줌과 함께 당황하며 \"...어떻게 알았어?\"",
-      "character": "서여리",
-      "dialogue": "여리 \"...어떻게 알았어?\"",
-      "narration": "",
-      "subtitle": "...어떻게 알았어?",
-      "subtitleEn": "...how did you know?",
-      "subtitleJa": "…どうしてわかったの?",
-      "imagePrompt": "MEDIUM CLOSEUP SHOT — the same young Korean woman as in CUT1, same face, same outfit, sitting by\nthe same living-room window, holding her phone to her ear with a surprised expression, eyes slightly\nwide, \nThe woman (long straight dark brown hair in a loose side braid, cream fuzzy fleece quarter-zip\npullover, dark navy jogger sweatpants — the same woman as in CUT1): surprised, slightly flustered\nexpression, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible\nbrand logos or text, no other people in the background, only the named woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "Visual: [0-1s] The woman holds the phone to her ear, listening quietly, calm expression, lips closed.\n[1-1.5s] A fast half-second snap zoom-in on her face as her expression shifts to surprise. [1.5-4s] She\nholds the surprised expression and speaks.\n\nAudio: [0-1s] faint phone-call ambience only, her lips stay closed. [1.5-4s] she says in Korean (반말), \nsurprised and slightly flustered: \"...어떻게 알았어?\" Her lips move only during this line.\n\nNo on-screen subtitle text or captions — Korean dialogue + Japanese two-line subtitles and the English\nline are added in post. This clip is generated independently for split-screen compositing with CUT2 in\n04_making — do not include a second person in frame. Barefoot or socks only, no shoes worn (indoor home setting).",
-      "duration": 4,
-      "shotType": "CLOSEUP",
-      "cutType": "YEORI",
-      "cutMark": "NORMAL",
-      "beat": "반전",
-      "masterCode": {
-        "sp": "IN.HM.TZ_AF.LT_WM",
-        "pl": "YR_VD",
-        "ch": "서여리",
-        "sh": "SH_MCU",
-        "ca": "CA_ZI(추정 — 코드북에 크래시줌 전용 코드가 없어 가장 가까운 값으로 대체, 실제로는 0.5초",
-        "md": "MD_SUR(놀람)",
-        "ac": "0~1초 폰을 들고 듣는 표정(평온) → 1~1.5초 0.5초 스냅 줌으로 당황 → 1.5~4초 \"...어떻게 알았어?\"",
-        "lookId": "",
-        "du": 4,
-        "audio": {
-          "bgm": "어쿠스틱 (이어서, 살짝 긴장감)",
-          "voice": "여리 — 당황해 말이 느려지는 톤(반말)",
-          "sfx": "없음",
-          "ambience": "집 안 잔잔한 소음"
-        },
-        "kr": {
-          "sp": "집 안 거실 창가 (CUT1과 동일 공간)",
-          "ch": "서여리 — 동일 룩",
-          "sh": "미디엄 클로즈업",
-          "ca": "0.5초 스냅 줌(반전 강조)",
-          "ac": "폰을 듣다 스냅 줌과 함께 당황하며 \"...어떻게 알았어?\"",
-          "md": "놀람"
-        }
-      }
-    },
-    {
-      "id": "cut-4",
-      "no": 4,
-      "cutTitle": "'얼죽아' 문화 한 줄",
-      "lipsync": false,
-      "scene": "통화를 마무리하며 웃고, 컵을 든 채 정면으로 '얼죽아'를 설명.",
-      "action": "0~3초 전화 끊으며 웃음 → 3~8초 컵 들어 보이며 설명",
+      "scene": "LOC.INT. 낡은 턴테이블 위에서 시티팝 레코드가 돌고 있다. 클로즈업에서",
+      "action": "레코드판이 돌아가는 모습만, 카메라가 서서히 뒤로 빠지며 가게",
       "character": "서여리",
       "dialogue": "",
-      "narration": "한국 사람들은 겨울에도 아이스 아메리카노를 마셔요. 줄여서 '얼죽아' — 얼어 죽어도 아이스",
-      "subtitle": "한국 사람들은 겨울에도 아이스 아메리카노를 마셔요. 줄여서 '얼죽아'예요.",
-      "subtitleEn": "Koreans drink iced coffee even in winter — we call it \"eoljuka,\" which basically means \"I'd",
-      "subtitleJa": "韓国人は冬でもアイスコーヒーを飲みます。「オルジュカ」―凍え死んでもアイスコーヒー、という意味です。",
-      "imagePrompt": "MEDIUM CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit, \nsitting by the same living-room window, smiling brightly while holding up her iced coffee cup slightly\ntoward the camera, \nThe woman (long straight dark brown hair in a loose side braid, cream fuzzy fleece quarter-zip\npullover, dark navy jogger sweatpants — the same woman as in the previous cuts): warm open smile, \nrelaxed posture, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible\nbrand logos or text, no other people in the background, only the named woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "Visual: [0-3s] The woman lowers her phone with a soft laugh, setting it down. [3-8s] She holds up her\niced coffee cup slightly toward the camera, smiling warmly and speaking directly to camera. Her lips\nmove naturally in sync with her line during 3-8s only.\n\nAudio: [0-3s] a soft laugh, no dialogue. [3-8s] the same woman on screen says in Korean, warm and\nfriendly: \"한국 사람들은 겨울에도 아이스 아메리카노를 마셔요. 줄여서 '얼죽아'예요.\" Her lips move in\nsync with this line.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting). NO dialogue. NO speaking. NO lip movement. MOUTH STAYS CLOSED. SILENT FILM.",
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "Keep the interior shop layout and composition exactly identical to the\nestablished establishing shot — same shelf positions, same counter\nposition, same camera framing — and reflect only the character staging\nand action within it.\n\nCLOSEUP SHOT —\ninside a small cramped record shop, floor-to-ceiling wooden shelves lined\nwith vinyl records, faded band and concert posters on the walls, a vintage\nturntable on the front counter spinning a city-pop record, warm dim\nincandescent lighting, an old wall clock ticking, fine dust motes faintly\nvisible drifting in the light,\nextreme close-up of a vinyl record spinning on an old turntable,\ntonearm needle resting in the groove, warm incandescent light reflecting\noff the record surface,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone, fine video grain, gentle vignette, photorealistic, cinematic",
+      "videoPrompt": "First 0-3s: extreme close-up on the spinning record, needle gently\nriding the groove, warm light glinting off vinyl surface.\n\nNext 3-6s: camera slowly pulls back, revealing the counter and\nshelves of records behind it, soft handheld float.\n\nFinal 6-8s: wide enough to see the quiet shop interior, record still\nspinning, warm dim light throughout.",
       "duration": 8,
       "shotType": "CLOSEUP",
       "cutType": "YEORI",
       "cutMark": "NORMAL",
       "beat": "",
       "masterCode": {
-        "sp": "IN.HM.TZ_AF.LT_WM",
-        "pl": "YR_VD",
-        "ch": "서여리",
-        "sh": "SH_MCU",
-        "ca": "CA_ST",
-        "md": "MD_JOY(밝은 미소로 설명)",
-        "ac": "0~3초 전화를 끊으며 웃음 → 3~8초 컵을 살짝 들어 보이며 정면을 보고 나레이션",
-        "lookId": "",
+        "sp": "LOC.INT",
+        "pl": "NPC_VD",
+        "ch": "없음(사물 클로즈업 — 레코드/턴테이블)",
+        "sh": "SH_CU → SH_MS (턴테이블 클로즈업에서 가게 전경으로 풀백)",
+        "ca": "CA_PS (부드러운 풀백)",
+        "md": "MD_REL (고요한 일상)",
+        "ac": "AT_none (레코드 회전만)",
+        "lookId": "없음",
         "du": 8,
         "audio": {
-          "bgm": "어쿠스틱 (이어서, 가볍게)",
-          "voice": "여리 — 밝고 친근한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)",
-          "sfx": "없음",
-          "ambience": "조용한 집 안"
+          "bgm": "시티팝 신스 루프(여기서부터 시작, 은은하게)",
+          "voice": "없음",
+          "sfx": "턴테이블 바늘이 레코드 홈을 타는 미세한 마찰음",
+          "ambience": "벽시계 초침 소리"
         },
         "kr": {
-          "sp": "집 안 거실 창가 (CUT1과 동일 공간)",
-          "ch": "서여리 — 동일 룩",
-          "sh": "미디엄 클로즈업",
+          "sp": "가게 내부 / 낡은 턴테이블 / 따뜻한 백열등",
+          "ch": "없음 — 사물(레코드/턴테이블) 클로즈업",
+          "sh": "클로즈업 → 미디엄샷(풀백)",
+          "ca": "부드러운 풀백",
+          "ac": "레코드판이 돌아가는 모습만, 카메라가 서서히 뒤로 빠지며 가게",
+          "md": "고요하고 따뜻한 일상의 시작"
+        }
+      }
+    },
+    {
+      "id": "cut-3",
+      "no": 3,
+      "cutTitle": "1막② 주인의 정리",
+      "lipsync": false,
+      "scene": "LOC.INT. 주인이 혼자 진열대의 레코드를 정리한다. 벽시계가 보인다.",
+      "action": "레코드를 하나씩 꺼내 확인하고 순서대로 다시 꽂는 익숙한 손놀림",
+      "character": "서여리",
+      "dialogue": "",
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "Keep the interior shop layout and composition exactly identical to the\nestablished establishing shot — same shelf positions, same counter\nposition, same camera framing — and reflect only the character staging\nand action within it.\n\nMEDIUM SHOT —\nan elderly Japanese man in his late 60s, short graying hair neatly combed\nback, deep smile lines around his eyes, round wire-frame glasses, a worn\nbeige cardigan over a faded plaid flannel shirt with sleeves slightly\nrolled, an old analog wristwatch, slightly stooped posture, slow deliberate\nhand movements, calm weathered face with quiet dignity, standing in front\nof tall record shelves,\ninside a small cramped record shop, floor-to-ceiling wooden shelves lined\nwith vinyl records, faded band and concert posters on the walls, a vintage\nturntable on the front counter spinning a city-pop record, warm dim\nincandescent lighting, an old wall clock ticking, fine dust motes faintly\nvisible drifting in the light,\none hand pulling a record partway out to check its sleeve, the other\nhand resting on the shelf, an old wall clock visible on the wall behind him,\ncalm focused expression, unhurried everyday gesture,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone, fine video grain, gentle vignette, photorealistic, cinematic",
+      "videoPrompt": "First 0-3s: he pulls a record partway out, checking its sleeve\nwith a practiced glance, calm unhurried movement.\n\nNext 3-5s: slides it back into place, reaches for the next one,\nwall clock visible behind him.\n\nFinal 5-7s: continues the quiet routine, shoulders slightly\nstooped, face calm and familiar with the task.",
+      "duration": 6,
+      "shotType": "FULLBODY",
+      "cutType": "YEORI",
+      "cutMark": "NORMAL",
+      "beat": "",
+      "masterCode": {
+        "sp": "LOC.INT",
+        "pl": "NPC_VD",
+        "ch": "an elderly Japanese man in his late 60s, short graying hair neatly combed back, deep smile lines around his eyes, round wire-frame glasses, a worn beige cardigan over a faded plaid flannel shirt with sleeves slightly rolled, an old analog wristwatch, slightly stooped posture, slow deliberate hand movements, calm weathered face with quiet dignity",
+        "sh": "SH_MS (미디엄샷, 진열대 앞)",
+        "ca": "CA_ST (고정, 약간의 자연스러운 핸드헬드 흔들림)",
+        "md": "MD_REL (담담함, 익숙한 손놀림)",
+        "ac": "AT_organize (레코드를 하나씩 꺼내 순서대로 다시 꽂는 동작)",
+        "lookId": "없음",
+        "du": 6,
+        "audio": {
+          "bgm": "시티팝 신스 루프 유지",
+          "voice": "없음",
+          "sfx": "레코드 케이스가 서로 스치는 소리",
+          "ambience": "벽시계 초침 소리, 창밖 아주 먼 거리 소음"
+        },
+        "kr": {
+          "sp": "가게 내부 / 레코드 진열대 앞 / 벽시계 보임",
+          "ch": "노년의 가게 주인 — 베이지 가디건+체크 남방, 무테안경",
+          "sh": "미디엄샷 — 진열대와 주인을 한 프레임에",
+          "ca": "고정(자연스러운 핸드헬드 흔들림)",
+          "ac": "레코드를 하나씩 꺼내 확인하고 순서대로 다시 꽂는 익숙한 손놀림",
+          "md": "담담하고 익숙한 일상 — 특별할 것 없는 하루"
+        }
+      }
+    },
+    {
+      "id": "cut-4",
+      "no": 4,
+      "cutTitle": "2막① 손님 등장",
+      "lipsync": false,
+      "scene": "LOC.INT. 문 열리는 소리. 젊은 여성 손님이 들어와 말없이 진열대를 훑는다.",
+      "action": "문을 열고 들어와 천천히 진열대 쪽으로 걸어가며 시선으로 훑어봄,",
+      "character": "서여리",
+      "dialogue": "",
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "Keep the interior shop layout and composition exactly identical to the\nestablished establishing shot — same shelf positions, same counter\nposition, same camera framing — and reflect only the character staging\nand action within it.\n\nMEDIUM SHOT —\na young Japanese woman in her early-to-mid 20s, shoulder-length straight bob\nwith a soft inward curl at the ends, late-1990s bubble-era fashion — an\noversized cream wool cardigan over a simple dark turtleneck, straight-leg\ntrousers, a small structured shoulder bag with a thin strap, minimal natural\nmakeup, quiet composed expression, gentle unhurried movements, just stepping\nthrough the shop entrance,\ninside a small cramped record shop, floor-to-ceiling wooden shelves lined\nwith vinyl records, faded band and concert posters on the walls, a vintage\nturntable on the front counter spinning a city-pop record, warm dim\nincandescent lighting, an old wall clock ticking, fine dust motes faintly\nvisible drifting in the light, a small doorbell visible above the door,\nin the soft background an elderly Japanese man in his late 60s, short\ngraying hair neatly combed back, deep smile lines around his eyes, round\nwire-frame glasses, a worn beige cardigan over a faded plaid flannel shirt\nwith sleeves slightly rolled, an old analog wristwatch, slightly stooped\nposture, calm weathered face with quiet dignity, glancing up briefly from\nthe shelves,\nquiet composed expression, unhurried entrance,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone, fine video grain, gentle vignette, photorealistic, cinematic",
+      "videoPrompt": "First 0-3s: door opens, small doorbell sound, she steps inside\nquietly, composed expression.\n\nNext 3-6s: she walks slowly toward the record shelves, eyes\nscanning the spines unhurried, the shopkeeper glances up briefly.\n\nFinal 6-8s: she slows in front of a shelf, attention settling\non one section.",
+      "duration": 8,
+      "shotType": "FULLBODY",
+      "cutType": "YEORI",
+      "cutMark": "NORMAL",
+      "beat": "",
+      "masterCode": {
+        "sp": "LOC.INT",
+        "pl": "NPC_VD",
+        "ch": "a young Japanese woman in her early-to-mid 20s, shoulder-length straight bob with a soft inward curl at the ends, late-1990s bubble-era fashion — an oversized cream wool cardigan over a simple dark turtleneck, straight-leg trousers, a small structured shoulder bag with a thin strap, minimal natural makeup, quiet composed expression, gentle unhurried movements (+ 배경에 P1 작게 보임, 고개만 살짝 들어 손님 쪽 확인)",
+        "sh": "SH_MS (문 쪽에서 들어오는 손님을 정면으로)",
+        "ca": "CA_ST",
+        "md": "MD_REL (차분한 등장)",
+        "ac": "AT_enter (문을 열고 들어와 진열대 쪽으로 천천히 이동, 시선으로 훑기)",
+        "lookId": "없음",
+        "du": 8,
+        "audio": {
+          "bgm": "시티팝 신스 루프 유지",
+          "voice": "없음",
+          "sfx": "가게 문의 작은 종소리(도어벨), 발소리",
+          "ambience": "벽시계 초침 소리"
+        },
+        "kr": {
+          "sp": "가게 내부 / 입구 쪽 / 진열대",
+          "ch": "젊은 여성 손님 — 크림색 니트 가디건+터틀넥, 단발",
+          "sh": "미디엄샷 — 문에서 들어오는 전신",
           "ca": "고정",
-          "ac": "0~3초 전화 끊으며 웃음 → 3~8초 컵 들어 보이며 설명",
-          "md": "밝음, 친근함"
+          "ac": "문을 열고 들어와 천천히 진열대 쪽으로 걸어가며 시선으로 훑어봄,",
+          "md": "차분하고 정중한 등장, 서두르지 않음"
         }
       }
     },
     {
       "id": "cut-5",
       "no": 5,
-      "cutTitle": "정적, 여운, 엔딩카드",
+      "cutTitle": "2막② 레코드를 고르다",
       "lipsync": false,
-      "scene": "창밖을 보며 정적(BGM 2초 정지) 후 다시 미소, 엔딩카드.",
-      "action": "0~2초 창밖 보며 정적 → 2~8초 웃으며 나레이션, 마지막 2초 정지 샷",
+      "scene": "LOC.INT. 손님이 레코드 한 장을 집어 들고, 주인에게 건넨다. 포장하는",
+      "action": "레코드를 뽑아 확인 → 카운터에 내려놓음 → 주인이 받아 포장지로",
       "character": "서여리",
       "dialogue": "",
-      "narration": "그래도 이 맛은, 포기할 수 없죠.",
-      "subtitle": "그래도 이 맛은, 포기할 수 없죠.",
-      "subtitleEn": "Still, I just can't give this up.",
-      "subtitleJa": "それでも、この味だけは諦められません。",
-      "imagePrompt": "MEDIUM CLOSEUP SHOT — the same young Korean woman as in the previous cuts, same face, same outfit, \nsitting by the same living-room window, gazing softly out at the falling snow while holding her iced\ncoffee cup, a small content smile forming, \nThe woman (long straight dark brown hair in a loose side braid, cream fuzzy fleece quarter-zip\npullover, dark navy jogger sweatpants — the same woman as in the previous cuts): calm, warm, slightly\nwistful smile, \nphotorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy home interior, no visible\nbrand logos or text, no other people in the background, only the named woman in frame, avoid: acne, \npimples, blemishes, skin blotches, redness, oily shine, Barefoot or socks only, no shoes worn (indoor home setting).",
-      "videoPrompt": "Visual: [0-2s] The woman sits still, gazing out at the falling snow, holding her cup, no movement, no\nmusic. [2-8s] A small warm smile forms as she looks back toward the camera and speaks, settling into a\nstill hold for the final two seconds for the ending-card overlay. Her lips move only while speaking.\n\nAudio: [0-2s] near silence, the background music drops out completely. [2-8s] the same woman on screen\nsays in Korean, soft and affectionate: \"그래도 이 맛은, 포기할 수 없죠.\" Her lips move in sync with\nthis line, then settle into a quiet smile for the final hold.\n\nNo on-screen subtitle text or captions. Barefoot or socks only, no shoes worn (indoor home setting). NO dialogue. NO speaking. NO lip movement. MOUTH STAYS CLOSED. SILENT FILM.",
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "SINGLE STILL FRAME, not a sequence or multi-panel composite —\n\nMEDIUM SHOT —\na young Japanese woman in her early-to-mid 20s, shoulder-length straight bob\nwith a soft inward curl at the ends, late-1990s bubble-era fashion — an\noversized cream wool cardigan over a simple dark turtleneck, straight-leg\ntrousers, minimal natural makeup, quiet composed expression, just having set\na vinyl record down on the wooden counter, her hand still resting lightly\nnear it, a small quiet smile,\nacross the counter an elderly Japanese man in his late 60s, short graying\nhair neatly combed back, round wire-frame glasses, a worn beige cardigan\nover a faded plaid flannel shirt with sleeves slightly rolled, an old analog\nwristwatch, reaching one hand to take the record while his other hand rests\non the counter, calm attentive expression,\nboth figures visible together in one frame, warm incandescent light,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone, fine video grain, gentle vignette, photorealistic, cinematic",
+      "videoPrompt": "First 0-2s: she lifts a record, checking the sleeve, small quiet\nsmile forming.\n\nNext 2-4s: she sets it on the counter, gentle unhurried gesture.\n\nFinal 4-7s: extreme close-up — the shopkeeper's weathered hands\nwrap the record in plain paper, practiced and careful.",
       "duration": 8,
       "shotType": "CLOSEUP",
       "cutType": "YEORI",
       "cutMark": "NORMAL",
-      "beat": "결말",
+      "beat": "",
       "masterCode": {
-        "sp": "IN.HM.TZ_AF.LT_WM",
-        "pl": "YR_VD",
-        "ch": "서여리",
-        "sh": "SH_MCU",
+        "sp": "LOC.INT",
+        "pl": "NPC_VD",
+        "ch": "a young Japanese woman in her early-to-mid 20s, shoulder-length straight bob, oversized cream wool cardigan over a dark turtleneck + an elderly Japanese man in his late 60s, short graying hair, worn beige cardigan over a faded plaid flannel shirt (손 클로즈업 위주)",
+        "sh": "SH_MCU → SH_ECU (손님 상반신에서 손 익스트림 클로즈업으로)",
         "ca": "CA_ST",
-        "md": "MD_REL(편안한 여운)",
-        "ac": "0~2초 컵을 든 채 창밖 눈을 바라보며 정적(BGM 정지) → 2~8초 다시 작게 웃으며 나레이션, 마지막",
-        "lookId": "",
+        "md": "MD_REL (조용한 교감, 미소)",
+        "ac": "AT_select_handoff (레코드를 뽑아 확인 후 카운터에 내려놓음 → 주인이 받아",
+        "lookId": "없음",
         "du": 8,
         "audio": {
-          "bgm": "어쿠스틱 → 0~2초 완전 정지(여운) → 2초부터 낮게 흐르다 엔딩카드에서 페이드아웃",
-          "voice": "여리 — 잔잔하고 다정한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)",
-          "sfx": "없음",
-          "ambience": "조용한 집 안(정적 구간엔 거의 무음)"
+          "bgm": "시티팝 신스 루프 유지",
+          "voice": "없음",
+          "sfx": "포장지 바스락거리는 소리",
+          "ambience": "조용한 가게 환경음"
         },
         "kr": {
-          "sp": "집 안 거실 창가 (CUT1·4와 동일 공간)",
-          "ch": "서여리 — 동일 룩",
-          "sh": "미디엄 클로즈업",
+          "sp": "가게 내부 / 카운터 앞",
+          "ch": "젊은 여성 손님(약간의 미소) + 주인의 손(포장)",
+          "sh": "미디엄 클로즈업 → 익스트림 클로즈업(손)",
           "ca": "고정",
-          "ac": "0~2초 창밖 보며 정적 → 2~8초 웃으며 나레이션, 마지막 2초 정지 샷",
-          "md": "편안한 여운"
+          "ac": "레코드를 뽑아 확인 → 카운터에 내려놓음 → 주인이 받아 포장지로",
+          "md": "조용한 교감, 손님의 옅은 미소"
+        }
+      }
+    },
+    {
+      "id": "cut-6",
+      "no": 6,
+      "cutTitle": "2막③ 벚꽃잎 클로즈업 전환",
+      "lipsync": false,
+      "scene": "LOC.INT. 카운터 위, 시든 벚꽃잎 한 장이 놓여있는 모습으로 클로즈업 전환.",
+      "action": "없음 — 꽃잎 가장자리만 아주 미세하게 흔들림(선택적 국소모션)",
+      "character": "서여리",
+      "dialogue": "",
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "EXTREME CLOSEUP SHOT —\na single wilted cherry blossom petal resting on a wooden shop counter,\nbeside the paper-wrapped record, warm incandescent light,\nsoft shallow depth of field, everything else softly blurred,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone, fine video grain, gentle vignette, photorealistic, cinematic",
+      "videoPrompt": "First 0-5s: static extreme close-up of the wilted petal on the\ncounter, only the faintest edge tremor, warm light holding steady,\nthe wrapped record softly out of focus beside it.",
+      "duration": 6,
+      "shotType": "FULLBODY",
+      "cutType": "BROLL",
+      "cutMark": "NORMAL",
+      "beat": "",
+      "masterCode": {
+        "sp": "LOC.INT",
+        "pl": "BR_VD",
+        "ch": "없음",
+        "sh": "SH_ECU (익스트림 클로즈업, 꽃잎만)",
+        "ca": "CA_ST",
+        "md": "MD_REL (잔잔한 여운)",
+        "ac": "없음(정지에 가까운 클로즈업)",
+        "lookId": "없음",
+        "du": 6,
+        "audio": {
+          "bgm": "시티팝 신스 루프, 살짝 볼륨 낮춤(장면 전환 느낌)",
+          "voice": "없음",
+          "sfx": "없음",
+          "ambience": "조용한 가게 환경음"
+        },
+        "kr": {
+          "sp": "가게 카운터 위",
+          "ch": "없음 — 오브젝트(시든 벚꽃잎) 클로즈업",
+          "sh": "익스트림 클로즈업",
+          "ca": "고정",
+          "ac": "없음 — 꽃잎 가장자리만 아주 미세하게 흔들림(선택적 국소모션)",
+          "md": "잔잔한 여운, 채널 공통 모티프 재등장"
+        }
+      }
+    },
+    {
+      "id": "cut-7",
+      "no": 7,
+      "cutTitle": "3막① 손님 퇴장",
+      "lipsync": false,
+      "scene": "LOC.INT→LOC.EXT 경계. 손님이 레코드를 안고 가게를 나선다. 주인이 홀로",
+      "action": "손님이 레코드를 안고 문을 나섬(도어벨) → 주인이 홀로 남아 조명을",
+      "character": "서여리",
+      "dialogue": "",
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "Keep the interior shop layout and composition exactly identical to the\nestablished establishing shot — same shelf positions, same counter\nposition, same camera framing — and reflect only the character staging\nand action within it.\n\nMEDIUM SHOT —\ninside a small cramped record shop, floor-to-ceiling wooden shelves lined\nwith vinyl records, faded band and concert posters on the walls, warm dim\nincandescent lighting, an old wall clock ticking — a young Japanese woman\nin her early-to-mid 20s, shoulder-length straight bob, an oversized cream\nwool cardigan over a simple dark turtleneck, straight-leg trousers, seen\nfrom behind walking out the door with the wrapped record held to her chest,\ndoorbell visible above the frame, in the background an elderly Japanese man\nin his late 60s, short graying hair neatly combed back, a worn beige\ncardigan over a faded plaid flannel shirt, slightly stooped posture,\nreaching for a light switch,\nthe shop dimming section by section,\nvertical 4:5, 1990s consumer camcorder archival home-video look,\nwarm amber tone fading to cooler dusk tone, fine video grain, gentle\nvignette, photorealistic, cinematic",
+      "videoPrompt": "First 0-3s: she walks out through the door, record held to her\nchest, doorbell sound, disappearing into the dusk outside.\n\nNext 3-6s: the shopkeeper turns back into the now-empty shop,\nreaching for the first light switch.\n\nFinal 6-8s: lights dim one section at a time, his figure growing\nsmaller in the dimming warm glow.",
+      "duration": 8,
+      "shotType": "FULLBODY",
+      "cutType": "YEORI",
+      "cutMark": "NORMAL",
+      "beat": "",
+      "masterCode": {
+        "sp": "LOC.INT",
+        "pl": "NPC_VD",
+        "ch": "a young Japanese woman in her early-to-mid 20s, shoulder-length straight bob, oversized cream wool cardigan over a dark turtleneck (퇴장) + an elderly Japanese man in his late 60s, short graying hair, worn beige cardigan over a faded plaid flannel shirt (홀로 남음)",
+        "sh": "SH_MS (가게 입구와 내부를 함께)",
+        "ca": "CA_ST",
+        "md": "MD_REL → MD_SAD (잔잔하게 가라앉는 톤)",
+        "ac": "AT_exit_lightsoff (손님 퇴장 → 주인이 조명 스위치를 하나씩 내림)",
+        "lookId": "없음",
+        "du": 8,
+        "audio": {
+          "bgm": "시티팝 신스 루프, 서서히 볼륨 낮아지기 시작",
+          "voice": "없음",
+          "sfx": "도어벨 소리(퇴장), 조명 스위치 딸깍 소리",
+          "ambience": "조용해지는 가게 내부"
+        },
+        "kr": {
+          "sp": "가게 입구~내부",
+          "ch": "젊은 여성 손님(퇴장) + 노년 주인(홀로 남음)",
+          "sh": "미디엄샷 — 입구와 내부를 한 프레임에",
+          "ca": "고정",
+          "ac": "손님이 레코드를 안고 문을 나섬(도어벨) → 주인이 홀로 남아 조명을",
+          "md": "잔잔한 쓸쓸함, 하루가 저무는 느낌"
+        }
+      }
+    },
+    {
+      "id": "cut-8",
+      "no": 8,
+      "cutTitle": "3막② 쇼윈도 밖 시점",
+      "lipsync": false,
+      "scene": "LOC.EXT. 시점이 가게 밖, 쇼윈도 쪽으로 전환. 셔터가 마지막으로 내려가는",
+      "action": "셔터가 서서히 완전히 내려감",
+      "character": "서여리",
+      "dialogue": "",
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "WIDE SHOT —\na narrow Japanese shotengai back-alley at dusk turning to night, a small\nrecord shop storefront, a single bicycle parked out front with a small\nwicker front basket holding one wilted cherry blossom petal, one or two\nvintage vending machines glowing brightly along the side wall, tangled\noverhead utility wires, the shutter now most of the way down, a small\ndim silhouette barely visible through the narrowing gap, the vending\nmachines the only bright light source left in the darkened alley,\nvertical 4:5, 1990s consumer camcorder archival home-video look, cool\ndusk-to-night tone with warm vending-machine glow as the only warmth,\nfine video grain, gentle vignette, photorealistic, cinematic",
+      "videoPrompt": "First 0-4s: the shutter slowly descends with a soft metallic sound,\nthe gap narrowing, interior light fading behind it.\n\nNext 4-7s: shutter reaches the ground, the alley now dark except\nfor the vending machines glowing steadily, camera holds still.",
+      "duration": 6,
+      "shotType": "FULLBODY",
+      "cutType": "BROLL",
+      "cutMark": "NORMAL",
+      "beat": "",
+      "masterCode": {
+        "sp": "LOC.EXT",
+        "pl": "BR_VD",
+        "ch": "없음(주인 실루엣만 멀리, 셔터 너머로 아주 작게)",
+        "sh": "SH_WS (와이드, 가게 전체+자판기)",
+        "ca": "CA_ST",
+        "md": "MD_SAD (여운)",
+        "ac": "AT_shutter (셔터가 서서히 완전히 내려감)",
+        "lookId": "없음",
+        "du": 6,
+        "audio": {
+          "bgm": "시티팝 신스 루프 거의 페이드아웃 직전까지",
+          "voice": "없음",
+          "sfx": "셔터가 내려가는 금속성 소리",
+          "ambience": "어두워진 골목의 정적, 먼 자판기 냉각팬 소리"
+        },
+        "kr": {
+          "sp": "가게 밖 쇼윈도 시점 / 완전히 저문 골목",
+          "ch": "없음(주인 실루엣만 셔터 너머로 아주 작게, 식별 불필요)",
+          "sh": "와이드샷 — 가게 전체와 자판기를 한 프레임에",
+          "ca": "고정",
+          "ac": "셔터가 서서히 완전히 내려감",
+          "md": "쓸쓸한 여운 — 기계(자판기)만 남아 빛나는 대비"
+        }
+      }
+    },
+    {
+      "id": "cut-9",
+      "no": 9,
+      "cutTitle": "엔딩 / 암전+로고",
+      "lipsync": false,
+      "scene": "완전한 암전. 1초의 정지 후, 글자 없이 CRT 노이즈 텍스처로만 채널 로고가",
+      "action": "CRT 노이즈 텍스처로 로고 실루엣만 희미하게 스쳐 지나감(글자 없음)",
+      "character": "서여리",
+      "dialogue": "",
+      "narration": "",
+      "subtitle": "",
+      "subtitleEn": "",
+      "subtitleJa": "",
+      "imagePrompt": "(해당 없음 — 포스트 그래픽 오버레이로 처리, 별도 생성 불필요)",
+      "videoPrompt": "Complete black screen, 1 second hold, then a faint CRT-noise-textured\nchannel logo silhouette flickers briefly across the frame with no\ntext, before cutting to the sound of a turntable needle lifting off\na record.\n\n\n전체 컷 요약\n| 컷  | 제목                | 길이  | PL     | 인물     | 비고                          |\n|-----|---------------------|-------|--------|----------|-------------------------------|\n| C01 | 스틸컷(오프닝)      | 6s    | BR_VD  | 없음     | 시네마그래프 파이프라인 적용  |\n| C02 | 1막① 턴테이블       | 8s    | NPC_VD | 없음     |                               |\n| C03 | 1막② 주인의 정리    | 6s    | NPC_VD | P1       |                               |\n| C04 | 2막① 손님 등장      | 8s    | NPC_VD | P2(+P1)  |                               |\n| C05 | 2막② 레코드를 고르다| 8s    | NPC_VD | P2+P1    |                               |\n| C06 | 2막③ 벚꽃잎 클로즈업| 6s    | BR_VD  | 없음     | 채널 공통 모티프 재등장       |\n| C07 | 3막① 손님 퇴장      | 8s    | NPC_VD | P2+P1    |                               |\n| C08 | 3막② 쇼윈도 밖 시점 | 6s    | BR_VD  | (P1 실루엣)|                             |\n| C09 | 엔딩 암전+로고      | 4s    | BR_VD  | 없음     | CRT 로고, 포스트 오버레이     |\n\n총 길이: 60초 (스틸컷 6 + 1막 14 + 2막 22 + 3막 14 + 엔딩 4)\n막 구조 검증: 1막(C02+C03=14s) / 2막(C04+C05+C06=22s) / 3막(C07+C08=14s) — 2026-12-08\n성준님 컷별 길이 조정 반영(총 58초 → 60초), 막 순서·구성은 20261207 확정안 그대로\n대사: 전체 \"없음\" / 립싱크: 해당 없음\nBGM: 시티팝 신스 루프 단일 트랙 → 3막에서 페이드아웃 → 턴테이블 바늘소리 컷\n\n\n확인 요청 사항 (성준님 피드백 필요)\n1. PL 코드 신설(BR_VD=인물없는 B-roll, NPC_VD=NPC 등장 — 서여리 파이프라인의\n   YR_VD를 대체) — 이대로 써도 되는지, 다른 코드명을 원하시는지\n2. 인물 2명(P1 노년 주인 / P2 젊은 손님)을 \"실명 없는 전체기술 반복\" 방식으로\n   고정했는데, 외형 디테일(의상/헤어 등) 중 바꾸고 싶은 부분이 있는지\n3. 컷 분량(9컷, 58초)이 적당한지 — 더 쪼개거나 합칠 컷이 있는지\n4. CUT 1(스틸컷) 국소모션 4요소가 이미 구축된 파이프라인과 그대로 맞는지\n   재확인(불빛 깜빡임/꽃잎 떨림/창문 그림자/꽃잎 하강)\n5. 제작 방식(A안: 1막+스틸컷만 AI생성, B안: 전부 AI생성) 중 최종 선택 — 지난\n   논의에서 미확정 상태였음",
+      "duration": 4,
+      "shotType": "FULLBODY",
+      "cutType": "BROLL",
+      "cutMark": "NORMAL",
+      "beat": "",
+      "masterCode": {
+        "sp": "없음(암전)",
+        "pl": "BR_VD",
+        "ch": "없음",
+        "sh": "없음",
+        "ca": "없음",
+        "md": "MD_REL (여운의 끝)",
+        "ac": "없음",
+        "lookId": "없음",
+        "du": 4,
+        "audio": {
+          "bgm": "완전히 페이드아웃",
+          "voice": "없음",
+          "sfx": "턴테이블 바늘이 레코드에서 들어올려지는 소리로 컷",
+          "ambience": "없음"
+        },
+        "kr": {
+          "sp": "없음(암전)",
+          "ch": "없음",
+          "sh": "없음",
+          "ca": "없음",
+          "ac": "CRT 노이즈 텍스처로 로고 실루엣만 희미하게 스쳐 지나감(글자 없음)",
+          "md": "여운의 마무리"
         }
       }
     }
@@ -17700,19 +18051,37 @@
   },
   "publishing": {
     "youtube": {
-      "title": "일상공감 🧊 한겨울에도 아이스 아메리카노 못 끊는 한국인들 | 얼죽아 브이로그",
-      "description": "겨울에도 아이스 아메리카노를 손에서 놓지 못하는 순간, 공감되지 않나요? 이런 작은 일상공감이 모여 하루가 더 따뜻해지는 것 같아요. '얼죽아'(얼어 죽어도 아이스)라는 말이 괜히 생긴 게 아니죠 😄 추운 날씨에도 차가운 커피를 고집하는 감정표현, 너무 한국인스럽지 않나요? 여러분도 이 일상공감 하나쯤은 가지고 있을 거예요. 얼죽아 동지라면 댓글로 인증해주세요 ☕❄️ 그 솔직한 감정표현, 여기서 마음껏 풀어봐요.",
-      "tags": "얼죽아, 아이스아메리카노, 일상공감, 감정표현, 한국일상, 겨울커피, 커피브이로그, 얼어죽어도아이스, 한국문화, 공감영상, 일상브이로그, 쇼츠, 겨울브이로그, 커피중독, 한국인특징"
+      "title": "일상공감 | 붕어빵 머리부터? 꼬리부터? 겨울 간식 찐 논쟁",
+      "description": "일상공감 100% — 겨울만 되면 꼭 한 번씩 터지는 그 질문, 여러분은 어느 쪽인가요?\n붕어빵 하나를 두고도 이렇게 다른 감정표현이 나올 수 있다는 게 신기하죠.\n노점 앞 3천 원짜리 행복, 나눠 먹는 호떡과 편의점 호빵까지.\n소소한 겨울 간식에서 느끼는 따뜻한 감정표현, 당신의 일상공감을 댓글로 남겨주세요 🐟🔥",
+      "tags": "붕어빵, 겨울간식, 머리부터꼬리부터, 일상공감, 감정표현, 호떡, 호빵, 겨울일상, 노점간식, 쇼츠, 겨울브이로그, 간식논쟁, 공감영상, 일상브이로그, 겨울감성",
+      "titleEn": "Everyday Feels | Head First or Tail First? The Great Bungeo-ppang Debate",
+      "descriptionEn": "Everyday feels, every winter — which side are you on? 🐟\nThere's something about a warm street snack on a cold day that sparks the most relatable conversations.\nWhether you bite the head off first or go for the tail, that little moment of pure emotion is something we all share.\nFrom street stalls to convenience store hotteok — winter snacks just hit different. Drop your answer in the comments and let's settle this once and for all! ❄️🔥",
+      "tagsEn": "bungeo-ppang, Korean street food, winter snacks, head or tail, everyday feels, relatable moments, Korean food, street stall, hotteok, shorts, winter vibes, food debate, cozy winter, daily life, emotional moments",
+      "titleJa": "あるある日常 | たい焼き、頭から？しっぽから？冬の定番論争",
+      "descriptionJa": "あるある日常、冬になると必ず一度は話題になるアレです 🐟\nたい焼き一つで、こんなにも気持ちの表し方が違うなんて面白いですよね。\n屋台のあたたかいにおい、シェアするホットク、コンビニの肉まん——冬のおやつって、なんでこんなに心まであったかくなるんでしょう。\nあなたはどっち派？コメントで教えてください！そういう些細なやりとりも、大事な気持ちの表し方だと思うんです ❄️🔥",
+      "tagsJa": "たい焼き, 冬のおやつ, 頭からしっぽから, あるある日常, 気持ちの表し方, 屋台グルメ, ホットク, 韓国グルメ, 冬の日常, ショート動画, 共感動画, あるある, 冬グルメ, 日常vlog, ほっこり"
     },
     "instagram": {
-      "title": "한겨울에도 아이스 아메리카노 ☕❄️ 얼죽아 공감",
-      "description": "12월인데도 얼음 꽉 채운 아이스 아메리카노 ☕❄️ 이거 진짜 일상공감 아닌가요? 추운 날 손이 꽁꽁 얼어도 차가운 커피를 포기 못 하는 그 감정표현, 너무 솔직하고 사랑스럽잖아요 🥹 '얼죽아' — 얼어 죽어도 아이스. 이 말이 존재한다는 것 자체가 최고의 일상공감 아닐까요. 여러분의 겨울 커피 루틴도 댓글로 알려주세요 💬 그 솔직한 감정표현, 우리끼리만 알아요 🤫",
-      "tags": "#얼죽아 #아이스아메리카노 #일상공감 #감정표현 #한국일상 #겨울커피 #커피스타그램 #공감 #한국문화 #얼어죽어도아이스 #일상 #커피중독 #릴스 #겨울일상 #한국인특징"
+      "title": "머리부터? 꼬리부터? 🐟",
+      "description": "겨울엔 3천 원짜리 행복이 최고예요 ❄️\n붕어빵 하나에도 이렇게 감정표현이 달라지다니 — 나는 늘 머리파인데 여러분은요?\n이런 소소한 순간이 진짜 일상공감 아닐까요.\n호떡, 호빵, 붕어빵… 오늘 뭐 드셨어요? 🍢\n몸도 마음도 따뜻해지는 겨울 간식 이야기, 댓글로 같이 나눠요 🧡",
+      "tags": "#붕어빵 #겨울간식 #일상공감 #감정표현 #머리부터꼬리부터 #호떡 #호빵 #겨울일상 #노점 #간식논쟁 #공감 #겨울감성 #일상브이로그 #릴스 #소확행",
+      "titleEn": "Head or tail? 🐟 The debate is real.",
+      "descriptionEn": "Cold weather, warm snacks, and the most relatable argument ever ❄️\nThere's something about sharing street food that brings out the most honest, unfiltered emotions in people — and honestly? That's the everyday feel I live for.\nHotteok, fish-shaped pastries, convenience store buns… winter snack season is officially here 🍢\nWhich side are you on? Drop a 🐟 for head-first or a 🔥 for tail-first!",
+      "tagsEn": "#bungeopang #koreanstreetfood #wintersnacks #everydayfeels #relatable #headortail #hotteok #koreanfood #wintervibes #fooddebate #cozyseason #dailylife #reels #feelgood #snacktime",
+      "titleJa": "頭から？しっぽから？🐟 あなたはどっち派",
+      "descriptionJa": "冬になると必ず出てくる、あの論争 ❄️\nたい焼きひとつで、こんなにも気持ちの表し方が変わるって、なんかいいなって思いません？\n屋台の前で並んで、ふと交わす会話——そういう瞬間こそが、本当のあるある日常な気がします 🍢\nホットク派もいれば肉まん派もいる、冬のおやつシーズン全開です！コメントで教えてね 🧡",
+      "tagsJa": "#たい焼き #冬のおやつ #あるある日常 #気持ちの表し方 #頭からしっぽから #ホットク #韓国グルメ #屋台 #冬の日常 #共感 #ほっこり #冬グルメ #リール #日常vlog #あるある"
     },
     "tiktok": {
-      "title": "한겨울에도 아이스 아메리카노 🧊☕ 얼죽아 실화냐",
-      "description": "겨울에도 얼음 가득 아이스 아메리카노… 이거 진짜 일상공감이지 않아요? 😂❄️ '얼죽아' 문화, 외국인들한테 설명하면 항상 충격받음 ㅋㅋㅋ 이 솔직한 감정표현이 너무 한국인스럽고 귀엽지 않나요 🥺 얼죽아 동지들 모여라 👇 여러분의 일상공감 댓글로 풀어봐요!",
-      "tags": "#얼죽아 #아이스아메리카노 #일상공감 #감정표현 #한국일상 #겨울커피 #공감 #한국문화 #틱톡 #얼어죽어도아이스 #커피중독 #겨울일상 #한국인특징 #쇼츠 #커피"
+      "title": "붕어빵 머리 vs 꼬리 🐟 당신은?",
+      "description": "이거 완전 일상공감 콘텐츠 아님? 😂 겨울마다 꼭 나오는 그 논쟁!\n붕어빵 한 입에도 사람마다 감정표현이 다 달라요 ㅋㅋㅋ\n머리파 🙋 꼬리파 🙋 댓글로 대결해요!",
+      "tags": "#붕어빵 #겨울간식 #일상공감 #감정표현 #머리부터꼬리부터 #공감영상 #틱톡겨울 #호떡 #간식논쟁 #겨울감성 #소확행 #fyp #trending",
+      "titleEn": "Head first or tail first? 🐟 You HAVE to pick one",
+      "descriptionEn": "This is the most relatable winter debate and you know it 😂 Everyday feels hitting hard with this one.\nOne little fish pastry and suddenly everyone has strong emotions about it — which team are you on?!\nComment HEAD 🐟 or TAIL 🔥 let's gooo",
+      "tagsEn": "#bungeopang #koreanstreetfood #wintersnacks #everydayfeels #relatable #headortail #fooddebate #koreanfood #wintervibes #fyp #trending #cozy #snacktime",
+      "titleJa": "たい焼き、頭 vs しっぽ🐟 絶対どっちか選んで",
+      "descriptionJa": "これ、あるある日常すぎてもう笑えるやつ😂 たい焼き一個でこんなに気持ちの表し方が変わるとは…\n頭派🐟 vs しっぽ派🔥 コメントで教えて！どっちが多いか気になる！",
+      "tagsJa": "#たい焼き #冬のおやつ #あるある日常 #気持ちの表し方 #頭からしっぽから #共感 #屋台グルメ #韓国グルメ #冬の日常 #ほっこり #fyp #バズれ #おやつ論争"
     }
   },
   "channelKeywords": [
@@ -17755,148 +18124,16 @@
   "projectName": "새 프로젝트",
   "savedAt": "2026-12-19T05:00:05.012Z",
   "videoTabState": {
-    "videoClips": {
-      "cut-1": [
-        {
-          "url": "blob:http://localhost:5173/e07b881a-5675-4796-a7b9-106500a4dcde",
-          "name": "Woman_drinking_iced_coffee_da052e66_1080p.mp4",
-          "duration": 8,
-          "trimStart": 0,
-          "trimEnd": 8,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1797162475915,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_01_clip_1.mp4"
-        }
-      ],
-      "cut-2": [
-        {
-          "url": "blob:http://localhost:5173/f5216f79-b27e-4b6d-a561-e346d3db98e5",
-          "name": "Woman_speaking_on_phone_6ef76aa0_1080p.mp4",
-          "duration": 8,
-          "trimStart": 0,
-          "trimEnd": 8,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1797162482024,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_02_clip_new1797343419219.mp4"
-        }
-      ],
-      "cut-3": [
-        {
-          "url": "blob:http://localhost:5173/8203812a-3431-4fba-8a1e-27885554ee89",
-          "name": "Woman_reacting_with_surprise_on_bda53e53_1080p.mp4",
-          "duration": 4.01,
-          "trimStart": 0,
-          "trimEnd": 4.01,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1797162525840,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_03_clip_new1797343447318.mp4"
-        }
-      ],
-      "cut-4": [
-        {
-          "url": "blob:http://localhost:5173/58c8a08c-3ba6-4416-8dae-fefa591feaea",
-          "name": "Woman_holding_iced_coffee_cup_994db02d_1080p.mp4",
-          "duration": 8,
-          "trimStart": 0,
-          "trimEnd": 8,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1797162537788,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_04_clip_1.mp4"
-        }
-      ],
-      "cut-5": [
-        {
-          "url": "blob:http://localhost:5173/66a51d78-22bc-4de7-8869-16e8f21456b1",
-          "name": "Woman_speaking_and_smiling_f8415fb4_1080p.mp4",
-          "duration": 8,
-          "trimStart": 0,
-          "trimEnd": 8,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "staging": false,
-          "keepAudio": true,
-          "createdAt": 1797223699008,
-          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R15\\04_making\\raw\\cut_05_clip_1.mp4"
-        }
-      ]
-    },
+    "videoClips": {},
     "g4Approved": {},
-    "selectedCutId": "cut-1",
-    "subtitles": {
-      "cut-3": [
-        {
-          "start": 0,
-          "end": 4.01,
-          "text": "어떻게 알았어?"
-        }
-      ]
-    }
+    "selectedCutId": "cut-4",
+    "subtitles": {}
   },
   "ttsTabState": {
     "audioUrls": {},
     "audioTexts": {},
     "g3Confirmed": {},
-    "focusCutId": null,
-    "voiceTabs": {
-      "cut-4": [
-        {
-          "id": "v1",
-          "label": "목소리 1",
-          "voiceId": "RmYuvmCbqOMBJxDLW4k8"
-        }
-      ],
-      "cut-5": [
-        {
-          "id": "v1",
-          "label": "목소리 1",
-          "voiceId": "RmYuvmCbqOMBJxDLW4k8"
-        }
-      ]
-    },
-    "tracks": {
-      "cut-4__v1": [
-        {
-          "id": "track_1797176353614_i0qc",
-          "type": "narration",
-          "text": "한국 사람들은 겨울에도 아이스 아메리카노를 마셔요. 줄여서 얼죽아 — 얼어 죽어도 아이스",
-          "speaker": null,
-          "url": null,
-          "voiceId": "",
-          "settings": {
-            "speed": 0.85,
-            "stability": 55,
-            "similarity": 75
-          }
-        }
-      ],
-      "cut-5__v1": [
-        {
-          "id": "track_1797176361578_f7pj",
-          "type": "narration",
-          "text": "그래도 이 맛은, 포기할 수 없죠.",
-          "speaker": null,
-          "url": null,
-          "voiceId": "",
-          "settings": {
-            "speed": 0.85,
-            "stability": 55,
-            "similarity": 75
-          }
-        }
-      ]
-    }
+    "focusCutId": null
   },
   "voiceInsertState": {
     "tracks": {},

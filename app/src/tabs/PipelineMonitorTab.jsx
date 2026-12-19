@@ -209,6 +209,16 @@ const PipelineNode = memo(function PipelineNode({ id, data, selected }) {
           🔀 PIP 합성 {live.health.pipCuts.join('·')}컷
         </div>
       )}
+      {/* 2026-12-19(성준님 IG_R15 실측점검 — "컷2,3 합성 진행은 fail 표시만 뜨고 실제 합성절차는
+          여기에 안남아있다"): renderPipComposite를 거치지 않은 수동 ffmpeg 합성(예: 화면 좌우분할)
+          도, pipSegments에 target 필드로 "이 컷이 저 컷을 흡수했다"고 표시해두면 그 경로 자체가
+          칩으로 보이고, 흡수된 컷의 "G4 승인인데 영상 없음"도 위 fail 대신 설명이 붙은 warn으로
+          내려간다(server/lib/pipelineHealth.js checkCompose manualMergeCuts). */}
+      {id === 'compose' && live.health?.manualMergeCuts?.length > 0 && (
+        <div className={`${s.condPath} ${s.condPathWarn}`} title={live.health.manualMergeCuts.map(m => `컷${m.no} ← 컷${m.absorbs} 흡수${m.note ? ' — ' + m.note : ''}`).join('\n')}>
+          🧩 수동 합성 편집 {live.health.manualMergeCuts.map(m => `컷${m.no}(컷${m.absorbs} 흡수)`).join('·')}
+        </div>
+      )}
 
       <div className={s.section}>
         <div className={s.sectionLabel}>코드</div>
