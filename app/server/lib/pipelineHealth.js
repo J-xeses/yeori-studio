@@ -200,7 +200,11 @@ async function checkCompose({ cuts, gp, dirs }) {
   // 선행 처리하는 조건부 서브경로(pipelineNodes.js compose 노드 주석) — 결과는 그대로 cut_NN.mp4에
   // 합쳐져서 아래 루프의 일반 검사(재생 가능·오디오 등)로 이미 검증된다. 여기선 "이 에피소드가
   // 실제로 이 경로를 쓰고 있다"는 사실만 뽑아 배지로 보여준다(문제 여부는 아래 검사 결과가 말해줌).
-  const pipCuts = cuts.filter(c => c.pipSegments && Object.keys(c.pipSegments).length > 0).map(c => c.no)
+  // pipSegments 키는 반드시 "1-인덱스 세그번호"(숫자 문자열) — VideoTab.jsx 2001행 그대로.
+  // IG_R15 cut2처럼 "split_screen_exclude" 같은 비숫자 키는 renderPipComposite용 스펙이 아니라
+  // 다른 용도(수동 ffmpeg 분할화면 후 concat 제외 메모)로 pipSegments 필드를 재사용한 것 —
+  // 2026-12-19 성준님 요청으로 IG_R15 배선점검 중 발견, 숫자 키만 세어 오탐 제거.
+  const pipCuts = cuts.filter(c => c.pipSegments && Object.keys(c.pipSegments).some(k => /^\d+$/.test(k))).map(c => c.no)
   for (const cut of cuts) {
     const base = path.join(dirs.video, `cut_${pad(cut.no)}.mp4`)
     const st = statOf(base)
