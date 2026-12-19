@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext'
 import styles from './NavBar.module.css'
 
 const TABS = [
+  { id: 'storyarchive',  label: '스토리 아카이브',    icon: '📚' },
   { id: 'script',        label: '대본 생성',        icon: '📝' },
   { id: 'studio',        label: '스튜디오',          icon: '🎬' },
   { id: 'tts',           label: 'ElevenLabs TTS',   icon: '🔊' },
@@ -22,7 +23,6 @@ const TABS = [
   { id: 'monitor',       label: '파이프라인 모니터',   icon: '🔌' },
   { id: 'pipelineTemplate', label: '회로도 세팅',       icon: '🧩' },
   { id: 'credits',       label: '일일 크레딧',        icon: '🎟️' },
-  { id: 'storyarchive',  label: '스토리 아카이브',    icon: '📚' },
   // 2026-10-14 — 성준님 확정: 큐/워커는 살아있지만(Task Scheduler 정상, 25분 주기) 8/29
   // 테스트 1건 이후 전혀 미사용이라 UI에서만 숨김. 백엔드(scripts/task-queue-worker.js,
   // /api/code-task-queue, queue_code_task MCP 도구)는 그대로 둬서 나중에 모바일 등

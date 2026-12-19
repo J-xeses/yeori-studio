@@ -6,15 +6,6 @@ import s from './StoryArchiveTab.module.css'
 
 const TREND_RADAR_URL = 'https://trend-radar-gamma.vercel.app'
 
-const YEORI_EMOTIONS = ['공감', '위로', '동기부여', '유머', '진솔함', '성장', '일상', '반전']
-const YEORI_SITUATIONS = ['퇴근 후 혼자', '카페에서', '새벽 감성', '직장 스트레스', '자기계발 중', '번아웃', '소소한 행복', '관계 고민']
-const SAMPLE_TRENDS = [
-  { keyword: '번아웃 극복', source: 'YouTube KR', score: 92 },
-  { keyword: '직장인 루틴', source: 'Naver', score: 88 },
-  { keyword: '혼자 저녁', source: 'YouTube KR', score: 85 },
-  { keyword: '퇴사 고민', source: 'Reddit', score: 79 },
-  { keyword: '자기계발 현실', source: 'YouTube KR', score: 76 },
-]
 const GENRES = ['브이로그형', '토크형', '정보형', '감성 다큐형', '챌린지형']
 const TONES = ['진솔함', '유머', '동기부여', '감성', '현실공감']
 const TARGETS = ['20대 직장인', '30대 직장인', '40대 직장인', '취준생', '자기계발러']
@@ -585,113 +576,15 @@ function TrendEpisodesSection({ dispatch }) {
 // ════════════════════════════════════════════════
 // 💡 단편 아이디어
 // ════════════════════════════════════════════════
+// 2026-12-19 — 성준님 확정: 예전엔 여기서 하드코딩 샘플 트렌드(SAMPLE_TRENDS)+감정/상황
+// 칩을 조합해 Claude로 스토리를 지어냈으나(저장 1건뿐, 트렌드가 절대 안 바뀌는 목업이라
+// 역할이 미미) — 실제 트렌드 분석 기반 제안은 트렌드레이더 "분석" 탭(채널 레이더 벤치마킹
+// + AI 분석 → 전략)에서 "스토리 아카이브로 보내기"를 누르면 /api/trend-to-episode가
+// 전략을 반영해 에피소드 후보를 생성하고, 그 결과를 아래 TrendEpisodesSection이 그대로
+// 받아 보여준다 — 이 탭의 실질 역할이 이미 여기로 옮겨와 있었음.
 function ShortIdeaTab() {
-  const { state, dispatch } = useApp()
-  const apiKey = state.apiKeys?.claude || ""
-  const [selectedTrend, setSelectedTrend] = useState(null)
-  const [selectedEmotion, setSelectedEmotion] = useState('')
-  const [selectedSituation, setSelectedSituation] = useState('')
-  const [stories, setStories] = useState([])
-  const [loading, setLoading] = useState(false)
-  const [saved, setSaved] = useState([])
-  const [error, setError] = useState('')
-  const canGenerate = selectedTrend && selectedEmotion && selectedSituation
-
-  // 2026-10-14: 서버 영구 저장소에서 불러오기 — 이전엔 React state뿐이라 새로고침하면 사라졌음
-  useEffect(() => {
-    fetch('http://localhost:3001/api/story-archive?type=idea')
-      .then(r => r.json()).then(d => setSaved(d.entries || [])).catch(() => {})
-  }, [])
-
-  const generateStories = async () => {
-    if (!canGenerate) return
-    setLoading(true); setError(''); setStories([])
-    try {
-      const text = await callClaude(
-        `당신은 서여리의 콘텐츠 기획자입니다. JSON 배열만 반환. 마크다운 없이.
-형식: [{"title":"제목","hook":"훅 대사","summary":"요약 2줄","tags":["태그"]}]`,
-        `트렌드: "${selectedTrend.keyword}", 감정: "${selectedEmotion}", 상황: "${selectedSituation}"
-서여리 스토리 3개 제안해줘.`,
-        apiKey
-      )
-      setStories(JSON.parse(text))
-    } catch { setError('생성 실패.') }
-    finally { setLoading(false) }
-  }
-
-  const saveStory = async (story) => {
-    if (saved.find(x => x.title === story.title)) return
-    const res = await fetch('http://localhost:3001/api/story-archive', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'idea', title: story.title, description: story.summary || '', content: story, tags: story.tags || [] }),
-    }).then(r => r.json())
-    if (res.entry) setSaved(prev => [res.entry, ...prev])
-  }
-
-  return (
-    <div>
-      <TrendEpisodesSection dispatch={dispatch} />
-      <div style={{height:16}} />
-    <div className={s.grid}>
-      <div className={s.panel}>
-        <div className={s.section}>
-          <div className={s.sectionLabel}><span className={s.step}>01</span><span>트렌드 키워드</span></div>
-          <div className={s.trendList}>
-            {SAMPLE_TRENDS.map(t => (
-              <button key={t.keyword} className={`${s.trendItem} ${selectedTrend?.keyword === t.keyword ? s.selected : ''}`} onClick={() => setSelectedTrend(t)}>
-                <div className={s.trendInfo}><span className={s.trendKeyword}>{t.keyword}</span><span className={s.trendSource}>{t.source}</span></div>
-                <div className={s.scoreBar}><div className={s.scoreFill} style={{ width: `${t.score}%` }} /><span className={s.scoreNum}>{t.score}</span></div>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className={s.section}>
-          <div className={s.sectionLabel}><span className={s.step}>02</span><span>감정 톤</span></div>
-          <div className={s.chips}>{YEORI_EMOTIONS.map(e => <button key={e} className={`${s.chip} ${selectedEmotion === e ? s.chipActive : ''}`} onClick={() => setSelectedEmotion(e)}>{e}</button>)}</div>
-        </div>
-        <div className={s.section}>
-          <div className={s.sectionLabel}><span className={s.step}>03</span><span>상황</span></div>
-          <div className={s.chips}>{YEORI_SITUATIONS.map(sit => <button key={sit} className={`${s.chip} ${selectedSituation === sit ? s.chipActive : ''}`} onClick={() => setSelectedSituation(sit)}>{sit}</button>)}</div>
-        </div>
-        <button className={`${s.genBtn} ${canGenerate ? s.genBtnActive : ''}`} onClick={generateStories} disabled={!canGenerate || loading}>
-          {loading ? <span className={s.loadingDots}>생성 중<span>.</span><span>.</span><span>.</span></span> : '✨ 스토리 3개 생성'}
-        </button>
-        {error && <div className={s.error}>{error}</div>}
-      </div>
-      <div className={s.resultCol}>
-        {stories.length > 0 && (
-          <div className={s.section}>
-            <div className={s.sectionLabel}><span className={s.step}>✦</span><span>생성된 스토리</span></div>
-            <div className={s.storyList}>
-              {stories.map((story, i) => (
-                <div key={i} className={s.storyCard}>
-                  <div className={s.storyHeader}><span className={s.storyNum}>0{i+1}</span><h3 className={s.storyTitle}>{story.title}</h3><button className={s.saveBtn} onClick={() => saveStory(story)}>{saved.find(x => x.title === story.title) ? '✅' : '💾'}</button></div>
-                  <div className={s.hookBox}><span className={s.hookLabel}>훅</span><p className={s.hookText}>"{story.hook}"</p></div>
-                  <p className={s.storySummary}>{story.summary}</p>
-                  <div className={s.tagRow}>{story.tags?.map(tag => <span key={tag} className={s.tag}>#{tag}</span>)}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-        {saved.length > 0 && (
-          <div className={s.section}>
-            <div className={s.sectionLabel}><span className={s.step}>📁</span><span>저장 ({saved.length})</span></div>
-            <div className={s.archiveList}>
-              {saved.map(story => (
-                <div key={story.id} className={s.archiveCard}>
-                  <div className={s.archiveHeader}><span className={s.archiveTitle}>{story.title}</span><span className={s.archiveDate}>{story.savedAt}</span><button className={s.scriptBtn} onClick={() => { dispatch({ type: 'ADD_EPISODE_FROM_IDEA', p: { title: story.title, storyBrief: story.summary || story.hook || '' } }); dispatch({ type: 'SET_TAB', p: 'script' }) }}>대본 생성 →</button><button className={s.removeBtn} onClick={() => setSaved(prev => prev.filter(x => x.id !== story.id))}>✕</button></div>
-                  <p className={s.archiveHook}>"{story.hook}"</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-        {stories.length === 0 && saved.length === 0 && !loading && <div className={s.empty}><div className={s.emptyIcon}>✦</div><p>트렌드 + 감정 + 상황 선택 후<br />스토리를 생성해보세요</p></div>}
-      </div>
-    </div>
-    </div>
-  )
+  const { dispatch } = useApp()
+  return <TrendEpisodesSection dispatch={dispatch} />
 }
 
 // ════════════════════════════════════════════════
@@ -972,12 +865,16 @@ function BenchmarkTab() {
 // 메인
 // ════════════════════════════════════════════════
 export default function StoryArchiveTab() {
-  const [activeInner, setActiveInner] = useState('youtube')
+  const [activeInner, setActiveInner] = useState('benchmark')
+  // 2026-12-19 — 성준님 확정(실사용 데이터 기준: 벤치마킹 63건 vs 유튜브분석/시리즈기획 0건):
+  // 벤치마킹을 맨 앞으로. 유튜브 분석은 트렌드레이더 "분석" 탭 개편으로 흡수, 시리즈 기획은
+  // 별도 페이지 없이도 무리없다고 판단 — 둘 다 UI에서만 숨김(컴포넌트는 그대로 둠, 아래
+  // 972행 근처 렌더 분기도 유지 — 되살릴 일 생기면 이 줄들만 복원).
   const INNER_TABS = [
-    { id: 'youtube',   label: '📺 유튜브 분석' },
-    { id: 'short',     label: '💡 단편 아이디어' },
-    { id: 'series',    label: '🎬 시리즈 기획' },
     { id: 'benchmark', label: '🔎 연출기법 벤치마킹' },
+    { id: 'short',     label: '💡 단편 아이디어' },
+    // { id: 'youtube', label: '📺 유튜브 분석' },
+    // { id: 'series',  label: '🎬 시리즈 기획' },
   ]
   return (
     <div className={s.page}>
@@ -996,7 +893,7 @@ export default function StoryArchiveTab() {
         <div className={s.headerIcon}>📚</div>
         <div>
           <h1 className={s.title}>스토리 아카이브</h1>
-          <p className={s.subtitle}>유튜브 실시간 분석 → 블루오션 조합 → 콘텐츠 기획</p>
+          <p className={s.subtitle}>연출기법 벤치마킹 · 트렌드레이더 전략 → 콘텐츠 기획</p>
         </div>
       </div>
       <div className={s.innerTabs}>

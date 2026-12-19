@@ -7362,8 +7362,12 @@ app.get('/api/trend-episodes', (req, res) => {
 })
 
 // ── POST /api/trend-to-episode — 트렌드 → 서여리 에피소드 후보 3개 생성 ──
+// 2026-12-19: strategy(선택) 추가 — 트렌드레이더 "분석" 탭(채널 레이더 벤치마킹 + AI 분석
+// → 교차분석 전략)에서 "스토리 아카이브로 보내기"를 누르면 그 전략 요약(블루오션 각도·추천
+// 제목·포맷 등)을 같이 보내 에피소드 후보가 제목 한 줄이 아니라 이미 도출된 전략을 반영하게 함.
+// 안 보내도(기존 호출부) 그대로 동작 — 하위호환.
 app.post('/api/trend-to-episode', async (req, res) => {
-  const { title, score, source, heat } = req.body
+  const { title, score, source, heat, strategy } = req.body
   if (!title) return res.status(400).json({ error: 'title 필요' })
   if (!ANTHROPIC_API_KEY) return res.status(500).json({ error: 'ANTHROPIC_API_KEY 미설정 (.env.local 확인)' })
 
@@ -7372,7 +7376,7 @@ app.post('/api/trend-to-episode', async (req, res) => {
 - 출처: ${source || '불명'}
 - 열기: ${heat || '불명'}
 - 트렌드 점수: ${score || 0}
-
+${strategy ? `\n트렌드레이더에서 이미 도출한 전략(채널 레이더 벤치마킹 + AI 교차분석 결과) — 이 방향을 반영할 것:\n${strategy}\n` : ''}
 위 트렌드를 기반으로 서여리(20대 한국 여성 AI 버추얼 인플루언서) 채널에 적합한 에피소드 후보 3개를 생성하세요.
 각 후보마다 "이 트렌드 키워드가 어떤 주제·장르에 해당하는지"도 함께 판단해 topicCode/scnCode로 분류하세요
 (성준님 요청, 2026-10-08 — 기획 단계에서 주제 방향을 바로 확인할 수 있어야 함. 화면에서 다시 고를 수
@@ -7441,7 +7445,7 @@ scnCode (시나리오 장르 — "어떤 식으로 전개"할지):
     const entry = {
       id: Date.now(),
       createdAt: new Date().toISOString(),
-      trend: { title, score, source, heat },
+      trend: { title, score, source, heat, ...(strategy ? { strategy } : {}) },
       episodes,
     }
     existing.unshift(entry)
