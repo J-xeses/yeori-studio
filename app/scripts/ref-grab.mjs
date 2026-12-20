@@ -440,12 +440,12 @@ function crender() {
       + '<div style="min-width:0;flex:1"><div class="t">' + (PI[e.platform] || '🌐') + ' ' + esc(e.title || e.summary || e.url) + '</div>'
       + '<div class="s">' + esc(e.list ? '🗂 ' + e.list + ' · ' : '') + esc(e.status === 'new' ? '정리 대기 중…' : (e.summary || '')) + '</div>'
       + '<div>' + cls(e).map((c, i) => '<span class="chip' + (i === 0 && e.usage ? ' u' : '') + '">' + esc(c) + '</span>').join('') + '</div>'
-      + '<div class="acts"><button class="btn pri" data-reg="' + esc(e.id) + '">레퍼런스 등록</button><button class="btn" data-hide="' + esc(e.id) + '">숨김</button><a class="btn" style="text-decoration:none" href="' + esc(e.url) + '" target="_blank">원본</a></div>'
+      + '<div class="acts"><button class="btn pri" data-reg="' + esc(e.id) + '">레퍼런스 등록</button><button class="btn" data-hide="' + esc(e.id) + '" title="목록에서만 숨김 — 핀터레스트/유튜브처럼 자동으로 다시 수집되는 항목은 이걸로(삭제하면 다음 자동수집 때 또 들어옴)">숨김</button><button class="btn" data-del="' + esc(e.id) + '" title="완전 삭제 — 같은 주소를 다시 담을 수 있게 됨(인스타 등 수동으로 다시 캡처할 때)">삭제</button><a class="btn" style="text-decoration:none" href="' + esc(e.url) + '" target="_blank">원본</a></div>'
       + '</div></div>').join('')
     : '<div class="empty">' + (C.length ? '조건에 맞는 항목이 없습니다' : '수집함이 비어 있습니다 — 핀터레스트 보드에 저장하면 3시간마다 자동으로 들어오고, 📥 담기 버튼으로 바로 담을 수도 있습니다') + '</div>'
 }
 $('clist').onclick = async ev => {
-  const reg = ev.target.closest('[data-reg]'), hide = ev.target.closest('[data-hide]')
+  const reg = ev.target.closest('[data-reg]'), hide = ev.target.closest('[data-hide]'), del = ev.target.closest('[data-del]')
   if (reg) {
     reg.disabled = true; reg.textContent = '등록 중…(영상이면 수십 초)'
     const r = await fetch(API + '/api/collect/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: reg.dataset.reg }) }).then(r => r.json()).catch(e => ({ error: e.message }))
@@ -453,6 +453,10 @@ $('clist').onclick = async ev => {
   } else if (hide) {
     await fetch(API + '/api/collect/hide', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: hide.dataset.hide }) })
     C = C.filter(e => e.id !== hide.dataset.hide); crender()
+  } else if (del) {
+    if (!confirm('완전 삭제할까요? 같은 주소를 다시 담을 수 있게 됩니다.')) return
+    await fetch(API + '/api/collect/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: del.dataset.del }) })
+    C = C.filter(e => e.id !== del.dataset.del); crender()
   }
 }
 $('crun').onclick = async () => {

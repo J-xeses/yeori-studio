@@ -4216,7 +4216,7 @@ app.get('/collect-in', (_req, res) => {
   res.send(`<!doctype html><meta charset="utf-8"><title>수집함 담기</title><body style="font-family:system-ui,'Malgun Gothic',sans-serif;background:#16161a;color:#eee;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;font-size:15px;line-height:1.6"><div id="m">담는 중…</div><script>
 (async()=>{const m=document.getElementById('m');try{const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));history.replaceState(null,'',location.pathname);
 const r=await fetch('/api/collect/ingest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);if(j.rejected){document.body.style.background='#3a2a10';m.innerHTML='⚠️ 담지 않았습니다<br><span style="opacity:.8;font-size:12px">'+j.rejected+'</span>';return}
-document.body.style.background='#123524';m.innerHTML='✅ <b>'+j.total+'개</b> 중 새로 <b>'+j.added+'개</b> 담았습니다<br><span style="opacity:.75;font-size:12px">'+(d.list||'')+(j.added?' · 자동 정리 시작(1~2분)':'')+'</span>';setTimeout(()=>window.close(),2500)}
+document.body.style.background='#123524';m.innerHTML='✅ <b>'+j.total+'개</b> 중 새로 <b>'+j.added+'개</b> 담았습니다'+(j.updated?' · 기존 <b>'+j.updated+'개</b> 갱신':'')+'<br><span style="opacity:.75;font-size:12px">'+(d.list||'')+((j.added||j.updated)?' · 자동 정리 시작(1~2분)':'')+'</span>';setTimeout(()=>window.close(),2500)}
 catch(e){document.body.style.background='#3a1414';m.textContent='❌ 담기 실패: '+e.message}})()</script>`)
 })
 app.post('/api/collect/ingest', async (req, res) => {
@@ -4224,7 +4224,7 @@ app.post('/api/collect/ingest', async (req, res) => {
     const hub = await import('./lib/collectHub.js')
     const r = await hub.ingestFromBookmarklet(req.body || {})
     res.json(r)
-    if (r.added) hub.processInbox({ log: (l) => console.log('[collect]', l) }).catch((e) => console.warn('[collect] 정리 실패:', e.message))
+    if (r.added || r.updated) hub.processInbox({ log: (l) => console.log('[collect]', l) }).catch((e) => console.warn('[collect] 정리 실패:', e.message))
   } catch (err) { res.status(400).json({ error: err.message }) }
 })
 app.get('/api/collect', async (req, res) => {
@@ -4248,6 +4248,11 @@ app.post('/api/collect/run', async (req, res) => {
 })
 app.post('/api/collect/hide', async (req, res) => {
   const { setItem } = await import('./lib/collectHub.js'); const e = setItem(String(req.body?.id || ''), { hidden: req.body?.hidden !== false })
+  e ? res.json({ ok: true }) : res.status(404).json({ error: '항목 없음' })
+})
+// 숨김과 달리 완전 삭제 — 같은 URL 을 다시 담을 수 있게 됨(12/20, 인스타 SPA 버그로 잘못 담긴 건 재수집하려면 이게 필요)
+app.post('/api/collect/delete', async (req, res) => {
+  const { deleteItem } = await import('./lib/collectHub.js'); const e = deleteItem(String(req.body?.id || ''))
   e ? res.json({ ok: true }) : res.status(404).json({ error: '항목 없음' })
 })
 // 레퍼런스 보드 "레퍼런스 등록" — ref-grab 에 수집함 항목을 넘긴다(핀터레스트 숫자형 핀은 영상·장면시트까지, 나머지는 링크 레퍼런스)

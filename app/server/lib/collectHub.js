@@ -83,6 +83,20 @@ function saveInbox(list) { writeJson(INBOX, list) }
 const THUMBS_DIR = path.join(DIR, 'thumbs')
 async function cacheThumb(url, id) {
   if (!url || /^\/downloads\//.test(url)) return url
+  // 인스타 영상 포스트는 poster 가 없는 경우가 많아, 북마클릿이 현재 재생 프레임을 캔버스로 직접 캡처해
+  // data: URL 로 보낸다(12/20 실측 — poster 없는 영상에서 엉뚱한 "더 보기" 그리드 이미지가 집히던 버그의 원인).
+  const dataM = /^data:(image\/\w+);base64,(.+)$/s.exec(url)
+  if (dataM) {
+    try {
+      const ext = { 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }[dataM[1]] || 'jpg'
+      const buf = Buffer.from(dataM[2], 'base64')
+      if (!buf.length) return ''
+      fs.mkdirSync(THUMBS_DIR, { recursive: true })
+      const file = `${id}.${ext}`
+      fs.writeFileSync(path.join(THUMBS_DIR, file), buf)
+      return `/downloads/_shared/collect/thumbs/${file}`
+    } catch { return '' }
+  }
   try {
     const r = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow' })
     if (!r.ok) return ''
@@ -124,7 +138,7 @@ export async function ingest({ items = [], list = '', listUrl = '' } = {}) {
   // 그래서 핀터레스트는 썸네일 파일명 해시(핀마다 고정)로도 같은 항목인지 본다.
   const known = new Map()
   for (const e of inbox) { known.set(e.url, e); if (e.imgKey) known.set('img:' + e.imgKey, e) }
-  let added = 0
+  let added = 0, updated = 0
   for (const it of items) {
     const url = normUrl(it.url); if (!url || !/^https?:/.test(url)) continue
     // 썸네일도 없고 숫자형 짝도 못 찾은 영상 핀은 "보드+핀 생성 시각"으로 같은 항목 판단
@@ -132,9 +146,18 @@ export async function ingest({ items = [], list = '', listUrl = '' } = {}) {
     const prev = known.get(url) || (ik && known.get('img:' + ik))
     if (prev && prev.url !== url && /\/pin\/\d+\//.test(url) && !/\/pin\/\d+\//.test(prev.url)) prev.url = url   // 나중에 숫자형 링크를 알게 되면 교체
     if (prev) {   // 이미 있으면 비어 있던 칸만 채운다(RSS 가 나중에 제목을 알려주는 경우 등)
-      for (const k of ['title', 'text']) if (!prev[k] && it[k]) prev[k] = String(it[k]).slice(0, k === 'text' ? 1500 : 300)
-      if (!prev.thumb && it.thumb) prev.thumb = (await cacheThumb(it.thumb, prev.id)) || it.thumb
-      if (!prev.list && list) prev.list = list
+      // 단, 인스타 SPA 미갱신으로 저장된 앱쉘 기본 제목("(1) Instagram" 류)은 "채워져 있는 값"으로 치지 않는다 —
+      // 그대로면 재수집해도 이미 있는 항목으로 취급돼 added:0 으로 막히고 잘못된 값이 영원히 안 고쳐짐(12/20 실측).
+      // 인스타 SPA 미갱신 때 남는 두 가지 자리표시 제목 — 앱쉘 기본값("(1) Instagram") 과
+      // 프로필 페이지 제목이 그대로 남는 경우("이름(@handle) • Instagram 사진 및 동영상", 12/20 추가 실측)
+      const badTitle = /^(\(\d+\)\s*)?instagram$/i.test(String(prev.title || '').trim()) || /\(@[\w.]+\)\s*[•·]\s*instagram/i.test(String(prev.title || ''))
+      let changed = false
+      for (const k of ['title', 'text']) if ((!prev[k] || (k === 'title' && badTitle)) && it[k]) { prev[k] = String(it[k]).slice(0, k === 'text' ? 1500 : 300); changed = true }
+      if ((!prev.thumb || badTitle) && it.thumb) { prev.thumb = (await cacheThumb(it.thumb, prev.id)) || it.thumb; changed = true }
+      if (!prev.list && list) { prev.list = list; changed = true }
+      // badTitle 교정으로 내용이 실제로 바뀌었으면, 예전에 "정보 부족"으로 닫혔던 정리 결과도 다시 돌게 재대기열(new)로 돌린다
+      if (changed && badTitle) prev.status = 'new'
+      if (changed) updated++
       continue
     }
     const id = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
@@ -153,7 +176,7 @@ export async function ingest({ items = [], list = '', listUrl = '' } = {}) {
     const s = loadSources()
     if (!s.youtube.some((p) => p.list === listId)) { s.youtube.push({ list: listId, name: list || '' }); saveSources(s) }
   }
-  return { added, total: items.length }
+  return { added, updated, total: items.length }
 }
 
 // ── 자동 갱신(로그인 없이 읽히는 것만) ───────────────────────────────────────
@@ -372,6 +395,18 @@ export function setItem(id, patch) {
   Object.assign(e, patch); saveInbox(inbox); return e
 }
 
+// 완전 삭제(숨김과 달리 known 맵에서도 빠져 같은 URL 을 다시 담을 수 있게 됨) — 수동 단건 캡처(인스타 등)에서만 쓸 것.
+// 핀터레스트 보드·유튜브 재생목록처럼 3시간마다 자동 재수집되는 소스의 "정보 없음" 항목은 삭제하면 다음 주기에
+// 다시 들어와 버리므로 그대로 숨김(hidden) 을 쓴다(12/20, project_collect_hub 참고).
+export function deleteItem(id) {
+  const inbox = loadInbox(); const i = inbox.findIndex((x) => x.id === id); if (i < 0) return null
+  const [e] = inbox.splice(i, 1); saveInbox(inbox)
+  if (e.thumb && /^\/downloads\/_shared\/collect\/thumbs\//.test(e.thumb)) {
+    try { fs.unlinkSync(path.join(mp.DOWNLOADS, e.thumb.replace(/^\/downloads\//, ''))) } catch { /* 이미 없으면 무시 */ }
+  }
+  return e
+}
+
 export function collectStatus() {
   return { last: readJson(path.join(DIR, 'last-run.json'), null), sources: loadSources(), counts: loadInbox().reduce((a, e) => (a[e.status] = (a[e.status] || 0) + 1, a), {}) }
 }
@@ -382,4 +417,4 @@ export function collectStatus() {
 // 핀터레스트 보드 화면 아래엔 "이 보드를 위한 아이디어"(추천 핀)가 붙어서, 그 제목 위쪽 핀만 담는다(11/6 실측 — 보드 밖 핀이 섞임).
 // 유튜브 목록은 영상 하나에 링크가 여러 개(썸네일=재생시간, "모두 재생" 버튼 등)라서 영상별로 가장 긴 진짜 제목을 고른다(11/6 실측).
 // 주의: javascript: 주소는 실행 전에 % 디코딩되고 # 이 끊길 수 있어서 코드 안에 % 와 # 글자를 쓰지 않는다(# → fromCharCode(35)).
-export const BOOKMARKLET = `javascript:(()=>{const H=location.hostname,U=location.href,P=location.pathname,o=[],s=new Set(),M=k=>(document.querySelector('meta[property="'+k+'"]')||{}).content||'';const a=(u,t,x,i)=>{if(!u||s.has(u))return;s.add(u);o.push({url:u,title:(t||'').trim().slice(0,300),text:(x||'').trim().slice(0,500),thumb:i||''})};const one=()=>a(U,M('og:title')||document.title,M('og:description'),M('og:image'));let L=document.title;if(/instagram\\.com/.test(H)){if(/\\/(p|reel|reels|tv)\\//.test(P)){const v=document.querySelector('article video,main video'),imgs=[...document.querySelectorAll('article img,main img')].filter(x=>!x.closest('header')),im=imgs.sort((x,y)=>(y.naturalWidth*y.naturalHeight)-(x.naturalWidth*x.naturalHeight))[0],rT=M('og:title')||document.title,bad=/^\\(\\d+\\)\\s*instagram$/i.test(rT.trim())||/^instagram$/i.test(rT.trim());a(U,bad?'':rT,M('og:description'),M('og:image')||(v&&v.poster)||(im&&im.src)||'')}else document.querySelectorAll('a[href*="/p/"],a[href*="/reel/"]').forEach(e=>{const i=e.querySelector('img');a(new URL(e.getAttribute('href'),U).href.split('?')[0],'',i&&i.alt,i&&i.src)});L=(document.querySelector('h1,h2')||{}).textContent||L}else if(/pinterest\\./.test(H)){if(/\\/pin\\//.test(P))one();else{const X=[...document.querySelectorAll('h2,h3')].find(h=>/아이디어|ideas/i.test(h.textContent));document.querySelectorAll('[data-test-id="pin"] a[href*="/pin/"],[data-grid-item] a[href*="/pin/"]').forEach(e=>{if(X&&!(X.compareDocumentPosition(e)&2))return;const m=e.href.match(/\\/pin\\/(\\d+)/);if(!m)return;const i=e.querySelector('img')||e.closest('[data-grid-item]')?.querySelector('img');a('https://www.pinterest.com/pin/'+m[1]+'/',i&&i.alt,'',i&&i.src)})}L=(document.querySelector('h1')||{}).textContent||L}else if(/youtube\\.com/.test(H)){if(P==='/watch'||/^\\/shorts\\//.test(P))one();else{const T={};(document.querySelector('ytd-playlist-video-list-renderer')||document).querySelectorAll('a[href*="/watch?v="],a[href*="/shorts/"]').forEach(e=>{const m=e.href.match(/[?&]v=([\\w-]{11})|shorts\\/([\\w-]{11})/);if(!m)return;const v=m[1]||m[2];let t=(e.textContent||e.getAttribute('title')||'').trim().replace(/\\s+/g,' ').replace(/^(?:[▶\\d]+\\s+)?(?:\\d+:\\d+(?::\\d+)?\\s*)*(?:지금 재생 중\\s*|Now playing\\s*)?/,'');if(/^\\d+:\\d+|재생$|^Play|^Shuffle/.test(t))t='';if(!(v in T)||t.length>T[v].length)T[v]=t});for(const v in T)if(T[v])a('https://www.youtube.com/watch?v='+v,T[v],'','https://i.ytimg.com/vi/'+v+'/hqdefault.jpg')}L=M('og:title')||L}else one();L=(L||'').replace(/^\\(\\d+\\)\\s*/,'').replace(/ - YouTube$/,'');if(!o.length){alert('담을 항목을 못 찾았습니다');return}window.open('http://localhost:3001/collect-in'+String.fromCharCode(35)+encodeURIComponent(JSON.stringify({list:(L||'').trim().slice(0,80),listUrl:U,items:o})),'_blank')})()`
+export const BOOKMARKLET = `javascript:(()=>{const H=location.hostname,U=location.href,P=location.pathname,o=[],s=new Set(),M=k=>(document.querySelector('meta[property="'+k+'"]')||{}).content||'';const a=(u,t,x,i)=>{if(!u||s.has(u))return;s.add(u);o.push({url:u,title:(t||'').trim().slice(0,300),text:(x||'').trim().slice(0,500),thumb:i||''})};const one=()=>a(U,M('og:title')||document.title,M('og:description'),M('og:image'));let L=document.title;if(/instagram\\.com/.test(H)){if(/\\/(p|reel|reels|tv)\\//.test(P)){const bA=[...document.querySelectorAll('main *')].filter(x=>/게시물 더 보기|more posts/i.test(x.textContent||'')),bd=bA.find(x=>![...x.children].some(c=>/게시물 더 보기|more posts/i.test(c.textContent||''))),bf=el=>!bd||!!(bd.compareDocumentPosition(el)&2),v=[...document.querySelectorAll('main video')].find(bf),imgs=[...document.querySelectorAll('main img')].filter(x=>bf(x)&&(x.naturalWidth>160||x.naturalHeight>160)&&!/프로필 사진|profile pic/i.test(x.alt||'')),im=imgs.sort((x,y)=>{const rx=x.getBoundingClientRect(),ry=y.getBoundingClientRect();return(ry.width*ry.height)-(rx.width*rx.height)})[0];let vs='';if(v&&!v.poster){try{const cv=document.createElement('canvas');cv.width=v.videoWidth;cv.height=v.videoHeight;cv.getContext('2d').drawImage(v,0,0);vs=cv.toDataURL('image/jpeg',0.7)}catch(e){}}const rT=M('og:title')||document.title,bad=/^(\\(\\d+\\)\\s*)?instagram$/i.test(rT.trim())||/\\(@[\\w.]+\\)\\s*[•·]\\s*instagram/i.test(rT);a(U,bad?'':rT,M('og:description'),M('og:image')||(v&&v.poster)||vs||(im&&im.src)||'')}else document.querySelectorAll('a[href*="/p/"],a[href*="/reel/"]').forEach(e=>{const i=e.querySelector('img');a(new URL(e.getAttribute('href'),U).href.split('?')[0],'',i&&i.alt,i&&i.src)});L=(document.querySelector('h1,h2')||{}).textContent||L}else if(/pinterest\\./.test(H)){if(/\\/pin\\//.test(P))one();else{const X=[...document.querySelectorAll('h2,h3')].find(h=>/아이디어|ideas/i.test(h.textContent));document.querySelectorAll('[data-test-id="pin"] a[href*="/pin/"],[data-grid-item] a[href*="/pin/"]').forEach(e=>{if(X&&!(X.compareDocumentPosition(e)&2))return;const m=e.href.match(/\\/pin\\/(\\d+)/);if(!m)return;const i=e.querySelector('img')||e.closest('[data-grid-item]')?.querySelector('img');a('https://www.pinterest.com/pin/'+m[1]+'/',i&&i.alt,'',i&&i.src)})}L=(document.querySelector('h1')||{}).textContent||L}else if(/youtube\\.com/.test(H)){if(P==='/watch'||/^\\/shorts\\//.test(P))one();else{const T={};(document.querySelector('ytd-playlist-video-list-renderer')||document).querySelectorAll('a[href*="/watch?v="],a[href*="/shorts/"]').forEach(e=>{const m=e.href.match(/[?&]v=([\\w-]{11})|shorts\\/([\\w-]{11})/);if(!m)return;const v=m[1]||m[2];let t=(e.textContent||e.getAttribute('title')||'').trim().replace(/\\s+/g,' ').replace(/^(?:[▶\\d]+\\s+)?(?:\\d+:\\d+(?::\\d+)?\\s*)*(?:지금 재생 중\\s*|Now playing\\s*)?/,'');if(/^\\d+:\\d+|재생$|^Play|^Shuffle/.test(t))t='';if(!(v in T)||t.length>T[v].length)T[v]=t});for(const v in T)if(T[v])a('https://www.youtube.com/watch?v='+v,T[v],'','https://i.ytimg.com/vi/'+v+'/hqdefault.jpg')}L=M('og:title')||L}else one();L=(L||'').replace(/^\\(\\d+\\)\\s*/,'').replace(/ - YouTube$/,'');if(!o.length){alert('담을 항목을 못 찾았습니다');return}window.open('http://localhost:3001/collect-in'+String.fromCharCode(35)+encodeURIComponent(JSON.stringify({list:(L||'').trim().slice(0,80),listUrl:U,items:o})),'_blank')})()`
