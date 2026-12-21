@@ -18125,11 +18125,26 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-21T08:58:27.844Z",
+  "savedAt": "2026-12-21T12:22:26.238Z",
   "videoTabState": {
-    "videoClips": {},
+    "videoClips": {
+      "cut-1": [
+        {
+          "url": "http://localhost:3001/downloads/japan_retro/JR/JR_P/JR_P01/05_video/cut_01.mp4?t=1797854801775",
+          "name": "cut_01.mp4",
+          "duration": 6,
+          "trimStart": 0,
+          "trimEnd": 6,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\05_video\\cut_01.mp4",
+          "keepAudio": false,
+          "createdAt": 1797846624000
+        }
+      ]
+    },
     "g4Approved": {},
-    "selectedCutId": "cut-4",
+    "selectedCutId": "cut-2",
     "subtitles": {}
   },
   "ttsTabState": {
