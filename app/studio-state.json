@@ -1,5 +1,5 @@
 {
-  "activeTab": "studio",
+  "activeTab": "script",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -16993,7 +16993,7 @@
           "subtitle": "",
           "subtitleEn": "",
           "subtitleJa": "",
-          "imagePrompt": "(해당 없음 — 포스트 그래픽 오버레이로 처리, 별도 생성 불필요)",
+          "imagePrompt": "(해당 없음 — 포스트 그래픽 오버레이로 처리, 별도 생성",
           "videoPrompt": "Complete black screen, 1 second hold, then a faint CRT-noise-textured\nchannel logo silhouette flickers briefly across the frame with no\ntext, before cutting to the sound of a turntable needle lifting off\na record.",
           "duration": 4,
           "shotType": "FULLBODY",
@@ -17023,6 +17023,13 @@
               "ca": "없음",
               "ac": "CRT 노이즈 텍스처로 로고 실루엣만 희미하게 스쳐 지나감(글자 없음)",
               "md": "여운의 마무리"
+            }
+          },
+          "overrides": {
+            "imagePrompt": {
+              "value": "(해당 없음 — 포스트 그래픽 오버레이로 처리, 별도 생성",
+              "at": "2026-12-21T12:49:37.618Z",
+              "reason": "스튜디오 화면에서 직접 수정"
             }
           }
         }
@@ -17952,7 +17959,7 @@
       "subtitle": "",
       "subtitleEn": "",
       "subtitleJa": "",
-      "imagePrompt": "(해당 없음 — 포스트 그래픽 오버레이로 처리, 별도 생성 불필요)",
+      "imagePrompt": "(해당 없음 — 포스트 그래픽 오버레이로 처리, 별도 생성",
       "videoPrompt": "Complete black screen, 1 second hold, then a faint CRT-noise-textured\nchannel logo silhouette flickers briefly across the frame with no\ntext, before cutting to the sound of a turntable needle lifting off\na record.",
       "duration": 4,
       "shotType": "FULLBODY",
@@ -17982,6 +17989,13 @@
           "ca": "없음",
           "ac": "CRT 노이즈 텍스처로 로고 실루엣만 희미하게 스쳐 지나감(글자 없음)",
           "md": "여운의 마무리"
+        }
+      },
+      "overrides": {
+        "imagePrompt": {
+          "value": "(해당 없음 — 포스트 그래픽 오버레이로 처리, 별도 생성",
+          "at": "2026-12-21T12:49:37.618Z",
+          "reason": "스튜디오 화면에서 직접 수정"
         }
       }
     }
@@ -18125,7 +18139,7 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-21T12:22:26.238Z",
+  "savedAt": "2026-12-21T12:49:42.591Z",
   "videoTabState": {
     "videoClips": {
       "cut-1": [
