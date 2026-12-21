@@ -4269,6 +4269,18 @@ app.post('/api/collect/register', async (req, res) => {
     code === 0 ? res.json({ ok: true, log: tail }) : res.status(500).json({ error: tail.slice(-2).join(' / ') || '등록 실패' })
   })
 })
+app.post('/api/collect/unregister', async (req, res) => {
+  const refId = String(req.body?.refId || '').replace(/[^\w-]/g, '')
+  if (!refId) return res.status(400).json({ error: 'refId 필요' })
+  const p = spawn(process.execPath, [path.join(__dirname, '..', 'scripts', 'ref-grab.mjs'), `--unregister=${refId}`], { windowsHide: true })
+  let out = ''; p.stdout.on('data', (d) => { out += d }); p.stderr.on('data', (d) => { out += d })
+  const timer = setTimeout(() => p.kill(), 30e3)
+  p.on('close', (code) => {
+    clearTimeout(timer)
+    const tail = out.trim().split('\n').slice(-4)
+    code === 0 ? res.json({ ok: true, log: tail }) : res.status(500).json({ error: tail.slice(-2).join(' / ') || '삭제 실패' })
+  })
+})
 // 관심사 설계 탭 후보 발굴(A 주간 AI 발굴 · C 링크 붙여넣기, 2026-09-28) — seedDiscovery.js
 app.get('/api/seed-discovery', async (_req, res) => {
   try { const { discoveryStatus } = await import('./lib/seedDiscovery.js'); res.json(discoveryStatus()) } catch (err) { res.status(500).json({ error: err.message }) }

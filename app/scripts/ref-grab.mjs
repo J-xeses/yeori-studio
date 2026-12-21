@@ -133,6 +133,22 @@ async function fromCollect(id) {
   console.log(`✅ 레퍼런스 등록: ${refId}`)
 }
 
+// 등록된 레퍼런스를 지우고, 원본 수집함 항목도 "등록됨" 표시를 풀어 다시 캡처/등록할 수 있게 한다
+// (12/21 실측: 등록 결과가 잘못돼도 지울 방법이 없어 재등록 때마다 중복으로 쌓이던 문제 — 레퍼런스 보드
+//  왼쪽 목록 "🗑 삭제"가 호출. 수집함 쪽 삭제(/api/collect/delete, inbox 항목 자체 삭제)와는 다른 경로).
+async function unregister(refId) {
+  const index = readIndex()
+  const entry = index.find(x => x.id === refId)
+  if (!entry) throw new Error(`레퍼런스에 없는 항목: ${refId}`)
+  fs.rmSync(path.join(ROOT, refId), { recursive: true, force: true })
+  writeIndex(index.filter(x => x.id !== refId))
+  if (entry.collectId) {
+    const { setItem } = await import('../server/lib/collectHub.js')
+    setItem(entry.collectId, { registered: false, refId: undefined, registeredAt: undefined })
+  }
+  console.log(`🗑 레퍼런스 삭제: ${refId}`)
+}
+
 function linkOnly(it, extra) {
   const refId = (it.platform || 'web') + '_' + Buffer.from(it.url).toString('base64url').slice(-14)
   const dir = path.join(ROOT, refId); fs.mkdirSync(dir, { recursive: true })
@@ -142,7 +158,14 @@ function linkOnly(it, extra) {
     fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(entry, null, 2))
     writeIndex([entry, ...readIndex().filter(x => x.id !== refId)])
   }
-  if (it.thumb) return download(it.thumb, path.join(dir, 'thumb.jpg')).catch(() => {}).then(() => { save(); return refId })
+  const dest = path.join(dir, 'thumb.jpg')
+  // 수집함이 CDN 만료를 피하려고 이미 로컬에 캐시해둔 썸네일은 '/downloads/...' 서버 상대경로라
+  // fetch()로 못 받아 조용히 실패하고 있었음(12/21 실측, 레퍼런스 등록 후 썸네일 누락) — 파일로 직접 복사.
+  if (it.thumb?.startsWith('/downloads/')) {
+    try { fs.copyFileSync(path.join(DOWNLOADS, it.thumb.replace(/^\/downloads\//, '')), dest) } catch {}
+    save(); return refId
+  }
+  if (it.thumb) return download(it.thumb, dest).catch(() => {}).then(() => { save(); return refId })
   save(); return refId
 }
 
@@ -392,9 +415,11 @@ function select(id, play = true) {
     + (e.board ? '<p>🗂 보드: ' + esc(e.board) + '</p>' : '')
     + (e.sourceIntro ? '<p>🌐 출처 소개: ' + esc(e.sourceIntro) + '</p>' : '')
     + (e.note ? '<p class="n">📝 ' + esc(e.note) + '</p>' : '')
+    + (e.linkOnly ? '<p class="n">ℹ 인스타그램 등은 영상 파일을 직접 받을 수 없어 썸네일+링크만 등록됩니다 — 재생은 "원본 새 창"에서 하세요</p>' : '')
     + '<p>' + (e.linkOnly ? '' : '<a href="' + esc(e.dir) + '/sheet_intro.png" target="_blank">도입 6초</a><a href="' + esc(e.dir) + '/sheet_scenes.png" target="_blank">컷별</a>'
     + '<a href="' + esc(e.dir) + '/sheet_overview.png" target="_blank">전체</a><a href="' + esc(e.dir) + '/README.md" target="_blank">메모</a>')
-    + '<a href="#" data-open="' + esc(e.url) + '">' + (e.linkOnly ? '원본 새 창' : '핀 새 창') + '</a>' + (e.source && e.source !== e.url ? '<a href="' + esc(e.source) + '" target="_blank">원본</a>' : '') + '</p>'
+    + '<a href="#" data-open="' + esc(e.url) + '">' + (e.linkOnly ? '원본 새 창' : '핀 새 창') + '</a>' + (e.source && e.source !== e.url ? '<a href="' + esc(e.source) + '" target="_blank">원본</a>' : '')
+    + ' <a href="#" data-delref="' + esc(e.id) + '" style="color:#f87171">🗑 레퍼런스 삭제</a></p>'
 }
 
 // 브라우저 열기 — 스튜디오 서버(/api/open-browser)가 별도 Chrome 창으로. 서버가 꺼져 있으면 새 탭.
@@ -405,7 +430,16 @@ function openB(body) {
 }
 $('pgo').onclick = () => openB({ target: 'pinterest', query: $('pq').value })
 $('pq').onkeydown = ev => { if (ev.key === 'Enter') openB({ target: 'pinterest', query: $('pq').value }) }
-$('info').onclick = ev => { const a = ev.target.closest('[data-open]'); if (a) { ev.preventDefault(); openB({ target: 'url', url: a.dataset.open }) } }
+$('info').onclick = ev => {
+  const a = ev.target.closest('[data-open]'); if (a) { ev.preventDefault(); openB({ target: 'url', url: a.dataset.open }) }
+  const d = ev.target.closest('[data-delref]')
+  if (d) {
+    ev.preventDefault()
+    if (!confirm('이 레퍼런스를 삭제할까요? 수집함에서 다시 등록할 수 있게 됩니다.')) return
+    fetch('http://localhost:3001/api/collect/unregister', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refId: d.dataset.delref }) })
+      .then(r => r.json()).then(r => { if (r.ok) location.reload(); else alert(r.error || '삭제 실패') }).catch(e => alert(e.message))
+  }
+}
 
 document.addEventListener('keydown', ev => {
   if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'SELECT') return
@@ -559,6 +593,10 @@ if (opt.classify) { await classify(); await exit(0) }
 if (opt.sites) { sitesReport(); await exit(0) }
 if (opt['from-collect']) {
   try { await fromCollect(String(opt['from-collect'])); await classify(); sitesReport(true); await exit(0) }
+  catch (e) { console.log(`❌ ${e.message}`); await exit(1) }
+}
+if (opt.unregister) {
+  try { await unregister(String(opt.unregister)); await exit(0) }
   catch (e) { console.log(`❌ ${e.message}`); await exit(1) }
 }
 if (!links.length && !opt.interactive) {
