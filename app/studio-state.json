@@ -18142,10 +18142,23 @@
   "savedAt": "2026-12-22T09:32:58.871Z",
   "videoTabState": {
     "videoClips": {
-      "cut-1": []
+      "cut-1": [
+        {
+          "url": "http://localhost:3001/downloads/japan_retro/JR/JR_P/JR_P01/05_video/cut_01.mp4?t=1797932869216",
+          "name": "cut_01.mp4",
+          "duration": 6,
+          "trimStart": 0,
+          "trimEnd": 6,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\05_video\\cut_01.mp4",
+          "keepAudio": false,
+          "createdAt": 1797846624000
+        }
+      ]
     },
     "g4Approved": {},
-    "selectedCutId": "cut-2",
+    "selectedCutId": "cut-5",
     "subtitles": {}
   },
   "ttsTabState": {
