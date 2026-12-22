@@ -1,5 +1,5 @@
 {
-  "activeTab": "script",
+  "activeTab": "video",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -18139,23 +18139,10 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-22T05:17:54.444Z",
+  "savedAt": "2026-12-22T09:32:58.871Z",
   "videoTabState": {
     "videoClips": {
-      "cut-1": [
-        {
-          "url": "http://localhost:3001/downloads/japan_retro/JR/JR_P/JR_P01/05_video/cut_01.mp4?t=1797854801775",
-          "name": "cut_01.mp4",
-          "duration": 6,
-          "trimStart": 0,
-          "trimEnd": 6,
-          "useFullDuration": true,
-          "ratio": "9:16",
-          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\05_video\\cut_01.mp4",
-          "keepAudio": false,
-          "createdAt": 1797846624000
-        }
-      ]
+      "cut-1": []
     },
     "g4Approved": {},
     "selectedCutId": "cut-2",
