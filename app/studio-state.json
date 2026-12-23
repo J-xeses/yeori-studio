@@ -16657,7 +16657,8 @@
               "md": "함축적, 정적, 여운 — \"사람이 떠난 자리에 기계만 홀로 빛난다\""
             }
           },
-          "captionBurnedIntoBase": false
+          "captionBurnedIntoBase": false,
+          "videoMode": "motion"
         },
         {
           "id": "cut-2",
@@ -17631,7 +17632,8 @@
           "md": "함축적, 정적, 여운 — \"사람이 떠난 자리에 기계만 홀로 빛난다\""
         }
       },
-      "captionBurnedIntoBase": false
+      "captionBurnedIntoBase": false,
+      "videoMode": "motion"
     },
     {
       "id": "cut-2",
@@ -18155,7 +18157,7 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-23T07:12:54.248Z",
+  "savedAt": "2026-12-23T07:45:04.499Z",
   "videoTabState": {
     "videoClips": {
       "cut-1": [

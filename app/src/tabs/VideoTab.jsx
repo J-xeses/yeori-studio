@@ -805,7 +805,15 @@ export default function VideoTab() {
   const setCutVideoMode = (cutNo, mode) => {
     const cut = (state.cuts || []).find(c => c.no === cutNo)
     if (cut?.id) dispatch({ type: 'UPDATE_CUT', id: cut.id, p: { videoMode: mode } })
-    setTimeout(loadVChk, 100)
+    // 서버 저장(데이터 동기화 1.2초/파일 동기화 3초 디바운스)이 끝나기 전에 loadVChk()로
+    // 다시 읽으면 /api/episode-video-checklist가 아직 옛 studio-state.json을 보고 응답해서
+    // 방금 고른 값이 그대로 도로 덮인다 — 드롭다운이 "작동 안 하는 것"처럼 보이던 원인
+    // (2026-12-23, 사용자 지적). 서버 재조회 대신 로컬 vChk를 즉시 낙관적으로 갱신해 드롭다운이
+    // 바로 반응하게 하고, 실제 저장은 flushSave로 디바운스 없이 바로 보낸다.
+    setVChk(prev => (prev?.cuts
+      ? { ...prev, cuts: prev.cuts.map(c => (c.no === cutNo ? { ...c, videoMode: mode, videoModeConfirmed: true } : c)) }
+      : prev))
+    flushSave()
   }
   const uploadCutVideo = async (cutNo, file, keepAudio) => {
     const epNum = state.episode?.number

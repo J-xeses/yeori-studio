@@ -266,26 +266,28 @@ function writeIndex(list) {
   :root{--bg:#121214;--panel:#1a1a1e;--panel2:#202026;--line:#2c2c33;--tx:#e4e4e7;--tx2:#9a9aa3;--acc:#e9c46a;--link:#8ab4ff}
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,'Malgun Gothic',sans-serif}
-  /* 3단: 좌측 사이드바(레퍼런스 목록) | 가운데 작업 영역 | 우측 사이드바(📥 수집함) — 양쪽 사이드바는 상단바와 이어진 프레임(2026-11-06) */
-  .app{display:grid;grid-template-rows:48px 1fr;grid-template-columns:300px 1fr 450px;height:100vh}
-  /* 상단 타이틀 바 */
+  /* 3단: 좌측 사이드바(레퍼런스 목록) | 가운데 작업 영역 | 우측 사이드바(📥 수집함) — 위아래 바와 이어진 프레임(2026-12-23: 하단바 추가·상단바 1.2배·좌우 사이드바 폭 통일) */
+  .app{display:grid;grid-template-rows:58px 1fr 30px;grid-template-columns:450px 1fr 450px;height:100vh}
+  /* 상단 타이틀 바 — 기존 48px의 1.2배 */
   .top{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line)}
   .top b{font-size:15px}.top .cnt{color:var(--tx2);font-size:12px}
   .top .sp{flex:1}.top .hint{color:var(--tx2);font-size:12px}
   @media (max-width:1200px){.top .hint{display:none}}
-  /* 좌측 사이드바 */
+  /* 하단 바 — 메인화면을 감싸는 프레임 효과, 상단바보다 낮은 높이·옅은 존재감 */
+  .bottom{grid-column:1/4;background:var(--panel);border-top:1px solid var(--line)}
+  /* 좌측 사이드바 — 우측 수집함과 같은 폭(450px) */
   .side{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--line)}
   .set{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
   .set label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx2)}
   .set select,.set input[type=search]{flex:1;min-width:0;background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px}
   .set .row{display:flex;gap:14px}
-  .list{flex:1;overflow-y:auto;min-height:0}
+  .list{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0}
   .it{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
   .it:hover{background:var(--panel2)}.it.on{background:#2a2a33;box-shadow:inset 3px 0 0 var(--acc)}
   .it img{width:48px;height:85px;object-fit:cover;border-radius:4px;background:#000;flex:none}
-  .it .t{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .it .t{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
   .it .m{font-size:11px;color:var(--tx2);margin-top:3px}
-  .it .n{font-size:11px;color:var(--acc);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .it .n{font-size:11px;color:var(--acc);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
   .empty{padding:20px;color:var(--tx2);font-size:13px}
   /* 메인: 재생 화면 + 부가기능 예약 영역 */
   .main{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:16px;padding:16px;min-height:0;overflow:auto}
@@ -305,14 +307,20 @@ function writeIndex(list) {
   .clist{flex:1;overflow-y:auto;min-height:0}
   .ci{display:flex;gap:8px;padding:9px 10px;border-bottom:1px solid var(--line)}
   .ci img{width:44px;height:60px;object-fit:cover;border-radius:4px;background:#000;flex:none}
-  .ci .t{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .ci .s{font-size:11px;color:var(--tx2);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ci .t{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .ci .s{font-size:11px;color:var(--tx2);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
   .chip{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:999px;background:#2a2a33;color:#c4b5fd;margin:3px 3px 0 0}
   .chip.u{color:var(--acc)}
   .ci .acts{display:flex;gap:4px;margin-top:5px}
   .bm{color:var(--acc);text-decoration:none;border:1px dashed #6b5a2a;border-radius:6px;padding:4px 10px;font-size:12px;cursor:grab}
-  @media (max-width:1200px){.app{grid-template-columns:260px 1fr 380px}}
-  @media (max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:48px auto 1fr auto;height:auto}.side,.collect{max-height:45vh}.main{grid-template-columns:1fr}.stage{display:none}.top{grid-column:1}}
+  /* 스크롤바 — 어두운 테마에 맞춘 커스텀(기본 OS/브라우저 스크롤바는 밝아서 튐) */
+  .list,.main,.clist{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .list::-webkit-scrollbar,.main::-webkit-scrollbar,.clist::-webkit-scrollbar{width:8px}
+  .list::-webkit-scrollbar-track,.main::-webkit-scrollbar-track,.clist::-webkit-scrollbar-track{background:transparent}
+  .list::-webkit-scrollbar-thumb,.main::-webkit-scrollbar-thumb,.clist::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .list::-webkit-scrollbar-thumb:hover,.main::-webkit-scrollbar-thumb:hover,.clist::-webkit-scrollbar-thumb:hover{background:#3a3a44}
+  @media (max-width:1200px){.app{grid-template-columns:380px 1fr 380px}}
+  @media (max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:58px auto 1fr auto auto;height:auto}.side,.collect{max-height:45vh}.main{grid-template-columns:1fr}.stage{display:none}.top,.bottom{grid-column:1}}
 </style></head><body>
 <div class="app">
   <header class="top"><b>레퍼런스 보드</b><span class="cnt" id="cnt"></span><span class="sp"></span>
@@ -350,6 +358,7 @@ function writeIndex(list) {
         </div>
         <div class="clist" id="clist"><div class="empty">불러오는 중…</div></div>
   </aside>
+  <footer class="bottom"></footer>
 </div>
 <script>
 const D = ${data}
