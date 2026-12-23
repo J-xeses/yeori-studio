@@ -16656,7 +16656,8 @@
               "ac": "자판기 불빛 깜빡임 / 바구니 속 벚꽃잎 떨림 / 유리 반사 속 그림자 / 꽃잎 낙하 — AI 생성 영상으로 표현",
               "md": "함축적, 정적, 여운 — \"사람이 떠난 자리에 기계만 홀로 빛난다\""
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         },
         {
           "id": "cut-2",
@@ -16702,7 +16703,8 @@
               "ac": "레코드판이 돌아가는 모습만, 카메라가 서서히 뒤로 빠지며 가게",
               "md": "고요하고 따뜻한 일상의 시작"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         },
         {
           "id": "cut-3",
@@ -16748,7 +16750,8 @@
               "ac": "레코드를 하나씩 꺼내 확인하고 순서대로 다시 꽂는 익숙한 손놀림",
               "md": "담담하고 익숙한 일상 — 특별할 것 없는 하루"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         },
         {
           "id": "cut-4",
@@ -16794,7 +16797,8 @@
               "ac": "문을 열고 들어와 천천히 진열대 쪽으로 걸어가며 시선으로 훑어봄,",
               "md": "차분하고 정중한 등장, 서두르지 않음"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         },
         {
           "id": "cut-5",
@@ -16840,7 +16844,8 @@
               "ac": "레코드를 뽑아 확인 → 카운터에 내려놓음 → 주인이 받아 포장지로",
               "md": "조용한 교감, 손님의 옅은 미소"
             }
-          }
+          },
+          "captionBurnedIntoBase": false
         },
         {
           "id": "cut-6",
@@ -16886,7 +16891,8 @@
               "ac": "없음 — 꽃잎 가장자리만 아주 미세하게 흔들림(선택적 국소모션)",
               "md": "잔잔한 여운, 채널 공통 모티프 재등장"
             }
-          }
+          },
+          "videoMode": "veo"
         },
         {
           "id": "cut-7",
@@ -16932,7 +16938,8 @@
               "ac": "손님이 레코드를 안고 문을 나섬(도어벨) → 주인이 홀로 남아 조명을",
               "md": "잔잔한 쓸쓸함, 하루가 저무는 느낌"
             }
-          }
+          },
+          "videoMode": "veo"
         },
         {
           "id": "cut-8",
@@ -16978,7 +16985,8 @@
               "ac": "셔터가 서서히 완전히 내려감",
               "md": "쓸쓸한 여운 — 기계(자판기)만 남아 빛나는 대비"
             }
-          }
+          },
+          "videoMode": "veo"
         },
         {
           "id": "cut-9",
@@ -17622,7 +17630,8 @@
           "ac": "자판기 불빛 깜빡임 / 바구니 속 벚꽃잎 떨림 / 유리 반사 속 그림자 / 꽃잎 낙하 — AI 생성 영상으로 표현",
           "md": "함축적, 정적, 여운 — \"사람이 떠난 자리에 기계만 홀로 빛난다\""
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     },
     {
       "id": "cut-2",
@@ -17668,7 +17677,8 @@
           "ac": "레코드판이 돌아가는 모습만, 카메라가 서서히 뒤로 빠지며 가게",
           "md": "고요하고 따뜻한 일상의 시작"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     },
     {
       "id": "cut-3",
@@ -17714,7 +17724,8 @@
           "ac": "레코드를 하나씩 꺼내 확인하고 순서대로 다시 꽂는 익숙한 손놀림",
           "md": "담담하고 익숙한 일상 — 특별할 것 없는 하루"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     },
     {
       "id": "cut-4",
@@ -17760,7 +17771,8 @@
           "ac": "문을 열고 들어와 천천히 진열대 쪽으로 걸어가며 시선으로 훑어봄,",
           "md": "차분하고 정중한 등장, 서두르지 않음"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     },
     {
       "id": "cut-5",
@@ -17806,7 +17818,8 @@
           "ac": "레코드를 뽑아 확인 → 카운터에 내려놓음 → 주인이 받아 포장지로",
           "md": "조용한 교감, 손님의 옅은 미소"
         }
-      }
+      },
+      "captionBurnedIntoBase": false
     },
     {
       "id": "cut-6",
@@ -17852,7 +17865,8 @@
           "ac": "없음 — 꽃잎 가장자리만 아주 미세하게 흔들림(선택적 국소모션)",
           "md": "잔잔한 여운, 채널 공통 모티프 재등장"
         }
-      }
+      },
+      "videoMode": "veo"
     },
     {
       "id": "cut-7",
@@ -17898,7 +17912,8 @@
           "ac": "손님이 레코드를 안고 문을 나섬(도어벨) → 주인이 홀로 남아 조명을",
           "md": "잔잔한 쓸쓸함, 하루가 저무는 느낌"
         }
-      }
+      },
+      "videoMode": "veo"
     },
     {
       "id": "cut-8",
@@ -17944,7 +17959,8 @@
           "ac": "셔터가 서서히 완전히 내려감",
           "md": "쓸쓸한 여운 — 기계(자판기)만 남아 빛나는 대비"
         }
-      }
+      },
+      "videoMode": "veo"
     },
     {
       "id": "cut-9",
@@ -18139,26 +18155,161 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-22T09:32:58.871Z",
+  "savedAt": "2026-12-23T07:12:54.248Z",
   "videoTabState": {
     "videoClips": {
       "cut-1": [
         {
-          "url": "http://localhost:3001/downloads/japan_retro/JR/JR_P/JR_P01/05_video/cut_01.mp4?t=1797932869216",
-          "name": "cut_01.mp4",
-          "duration": 6,
+          "url": "blob:http://localhost:5173/54e7f9b8-9b1e-4e7e-a478-2fe0e85a3f76",
+          "name": "Vending_machines_in_back-alley_1080p.mp4",
+          "duration": 6.02,
           "trimStart": 0,
-          "trimEnd": 6,
+          "trimEnd": 6.02,
           "useFullDuration": true,
           "ratio": "9:16",
-          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\05_video\\cut_01.mp4",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1797932133164,
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\04_making\\raw\\cut_01_clip_new1798010841404.mp4"
+        }
+      ],
+      "cut-2": [
+        {
+          "url": "blob:http://localhost:5173/a867f5ef-de6e-4822-bd79-d18ddde1b484",
+          "name": "Record_playing_in_quiet_shop_ece71163_1080p.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1797933191905,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\04_making\\raw\\cut_02_clip_1.mp4"
+        }
+      ],
+      "cut-3": [
+        {
+          "url": "blob:http://localhost:5173/5a5c9195-bab9-4150-bb37-0f8186a06b39",
+          "name": "Man_sorting_vinyl_records_51f71004_1080p.mp4",
+          "duration": 6.02,
+          "trimStart": 0,
+          "trimEnd": 6.02,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1797933186421,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\04_making\\raw\\cut_03_clip_1.mp4"
+        }
+      ],
+      "cut-4": [
+        {
+          "url": "blob:http://localhost:5173/a92a2258-2468-44a9-92dd-7fa2b7c1ff29",
+          "name": "Woman_entering_record_shop_e0c0de6f_1080p.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1797933124782,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\04_making\\raw\\cut_04_clip_1.mp4"
+        }
+      ],
+      "cut-5": [
+        {
+          "url": "blob:http://localhost:5173/d4d2cf84-2b70-49cd-898a-c5de40abcaca",
+          "name": "Shopkeeper_wrapping_vinyl_record_d9629fb4_1080p.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1797933113062,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\04_making\\raw\\cut_05_clip_1.mp4"
+        }
+      ],
+      "cut-6": [
+        {
+          "url": "blob:http://localhost:5173/701534ad-6b55-4808-bd98-2268ee8c1c40",
+          "name": "Wilted_petal_on_wooden_counter_836cba6f_1080p.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
           "keepAudio": false,
-          "createdAt": 1797846624000
+          "createdAt": 1797932692169,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\04_making\\raw\\cut_06_clip_1.mp4"
+        }
+      ],
+      "cut-7": [
+        {
+          "url": "blob:http://localhost:5173/1125054b-cad3-49da-abd5-722be0cbdcb9",
+          "name": "Shopkeeper_turning_off_shop_lights_3b5b0027_1080p.mp4",
+          "duration": 8,
+          "trimStart": 0,
+          "trimEnd": 8,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": true,
+          "createdAt": 1797932680398,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\04_making\\raw\\cut_07_clip_1.mp4"
+        }
+      ],
+      "cut-8": [
+        {
+          "url": "blob:http://localhost:5173/0d6f575d-0954-42dd-be4d-4e82437a4b7e",
+          "name": "Shopkeeper_locking_store_shutter_be2f7347_1080p (1).mp4",
+          "duration": 6.02,
+          "trimStart": 0,
+          "trimEnd": 6.02,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": false,
+          "createdAt": 1798010558368,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\04_making\\raw\\cut_08_clip_1.mp4"
+        }
+      ],
+      "cut-9": [
+        {
+          "url": "blob:http://localhost:5173/7614b9a3-3685-4b8b-89b1-ed01e889581d",
+          "name": "Vending_machine_fading_to_black_21820058_1080p.mp4",
+          "duration": 4.01,
+          "trimStart": 0,
+          "trimEnd": 4.01,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "staging": false,
+          "keepAudio": false,
+          "createdAt": 1797932126318,
+          "source": "manual-footage",
+          "stagedPath": "C:\\yeori-studio\\downloads\\japan_retro\\JR\\JR_P\\JR_P01\\04_making\\raw\\cut_09_clip_1.mp4"
         }
       ]
     },
-    "g4Approved": {},
-    "selectedCutId": "cut-5",
+    "g4Approved": {
+      "cut-1": true,
+      "cut-2": true,
+      "cut-3": true,
+      "cut-4": true,
+      "cut-5": true
+    },
+    "selectedCutId": "cut-8",
     "subtitles": {}
   },
   "ttsTabState": {
@@ -18169,7 +18320,12 @@
   },
   "voiceInsertState": {
     "tracks": {},
-    "segFix": {}
+    "segFix": {
+      "cut-1": {
+        "start": 0,
+        "end": 2
+      }
+    }
   },
   "studioTabState": {
     "imageRatio": {}

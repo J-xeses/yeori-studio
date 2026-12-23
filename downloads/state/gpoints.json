@@ -3486,39 +3486,270 @@
   "JR_P01": {
     "cut_1": {
       "g1": true,
-      "updatedAt": "2026-12-09T11:16:02.162Z"
+      "updatedAt": "2026-12-23T07:29:50.300Z",
+      "g4": true,
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_01.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 100,
+          "note": "",
+          "scoredAt": "2026-12-23T07:29:46.615Z"
+        },
+        "1": {
+          "filename": "cut_01_a.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "hair": 2,
+            "mood": 2,
+            "action": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 1,
+            "trend": 2,
+            "proportion": 2
+          },
+          "total": 97,
+          "note": "",
+          "scoredAt": "2026-12-23T07:29:46.615Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_01.jpg"
     },
     "cut_2": {
       "g1": true,
-      "updatedAt": "2026-12-09T11:16:02.163Z"
+      "updatedAt": "2026-12-23T07:32:12.013Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_02_a.jpg",
+          "scores": {
+            "face": 2,
+            "proportion": 2,
+            "outfit": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 100,
+          "note": "",
+          "scoredAt": "2026-12-23T07:30:05.603Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_02_a.jpg",
+      "g4": true
     },
     "cut_3": {
       "g1": true,
-      "updatedAt": "2026-12-09T11:16:02.164Z"
+      "updatedAt": "2026-12-23T07:32:22.513Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_03_a.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 100,
+          "note": "",
+          "scoredAt": "2026-12-23T07:30:21.438Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_03_a.jpg",
+      "g4": true
     },
     "cut_4": {
       "g1": true,
-      "updatedAt": "2026-12-09T11:16:02.165Z"
+      "updatedAt": "2026-12-23T07:32:31.420Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_04_a.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 100,
+          "note": "",
+          "scoredAt": "2026-12-23T07:30:34.318Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_04_a.jpg",
+      "g4": true
     },
     "cut_5": {
       "g1": true,
-      "updatedAt": "2026-12-09T11:16:02.165Z"
+      "updatedAt": "2026-12-23T07:32:45.308Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_05_a.jpg",
+          "scores": {
+            "outfit": 2,
+            "face": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 100,
+          "note": "",
+          "scoredAt": "2026-12-23T07:30:47.142Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_05_a.jpg",
+      "g4": true
     },
     "cut_6": {
       "g1": true,
-      "updatedAt": "2026-12-09T11:16:02.167Z"
+      "updatedAt": "2026-12-23T07:31:02.741Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_06_a.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 100,
+          "note": "",
+          "scoredAt": "2026-12-23T07:31:01.545Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_06_a.jpg"
     },
     "cut_7": {
       "g1": true,
-      "updatedAt": "2026-12-09T11:16:02.168Z"
+      "updatedAt": "2026-12-23T07:31:17.090Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_07_a.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 1,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 95,
+          "note": "",
+          "scoredAt": "2026-12-23T07:31:16.254Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_07_a.jpg"
     },
     "cut_8": {
       "g1": true,
-      "updatedAt": "2026-12-09T11:16:02.169Z"
+      "updatedAt": "2026-12-23T07:31:29.781Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_08_a.jpg",
+          "scores": {
+            "face": 2,
+            "proportion": 2,
+            "outfit": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 100,
+          "note": "",
+          "scoredAt": "2026-12-23T07:31:28.846Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_08_a.jpg"
     },
     "cut_9": {
       "g1": true,
-      "updatedAt": "2026-12-09T11:16:02.170Z"
+      "updatedAt": "2026-12-23T07:31:43.965Z",
+      "g2Checklist": {
+        "0": {
+          "filename": "cut_09_a.jpg",
+          "scores": {
+            "face": 2,
+            "outfit": 2,
+            "proportion": 2,
+            "hair": 2,
+            "action": 2,
+            "mood": 2,
+            "shot": 2,
+            "camera": 2,
+            "background": 2,
+            "propContinuity": 2,
+            "trend": 2
+          },
+          "total": 100,
+          "note": "",
+          "scoredAt": "2026-12-23T07:31:43.069Z"
+        }
+      },
+      "g2": true,
+      "selectedImage": "cut_09_a.jpg"
     }
   },
   "IG_R15": {

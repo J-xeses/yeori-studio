@@ -1,10 +1,32 @@
 {
   "1": {
-    "method": "s2c-video",
-    "motion": "zoom-in",
+    "method": "multi-clip-compose",
+    "motion": null,
     "baked": true,
-    "duration": 6,
-    "srcPath": "C:/yeori-studio/downloads/japan_retro/JR/JR_P/JR_P01/04_making/cut1_layerB.mp4",
-    "producedAt": "2026-12-21T09:50:24.626Z"
+    "producedAt": "2026-12-23T07:28:32.197Z"
+  },
+  "2": {
+    "method": "multi-clip-compose",
+    "motion": null,
+    "baked": true,
+    "producedAt": "2026-12-23T07:32:07.333Z"
+  },
+  "3": {
+    "method": "multi-clip-compose",
+    "motion": null,
+    "baked": true,
+    "producedAt": "2026-12-23T07:32:18.657Z"
+  },
+  "4": {
+    "method": "multi-clip-compose",
+    "motion": null,
+    "baked": true,
+    "producedAt": "2026-12-23T07:32:28.513Z"
+  },
+  "5": {
+    "method": "multi-clip-compose",
+    "motion": null,
+    "baked": true,
+    "producedAt": "2026-12-23T07:32:41.899Z"
   }
 }
