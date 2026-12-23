@@ -1,5 +1,5 @@
 {
-  "nextIdx": 8,
+  "nextIdx": 11,
   "runs": [
     {
       "at": "2026-11-04T04:46:44.793Z",
@@ -96,7 +96,19 @@
       "added": 0,
       "searches": 6,
       "errors": []
+    },
+    {
+      "at": "2026-12-23T08:56:01.073Z",
+      "handles": [
+        "0g_maru",
+        "nanheemang",
+        "elevenlabsio"
+      ],
+      "found": 2,
+      "added": 1,
+      "searches": 6,
+      "errors": []
     }
   ],
-  "lastRun": "2026-12-16T08:52:47.206Z"
+  "lastRun": "2026-12-23T08:56:01.073Z"
 }

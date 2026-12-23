@@ -28,5 +28,29 @@
     "motion": null,
     "baked": true,
     "producedAt": "2026-12-23T07:32:41.899Z"
+  },
+  "6": {
+    "method": "multi-clip-compose",
+    "motion": null,
+    "baked": true,
+    "producedAt": "2026-12-23T08:49:38.165Z"
+  },
+  "7": {
+    "method": "multi-clip-compose",
+    "motion": null,
+    "baked": true,
+    "producedAt": "2026-12-23T08:49:57.157Z"
+  },
+  "8": {
+    "method": "multi-clip-compose",
+    "motion": null,
+    "baked": true,
+    "producedAt": "2026-12-23T08:50:13.801Z"
+  },
+  "9": {
+    "method": "multi-clip-compose",
+    "motion": null,
+    "baked": true,
+    "producedAt": "2026-12-23T08:50:31.409Z"
   }
 }

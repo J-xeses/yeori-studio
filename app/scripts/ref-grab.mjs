@@ -295,8 +295,14 @@ function writeIndex(list) {
   .player video{height:min(calc(100vh - 230px),782px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:10px;align-self:flex-start}
   .info h1{font-size:15px;margin:0 0 4px}.info p{margin:2px 0;font-size:12px;color:var(--tx2)}
   .info .n{color:var(--acc)}.info a{color:var(--link);margin-right:10px;text-decoration:none;font-size:12px}
-  /* 가운데 오른쪽 빈 영역 — 표시 없이 비워 둠(16:9 영상·관련 이미지 업로드용 예정) */
-  .stage{min-height:240px}
+  /* 가운데 오른쪽 영역 — 연출 분석·제작 적용 가이드(2026-12-23, 성준님이 직접 적는 메모) */
+  .stage{min-height:240px;display:flex;flex-direction:column;gap:10px}
+  .stage h2{font-size:13px;margin:0;color:var(--tx2);font-weight:600}
+  .stage textarea{flex:1;min-height:90px;resize:vertical;background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:13px;line-height:1.5}
+  .stage .blk{display:flex;flex-direction:column;gap:6px;min-height:0}
+  .stage .blk.grow{flex:1}
+  .stage .foot{display:flex;align-items:center;gap:10px}
+  .stage .st{font-size:12px;color:var(--tx2)}
   /* 우측 사이드바 📥 수집함 — 좌측 사이드바와 같은 프레임 */
   .collect{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;background:var(--panel);border-left:1px solid var(--line)}
   .collect .hd{padding:10px 12px;border-bottom:1px solid var(--line);display:grid;gap:6px}
@@ -345,7 +351,13 @@ function writeIndex(list) {
       <video id="vid" controls loop playsinline></video>
       <div class="info" id="info"></div>
     </section>
-    <section class="stage" id="stage"></section>
+    <section class="stage" id="stage">
+      <div class="blk"><h2>🎬 연출 분석 · 제작 적용 가이드</h2>
+        <textarea id="dirGuide" placeholder="이 레퍼런스에서 뽑아낼 수 있는 연출 포인트, 우리 콘텐츠에 적용할 방법을 적어두세요"></textarea></div>
+      <div class="blk grow"><h2>✅ 제작 적용 현황</h2>
+        <textarea id="appliedTo" placeholder="실제로 적용한 에피소드·컷을 적어두세요 (예: SF_E12 CUT3 카메라워크로 적용)"></textarea></div>
+      <div class="foot"><button class="btn pri" id="saveNotes">저장</button><span class="st" id="notesSt"></span></div>
+    </section>
   </main>
   <aside class="collect">
         <div class="hd">
@@ -429,6 +441,20 @@ function select(id, play = true) {
     + '<a href="' + esc(e.dir) + '/sheet_overview.png" target="_blank">전체</a><a href="' + esc(e.dir) + '/README.md" target="_blank">메모</a>')
     + '<a href="#" data-open="' + esc(e.url) + '">' + (e.linkOnly ? '원본 새 창' : '핀 새 창') + '</a>' + (e.source && e.source !== e.url ? '<a href="' + esc(e.source) + '" target="_blank">원본</a>' : '')
     + ' <a href="#" data-delref="' + esc(e.id) + '" style="color:#f87171">🗑 레퍼런스 삭제</a></p>'
+  $('dirGuide').value = e.directionGuide || ''
+  $('appliedTo').value = e.appliedTo || ''
+  $('notesSt').textContent = ''
+}
+
+$('saveNotes').onclick = async () => {
+  const e = D.items.find(x => x.id === cur); if (!e) return
+  $('saveNotes').disabled = true; $('notesSt').textContent = '저장 중…'
+  const body = { cat: D.cat, id: cur, directionGuide: $('dirGuide').value, appliedTo: $('appliedTo').value }
+  const r = await fetch(API + '/api/references/update-notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(r => r.json()).catch(err => ({ error: err.message }))
+  $('saveNotes').disabled = false
+  if (r.ok) { e.directionGuide = body.directionGuide; e.appliedTo = body.appliedTo; $('notesSt').textContent = '✅ 저장됨' }
+  else { $('notesSt').textContent = '❌ ' + (r.error || '저장 실패') }
 }
 
 // 브라우저 열기 — 스튜디오 서버(/api/open-browser)가 별도 Chrome 창으로. 서버가 꺼져 있으면 새 탭.

@@ -4281,6 +4281,32 @@ app.post('/api/collect/unregister', async (req, res) => {
     code === 0 ? res.json({ ok: true, log: tail }) : res.status(500).json({ error: tail.slice(-2).join(' / ') || '삭제 실패' })
   })
 })
+// 레퍼런스 보드 가운데 패널(.stage) "연출 분석·제작 적용 가이드" — 성준님이 직접 적는 메모,
+// AI 호출 없음(2026-12-23, project_collect_hub 2단계 "메인 파이프라인 연결"의 첫 착수).
+// index.json을 바로 고치고(화면은 즉시 반영), 다음 방문자를 위해 ref-grab --rebuild 를 비동기로 띄운다.
+app.post('/api/references/update-notes', async (req, res) => {
+  const cat = String(req.body?.cat || 'library').replace(/[^\w-]/g, '')
+  const id = String(req.body?.id || '').replace(/[^\w-]/g, '')
+  if (!id) return res.status(400).json({ error: 'id 필요' })
+  const dir = path.join(mp.DOWNLOADS, '_shared', 'references', cat)
+  const idxPath = path.join(dir, 'index.json')
+  let list
+  try { list = JSON.parse(fs.readFileSync(idxPath, 'utf-8')) } catch { return res.status(404).json({ error: '보드를 못 찾음' }) }
+  const e = list.find((x) => x.id === id)
+  if (!e) return res.status(404).json({ error: '항목 없음' })
+  if (req.body.directionGuide !== undefined) e.directionGuide = String(req.body.directionGuide).slice(0, 4000)
+  if (req.body.appliedTo !== undefined) e.appliedTo = String(req.body.appliedTo).slice(0, 2000)
+  fs.writeFileSync(idxPath, JSON.stringify(list, null, 2))
+  try {
+    const metaPath = path.join(dir, e.dir, 'meta.json')
+    const meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'))
+    if (req.body.directionGuide !== undefined) meta.directionGuide = e.directionGuide
+    if (req.body.appliedTo !== undefined) meta.appliedTo = e.appliedTo
+    fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2))
+  } catch { /* link-only 등 meta.json 없는 항목도 있음 — index.json 저장만으로 충분 */ }
+  spawn(process.execPath, [path.join(__dirname, '..', 'scripts', 'ref-grab.mjs'), '--rebuild', `--cat=${cat}`], { windowsHide: true })
+  res.json({ ok: true })
+})
 // 관심사 설계 탭 후보 발굴(A 주간 AI 발굴 · C 링크 붙여넣기, 2026-09-28) — seedDiscovery.js
 app.get('/api/seed-discovery', async (_req, res) => {
   try { const { discoveryStatus } = await import('./lib/seedDiscovery.js'); res.json(discoveryStatus()) } catch (err) { res.status(500).json({ error: err.message }) }
