@@ -18324,11 +18324,11 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-23T12:14:27.519Z",
+  "savedAt": "2026-12-23T13:36:49.468Z",
   "videoTabState": {
     "videoClips": {},
     "g4Approved": {},
-    "selectedCutId": null,
+    "selectedCutId": "cut-1",
     "subtitles": {}
   },
   "ttsTabState": {
@@ -18338,7 +18338,8 @@
     "focusCutId": null
   },
   "voiceInsertState": {
-    "tracks": {}
+    "tracks": {},
+    "segFix": {}
   },
   "studioTabState": {
     "imageRatio": {}
