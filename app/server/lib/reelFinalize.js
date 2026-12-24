@@ -214,12 +214,16 @@ export function enrichCutsFromScript(cuts, raw) {
   }
   const pick = (body, re) => { const m = body.match(re); return m ? m[1].trim() : '' }
   const notNone = (s) => s && !/^(없음|-|n\/?a|\(작성 필요\))/i.test(s.trim())
-
+  // CP(자막): 이 비어있으면(흔한 경우) 콜론 뒤 \s*가 줄바꿈까지 집어삼켜 다음 섹션의
+  // 구분선(━━━…)을 자막으로 잘못 캡처하던 버그(2026-12-23, JR_P01 실측 — project_g5_cp_regex_separator_leak_2026_12_23).
+  // [ \t]*로 좁혀 같은 줄 안에서만 값을 찾게 하고, 혹시 구분선만 잡혀도 아래서 한 번 더 걸러낸다.
+  const SEP_ONLY_RE = /^[━=]{3,}$/
   return cuts.map((c) => {
     const body = blocks[c.no]
     if (!body) return c
-    const cp = pick(body, /CP\s*\(자막\)\s*[:：]\s*(.+)/)
-      || pick(body, /^\s*CP\s*[:：]\s*(.+)/m)
+    let cp = pick(body, /CP\s*\(자막\)\s*[:：][ \t]*(.+)/)
+      || pick(body, /^\s*CP\s*[:：][ \t]*(.+)/m)
+    if (SEP_ONLY_RE.test(cp)) cp = ''
     // EN/JP — 자막 영어/일본어 번역(2026-11-23) — CP와 같은 패턴. 클라이언트가 보낸 cuts에
     // subtitleEn/subtitleJa가 비어있을 때(구버전 상태로 열린 세션 등) 원본 대본 파일에서 복구.
     const en = pick(body, /^\s*EN\s*[:：]\s*(.+)/m)
