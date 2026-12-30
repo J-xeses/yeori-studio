@@ -1,5 +1,5 @@
 {
-  "nextIdx": 11,
+  "nextIdx": 1,
   "runs": [
     {
       "at": "2026-11-04T04:46:44.793Z",
@@ -108,7 +108,19 @@
       "added": 1,
       "searches": 6,
       "errors": []
+    },
+    {
+      "at": "2026-12-30T10:10:38.779Z",
+      "handles": [
+        "pixverse_official",
+        "runwayapp",
+        "rozy.gram"
+      ],
+      "found": 2,
+      "added": 2,
+      "searches": 6,
+      "errors": []
     }
   ],
-  "lastRun": "2026-12-23T08:56:01.073Z"
+  "lastRun": "2026-12-30T10:10:38.779Z"
 }
