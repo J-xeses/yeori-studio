@@ -1,5 +1,5 @@
 {
-  "activeTab": "checkup",
+  "activeTab": "video",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -18581,7 +18581,7 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2026-12-23T14:43:46.063Z",
+  "savedAt": "2026-12-30T03:02:07.763Z",
   "videoTabState": {
     "videoClips": {
       "cut-1": [
@@ -18739,7 +18739,7 @@
       "cut-8": true,
       "cut-9": true
     },
-    "selectedCutId": "cut-9",
+    "selectedCutId": "cut-1",
     "subtitles": {}
   },
   "ttsTabState": {

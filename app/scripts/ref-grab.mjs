@@ -293,11 +293,15 @@ function writeIndex(list) {
   .main{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:16px;padding:16px;min-height:0;overflow:auto}
   .player{display:flex;flex-direction:column;gap:10px;min-height:0}
   .player video{height:min(calc(100vh - 230px),782px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:10px;align-self:flex-start}
+  /* 16:9 등 가로형 영상 — 실제 비율은 JS가 loadedmetadata에서 inline aspect-ratio로 덮어씀(.wide 토글도 거기서) */
+  .main.wide{grid-template-columns:1fr}
+  .main.wide .player video{height:auto;width:100%;max-width:min(calc((100vh - 230px) * 16 / 9),1100px);max-height:min(calc(100vh - 400px),560px);align-self:center}
   .info h1{font-size:15px;margin:0 0 4px}.info p{margin:2px 0;font-size:12px;color:var(--tx2)}
   .info .n{color:var(--acc)}.info a{color:var(--link);margin-right:10px;text-decoration:none;font-size:12px}
   /* 가운데 오른쪽 영역 — 연출 분석·제작 적용 가이드(2026-12-23, 성준님이 직접 적는 메모) */
   .stage{min-height:240px;display:flex;flex-direction:column;gap:10px}
-  .stage h2{font-size:13px;margin:0;color:var(--tx2);font-weight:600}
+  .stage h2{font-size:13px;margin:0;color:var(--tx2);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .stage h2 .btn{font-weight:400}
   .stage textarea{flex:1;min-height:90px;resize:vertical;background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:13px;line-height:1.5}
   .stage .blk{display:flex;flex-direction:column;gap:6px;min-height:0}
   .stage .blk.grow{flex:1}
@@ -352,7 +356,7 @@ function writeIndex(list) {
       <div class="info" id="info"></div>
     </section>
     <section class="stage" id="stage">
-      <div class="blk"><h2>🎬 연출 분석 · 제작 적용 가이드</h2>
+      <div class="blk"><h2>🎬 연출 분석 · 제작 적용 가이드 <button class="btn" id="autoAnalyze" title="용도·기법 등 기본 분류를 AI가 요약해 위쪽에 채워줍니다 — 그 아래에 직접 이어서 적으세요">🤖 기본분석</button></h2>
         <textarea id="dirGuide" placeholder="이 레퍼런스에서 뽑아낼 수 있는 연출 포인트, 우리 콘텐츠에 적용할 방법을 적어두세요"></textarea></div>
       <div class="blk grow"><h2>✅ 제작 적용 현황</h2>
         <textarea id="appliedTo" placeholder="실제로 적용한 에피소드·컷을 적어두세요 (예: SF_E12 CUT3 카메라워크로 적용)"></textarea></div>
@@ -398,6 +402,13 @@ $('sort').onchange = () => { store.set('sort', $('sort').value); render() }
 $('q').oninput = render
 $('auto').onchange = () => store.set('auto', $('auto').checked)
 $('snd').onchange = () => { store.set('snd', $('snd').checked); $('vid').muted = !$('snd').checked }
+// 16:9 등 가로형 영상 레이아웃 — 실제 가로/세로 비율을 읽어 재생 박스 모양을 맞추고, 가로형이면 가운데 영역을 1단으로 넓힘
+$('vid').addEventListener('loadedmetadata', () => {
+  const v = $('vid')
+  if (!v.videoWidth || !v.videoHeight) return
+  v.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight
+  document.querySelector('.main').classList.toggle('wide', v.videoWidth > v.videoHeight)
+})
 
 function render() {
   const q = $('q').value.trim().toLowerCase(), s = $('sort').value, tech = $('tech').value, use = $('use').value
@@ -426,7 +437,7 @@ function select(id, play = true) {
   const on = document.querySelector('.it.on'); if (on) on.scrollIntoView({ block: 'nearest' })
   const v = $('vid')
   v.poster = e.dir + '/thumb.jpg'
-  if (e.duration) v.src = e.dir + '/video.mp4'; else v.removeAttribute('src')
+  if (e.duration) v.src = e.dir + '/video.mp4'; else { v.removeAttribute('src'); document.querySelector('.main').classList.remove('wide') }
   v.muted = !$('snd').checked
   if (play && $('auto').checked && e.duration) v.play().catch(() => {})
   $('info').innerHTML = '<h1>' + esc(e.title || e.id) + '</h1>'
@@ -455,6 +466,21 @@ $('saveNotes').onclick = async () => {
   $('saveNotes').disabled = false
   if (r.ok) { e.directionGuide = body.directionGuide; e.appliedTo = body.appliedTo; $('notesSt').textContent = '✅ 저장됨' }
   else { $('notesSt').textContent = '❌ ' + (r.error || '저장 실패') }
+}
+
+// 🤖 기본분석 — 이미 분류돼 있으면 그 값을 요약해 textarea 위쪽에 채우기만 함(API 호출 0),
+// 안 돼 있으면 서버가 1건 분류 후 채움. textarea에만 반영 — 실제 저장은 "저장" 버튼으로 성준님이 결정.
+$('autoAnalyze').onclick = async () => {
+  const e = D.items.find(x => x.id === cur); if (!e) return
+  $('autoAnalyze').disabled = true; $('notesSt').textContent = '분석 중…'
+  const r = await fetch(API + '/api/references/auto-direction', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cat: D.cat, id: cur }) })
+    .then(r => r.json()).catch(err => ({ error: err.message }))
+  $('autoAnalyze').disabled = false
+  if (r.ok) {
+    $('dirGuide').value = r.directionGuide
+    Object.assign(e, { usage: r.usage, technique: r.technique, techDetail: r.techDetail, ideaNote: r.ideaNote })
+    $('notesSt').textContent = '✅ 기본분석 반영 — 아래에 이어 적고 저장을 눌러주세요'
+  } else { $('notesSt').textContent = '❌ ' + (r.error || '분석 실패') }
 }
 
 // 브라우저 열기 — 스튜디오 서버(/api/open-browser)가 별도 Chrome 창으로. 서버가 꺼져 있으면 새 탭.

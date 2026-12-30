@@ -4307,6 +4307,76 @@ app.post('/api/references/update-notes', async (req, res) => {
   spawn(process.execPath, [path.join(__dirname, '..', 'scripts', 'ref-grab.mjs'), '--rebuild', `--cat=${cat}`], { windowsHide: true })
   res.json({ ok: true })
 })
+// 레퍼런스 보드 .stage "🤖 기본분석" 버튼 — 이미 분류(usage/technique/techDetail/ideaNote)된 항목은 그 값을 그대로 요약해 넣을 뿐
+// API 호출 0(답이 이미 있음, feedback_api_only_when_answer_unknown). 아직 분류 안 된 항목(technique 없음)일 때만
+// ref-grab.mjs classify()와 같은 프롬프트로 Haiku 1건 호출. 2026-12-30 성준님 요청 — 기본 분석은 AI가 자동, 그 위에
+// 성준님이 기획하며 떠오르는 내용은 수기로 이어 적는 용도. directionGuide 자체는 여기서 저장하지 않고 textarea만
+// 채워서 돌려줌 — 실제 저장은 기존 "저장" 버튼(위 update-notes)으로, 성준님이 확인 후 결정.
+const AUTO_BLOCK_MARK = '🤖 기본 분석(자동)'
+const AUTO_BLOCK_SEP = '\n───\n'
+function composeAutoAnalysisBlock(e) {
+  const lines = []
+  if (e.usage) lines.push('· 용도: ' + e.usage)
+  if (e.technique) lines.push('· 기법: ' + e.technique + (e.techDetail ? ' › ' + e.techDetail : ''))
+  if (e.summary) lines.push('· 요약: ' + e.summary)
+  if (e.ideaNote) lines.push('· 적용 아이디어: ' + e.ideaNote)
+  return AUTO_BLOCK_MARK + '\n' + (lines.join('\n') || '(분류 정보 없음)')
+}
+function mergeAutoAnalysisBlock(existing, autoBlock) {
+  const cur = existing || ''
+  let manual = cur
+  if (cur.startsWith(AUTO_BLOCK_MARK)) {
+    const idx = cur.indexOf(AUTO_BLOCK_SEP)
+    manual = idx === -1 ? '' : cur.slice(idx + AUTO_BLOCK_SEP.length)
+  }
+  return autoBlock + AUTO_BLOCK_SEP + manual
+}
+app.post('/api/references/auto-direction', async (req, res) => {
+  const cat = String(req.body?.cat || 'library').replace(/[^\w-]/g, '')
+  const id = String(req.body?.id || '').replace(/[^\w-]/g, '')
+  if (!id) return res.status(400).json({ error: 'id 필요' })
+  const dir = path.join(mp.DOWNLOADS, '_shared', 'references', cat)
+  const idxPath = path.join(dir, 'index.json')
+  let list
+  try { list = JSON.parse(fs.readFileSync(idxPath, 'utf-8')) } catch { return res.status(404).json({ error: '보드를 못 찾음' }) }
+  const e = list.find((x) => x.id === id)
+  if (!e) return res.status(404).json({ error: '항목 없음' })
+  const { apiKey, parseArray } = await import('./lib/seedDiscovery.js')
+  const { taxonomyPrompt, cleanClass } = await import('./lib/refTaxonomy.js')
+  if (!e.technique) {
+    if (!apiKey()) return res.status(400).json({ error: 'Anthropic API 키가 없어 분류할 수 없음' })
+    const prompt = `서여리(20~40대 일상 공감 AI 버추얼 인플루언서 — 인스타 릴스·인스타툰, 유튜브 쇼츠) 채널의 연출 레퍼런스를 분류해줘.\n\n${taxonomyPrompt()}\n\n` +
+      `운영자 메모(가장 정확함, 최우선): ${e.note || '-'}\n저장 보드: ${e.board || '-'} · 지정 용도: ${e.usage || '-'}\n제목: ${e.title || '-'}\n` +
+      `소개: ${(e.summary || e.description || '-').slice(0, 400)}\n태그: ${(e.tags || []).join(', ') || '-'}\n` +
+      `영상: ${e.duration ? e.duration.toFixed(1) + '초, 컷 ' + (e.sceneCount ?? '-') + '개' : '없음(이미지/링크)'}\n\n` +
+      `제목이 내용과 무관한 검색용 문구로 보이면 무시하고 메모·소개 기준으로. detail 은 2~8자 짧은 이름만(설명 문장 금지).\n` +
+      `설명 없이 JSON 배열만: [{"i":0,"usage":"","technique":"","detail":"","idea":"서여리에 적용할 아이디어 한국어 한 줄"}]`
+    try {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST', headers: { 'x-api-key': apiKey(), 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify({ model: 'claude-haiku-4-5-20251001', max_tokens: 500, messages: [{ role: 'user', content: prompt }] }),
+      })
+      const j = await r.json(); if (j.error) throw new Error(j.error.message)
+      const text = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('')
+      const [one] = parseArray(text)
+      if (one) {
+        const c = cleanClass(one)
+        e.usage = e.usage || c.usage; e.technique = c.technique || '기타'; e.techDetail = c.techDetail
+        e.ideaNote = String(one.idea || '').slice(0, 160)
+      }
+    } catch (err) { return res.status(500).json({ error: '분류 실패: ' + err.message }) }
+    fs.writeFileSync(idxPath, JSON.stringify(list, null, 2))
+    try {
+      const metaPath = path.join(dir, e.dir, 'meta.json')
+      const meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'))
+      meta.usage = e.usage; meta.technique = e.technique; meta.techDetail = e.techDetail; meta.ideaNote = e.ideaNote
+      fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2))
+    } catch { /* link-only 등 meta.json 없는 항목 */ }
+    spawn(process.execPath, [path.join(__dirname, '..', 'scripts', 'ref-grab.mjs'), '--rebuild', `--cat=${cat}`], { windowsHide: true })
+  }
+  const directionGuide = mergeAutoAnalysisBlock(e.directionGuide, composeAutoAnalysisBlock(e))
+  res.json({ ok: true, directionGuide, usage: e.usage, technique: e.technique, techDetail: e.techDetail, ideaNote: e.ideaNote })
+})
 // 관심사 설계 탭 후보 발굴(A 주간 AI 발굴 · C 링크 붙여넣기, 2026-09-28) — seedDiscovery.js
 app.get('/api/seed-discovery', async (_req, res) => {
   try { const { discoveryStatus } = await import('./lib/seedDiscovery.js'); res.json(discoveryStatus()) } catch (err) { res.status(500).json({ error: err.message }) }
