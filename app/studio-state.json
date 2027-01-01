@@ -1,5 +1,5 @@
 {
-  "activeTab": "studio",
+  "activeTab": "monitor",
   "vertexAI": true,
   "elevenLabsStatus": {
     "connected": true,
@@ -18667,7 +18667,7 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2027-01-01T04:50:20.644Z",
+  "savedAt": "2027-01-01T06:41:59.028Z",
   "videoTabState": {
     "videoClips": {},
     "g4Approved": {},
