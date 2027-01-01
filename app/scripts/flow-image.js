@@ -209,6 +209,12 @@ async function main() {
           try { bytes = await kit.saveImage(res.srcs[i], out) }
           catch (e) { lastErr = e; if (attempt === 0) await sleep(2000) }
         }
+        // 2027-01-01: 이미 있는 이미지와 바이트까지 같으면 새 결과가 아니라 예전 타일을 집은 것 — 남기지 않고 실패로 알린다.
+        if (bytes != null) {
+          const saved = fs.readFileSync(out)
+          const dup = fs.readdirSync(imgDir).find(f => f !== path.basename(out) && /\.(jpe?g|png|webp)$/i.test(f) && fs.statSync(path.join(imgDir, f)).size === saved.length && fs.readFileSync(path.join(imgDir, f)).equals(saved))
+          if (dup) { fs.unlinkSync(out); bytes = null; lastErr = new Error(`기존 ${dup}와 같은 이미지(예전 결과를 잘못 집음)`) }
+        }
         if (bytes == null) {
           step(`컷 ${p.no}: 타일 ${i + 1}/${res.srcs.length} 저장 실패(2회 시도) — ${lastErr?.message || '알 수 없는 오류'}. 나머지 타일은 계속 진행`)
           cutRes.files.push({ file: path.basename(out), status: 'failed', error: lastErr?.message || String(lastErr) })

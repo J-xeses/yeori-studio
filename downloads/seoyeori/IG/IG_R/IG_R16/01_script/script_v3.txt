@@ -232,8 +232,8 @@ NR(나레이션): 없음
 IP (이미지 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
 CLOSEUP SHOT — the same young Korean woman as in CUT1/CUT2, same face, same outfit, lying on the
-living-room floor, turning her head in surprise as she senses someone close beside her, an
-unidentified hand entering the frame from just beside her shoulder (the rest of that second person is
+living-room floor, turning her head in surprise as she senses someone close beside her, a young woman's hand (slender feminine fingers, slim delicate wrist, fair smooth skin, short neat natural nails, one thin silver ring, soft charcoal-grey knit sleeve cuff)
+entering the frame from just beside her shoulder (the rest of that second person is
 kept out of frame by a low, close camera angle, not by any physical distance), gently draping a
 cream-colored blanket over her shoulder — only the hand is visible, no second person's face or body in
 frame,
@@ -242,14 +242,14 @@ woman as in CUT1/CUT2): surprised, slightly flustered expression,
 photorealistic 8K cinematic, natural Korean beauty, vertical 9:16, cozy Korean apartment living room with a warm light-oak
 wood floor, a cream low-pile rug, a low grey fabric sofa behind and a large window with soft snowy winter
 daylight, no visible
-brand logos or text, only the named woman's face in frame (one unidentified hand only, no other
-person's face or body), avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
+brand logos or text, only the named woman's face in frame (one other young woman's slender feminine hand only, no other
+person's face or body, not a man's hand), avoid: acne, pimples, blemishes, skin blotches, redness, oily shine
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 VP (영상 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
 Visual: [0-2s] The woman dozes on the floor, then her eyes snap open and she turns her head in
-surprise, sensing someone close beside her, as the camera gently pushes in. [2-5s] A hand enters the
+surprise, sensing someone close beside her, as the camera gently pushes in. [2-5s] A young woman's slender, feminine hand with a charcoal-grey knit sleeve cuff enters the
 frame from just beside her shoulder — the rest of that second person is kept out of frame by a low,
 close camera angle, so only the hand is visible, never a face or full body — and drapes a cream
 blanket over her shoulder. [5-8s] She settles under the blanket, still looking toward where the voice
@@ -420,7 +420,7 @@ JP: 床が一番好きです。韓国の家には床下に温水管が通る暖�
 - 마스터 코드의 [CH:YR_VD+HJ_VO(추정)] 중 HJ_VO는 코드북에 없는 임시 표기(목소리 전용 등장을
   나타내기 위해 즉흥 부여, R13/R14의 MD_PLF류 추정 표기와 동일 패턴) — 실제 파이프라인 처리엔
   영향 없음(지아용 PL/CH 파이프라인을 별도로 돌리지 않으므로)
-- [CUT 3] 손(C)은 반드시 "an unidentified hand"로만 서술, 지아 이름·얼굴 묘사 금지 —
+- [CUT 3] 손(C)은 "a young woman's hand"(가늘고 여성스러운 손·차콜 니트 소매)로 서술, 지아 이름·얼굴 묘사 금지 —
   [[feedback_no_names_in_generation_prompts]] 준수. 담요를 건네는 손의 각도·모양 왜곡 여부는
   생성 결과에서 반드시 확인
 - ⚠️ 2026-12-21 수정: 원안은 "문틈으로 손만 뻗어 담요를 덮어줌"이었으나, 거실 바닥에 누운 여리에게
@@ -441,3 +441,5 @@ JP: 床が一番好きです。韓国の家には床下に温水管が通る暖�
   CUT2(전신) IP에 하의(곤색 조거팬츠)·맨발 명시. 수정 전 원본은 script_v3.bak-20270101.txt
 - 2027-01-01 G2 검수: 1차 생성본 CUT3·4 의상이 라운드넥으로 드리프트 → CUT2~5 IP에 쿼터집 플리스(스탠드 카라·지퍼) 명시,
   CUT1-B 를 의상·공간 레퍼런스로 첨부해 재생성.
+- 2027-01-01 성준님 피드백: CUT3 덮어주는 손이 남자 손으로 보임 → 지아(여성) 손으로 IP·VP 명시 후 재생성.
+- 2027-01-01 성준님 결정: CUT5 엔딩 멘트는 음성(나레이션) + 자막 둘 다 사용. Flow 워터마크는 그대로 유지.

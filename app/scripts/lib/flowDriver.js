@@ -1057,7 +1057,11 @@ export function flowKit(page) {
       let calm = 0, last = []
       while (Date.now() - t0 < timeoutMs) {
         const s = await this.imageSnapshot()
-        const fresh = s.items.filter(i => !seen.has(i.id) && !(excludeIds && excludeIds.has(i.id)))
+        // 2027-01-01 실측(IG_R16 컷3): 목록 아래쪽에서 늦게 로드된 예전 타일(컷1)을 새 결과로 오인해 저장했다.
+        // 갤러리는 최신이 맨 앞 — 전송 전에 이미 있던 타일보다 앞(rank 작음)에 있는 것만 새 결과로 본다.
+        // (Expires가 있는 옛 CDN 주소는 byRecency가 시각으로 가리므로 제외)
+        const firstOld = Math.min(...s.items.filter(i => seen.has(i.id)).map(i => i.rank))
+        const fresh = s.items.filter(i => !seen.has(i.id) && !(excludeIds && excludeIds.has(i.id)) && (i.expires || i.rank < firstOld))
         last = fresh
         if (onTick) onTick({ sec: Math.round((Date.now() - t0) / 1000), fresh: fresh.length, progress: s.progress })
         if (s.abuse && !beforeAbuse) return { status: 'failed', abuse: true, reason: 'Flow가 "비정상적인 활동이 감지되었습니다"라고 표시했습니다 — 자동 제출을 중단합니다(요금 미청구)' }
