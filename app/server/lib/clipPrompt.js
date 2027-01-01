@@ -31,7 +31,9 @@ export function speakerIdsFor(cut, speakers) {
 function voiceAnchors(cut, speakers) {
   let chars = {}
   try { chars = JSON.parse(fs.readFileSync(mp.charactersJsonPath(), 'utf-8')) } catch { return [] }
-  return speakerIdsFor(cut, speakers).map(id => chars[id]?.voicePrompt).filter(Boolean)
+  const out = speakerIdsFor(cut, speakers).map(id => chars[id]?.voicePrompt).filter(Boolean)
+  // 생성 프롬프트에 캐릭터 이름을 넣지 않는다 — 한 명만 말하는 컷은 이름 대신 "화면 속 여성"으로 적는다(2027-01-01)
+  return out.length === 1 ? [out[0].replace(/^(Seo Yeori|Han Jia|Jiyu)('s)? voice:/i, "The on-screen woman's voice:")] : out
 }
 
 const CHAR_EN = { 서여리: 'Seo Yeori', 여리: 'Seo Yeori', 한지아: 'Han Jia', 지아: 'Han Jia', 지유: 'Jiyu' }
@@ -357,7 +359,8 @@ export function buildClipPrompt(cut, k, n) {
       const said = segs.map(s => `${s.speaker ? (CHAR_EN[s.speaker] || s.speaker) : 'She'} says in Korean, lips synced: "${s.text}"`).join(' Then ')
       prompt += `\n\n${said}. Only this line is spoken in this clip. No on-screen subtitle text or captions — dialogue is spoken audio only.`
     } else {
-      prompt += `\n\nOnly the quoted line above is spoken in this clip. No on-screen subtitle text or captions.`
+      const quotes = (prompt.match(/"[^"]*[가-힣][^"]*"/g) || []).length
+      prompt += `\n\nOnly the quoted ${quotes > 1 ? 'lines above are' : 'line above is'} spoken in this clip. No on-screen subtitle text or captions.`
     }
     // 2026-10-09 (성준님 실측 + "컷5 연동 바로 진행"): 나레이션 없이 대사만 있는 클립도, 그
     // 대사가 클립 구간을 안 채우면(예: 1.5~6s만 말하고 앞뒤는 침묵) 몇 초에 시작·끝나는지
@@ -397,6 +400,9 @@ export function buildClipPrompt(cut, k, n) {
       // 두 블록으로 명시 분리하는 것(한 단락에 섞지 않음). 그래서 prompt(화면 서술)를 통째로
       // Visual: 블록에 넣고, 나레이션은 별도 Audio: 블록으로 분리한다.
       const nrText = String(cut.narration || '').trim()
+      // VP 가 이미 Visual:/Audio: 로 나뉘어 나레이션 문장을 담고 있으면 그대로 쓴다 — 또 붙이면 같은 문장이 두 번 들어간다(2027-01-01 IG_R16 컷1)
+      const ownAudio = /^Audio:/m.test(prompt) && norm(prompt).includes(norm(nrText))
+      if (!ownAudio)
       prompt = `Visual: ${prompt.trim()} She stays silent on camera throughout, lips gently closed and relaxed, no mouth movement.\n\nAudio: a separate off-screen narrator, a calm, natural voice that does not belong to the woman on screen, says in Korean: "${nrText}". Her lips never move.\n\nNo on-screen subtitle text or captions.`
     } else if (!prompt.includes(SILENT_FILM_CUE)) {
       // 2026-11-08 성준님 실측(SF_E02 CUT3 Flow 생성) — "narration"/"voiceover"/"speak"/"mouth"

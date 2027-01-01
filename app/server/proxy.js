@@ -1609,7 +1609,7 @@ app.post('/api/flow/submit', (req, res) => {
   const dir = FLOW_JOB_DIR()
   fs.mkdirSync(dir, { recursive: true })
   const jobPath = path.join(dir, `${jobId}.json`)
-  const job = { jobId, epNum, cutNo, clipNo, prevClipPath: b.prevClipPath || null, model: b.model || 'Omni 1.1 Flash', durationSec: Number(b.durationSec) || 8, maxCredits: b.maxCredits != null ? Number(b.maxCredits) : 15, dryRun: !!b.dryRun, overwrite: !!b.overwrite, mode: b.mode === 'ingredients' ? 'ingredients' : 'frames', profile, promptOverride: b.promptOverride ? String(b.promptOverride) : '' }
+  const job = { jobId, epNum, cutNo, clipNo, prevClipPath: b.prevClipPath || null, model: b.model || 'Omni 1.2 Flash', durationSec: Number(b.durationSec) || 8, ...(b.resolution ? { resolution: String(b.resolution) } : {}), draft: !!b.draft, ...(b.draftNo ? { draftNo: Number(b.draftNo) } : {}), ...(b.startFramePath ? { startFramePath: String(b.startFramePath) } : {}), ...(b.endFrame ? { endFrame: String(b.endFrame) } : {}), maxCredits: b.maxCredits != null ? Number(b.maxCredits) : 15, dryRun: !!b.dryRun, overwrite: !!b.overwrite, mode: b.mode === 'ingredients' ? 'ingredients' : 'frames', profile, promptOverride: b.promptOverride ? String(b.promptOverride) : '' }
   fs.writeFileSync(jobPath, JSON.stringify(job, null, 2), 'utf-8')
   const child = spawn(process.execPath, [path.join(ROOT, 'scripts', 'flow-submit.js'), `--job=${jobPath}`], { cwd: ROOT, stdio: 'ignore', windowsHide: true })
   activeFlowJobs[profile] = { id: jobId, child }

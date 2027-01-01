@@ -83,7 +83,7 @@ const run = (file, argv) => execFileSync(file, argv, { encoding: 'utf-8', stdio:
 
 async function main() {
   const { epNum, cutNo, clipNo = 1 } = job
-  const model = job.model || 'Omni 1.1 Flash'
+  const model = job.model || 'Omni 1.2 Flash'
   // Omni는 4/6/8/10초 고정 단위만 받는다 — 임의 값(예: 5·7·12초)을 그대로 넘기면 Flow가
   // "이 모델에는 N초 선택 줄이 없습니다"로 거부한다(2026-10-08 실제로 겪음). 올림해서 맞춘다.
   const OMNI_SECS = [4, 6, 8, 10]
@@ -113,7 +113,11 @@ async function main() {
   const clipLine = built.line
   step(`프롬프트 ${prompt.length}자 — 클립 ${clipNo}/${clipCount}, 화면 출처: ${built.visualSource}, 이 클립 대사: ${clipLine ? `"${clipLine}"` : '(말 안 함)'}`)
 
-  const outPath = path.join(mp.makingDir(epNum), 'raw', `cut_${pad(cutNo)}_clip_${clipNo}.mp4`)
+  // 초안(draft, 2027-01-01): 저해상도 확인용은 04_making/draft 에 따로 둔다 — raw 에 넣으면 리더가 "본 클립 있음"으로 보고
+  // 본 생성을 건너뛰고 그대로 렌더한다.
+  const outPath = job.draft
+    ? path.join(mp.makingDir(epNum), 'draft', `cut_${pad(cutNo)}_clip_${clipNo}_draft${Number(job.draftNo) || 1}.mp4`)
+    : path.join(mp.makingDir(epNum), 'raw', `cut_${pad(cutNo)}_clip_${clipNo}.mp4`)
   if (!job.dryRun && fs.existsSync(outPath) && !job.overwrite) throw new Error(`이미 있는 파일입니다(덮어쓰지 않음): ${path.basename(outPath)}`)
 
   // 시작 프레임
@@ -267,7 +271,7 @@ ${REGISTERS[reg].delivery}`
       const secrets = JSON.parse(fs.readFileSync(path.join(mp.DOWNLOADS, '..', 'app', 'studio-secrets.json'), 'utf-8'))
       // 세그 컷은 이 클립의 대사 조각으로 검수(전체 대사와 비교하면 항상 "누락"으로 나왔다)
       const partial = false
-      const qa = await checkClip({ videoPath: outPath, expected: clipCount > 1 ? clipLine : (stCut?.dialogue || chkCut.dialogue || ''), apiKey: secrets.apiKeys?.elevenLabs, partial })
+      const qa = await checkClip({ videoPath: outPath, expected: clipCount > 1 ? clipLine : (stCut?.dialogue || chkCut.dialogue || (stCut?.voiceSource === 'video' ? stCut?.narration : '') || ''), apiKey: secrets.apiKeys?.elevenLabs, partial })
       // 목소리 이탈 감지 — 이 클립 화자의 기준 음성(characters.json voiceRef)과 화자 임베딩 유사도. 기준 미만이면 사람 확인.
       if (clipLine && built.speakerIds?.length) {
         try {

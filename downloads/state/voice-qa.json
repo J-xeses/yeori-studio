@@ -1104,5 +1104,230 @@
         "checkedAt": "2026-12-05T04:40:32.578Z"
       }
     }
+  },
+  "IG_R16": {
+    "1": {
+      "cut_01_clip_1_draft1.mp4": {
+        "verdict": "warn",
+        "ratio": 0.889,
+        "heard": "바닥이 제일 좋아요. 흠.",
+        "expected": "바닥이 제일 좋아요",
+        "words": [
+          {
+            "text": "바닥이",
+            "start": 2.18,
+            "end": 2.7,
+            "logprob": -0.01,
+            "speaker": null
+          },
+          {
+            "text": "제일",
+            "start": 3.2,
+            "end": 3.38,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "좋아요.",
+            "start": 3.48,
+            "end": 3.94,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "흠.",
+            "start": 4.68,
+            "end": 5,
+            "logprob": -0.22,
+            "speaker": null
+          }
+        ],
+        "flags": [
+          {
+            "kind": "unexpected-word",
+            "severity": "warn",
+            "word": "흠.",
+            "at": 4.68,
+            "logprob": -0.22,
+            "message": "대본에 없는 발음: \"흠.\" (4.68s)"
+          },
+          {
+            "kind": "low-confidence",
+            "severity": "note",
+            "word": "흠.",
+            "at": 4.68,
+            "logprob": -0.22,
+            "message": "인식 신뢰도 낮음: \"흠.\" (-0.22)"
+          }
+        ],
+        "checkedAt": "2027-01-01T10:55:40.062Z"
+      }
+    },
+    "2": {
+      "cut_02_clip_1_draft1.mp4": {
+        "verdict": "ok",
+        "ratio": 1,
+        "heard": "",
+        "expected": "",
+        "words": [],
+        "flags": [],
+        "checkedAt": "2027-01-01T10:57:25.400Z"
+      }
+    },
+    "3": {
+      "cut_03_clip_1_draft1.mp4": {
+        "verdict": "fail",
+        "ratio": 0.545,
+        "heard": "또 바닥이지? 어떻게 알았어?",
+        "expected": "어떻게 알았어",
+        "words": [
+          {
+            "text": "또",
+            "start": 1.68,
+            "end": 1.74,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "바닥이지?",
+            "start": 1.86,
+            "end": 2.52,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "어떻게",
+            "start": 5.5,
+            "end": 5.84,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "알았어?",
+            "start": 5.94,
+            "end": 6.36,
+            "logprob": 0,
+            "speaker": null
+          }
+        ],
+        "flags": [
+          {
+            "kind": "unexpected-word",
+            "severity": "warn",
+            "word": "또",
+            "at": 1.68,
+            "logprob": 0,
+            "message": "대본에 없는 발음: \"또\" (1.68s)"
+          },
+          {
+            "kind": "unexpected-word",
+            "severity": "warn",
+            "word": "바닥이지?",
+            "at": 1.86,
+            "logprob": 0,
+            "message": "대본에 없는 발음: \"바닥이지?\" (1.86s)"
+          }
+        ],
+        "checkedAt": "2027-01-01T10:53:50.601Z",
+        "voiceSim": 0.632
+      }
+    },
+    "4": {
+      "cut_04_clip_1_draft1.mp4": {
+        "verdict": "ok",
+        "ratio": 1,
+        "heard": "한국 집엔 바닥 밑에 난방이 있어요. 온돌이라고 해요. 그래서 다들 바닥에 누워요.",
+        "expected": "한국 집엔 바닥 밑에 난방이 있어요 온돌 이라고 해요 그래서 다들 바닥에 누워요",
+        "words": [
+          {
+            "text": "한국",
+            "start": 0.6,
+            "end": 0.86,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "집엔",
+            "start": 1.04,
+            "end": 1.38,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "바닥",
+            "start": 1.58,
+            "end": 1.8,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "밑에",
+            "start": 1.94,
+            "end": 2.22,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "난방이",
+            "start": 2.32,
+            "end": 2.68,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "있어요.",
+            "start": 2.78,
+            "end": 3.16,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "온돌이라고",
+            "start": 3.58,
+            "end": 4.14,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "해요.",
+            "start": 4.2,
+            "end": 4.4,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "그래서",
+            "start": 4.62,
+            "end": 4.98,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "다들",
+            "start": 5.1,
+            "end": 5.36,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "바닥에",
+            "start": 5.5,
+            "end": 5.82,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "누워요.",
+            "start": 5.9,
+            "end": 6.26,
+            "logprob": 0,
+            "speaker": null
+          }
+        ],
+        "flags": [],
+        "checkedAt": "2027-01-01T10:59:18.220Z",
+        "voiceSim": 0.718
+      }
+    }
   }
 }

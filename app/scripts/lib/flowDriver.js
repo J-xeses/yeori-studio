@@ -467,7 +467,8 @@ export function flowKit(page) {
     // 있는 줄만 느슨하게 찾는다.
     async costLine() { return page.evaluate(() => (document.body.innerText.match(/[^\n]*\d+\s*크레딧[^\n]*/) || [''])[0].replace(/\s+/g, ' ').trim()) },
     async credits() { const m = (await this.costLine()).match(/([0-9]+)\s*크레딧/); return m ? Number(m[1]) : null },
-    async popupOpen() { return !!(await rectOf('crop_free', 'includes', 'button')) },
+    // 2027-01-01 실측: 이미지 모드 팝업에는 crop_free 버튼이 없어, 열려 있는데도 닫힌 것으로 보고 다시 눌러 닫던 문제 — 상단 이미지/동영상 전환 버튼으로도 판별
+    async popupOpen() { return !!(await rectOf('crop_free', 'includes', 'button')) || !!(await rectOf('videocam', 'startsWith', 'button[role="radio"]')) },
     async modelLabel() {
       // 2026-12-14 실측(메모리 project_flow_driver_modellabel_ratio_bug_2026_12_14): 이미지 모드에서
       // 비율 드롭다운도 "arrow_drop_down"을 포함하게 되면서, 아래 일반 검색이 비율 pill을 모델 pill보다
@@ -536,10 +537,27 @@ export function flowKit(page) {
     // 길이·해상도는 Omni 모델에서만 선택 가능
     async setDuration(sec) {
       await this.openPopup()
+      // 2027-01-01 실측(Omni 1.2): 길이가 버튼 줄에서 슬라이더(input[type=range], aria-label "길이")로 바뀜 — 키보드로 1칸씩 맞춘다
+      const slider = () => page.evaluate(() => {
+        for (const e of document.querySelectorAll('input[type="range"]')) {
+          const r = e.getBoundingClientRect()
+          if (r.width > 0 && /길이|duration|length/i.test(e.getAttribute('aria-label') || '')) return { v: Number(e.value), min: Number(e.min), max: Number(e.max), step: Number(e.step) || 1 }
+        }
+        return null
+      })
+      if (await slider()) {
+        // 슬라이더 값은 초가 아니라 칸 번호(0=3초 …)라 요약 버튼에 표시되는 "N초"를 기준으로 맞춘다
+        const shown = async () => Number(((await this.pill()) || '').match(/(\d+)초/)?.[1]) || null
+        let cur = await shown()
+        await page.evaluate(() => { [...document.querySelectorAll('input[type="range"]')].find(e => e.getBoundingClientRect().width > 0 && /길이|duration|length/i.test(e.getAttribute('aria-label') || ''))?.focus() })
+        for (let i = 0; i < 30 && cur && cur !== sec; i++) { await page.keyboard.press(cur < sec ? 'ArrowRight' : 'ArrowLeft'); await sleep(250); cur = await shown() }
+        if (cur !== sec) throw new Error(`길이 슬라이더를 ${sec}초로 맞추지 못했습니다(현재 ${cur}초)`)
+        return
+      }
       if (!(await rectOf(`${sec}초`, 'exact'))) throw new Error(`이 모델에는 ${sec}초 선택 줄이 없습니다(Veo 모델은 8초 고정으로 보임)`)
       await click(`${sec}초`)
     },
-    async setResolution(res = '720p') { await this.openPopup(); await click(res) },
+    async setResolution(res = '720p') { await this.openPopup(); await click(res, 'startsWith', 'button[role="radio"]') },   // 360p 는 안내 아이콘이 붙어 "360pinfo"(2027-01-01)
 
     // ── 프롬프트 ────────────────────────────────────────────────────
     // 줄바꿈은 Enter(=제출)로 처리되므로 공백으로 바꿔 한 줄로 넣는다(2026-08-10 사고 이력). 넣은 뒤 읽어서 검증한다.
@@ -731,8 +749,10 @@ export function flowKit(page) {
     },
     // 이미지 모드에서 동영상 모드로 되돌린다(영상 제출 전에 호출). 이미지 팝업에는 프레임 아이콘이 없어 openPopup() 이 열림을 못 알아본다.
     async setVideoMode() {
+      // 2027-01-01: 모드 토글은 팝업 안에만 있어 닫힌 상태에서는 isImageMode()가 항상 false — 이미 동영상으로 오인하고
+      // 전환을 건너뛰던 문제. 먼저 열고 판정한다.
+      await this.openPopup()
       if (!(await this.isImageMode())) return
-      await this.openImagePopup()
       await click('videocam', 'startsWith', 'button[role="radio"]')
       await sleep(1000)
       if (await this.isImageMode()) throw new Error('동영상 모드 전환 실패')

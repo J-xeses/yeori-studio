@@ -110,13 +110,9 @@ pimples, blemishes, skin blotches, redness, oily shine
 ━━━━━━━━━━━━━━━━━━━━━━━━
 VP (영상 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-Visual: The woman lies still on the floor, cheek against the warm rug, eyes closed, a small peaceful
-smile. No camera movement. Her lips stay gently closed except when the narration line is spoken
-off-screen.
+Visual: Close-up of a young woman asleep-like on a warm living-room floor, cheek resting on her own sleeve, eyes closed. She breathes slowly, her shoulder rising and falling softly, then nuzzles her cheek a little deeper into the soft sleeve and her small closed-lip smile grows. Soft winter daylight, a few loose hair strands move slightly with her breath. Locked-off camera. Her lips stay gently closed and relaxed throughout.
 
-Audio: a woman who is completely different from the woman on screen, present only as an off-screen
-narrator with a calm warm studio-recorded voice, says one sentence in Korean: "바닥이, 제일 좋아요."
-The on-screen woman's lips never move.
+Audio: a second woman who is completely different from the woman on screen, present only as an off-screen narrator with a calm warm studio-recorded voice, says one sentence in Korean: "바닥이, 제일 좋아요." Before and after the sentence, only quiet room ambience.
 
 No on-screen subtitle text or captions.
 
@@ -177,11 +173,9 @@ pimples, blemishes, skin blotches, redness, oily shine
 ━━━━━━━━━━━━━━━━━━━━━━━━
 VP (영상 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-Visual: [0-3s] The woman lies on her front, idly scrolling her phone, shifting comfortably on the
-floor. [3-6s] Her eyes slowly drift closed as she dozes off, phone resting loosely, bare feet still
-against the warm floor. No dialogue.
+Visual: The woman lies on her front on the soft rug, head resting on her outstretched arm, one hand loosely on her phone, bare feet raised behind her. Her raised feet sway lazily back and forth. Her eyes half open for a moment, she sleepily nudges the phone with one fingertip, then her eyelids drift closed again. The swaying slows, her feet gently sink down and come to rest on the floor, and her whole body relaxes into sleep. Locked-off camera, soft winter daylight.
 
-Audio: only the faint lo-fi BGM and quiet room ambience, no voice.
+Audio: only quiet room ambience and the soft rustle of fleece on the rug. No music, no voice.
 
 No on-screen subtitle text or captions.
 
@@ -248,23 +242,15 @@ person's face or body, not a man's hand), avoid: acne, pimples, blemishes, skin 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 VP (영상 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-Visual: [0-2s] The woman dozes on the floor, then her eyes snap open and she turns her head in
-surprise, sensing someone close beside her, as the camera gently pushes in. [2-5s] A young woman's slender, feminine hand with a charcoal-grey knit sleeve cuff enters the
-frame from just beside her shoulder — the rest of that second person is kept out of frame by a low,
-close camera angle, so only the hand is visible, never a face or full body — and drapes a cream
-blanket over her shoulder. [5-8s] She settles under the blanket, still looking toward where the voice
-came from with a flustered, surprised expression, and speaks.
+Visual: The woman is asleep on the floor, cheek on her sleeve. Hearing a voice right beside her, her eyes pop open. A young woman's slender feminine hand with thin silver rings and a charcoal-grey knit sleeve enters from the right edge of the frame and lays a plush cream blanket over her shoulder. She lifts her head and turns to look up toward that person, surprised and a little flustered, and speaks. Only the hand and sleeve of the second person ever appear. The camera pushes in very slightly.
 
-Audio: [0-2s] a second woman's voice — completely different from the on-screen woman's, lower-pitched
-and slightly husky, quick and casual, speaking from close by but kept off-screen purely by the camera
-framing (she is physically in the same room, not another room or behind a door), never a face shown
-— says in Korean: "또 바닥이지?" [2-5s] only the soft sound of fabric as the blanket is draped, no
-dialogue. [5-8s] the on-screen woman says in Korean (반말), surprised and slightly flustered: "...어떻게
-알았어?" Her lips move only during this line; the off-screen woman's voice never has a visible mouth
-on screen at any point in this cut.
+Audio:
+- 0-2s: a second woman's voice from just out of frame, lower-pitched, slightly husky, quick and casual, says in Korean: "또 바닥이지?"
+- 2-5s: only the soft sound of the blanket fabric.
+- 5-8s: the woman on screen, surprised and flustered, lips in sync, says in Korean: "...어떻게 알았어?"
+Vocal delivery: her line is soft, startled and still sleepy, informal speech to a close friend.
 
-No on-screen subtitle text or captions — Korean dialogue + Japanese two-line subtitles and the English
-line are added in post.
+No on-screen subtitle text or captions.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
@@ -274,21 +260,21 @@ SC: 담요를 두른 채 정면으로 '온돌'을 설명.
 SP: IN.HM.TZ_AF.LT_WM
 PL: YR_VD
 CH: 서여리
-DL: 없음
-NR: 한국 집엔 바닥 밑에 난방이 있어요. '온돌'이라고 해요. 그래서 다들 바닥에 누워요.
+DL: 여리 "한국 집엔 바닥 밑에 난방이 있어요. '온돌'이라고 해요. 그래서 다들 바닥에 누워요."
+NR: 없음
 EN: Korean homes have heated floors called "ondol" — that's why everyone lies on the floor.
 JP: 韓国の家には床暖房「オンドル」があります。だからみんな床に寝転びます。
 SH: SH_MCU
 CA: CA_ST
 MD: MD_JOY
 AC: 0~6초 담요를 두른 채 바닥에 앉아 정면을 보며 밝게 나레이션
-DU: 6
+DU: 8
 CP: 한국 집엔 바닥 밑에 난방이 있어요. '온돌'이라고 해요.
 CT: YEORI
 BEAT: 설명
 오디오:
   BGM: 로파이 (이어서, 가볍게)
-  음성: 여리 — 밝고 친근한 톤 — ※나레이션, Flow 영상 생성에 화면 밖 V.O.로 직접 포함(TTS 불필요)
+  음성: 여리 — 밝고 친근한 톤 — 화면 속 대사(립싱크), Flow 영상에 직접 포함(TTS 불필요)
   효과음: 없음
   앰비언스: 조용한 집 안
 
@@ -301,8 +287,8 @@ SH(샷):       미디엄 클로즈업
 CA(카메라):   고정
 AC(동작):     담요를 두르고 앉아 정면 설명
 MD(감정):     밝음, 친근함
-DL(대사):     없음
-NR(나레이션): 한국 집엔 바닥 밑에 난방이 있어요. '온돌'이라고 해요. 그래서 다들 바닥에 누워요.
+DL(대사):     여리 "한국 집엔 바닥 밑에 난방이 있어요. '온돌'이라고 해요. 그래서 다들 바닥에 누워요."
+NR(나레이션): 없음
 
 ━━━━━━━━━━━━━━━━━━━━━━━━
 IP (이미지 프롬프트)
@@ -321,11 +307,9 @@ pimples, blemishes, skin blotches, redness, oily shine
 ━━━━━━━━━━━━━━━━━━━━━━━━
 VP (영상 프롬프트)
 ━━━━━━━━━━━━━━━━━━━━━━━━
-Visual: The woman sits up on the floor, blanket around her shoulders, smiling warmly and speaking
-directly to camera. Her lips move naturally in sync with her line throughout.
+Visual: The woman sits on the floor wrapped in the cream blanket, looking into the camera like talking to a close friend. She speaks brightly with natural lip sync, gives the floor beside her a light pat as she names it, and ends with a cozy smile, pulling the blanket snug around her shoulders. Locked-off camera, soft winter daylight.
 
-Audio: the same woman on screen says in Korean, warm and friendly: "한국 집엔 바닥 밑에 난방이
-있어요. '온돌'이라고 해요. 그래서 다들 바닥에 누워요." Her lips move in sync with this line.
+Audio: the woman on screen says in Korean, warm and friendly, at a natural brisk pace: "한국 집엔 바닥 밑에 난방이 있어요. '온돌'이라고 해요. 그래서 다들 바닥에 누워요."
 
 No on-screen subtitle text or captions.
 
@@ -443,3 +427,5 @@ JP: 床が一番好きです。韓国の家には床下に温水管が通る暖�
   CUT1-B 를 의상·공간 레퍼런스로 첨부해 재생성.
 - 2027-01-01 성준님 피드백: CUT3 덮어주는 손이 남자 손으로 보임 → 지아(여성) 손으로 IP·VP 명시 후 재생성.
 - 2027-01-01 성준님 결정: CUT5 엔딩 멘트는 음성(나레이션) + 자막 둘 다 사용. Flow 워터마크는 그대로 유지.
+- 2027-01-01 G4 준비: CUT1~4 VP 를 승인 이미지의 시작 상태에 맞춰 다시 씀(CUT2 이미 잠든 자세에서 시작, CUT3 은 CUT1-B 시작 프레임 → CUT3-E 종료 프레임).
+  CUT4 는 화면 속 립싱크라 NR → DL 로 옮기고 DU 6 → 8(대사 32음절, 남는 구간은 편집에서 트림). 수정 전 원본은 script_v3.bak-20270101-g4.txt
