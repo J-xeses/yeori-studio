@@ -786,10 +786,21 @@ export function flowKit(page) {
       }, r)
       if (!item) throw new Error(`이미지 비율 메뉴에서 ${r} 를 찾지 못했습니다`)
       await clickAt(item)
-      await sleep(600)
+      // 2027-01-01 실측(IG_R16): 선택은 됐는데 표시 갱신이 0.6초보다 늦어 옛 값(16:9)을 읽고 실패 처리됨 — 최대 4초 확인.
+      for (let i = 0; i < 10; i++) { await sleep(400); if ((await pillLabel()) === r) break }
       if ((await pillLabel()) !== r) throw new Error(`이미지 비율 선택 실패(현재: ${await pillLabel()})`)
     },
-    async setImageCount(n = 1) { await this.openImagePopup(); await click(`x${n}`, 'exact', 'button') },
+    // 2027-01-01 실측(IG_R16): 앞 단계 메뉴가 닫히는 중이면 클릭이 먹지 않아 x1 로 남았다 — aria-checked 로 확인하고 안 됐으면 다시 누른다.
+    async setImageCount(n = 1) {
+      const checked = () => page.evaluate((t) => [...document.querySelectorAll('button[role="radio"]')].some(e => (e.textContent || '').trim() === t && e.getAttribute('aria-checked') === 'true'), `x${n}`)
+      for (let i = 0; i < 4; i++) {
+        await this.openImagePopup()
+        if (await checked()) return
+        await click(`x${n}`, 'exact', 'button')
+        await sleep(600)
+      }
+      if (!(await checked())) throw new Error(`이미지 개수 x${n} 선택 실패`)
+    },
     // Flow가 모델명에 소수점 버전을 붙이는 경우가 있다(2026-10-08 실측: 요청은 "Nano Banana 2"인데
     // 화면 표시는 "Nano Banana 2.1" — 정확히 똑같은 글자가 아니라고 "모델을 못 찾았다"며 실패 처리되던
     // 버그. "2.1"도 "2" 계열의 같은 모델이므로, 요청한 이름으로 시작하면(붙어서 Lite 같은 다른 단어가
@@ -849,8 +860,11 @@ export function flowKit(page) {
       await this.closeImagePopup()
       const before = await this.refCount()
       const plus = await page.evaluate(() => {
-        const c = [...document.querySelectorAll('button')].filter(e => (e.textContent || '').trim() === 'add' && e.getBoundingClientRect().width > 0).map(e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 } })
-        return c.sort((a, b) => b.y - a.y)[0] || null
+        // 2027-01-01 실측(IG_R16): 결과가 쌓이면 갤러리 항목의 "재료" + 버튼이 화면 밖 더 아래에 있어 그걸 집었다 —
+        // 화면 안에 있는 것만 보고, 프롬프트 상자 라벨이 붙은 버튼을 우선한다.
+        const c = [...document.querySelectorAll('button')].filter(e => (e.textContent || '').trim() === 'add').map(e => { const r = e.getBoundingClientRect(); return { w: r.width, x: r.left + r.width / 2, y: r.top + r.height / 2, box: /프롬프트 상자|prompt box/i.test(e.getAttribute('aria-label') || '') } })
+          .filter(b => b.w > 0 && b.y > 0 && b.y < innerHeight)
+        return c.find(b => b.box) || c.sort((a, b) => b.y - a.y)[0] || null
       })
       if (!plus) throw new Error('프롬프트 창의 + 버튼을 찾지 못했습니다')
       await page.mouse.click(plus.x, plus.y); await sleep(1500)

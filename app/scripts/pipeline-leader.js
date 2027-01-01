@@ -76,6 +76,14 @@ function activeEpisodeFromState() {
   }
   return null
 }
+// (2027-01-01) 제작방식이 이미지 전용(motion/still)으로 명시된 컷 번호 — G4 자동 영상 제출에서 제외해 크레딧을 쓰지 않는다.
+function imageOnlyCutNos(episodeId) {
+  try {
+    const s = JSON.parse(fs.readFileSync(path.join(CODE_ROOT, 'studio-state.json'), 'utf-8'))
+    const list = s.activeEpisodeId === episodeId && Array.isArray(s.cuts) ? s.cuts : (s.episodes?.[episodeId]?.cuts || [])
+    return new Set(list.filter(c => c.videoMode === 'motion' || c.videoMode === 'still').map(c => c.no))
+  } catch { return null }   // 못 읽으면 null — 호출부가 이번 사이클 자동 제출을 멈춘다
+}
 const EPISODE_ID = args.episode === true || !args.episode ? activeEpisodeFromState() : args.episode
 if (!EPISODE_ID) {
   console.error('[pipeline-leader] 에피소드를 못 찾음 — --episode=<episodeId> 를 주거나 스튜디오에서 에피소드를 활성화하세요.')
@@ -482,8 +490,12 @@ async function checkAndAdvance() {
   // 음성 검수 → (모든 클립 준비되면) render-cut-clips 로 05_video/cut_NN.mp4. 진행은 raw 클립 존재로 판단(재시작 안전).
   if (stageInRange('g4') && !isStageComplete(cuts, 'g4')) {
     const needVeo = cuts.filter(c => needsGenImage(c) && c.g2 && !c.hasVideo)
-    const autoVeo = needVeo.filter(c => (c.cutType || 'YEORI') === 'YEORI' && !flowHuman.has(`g4:${c.no}`))
-    const manualVeo = needVeo.filter(c => !autoVeo.includes(c))
+    const imageOnly = imageOnlyCutNos(EPISODE_ID)
+    if (!imageOnly) log('G4', '⏸ 컷 제작방식을 읽지 못해 이번 사이클 영상 자동 제출을 건너뜀')
+    const imgCuts = needVeo.filter(c => imageOnly?.has(c.no))
+    if (imgCuts.length) log('G4', `이미지+모션 컷 — 영상 생성 제외, 메이킹 탭 제작 대기: 컷 ${imgCuts.map(c => c.no).join(',')}`)
+    const autoVeo = imageOnly ? needVeo.filter(c => (c.cutType || 'YEORI') === 'YEORI' && !flowHuman.has(`g4:${c.no}`) && !imageOnly.has(c.no)) : []
+    const manualVeo = needVeo.filter(c => !autoVeo.includes(c) && !imgCuts.includes(c))
     if (manualVeo.length) log('G4', `수동 제작 대기 — 컷 ${manualVeo.map(c => c.no).join(',')} (PIP·사람 확인 대상)`)
     const epNum = episode?.number
     if (G4_AUTO && autoVeo.length && !activeFlow && epNum) {

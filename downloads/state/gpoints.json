@@ -3806,5 +3806,37 @@
       "g4": true,
       "g5": true
     }
+  },
+  "IG_R16": {
+    "cut_1": {
+      "g1": true,
+      "updatedAt": "2027-01-01T04:32:45.498Z",
+      "g2": true,
+      "selectedImage": "cut_01_b.jpg"
+    },
+    "cut_2": {
+      "g1": true,
+      "updatedAt": "2027-01-01T04:32:46.716Z",
+      "g2": true,
+      "selectedImage": "cut_02_c.jpg"
+    },
+    "cut_3": {
+      "g1": true,
+      "updatedAt": "2027-01-01T04:32:47.403Z",
+      "g2": true,
+      "selectedImage": "cut_03_c.jpg"
+    },
+    "cut_4": {
+      "g1": true,
+      "updatedAt": "2027-01-01T04:32:48.028Z",
+      "g2": true,
+      "selectedImage": "cut_04_d.jpg"
+    },
+    "cut_5": {
+      "g1": true,
+      "updatedAt": "2027-01-01T04:32:48.684Z",
+      "g2": true,
+      "selectedImage": "cut_05_b.jpg"
+    }
   }
 }
