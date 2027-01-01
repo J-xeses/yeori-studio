@@ -100,7 +100,12 @@ export function listProfilePhotos() {
 // 대본의 게시 캡션 블록([게시 캡션] / [캡션 (게시용)] / [캡션 + 해시태그]) — 다음 [블록] 또는 끝까지. 없으면 ''.
 export function extractPublishCaption(raw) {
   const m = String(raw || '').replace(/\r/g, '').match(/^\s*\[(?:게시\s*캡션|캡션\s*\(게시용\)|캡션\s*\+\s*해시태그)[^\]]*\]\s*\n([\s\S]*?)(?=\n\s*\[[^\]]+\]\s*\n|(?![\s\S]))/m)   // 끝 = 문자열 끝((?![\s\S])) — m 플래그의 $ 는 줄 끝이라 첫 줄만 잡혔음
-  return m ? m[1].trim() : ''
+  if (m) return m[1].trim()
+  // 2027-01-01: 시즌1 대본(IG_R13~)은 [캡션] + [해시태그] 두 블록으로 쓴다 — 예전 머리말만 찾아 게시 글이 조용히 비었다.
+  const block = (name) => (String(raw || '').replace(/\r/g, '').match(new RegExp(`^\\s*\\[${name}\\]\\s*\\n([\\s\\S]*?)(?=\\n\\s*\\[[^\\]]+\\]|\\n\\s*━{3,}|(?![\\s\\S]))`, 'm')) || [])[1]?.trim() || ''
+  const body = block('캡션').replace(/\n {2,}(?=\S)/g, (_, i, all) => /[\u3001-\u30ff\u4e00-\u9fff]/.test(all[i - 1]) ? '' : ' ')   // 대본 줄바꿈(들여쓴 이어쓰기)을 한 문장으로
+    .replace(/^(?:KR|EN|JP|JA):\s*/gm, '').replace(/\n+/g, '\n\n')
+  return [body, block('해시태그')].filter(Boolean).join('\n\n')
 }
 
 // G5 완성 시 운영실 게시물 등록/갱신(rev 확인 저장). 이미 예약·게시된 글은 상태를 되돌리지 않는다.

@@ -217,7 +217,7 @@ export function buildSubtitleDrawtextFilter(segments, style, workDir, videoHeigh
       // 두께(bold) 선택 기능이 없어 — 외곽선을 키우는 쪽으로 "굵어 보이는" 효과를 낸다.
       `borderw=${Math.max(2, Math.round(fSize * (typeof style.outlineScale === 'number' ? style.outlineScale : 0.09)))}`,
       `bordercolor=${outline}@0.85`,
-      `line_spacing=4`,
+      `line_spacing=4`, `text_align=C`,   // 여러 줄이면 줄마다 가운데 정렬(미리보기와 동일, 2027-01-01)
     ]
     const isDialogue = seg.isDialogue !== false
     if (style.bgStyle === '반투명 직각 박스' && isDialogue) {

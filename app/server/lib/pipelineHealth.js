@@ -111,6 +111,15 @@ async function checkTts({ cuts, gp, dirs }) {
   for (const cut of cuts) {
     if (!hasVoiceNarration(cut)) continue
     total++
+    // 나레이션이 생성 영상에 내장된 컷(voiceSource 'video')은 별도 mp3 가 없는 게 정상 — 대신 컷 영상에 소리가 실제로 있는지 본다(2027-01-01, IG_R16 컷1 오탐)
+    if (cut.voiceSource === 'video') {
+      const v = path.join(dirs.video, `cut_${pad(cut.no)}.mp4`)
+      if (!fs.existsSync(v)) { if (gp[`cut_${cut.no}`]?.g3) issues.push({ cut: cut.no, level: 'fail', msg: '영상 내장 나레이션인데 컷 영상 없음' }); continue }
+      const vp = await probeStreams(v)
+      if (!vp?.ok || vp.audio < 1) issues.push({ cut: cut.no, level: 'fail', msg: '영상 내장 나레이션인데 컷 영상에 오디오 0개' })
+      else verified++
+      continue
+    }
     const hasDl = has(cut.dialogue)
     const cands = [`cut_${pad(cut.no)}_nr.mp3`, ...(hasDl ? [] : [`cut_${pad(cut.no)}.mp3`])].map(f => path.join(dirs.audio, f))
     const f = cands.find(x => fs.existsSync(x))

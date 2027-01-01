@@ -124,7 +124,11 @@ const MAKING_AUTORUN = args.making !== 'off'
 // 리더에 연결되지 않아 매번 이 두 단계에서 흐름이 끊겼다. --g2=off / --g4=off 로 끌 수 있다.
 const G2_AUTO = args.g2 !== 'off'
 const G4_AUTO = args.g4 !== 'off'
-const G4_BUDGET = Number(args['g4-budget'] || 50)          // 하루 Flow 영상 크레딧 한도(성준님 계정 일 50)
+// 에피소드별 예외 한도 — 2027-01-01 성준님 승인: IG_R16(1012)만 하루 120 · 클립당 24(Omni 1.2 720p 8초=24). 나머지는 기본값 그대로.
+const G4_EPISODE_LIMITS = { 1012: { budget: 120, perClip: 24 } }
+const g4Budget = (epNum) => Number(args['g4-budget'] || G4_EPISODE_LIMITS[Number(epNum)]?.budget || G4_BUDGET)
+const g4PerClip = (epNum) => G4_EPISODE_LIMITS[Number(epNum)]?.perClip || G4_MAX_CREDITS_PER_CLIP
+const G4_BUDGET = 50          // 하루 Flow 영상 크레딧 한도(성준님 계정 일 50)
 const G4_MAX_CREDITS_PER_CLIP = 15
 const FLOW_DRY = !!args["flow-dry"]                      // 시험용: 영상 제출을 검증 관문까지만(전송·크레딧 없음)
 
@@ -516,18 +520,18 @@ async function checkAndAdvance() {
       } else {
         const durationSec = omniSec(c.segments ? c.segments[k - 1] : c.duration)
         const used = readVideoUsage().credits
-        if (used + estCredits(durationSec) > G4_BUDGET) {
-          cycleBlocker = `오늘 Flow 영상 크레딧 한도(${G4_BUDGET}) 도달 — 사용 ${used}`
+        if (used + estCredits(durationSec) > g4Budget(epNum)) {
+          cycleBlocker = `오늘 Flow 영상 크레딧 한도(${g4Budget(epNum)}) 도달 — 사용 ${used}`
           log('G4', `⏸ ${cycleBlocker}`)
         } else if (!(await flowReady())) {
           cycleBlocker = 'Flow 전용 Chrome(9222)·Flow 프로젝트 탭이 준비되지 않음'
           log('G4', `⏸ ${cycleBlocker}`)
         } else {
-          const body = { epNum, cutNo: c.no, clipNo: k, durationSec, maxCredits: G4_MAX_CREDITS_PER_CLIP, dryRun: FLOW_DRY, ...(k > 1 ? { prevClipPath: clips[k - 2] } : {}) }
+          const body = { epNum, cutNo: c.no, clipNo: k, durationSec, maxCredits: g4PerClip(epNum), dryRun: FLOW_DRY, ...(k > 1 ? { prevClipPath: clips[k - 2] } : {}) }
           const r = await api('POST', '/api/flow/submit', body)
           if (r.ok && r.data?.jobId) {
             activeFlow = { kind: 'g4', jobId: r.data.jobId, cutNo: c.no, clipNo: k }; didTrigger = true
-            log('G4', `영상 자동 제출(Flow Omni 720p ${durationSec}초) — 컷 ${c.no} 클립 ${k}/${n} · 오늘 사용 ${used}/${G4_BUDGET}`)
+            log('G4', `영상 자동 제출(Flow Omni 720p ${durationSec}초) — 컷 ${c.no} 클립 ${k}/${n} · 오늘 사용 ${used}/${g4Budget(epNum)}`)
           } else log('G4', `영상 제출 요청 실패 — ${r.data?.error || r.status}`)
         }
       }

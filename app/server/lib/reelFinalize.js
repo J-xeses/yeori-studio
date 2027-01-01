@@ -464,7 +464,7 @@ export function decideCut(cut) {
   const graphicSelfText = cut.cutType === 'GRAPHIC' && /SH_TE?XT/i.test(sh)
   const captionOff = cut.captionOff === true
   let caption = null
-  if (cp && !graphicSelfText && !captionOff) {
+  if (cp && !/^\(자막\s*없음\)$/.test(cp) && !graphicSelfText && !captionOff) {
     // 반전/멀티스텝 판정 → 해당 세그먼트만 Punch(빨강)
     const isPunch = (/SUR/i.test(md) && /(COM|WRM)/i.test(md)) || /반전|twist|잠깐/i.test(scene + cp)
     // "1단계: X / 2단계: Y" 또는 "X / Y" → 세그먼트
@@ -974,6 +974,7 @@ export async function finalizeReel(p) {
     // EN/JA도 그 구간에만 켜지게 맞춘다. 한글 자막 자체가 없는 컷(캡션 꺼짐)은 따라갈 기준이
     // 없으므로 기존처럼 컷 전체 구간 그대로 둔다(krWindowByCut에 없음 → buildLangFilter가 폴백).
     const krWindowByCut = new Map()
+    const krSegWindows = new Map()   // 컷별 세그 구간 — EN/JA 를 한글과 같은 시각에 한 줄씩 넘기는 데 쓴다(2027-01-01)
     for (const d of decisions) {
       if (!d.caption) continue
       const segs = d.caption.segments
@@ -988,6 +989,7 @@ export async function finalizeReel(p) {
         const shown = d.caption.stack ? segs.slice(0, i + 1) : [seg]
         const text = shown.map((s) => s.overlay.text.replace(/^"|"$/g, '')).join('\n')
         allSegs.push({ text, start: st, end: en, isDialogue: seg.overlay.plate === true })
+        krSegWindows.set(d.no, [...(krSegWindows.get(d.no) || []), { start: st, end: en }])
         if (winStart == null || st < winStart) winStart = st
         if (winEnd == null || en > winEnd) winEnd = en
       })
@@ -1009,6 +1011,26 @@ export async function finalizeReel(p) {
     // 엔딩/시작 카드 둘 다 쓰므로 공용으로 끌어올림(2026-11-24).
     const stripEmoji = (t) => t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/[ \t]+/g, ' ').trim()
 
+    // 2027-01-01: 카드 글꼴(나눔고딕)엔 일본어 한자가 없어 네모(두부)로 깨졌다(IG_R15 엔딩카드 '温' 사고의 원인) —
+    // 일본어 줄만 떼어 일본어 글꼴(Yu Gothic)로, 앞 줄 바로 아래에 굽는다.
+    const buildCardFilter = (lines, cardStyle, start, end, dirName) => {
+      const isJa = (l) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(l)
+      const clean = lines.map(stripEmoji).filter(Boolean)
+      const main = clean.filter((l) => !isJa(l)), ja = clean.filter(isJa)
+      const mk = (ls, st, sub) => ls.length
+        ? buildSubtitleDrawtextFilter([{ text: ls.join('\n'), start, end, isDialogue: false }], st, path.join(tmp, dirName + sub), vH, vW)
+        : { filter: '', tempFiles: [] }
+      if (!main.length || !ja.length) return mk(clean, ja.length ? { ...cardStyle, font: 'Yu Gothic' } : cardStyle, '')
+      const y = typeof cardStyle.positionRatio === 'number' ? cardStyle.positionRatio : 0.8
+      const fs0 = Number(cardStyle.fontSize) || 32
+      // 줄바꿈까지 반영한 실제 줄 수 — 폭 계산은 subtitleBurn 과 같은 기준(0.86, 한글 1 / 영문 0.55)
+      const rows = (ls) => ls.reduce((n, l) => n + Math.max(1, Math.ceil([...l].reduce((w, ch) => w + (ch === ' ' ? 0.3 : /[\u3040-\u30ff\u4e00-\u9fff가-힣]/.test(ch) ? 1 : 0.55), 0) * fs0 / (1080 * 0.86))), 0)
+      const lineH = (fs0 * 1.3) / 1920
+      const a = mk(main, { ...cardStyle, positionRatio: y - (rows(ja) * lineH) / 2 }, '')
+      const b = mk(ja, { ...cardStyle, font: 'Yu Gothic', positionRatio: y + (rows(main) * lineH) / 2 }, '_ja')
+      return { filter: [a.filter, b.filter].filter(Boolean).join(','), tempFiles: [...a.tempFiles, ...b.tempFiles] }
+    }
+
     let startCardFilter = ''
     let startCardTempFiles = []
     if (startCardLines.length) {
@@ -1023,9 +1045,7 @@ export async function finalizeReel(p) {
         positionRatio: scOv.y != null ? scOv.y : style.positionRatio,
         outlineScale: 0.16,   // 엔딩 카드와 동일 — 캡션보다 두꺼운 외곽선으로 구분
       }
-      const scSegs = [{ text: startCardLines.map(stripEmoji).join('\n'), start: 0, end: Math.min(SC_DUR, totalDur), isDialogue: false }]
-      const scWorkDir = path.join(tmp, 'drawtext_startcard')
-      const scResult = buildSubtitleDrawtextFilter(scSegs, startCardStyle, scWorkDir, vH, vW)
+      const scResult = buildCardFilter(startCardLines, startCardStyle, 0, Math.min(SC_DUR, totalDur), 'drawtext_startcard')
       startCardFilter = scResult.filter
       startCardTempFiles = scResult.tempFiles
       if (startCardFilter) log(`시작 카드 번인 — ${startCardStyle.fontSize || 32}px · y=${startCardStyle.positionRatio ?? '(캡션과 동일)'}`)
@@ -1046,9 +1066,7 @@ export async function finalizeReel(p) {
         // 기능은 drawtext에 없어(폰트 파일 교체가 필요) 외곽선 강조로 1차 구현.
         outlineScale: 0.16,
       }
-      const ecSegs = [{ text: endCardLines.map(stripEmoji).join('\n'), start: Math.max(0, totalDur - CARD_DUR), end: totalDur, isDialogue: false }]
-      const ecWorkDir = path.join(tmp, 'drawtext_endcard')
-      const ecResult = buildSubtitleDrawtextFilter(ecSegs, endCardStyle, ecWorkDir, vH, vW)
+      const ecResult = buildCardFilter(endCardLines, endCardStyle, Math.max(0, totalDur - CARD_DUR), totalDur, 'drawtext_endcard')
       endCardFilter = ecResult.filter
       endCardTempFiles = ecResult.tempFiles
       if (endCardFilter) log(`엔딩 카드 번인 — ${endCardStyle.fontSize || 32}px · y=${endCardStyle.positionRatio ?? '(캡션과 동일)'}`)
@@ -1068,8 +1086,10 @@ export async function finalizeReel(p) {
     const buildLangFilter = (key, textField, font) => {
       const cfg = capStyle[key]
       if (!cfg?.enabled) return { filter: '', tempFiles: [] }
-      const segs = decisions.filter((d) => d[textField]).map((d) => {
+      const segs = decisions.filter((d) => d[textField] && !/^\(자막 없음\)$/.test(d[textField])).flatMap((d) => {
         const win = krWindowByCut.get(d.no)
+        const parts = d[textField].split(/\s+\/\s+/).filter(Boolean), wins = krSegWindows.get(d.no) || []
+        if (parts.length > 1 && parts.length === wins.length) return parts.map((t, i) => ({ text: t, ...wins[i], isDialogue: false }))
         return {
           text: d[textField],
           start: win ? win.start : d.startSec,

@@ -1230,6 +1230,75 @@
         ],
         "checkedAt": "2027-01-01T10:53:50.601Z",
         "voiceSim": 0.632
+      },
+      "cut_03_clip_1.mp4": {
+        "verdict": "fail",
+        "ratio": 0.545,
+        "heard": "또 바닥이지? 어떻게 알았어?",
+        "expected": "어떻게 알았어",
+        "words": [
+          {
+            "text": "또",
+            "start": 0.14,
+            "end": 0.2,
+            "logprob": -0.02,
+            "speaker": null
+          },
+          {
+            "text": "바닥이지?",
+            "start": 0.3,
+            "end": 0.92,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "어떻게",
+            "start": 5.54,
+            "end": 5.9,
+            "logprob": -0.58,
+            "speaker": null
+          },
+          {
+            "text": "알았어?",
+            "start": 6,
+            "end": 6.42,
+            "logprob": 0,
+            "speaker": null
+          }
+        ],
+        "flags": [
+          {
+            "kind": "unexpected-word",
+            "severity": "warn",
+            "word": "또",
+            "at": 0.14,
+            "logprob": -0.02,
+            "message": "대본에 없는 발음: \"또\" (0.14s)"
+          },
+          {
+            "kind": "unexpected-word",
+            "severity": "warn",
+            "word": "바닥이지?",
+            "at": 0.3,
+            "logprob": 0,
+            "message": "대본에 없는 발음: \"바닥이지?\" (0.3s)"
+          },
+          {
+            "kind": "low-confidence",
+            "severity": "warn",
+            "word": "어떻게",
+            "at": 5.54,
+            "logprob": -0.58,
+            "message": "인식 신뢰도 매우 낮음: \"어떻게\" (-0.58)"
+          },
+          {
+            "severity": "error",
+            "message": "목소리가 서여리 기준과 다름(유사도 0.53 < 0.6)"
+          }
+        ],
+        "checkedAt": "2027-01-01T13:00:53.894Z",
+        "voiceSim": 0.533,
+        "voiceMismatch": true
       }
     },
     "4": {
@@ -1327,6 +1396,101 @@
         "flags": [],
         "checkedAt": "2027-01-01T10:59:18.220Z",
         "voiceSim": 0.718
+      },
+      "cut_04_clip_1.mp4": {
+        "verdict": "ok",
+        "ratio": 1,
+        "heard": "한국 집엔 바닥 밑에 난방이 있어요. 온돌이라고 해요. 그래서 다들 바닥에 누워요.",
+        "expected": "한국 집엔 바닥 밑에 난방이 있어요 온돌 이라고 해요 그래서 다들 바닥에 누워요",
+        "words": [
+          {
+            "text": "한국",
+            "start": 0.5,
+            "end": 0.78,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "집엔",
+            "start": 0.94,
+            "end": 1.24,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "바닥",
+            "start": 1.44,
+            "end": 1.64,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "밑에",
+            "start": 1.74,
+            "end": 1.94,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "난방이",
+            "start": 2.06,
+            "end": 2.4,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "있어요.",
+            "start": 2.5,
+            "end": 2.9,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "온돌이라고",
+            "start": 3.38,
+            "end": 3.94,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "해요.",
+            "start": 4.02,
+            "end": 4.24,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "그래서",
+            "start": 4.8,
+            "end": 5.1,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "다들",
+            "start": 5.18,
+            "end": 5.58,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "바닥에",
+            "start": 5.7,
+            "end": 6.02,
+            "logprob": 0,
+            "speaker": null
+          },
+          {
+            "text": "누워요.",
+            "start": 6.1,
+            "end": 6.48,
+            "logprob": 0,
+            "speaker": null
+          }
+        ],
+        "flags": [],
+        "checkedAt": "2027-01-01T13:02:59.620Z",
+        "voiceSim": 0.745
       }
     }
   }
