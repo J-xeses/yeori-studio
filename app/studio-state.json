@@ -18667,9 +18667,80 @@
     "lastCheckedAt": null
   },
   "projectName": "새 프로젝트",
-  "savedAt": "2027-01-01T12:34:48.959Z",
+  "savedAt": "2027-01-02T02:03:23.122Z",
   "videoTabState": {
-    "videoClips": {},
+    "videoClips": {
+      "cut-1": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R16/05_video/cut_01.mp4?t=1798855401993",
+          "name": "cut_01.mp4",
+          "duration": 3.26,
+          "trimStart": 0,
+          "trimEnd": 3.26,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R16\\05_video\\cut_01.mp4",
+          "keepAudio": true,
+          "createdAt": 1798808714000
+        }
+      ],
+      "cut-2": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R16/05_video/cut_02.mp4?t=1798855403468",
+          "name": "cut_02.mp4",
+          "duration": 4.5,
+          "trimStart": 0,
+          "trimEnd": 4.5,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R16\\05_video\\cut_02.mp4",
+          "keepAudio": true,
+          "createdAt": 1798808717000
+        }
+      ],
+      "cut-3": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R16/05_video/cut_03.mp4?t=1798855403731",
+          "name": "cut_03.mp4",
+          "duration": 6.04,
+          "trimStart": 0,
+          "trimEnd": 6.04,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R16\\05_video\\cut_03.mp4",
+          "keepAudio": true,
+          "createdAt": 1798808721000
+        }
+      ],
+      "cut-4": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R16/05_video/cut_04.mp4?t=1798855404042",
+          "name": "cut_04.mp4",
+          "duration": 6.91,
+          "trimStart": 0,
+          "trimEnd": 6.91,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R16\\05_video\\cut_04.mp4",
+          "keepAudio": true,
+          "createdAt": 1798808726000
+        }
+      ],
+      "cut-5": [
+        {
+          "url": "http://localhost:3001/downloads/seoyeori/IG/IG_R/IG_R16/05_video/cut_05.mp4?t=1798855404313",
+          "name": "cut_05.mp4",
+          "duration": 6,
+          "trimStart": 0,
+          "trimEnd": 6,
+          "useFullDuration": true,
+          "ratio": "9:16",
+          "stagedPath": "C:\\yeori-studio\\downloads\\seoyeori\\IG\\IG_R\\IG_R16\\05_video\\cut_05.mp4",
+          "keepAudio": true,
+          "createdAt": 1798808731000
+        }
+      ]
+    },
     "g4Approved": {},
     "selectedCutId": "cut-1",
     "subtitles": {}
